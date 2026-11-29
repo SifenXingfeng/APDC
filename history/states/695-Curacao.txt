@@ -1,12 +1,13 @@
 state = {
 	id = 695
 	name = "STATE_695"
-	manpower = 76299
-	state_category = rural
+	manpower = 314267
+	state_category = city
 	resources = {
 		oil = 35
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = LLU
 		controller = LLU
 		add_core_of = CRC
@@ -30,7 +31,11 @@ state = {
 				coastal_bunker = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		153
 		19990

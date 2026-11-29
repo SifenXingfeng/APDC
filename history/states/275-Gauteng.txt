@@ -12,21 +12,22 @@ state = {
 		17842
 		19186
 	}
-	manpower = 210306
+	manpower = 8855061
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = SAF
 		controller = SAF
 		add_core_of = SAF
 		victory_points = {
 			2171
-			40
+			15
 		}
 		victory_points = {
 			10400
-			15
+			40
 		}
 		victory_points = {
 			17842
@@ -37,10 +38,21 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 5
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

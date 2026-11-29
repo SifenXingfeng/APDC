@@ -1,0 +1,7 @@
+add_namespace = APDC_sd
+country_event = {
+id = APDC_sd.1 hidden = yes is_triggered_only = yes immediate = { APDC_sd_country_daily = yes }
+}
+country_event = {
+id = APDC_sd.2 hidden = yes is_triggered_only = yes immediate = { var:global.APDC_sd_tick_target = { APDC_sd_tick_selected_state = yes } }
+}

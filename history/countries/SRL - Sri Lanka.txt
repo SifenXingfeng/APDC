@@ -8,18 +8,45 @@ capital = 422 # Basnahira
 set_convoys = 5
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 75
-	fascism = 1
-	communism = 1
-	dictatorship = 23
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 20 socialism = 0 social_democracy = 45 conservatism = 10 liberalism = 25 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = SRL_APDC_2060_979984e164bd
+promote_character = { character = SRL_APDC_2060_979984e164bd ideology = marxism_leninism }
+set_variable = { APDC_document_party_leader_communism = token:SRL_APDC_2060_979984e164bd }
+recruit_character = SRL_APDC_2060_427e3084e975
+promote_character = { character = SRL_APDC_2060_427e3084e975 ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:SRL_APDC_2060_427e3084e975 }
+recruit_character = SRL_APDC_2060_fae4a25a924a
+promote_character = { character = SRL_APDC_2060_fae4a25a924a ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SRL_APDC_2060_fae4a25a924a }
+recruit_character = SRL_APDC_2060_8e59d5480995
+promote_character = { character = SRL_APDC_2060_8e59d5480995 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:SRL_APDC_2060_8e59d5480995 }
+promote_character = { character = SRL_APDC_2060_427e3084e975 ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -1,9 +1,10 @@
 state = {
 	id = 1129
 	name = "CLIPPERTON_ISLAND"
-	manpower = 1
+	manpower = 0
 	state_category = tiny_island
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = FRA
 		controller = FRA
 		buildings = {
@@ -11,7 +12,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		19995
 	}

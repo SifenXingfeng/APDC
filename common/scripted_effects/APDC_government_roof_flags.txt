@@ -1,0 +1,1624 @@
+APDC_select_roof_flag = {
+    set_temp_variable = { APDC_roof_skin = 1 }
+    if = { limit = { original_tag = AAA }
+        set_temp_variable = { APDC_roof_skin = 1 }
+    }
+    else_if = { limit = { original_tag = ABK }
+        set_temp_variable = { APDC_roof_skin = 2 }
+    }
+    else_if = { limit = { original_tag = ADU }
+        set_temp_variable = { APDC_roof_skin = 3 }
+    }
+    else_if = { limit = { original_tag = AFA }
+        set_temp_variable = { APDC_roof_skin = 4 }
+    }
+    else_if = { limit = { original_tag = AFG }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 5 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 6 } }
+        else = { set_temp_variable = { APDC_roof_skin = 5 } }
+    }
+    else_if = { limit = { original_tag = AGM }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 7 } }
+        else = { set_temp_variable = { APDC_roof_skin = 7 } }
+    }
+    else_if = { limit = { original_tag = AGR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 8 } }
+        else = { set_temp_variable = { APDC_roof_skin = 8 } }
+    }
+    else_if = { limit = { original_tag = ALB }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 9 } }
+        else = { set_temp_variable = { APDC_roof_skin = 9 } }
+    }
+    else_if = { limit = { original_tag = ALG }
+        set_temp_variable = { APDC_roof_skin = 10 }
+    }
+    else_if = { limit = { original_tag = ALS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 11 } }
+        else = { set_temp_variable = { APDC_roof_skin = 11 } }
+    }
+    else_if = { limit = { original_tag = ALT }
+        set_temp_variable = { APDC_roof_skin = 12 }
+    }
+    else_if = { limit = { original_tag = AMZ }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 13 } }
+        else = { set_temp_variable = { APDC_roof_skin = 13 } }
+    }
+    else_if = { limit = { original_tag = AND }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 14 } }
+        else = { set_temp_variable = { APDC_roof_skin = 14 } }
+    }
+    else_if = { limit = { original_tag = ANG }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 15 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 15 } }
+        else = { set_temp_variable = { APDC_roof_skin = 15 } }
+    }
+    else_if = { limit = { original_tag = ANU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 17 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 18 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = AOI }
+        set_temp_variable = { APDC_roof_skin = 19 }
+    }
+    else_if = { limit = { original_tag = ARG }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 20 } }
+        else = { set_temp_variable = { APDC_roof_skin = 20 } }
+    }
+    else_if = { limit = { original_tag = ARM }
+        set_temp_variable = { APDC_roof_skin = 21 }
+    }
+    else_if = { limit = { original_tag = ASM }
+        set_temp_variable = { APDC_roof_skin = 22 }
+    }
+    else_if = { limit = { original_tag = AST }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 23 } }
+        else = { set_temp_variable = { APDC_roof_skin = 23 } }
+    }
+    else_if = { limit = { original_tag = ASY }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 24 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 25 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = ATG }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 26 } }
+    }
+    else_if = { limit = { original_tag = ATJ }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 28 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 29 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = ATU }
+        if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 30 } }
+        else = { set_temp_variable = { APDC_roof_skin = 30 } }
+    }
+    else_if = { limit = { original_tag = AUS }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 31 } }
+        else = { set_temp_variable = { APDC_roof_skin = 31 } }
+    }
+    else_if = { limit = { original_tag = AZR }
+        set_temp_variable = { APDC_roof_skin = 32 }
+    }
+    else_if = { limit = { original_tag = BAH }
+        set_temp_variable = { APDC_roof_skin = 33 }
+    }
+    else_if = { limit = { original_tag = BAN }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 34 } }
+        else = { set_temp_variable = { APDC_roof_skin = 34 } }
+    }
+    else_if = { limit = { original_tag = BAR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 35 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 36 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = BAS }
+        set_temp_variable = { APDC_roof_skin = 37 }
+    }
+    else_if = { limit = { original_tag = BAY }
+        set_temp_variable = { APDC_roof_skin = 38 }
+    }
+    else_if = { limit = { original_tag = BEG }
+        set_temp_variable = { APDC_roof_skin = 39 }
+    }
+    else_if = { limit = { original_tag = BEL }
+        set_temp_variable = { APDC_roof_skin = 40 }
+    }
+    else_if = { limit = { original_tag = BEN }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 41 } }
+        else = { set_temp_variable = { APDC_roof_skin = 41 } }
+    }
+    else_if = { limit = { original_tag = BHR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 43 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 42 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 44 } }
+        else = { set_temp_variable = { APDC_roof_skin = 42 } }
+    }
+    else_if = { limit = { original_tag = BIA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 46 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 47 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = BKF }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 48 } }
+        else = { set_temp_variable = { APDC_roof_skin = 48 } }
+    }
+    else_if = { limit = { original_tag = BLI }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 51 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 52 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = BLR }
+        set_temp_variable = { APDC_roof_skin = 53 }
+    }
+    else_if = { limit = { original_tag = BLZ }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 54 } }
+        else = { set_temp_variable = { APDC_roof_skin = 54 } }
+    }
+    else_if = { limit = { original_tag = BOL }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 55 } }
+        else = { set_temp_variable = { APDC_roof_skin = 55 } }
+    }
+    else_if = { limit = { original_tag = BOS }
+        set_temp_variable = { APDC_roof_skin = 56 }
+    }
+    else_if = { limit = { original_tag = BOT }
+        set_temp_variable = { APDC_roof_skin = 57 }
+    }
+    else_if = { limit = { original_tag = BOU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 58 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 59 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = BRA }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 60 } }
+        else = { set_temp_variable = { APDC_roof_skin = 60 } }
+    }
+    else_if = { limit = { original_tag = BRB }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 61 } }
+    }
+    else_if = { limit = { original_tag = BRD }
+        set_temp_variable = { APDC_roof_skin = 62 }
+    }
+    else_if = { limit = { original_tag = BRI }
+        set_temp_variable = { APDC_roof_skin = 63 }
+    }
+    else_if = { limit = { original_tag = BRM }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 64 } }
+        else = { set_temp_variable = { APDC_roof_skin = 64 } }
+    }
+    else_if = { limit = { original_tag = BRN }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 66 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 65 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 67 } }
+        else = { set_temp_variable = { APDC_roof_skin = 65 } }
+    }
+    else_if = { limit = { original_tag = BSK }
+        set_temp_variable = { APDC_roof_skin = 68 }
+    }
+    else_if = { limit = { original_tag = BUK }
+        set_temp_variable = { APDC_roof_skin = 69 }
+    }
+    else_if = { limit = { original_tag = BUL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 70 } }
+        else = { set_temp_variable = { APDC_roof_skin = 70 } }
+    }
+    else_if = { limit = { original_tag = BYA }
+        set_temp_variable = { APDC_roof_skin = 71 }
+    }
+    else_if = { limit = { original_tag = CAM }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 72 } }
+        else = { set_temp_variable = { APDC_roof_skin = 72 } }
+    }
+    else_if = { limit = { original_tag = CAN }
+        set_temp_variable = { APDC_roof_skin = 73 }
+    }
+    else_if = { limit = { original_tag = CAR }
+        set_temp_variable = { APDC_roof_skin = 74 }
+    }
+    else_if = { limit = { original_tag = CAT }
+        set_temp_variable = { APDC_roof_skin = 75 }
+    }
+    else_if = { limit = { original_tag = CAY }
+        set_temp_variable = { APDC_roof_skin = 76 }
+    }
+    else_if = { limit = { original_tag = CBV }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 78 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 79 } }
+        else = { set_temp_variable = { APDC_roof_skin = 77 } }
+    }
+    else_if = { limit = { original_tag = CHA }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 80 } }
+        else = { set_temp_variable = { APDC_roof_skin = 80 } }
+    }
+    else_if = { limit = { original_tag = CHI }
+        set_temp_variable = { APDC_roof_skin = 81 }
+    }
+    else_if = { limit = { original_tag = CHL }
+        if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 82 } }
+        else = { set_temp_variable = { APDC_roof_skin = 82 } }
+    }
+    else_if = { limit = { original_tag = CHR }
+        set_temp_variable = { APDC_roof_skin = 83 }
+    }
+    else_if = { limit = { original_tag = CHU }
+        set_temp_variable = { APDC_roof_skin = 84 }
+    }
+    else_if = { limit = { original_tag = CIN }
+        set_temp_variable = { APDC_roof_skin = 85 }
+    }
+    else_if = { limit = { original_tag = CKK }
+        set_temp_variable = { APDC_roof_skin = 88 }
+    }
+    else_if = { limit = { original_tag = CMR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 89 } }
+        else = { set_temp_variable = { APDC_roof_skin = 89 } }
+    }
+    else_if = { limit = { original_tag = CMT }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 90 } }
+        else = { set_temp_variable = { APDC_roof_skin = 90 } }
+    }
+    else_if = { limit = { original_tag = COG }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 91 } }
+        else = { set_temp_variable = { APDC_roof_skin = 91 } }
+    }
+    else_if = { limit = { original_tag = COK }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 92 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 92 } }
+    }
+    else_if = { limit = { original_tag = COL }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 93 } }
+        else = { set_temp_variable = { APDC_roof_skin = 93 } }
+    }
+    else_if = { limit = { original_tag = COR }
+        set_temp_variable = { APDC_roof_skin = 94 }
+    }
+    else_if = { limit = { original_tag = COS }
+        set_temp_variable = { APDC_roof_skin = 95 }
+    }
+    else_if = { limit = { original_tag = CPS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 96 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 97 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = CRC }
+        set_temp_variable = { APDC_roof_skin = 98 }
+    }
+    else_if = { limit = { original_tag = CRI }
+        set_temp_variable = { APDC_roof_skin = 99 }
+    }
+    else_if = { limit = { original_tag = CRO }
+        set_temp_variable = { APDC_roof_skin = 100 }
+    }
+    else_if = { limit = { original_tag = CSA }
+        set_temp_variable = { APDC_roof_skin = 101 }
+    }
+    else_if = { limit = { original_tag = CUB }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 102 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 103 } }
+        else = { set_temp_variable = { APDC_roof_skin = 102 } }
+    }
+    else_if = { limit = { original_tag = CYP }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 104 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 105 } }
+        else = { set_temp_variable = { APDC_roof_skin = 104 } }
+    }
+    else_if = { limit = { original_tag = CZE }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 107 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 106 } }
+        else = { set_temp_variable = { APDC_roof_skin = 106 } }
+    }
+    else_if = { limit = { original_tag = DAG }
+        set_temp_variable = { APDC_roof_skin = 108 }
+    }
+    else_if = { limit = { original_tag = DAH }
+        set_temp_variable = { APDC_roof_skin = 109 }
+    }
+    else_if = { limit = { original_tag = DDR }
+        set_temp_variable = { APDC_roof_skin = 110 }
+    }
+    else_if = { limit = { original_tag = DHF }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 112 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 112 } }
+    }
+    else_if = { limit = { original_tag = DJI }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 113 } }
+        else = { set_temp_variable = { APDC_roof_skin = 113 } }
+    }
+    else_if = { limit = { original_tag = DMA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 114 } }
+    }
+    else_if = { limit = { original_tag = DNZ }
+        set_temp_variable = { APDC_roof_skin = 115 }
+    }
+    else_if = { limit = { original_tag = DOM }
+        set_temp_variable = { APDC_roof_skin = 116 }
+    }
+    else_if = { limit = { original_tag = DON }
+        set_temp_variable = { APDC_roof_skin = 117 }
+    }
+    else_if = { limit = { original_tag = ECU }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 118 } }
+        else = { set_temp_variable = { APDC_roof_skin = 118 } }
+    }
+    else_if = { limit = { original_tag = EGY }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 119 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 120 } }
+        else = { set_temp_variable = { APDC_roof_skin = 119 } }
+    }
+    else_if = { limit = { original_tag = ELS }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 121 } }
+        else = { set_temp_variable = { APDC_roof_skin = 121 } }
+    }
+    else_if = { limit = { original_tag = ENG }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 122 } }
+        else = { set_temp_variable = { APDC_roof_skin = 122 } }
+    }
+    else_if = { limit = { original_tag = EQG }
+        set_temp_variable = { APDC_roof_skin = 123 }
+    }
+    else_if = { limit = { original_tag = ERI }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 124 } }
+        else = { set_temp_variable = { APDC_roof_skin = 124 } }
+    }
+    else_if = { limit = { original_tag = EST }
+        set_temp_variable = { APDC_roof_skin = 125 }
+    }
+    else_if = { limit = { original_tag = ETH }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 126 } }
+        else = { set_temp_variable = { APDC_roof_skin = 126 } }
+    }
+    else_if = { limit = { original_tag = EVE }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 127 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 128 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = FER }
+        set_temp_variable = { APDC_roof_skin = 131 }
+    }
+    else_if = { limit = { original_tag = FIJ }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 132 } }
+        else = { set_temp_variable = { APDC_roof_skin = 132 } }
+    }
+    else_if = { limit = { original_tag = FIN }
+        set_temp_variable = { APDC_roof_skin = 133 }
+    }
+    else_if = { limit = { original_tag = FLA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 134 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 134 } }
+    }
+    else_if = { limit = { original_tag = FPL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 135 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 135 } }
+    }
+    else_if = { limit = { original_tag = FRA }
+        set_temp_variable = { APDC_roof_skin = 136 }
+    }
+    else_if = { limit = { original_tag = FSA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 137 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 138 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = FSM }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 139 } }
+        else = { set_temp_variable = { APDC_roof_skin = 139 } }
+    }
+    else_if = { limit = { original_tag = GAB }
+        set_temp_variable = { APDC_roof_skin = 140 }
+    }
+    else_if = { limit = { original_tag = GAM }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 141 } }
+        else = { set_temp_variable = { APDC_roof_skin = 141 } }
+    }
+    else_if = { limit = { original_tag = GAR }
+        set_temp_variable = { APDC_roof_skin = 142 }
+    }
+    else_if = { limit = { original_tag = GBA }
+        set_temp_variable = { APDC_roof_skin = 143 }
+    }
+    else_if = { limit = { original_tag = GDB }
+        if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 144 } }
+        else = { set_temp_variable = { APDC_roof_skin = 144 } }
+    }
+    else_if = { limit = { original_tag = GDL }
+        set_temp_variable = { APDC_roof_skin = 145 }
+    }
+    else_if = { limit = { original_tag = GEO }
+        set_temp_variable = { APDC_roof_skin = 146 }
+    }
+    else_if = { limit = { original_tag = GER }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 148 } }
+        else = { set_temp_variable = { APDC_roof_skin = 147 } }
+    }
+    else_if = { limit = { original_tag = GHA }
+        set_temp_variable = { APDC_roof_skin = 149 }
+    }
+    else_if = { limit = { original_tag = GLC }
+        set_temp_variable = { APDC_roof_skin = 150 }
+    }
+    else_if = { limit = { original_tag = GNA }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 151 } }
+        else = { set_temp_variable = { APDC_roof_skin = 151 } }
+    }
+    else_if = { limit = { original_tag = GNB }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 152 } }
+        else = { set_temp_variable = { APDC_roof_skin = 152 } }
+    }
+    else_if = { limit = { original_tag = GOW }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 153 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 154 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = GRD }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 155 } }
+    }
+    else_if = { limit = { original_tag = GRE }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 156 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 156 } }
+        else = { set_temp_variable = { APDC_roof_skin = 156 } }
+    }
+    else_if = { limit = { original_tag = GRN }
+        set_temp_variable = { APDC_roof_skin = 157 }
+    }
+    else_if = { limit = { original_tag = GUA }
+        set_temp_variable = { APDC_roof_skin = 158 }
+    }
+    else_if = { limit = { original_tag = GUM }
+        set_temp_variable = { APDC_roof_skin = 159 }
+    }
+    else_if = { limit = { original_tag = GXC }
+        set_temp_variable = { APDC_roof_skin = 160 }
+    }
+    else_if = { limit = { original_tag = GYA }
+        set_temp_variable = { APDC_roof_skin = 161 }
+    }
+    else_if = { limit = { original_tag = HAI }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 163 } }
+        else = { set_temp_variable = { APDC_roof_skin = 163 } }
+    }
+    else_if = { limit = { original_tag = HAN }
+        set_temp_variable = { APDC_roof_skin = 164 }
+    }
+    else_if = { limit = { original_tag = HAR }
+        set_temp_variable = { APDC_roof_skin = 165 }
+    }
+    else_if = { limit = { original_tag = HAW }
+        set_temp_variable = { APDC_roof_skin = 166 }
+    }
+    else_if = { limit = { original_tag = HES }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 167 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 168 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = HOL }
+        set_temp_variable = { APDC_roof_skin = 169 }
+    }
+    else_if = { limit = { original_tag = HON }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 170 } }
+        else = { set_temp_variable = { APDC_roof_skin = 170 } }
+    }
+    else_if = { limit = { original_tag = HRZ }
+        set_temp_variable = { APDC_roof_skin = 171 }
+    }
+    else_if = { limit = { original_tag = HUN }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 173 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 172 } }
+        else = { set_temp_variable = { APDC_roof_skin = 172 } }
+    }
+    else_if = { limit = { original_tag = HYD }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 175 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 174 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 176 } }
+        else = { set_temp_variable = { APDC_roof_skin = 174 } }
+    }
+    else_if = { limit = { original_tag = IAS }
+        set_temp_variable = { APDC_roof_skin = 177 }
+    }
+    else_if = { limit = { original_tag = ICE }
+        set_temp_variable = { APDC_roof_skin = 178 }
+    }
+    else_if = { limit = { original_tag = INC }
+        set_temp_variable = { APDC_roof_skin = 179 }
+    }
+    else_if = { limit = { original_tag = INS }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 180 } }
+        else = { set_temp_variable = { APDC_roof_skin = 180 } }
+    }
+    else_if = { limit = { original_tag = INU }
+        set_temp_variable = { APDC_roof_skin = 181 }
+    }
+    else_if = { limit = { original_tag = IPL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 182 } }
+        else = { set_temp_variable = { APDC_roof_skin = 182 } }
+    }
+    else_if = { limit = { original_tag = IRE }
+        set_temp_variable = { APDC_roof_skin = 183 }
+    }
+    else_if = { limit = { original_tag = IRQ }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 185 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 184 } }
+        else = { set_temp_variable = { APDC_roof_skin = 184 } }
+    }
+    else_if = { limit = { original_tag = ISP }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 186 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 186 } }
+    }
+    else_if = { limit = { original_tag = ISR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 187 } }
+        else = { set_temp_variable = { APDC_roof_skin = 187 } }
+    }
+    else_if = { limit = { original_tag = ITA }
+        set_temp_variable = { APDC_roof_skin = 188 }
+    }
+    else_if = { limit = { original_tag = ITZ }
+        set_temp_variable = { APDC_roof_skin = 189 }
+    }
+    else_if = { limit = { original_tag = IVO }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 190 } }
+        else = { set_temp_variable = { APDC_roof_skin = 190 } }
+    }
+    else_if = { limit = { original_tag = JAM }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 191 } }
+        else = { set_temp_variable = { APDC_roof_skin = 191 } }
+    }
+    else_if = { limit = { original_tag = JAN }
+        set_temp_variable = { APDC_roof_skin = 192 }
+    }
+    else_if = { limit = { original_tag = JAP }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 193 } }
+        else = { set_temp_variable = { APDC_roof_skin = 193 } }
+    }
+    else_if = { limit = { original_tag = JNM }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 194 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 194 } }
+    }
+    else_if = { limit = { original_tag = JOR }
+        set_temp_variable = { APDC_roof_skin = 195 }
+    }
+    else_if = { limit = { original_tag = KAL }
+        set_temp_variable = { APDC_roof_skin = 196 }
+    }
+    else_if = { limit = { original_tag = KAR }
+        set_temp_variable = { APDC_roof_skin = 197 }
+    }
+    else_if = { limit = { original_tag = KAT }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 201 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 202 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = KAZ }
+        set_temp_variable = { APDC_roof_skin = 203 }
+    }
+    else_if = { limit = { original_tag = KBK }
+        set_temp_variable = { APDC_roof_skin = 204 }
+    }
+    else_if = { limit = { original_tag = KEN }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 205 } }
+        else = { set_temp_variable = { APDC_roof_skin = 205 } }
+    }
+    else_if = { limit = { original_tag = KER }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 206 } }
+        else = { set_temp_variable = { APDC_roof_skin = 206 } }
+    }
+    else_if = { limit = { original_tag = KHA }
+        set_temp_variable = { APDC_roof_skin = 207 }
+    }
+    else_if = { limit = { original_tag = KHI }
+        set_temp_variable = { APDC_roof_skin = 208 }
+    }
+    else_if = { limit = { original_tag = KHL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 210 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 209 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 211 } }
+        else = { set_temp_variable = { APDC_roof_skin = 209 } }
+    }
+    else_if = { limit = { original_tag = KIR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 212 } }
+        else = { set_temp_variable = { APDC_roof_skin = 212 } }
+    }
+    else_if = { limit = { original_tag = KKP }
+        set_temp_variable = { APDC_roof_skin = 213 }
+    }
+    else_if = { limit = { original_tag = KNA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 216 } }
+    }
+    else_if = { limit = { original_tag = KOL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 218 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 217 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 219 } }
+        else = { set_temp_variable = { APDC_roof_skin = 217 } }
+    }
+    else_if = { limit = { original_tag = KOM }
+        set_temp_variable = { APDC_roof_skin = 220 }
+    }
+    else_if = { limit = { original_tag = KOR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 221 } }
+        else = { set_temp_variable = { APDC_roof_skin = 221 } }
+    }
+    else_if = { limit = { original_tag = KOS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 223 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 224 } }
+        else = { set_temp_variable = { APDC_roof_skin = 222 } }
+    }
+    else_if = { limit = { original_tag = KSH }
+        set_temp_variable = { APDC_roof_skin = 198 }
+    }
+    else_if = { limit = { original_tag = KUB }
+        set_temp_variable = { APDC_roof_skin = 225 }
+    }
+    else_if = { limit = { original_tag = KUR }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 226 } }
+        else = { set_temp_variable = { APDC_roof_skin = 226 } }
+    }
+    else_if = { limit = { original_tag = KUW }
+        set_temp_variable = { APDC_roof_skin = 227 }
+    }
+    else_if = { limit = { original_tag = KYR }
+        set_temp_variable = { APDC_roof_skin = 228 }
+    }
+    else_if = { limit = { original_tag = LAO }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 229 } }
+        else = { set_temp_variable = { APDC_roof_skin = 229 } }
+    }
+    else_if = { limit = { original_tag = LAT }
+        set_temp_variable = { APDC_roof_skin = 230 }
+    }
+    else_if = { limit = { original_tag = LBA }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 231 } }
+        else = { set_temp_variable = { APDC_roof_skin = 231 } }
+    }
+    else_if = { limit = { original_tag = LBV }
+        set_temp_variable = { APDC_roof_skin = 232 }
+    }
+    else_if = { limit = { original_tag = LCA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 233 } }
+    }
+    else_if = { limit = { original_tag = LEB }
+        set_temp_variable = { APDC_roof_skin = 234 }
+    }
+    else_if = { limit = { original_tag = LIB }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 235 } }
+        else = { set_temp_variable = { APDC_roof_skin = 235 } }
+    }
+    else_if = { limit = { original_tag = LIT }
+        set_temp_variable = { APDC_roof_skin = 236 }
+    }
+    else_if = { limit = { original_tag = LLU }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 237 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 237 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 237 } }
+        else = { set_temp_variable = { APDC_roof_skin = 237 } }
+    }
+    else_if = { limit = { original_tag = LSO }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 238 } }
+        else = { set_temp_variable = { APDC_roof_skin = 238 } }
+    }
+    else_if = { limit = { original_tag = LUX }
+        set_temp_variable = { APDC_roof_skin = 239 }
+    }
+    else_if = { limit = { original_tag = MAC }
+        set_temp_variable = { APDC_roof_skin = 240 }
+    }
+    else_if = { limit = { original_tag = MAD }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 241 } }
+        else = { set_temp_variable = { APDC_roof_skin = 241 } }
+    }
+    else_if = { limit = { original_tag = MAL }
+        set_temp_variable = { APDC_roof_skin = 242 }
+    }
+    else_if = { limit = { original_tag = MAN }
+        set_temp_variable = { APDC_roof_skin = 243 }
+    }
+    else_if = { limit = { original_tag = MAY }
+        set_temp_variable = { APDC_roof_skin = 244 }
+    }
+    else_if = { limit = { original_tag = MCO }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 245 } }
+        else = { set_temp_variable = { APDC_roof_skin = 245 } }
+    }
+    else_if = { limit = { original_tag = MEK }
+        set_temp_variable = { APDC_roof_skin = 246 }
+    }
+    else_if = { limit = { original_tag = MEL }
+        set_temp_variable = { APDC_roof_skin = 247 }
+    }
+    else_if = { limit = { original_tag = MEN }
+        set_temp_variable = { APDC_roof_skin = 248 }
+    }
+    else_if = { limit = { original_tag = MEX }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 249 } }
+        else = { set_temp_variable = { APDC_roof_skin = 249 } }
+    }
+    else_if = { limit = { original_tag = MHL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 250 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 250 } }
+    }
+    else_if = { limit = { original_tag = MIS }
+        set_temp_variable = { APDC_roof_skin = 251 }
+    }
+    else_if = { limit = { original_tag = MLD }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 252 } }
+        else = { set_temp_variable = { APDC_roof_skin = 252 } }
+    }
+    else_if = { limit = { original_tag = MLI }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 253 } }
+        else = { set_temp_variable = { APDC_roof_skin = 253 } }
+    }
+    else_if = { limit = { original_tag = MLT }
+        set_temp_variable = { APDC_roof_skin = 254 }
+    }
+    else_if = { limit = { original_tag = MLW }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 255 } }
+        else = { set_temp_variable = { APDC_roof_skin = 255 } }
+    }
+    else_if = { limit = { original_tag = MNT }
+        set_temp_variable = { APDC_roof_skin = 256 }
+    }
+    else_if = { limit = { original_tag = MOL }
+        set_temp_variable = { APDC_roof_skin = 257 }
+    }
+    else_if = { limit = { original_tag = MON }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 258 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 258 } }
+        else = { set_temp_variable = { APDC_roof_skin = 258 } }
+    }
+    else_if = { limit = { original_tag = MOR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 259 } }
+        else = { set_temp_variable = { APDC_roof_skin = 259 } }
+    }
+    else_if = { limit = { original_tag = MRT }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 262 } }
+        else = { set_temp_variable = { APDC_roof_skin = 262 } }
+    }
+    else_if = { limit = { original_tag = MYS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 264 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 265 } }
+        else = { set_temp_variable = { APDC_roof_skin = 263 } }
+    }
+    else_if = { limit = { original_tag = MZB }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 266 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 266 } }
+        else = { set_temp_variable = { APDC_roof_skin = 266 } }
+    }
+    else_if = { limit = { original_tag = NAH }
+        set_temp_variable = { APDC_roof_skin = 267 }
+    }
+    else_if = { limit = { original_tag = NAV }
+        set_temp_variable = { APDC_roof_skin = 268 }
+    }
+    else_if = { limit = { original_tag = NEN }
+        set_temp_variable = { APDC_roof_skin = 269 }
+    }
+    else_if = { limit = { original_tag = NGA }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 271 } }
+        else = { set_temp_variable = { APDC_roof_skin = 271 } }
+    }
+    else_if = { limit = { original_tag = NGR }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 272 } }
+        else = { set_temp_variable = { APDC_roof_skin = 272 } }
+    }
+    else_if = { limit = { original_tag = NIC }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 273 } }
+        else = { set_temp_variable = { APDC_roof_skin = 273 } }
+    }
+    else_if = { limit = { original_tag = NIR }
+        set_temp_variable = { APDC_roof_skin = 274 }
+    }
+    else_if = { limit = { original_tag = NIU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 275 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 275 } }
+    }
+    else_if = { limit = { original_tag = NMB }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 276 } }
+        else = { set_temp_variable = { APDC_roof_skin = 276 } }
+    }
+    else_if = { limit = { original_tag = NOA }
+        set_temp_variable = { APDC_roof_skin = 277 }
+    }
+    else_if = { limit = { original_tag = NOR }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 278 } }
+        else = { set_temp_variable = { APDC_roof_skin = 278 } }
+    }
+    else_if = { limit = { original_tag = NRU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 279 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 279 } }
+    }
+    else_if = { limit = { original_tag = NZL }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 282 } }
+        else = { set_temp_variable = { APDC_roof_skin = 282 } }
+    }
+    else_if = { limit = { original_tag = OCC }
+        set_temp_variable = { APDC_roof_skin = 283 }
+    }
+    else_if = { limit = { original_tag = OJP }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 284 } }
+        else = { set_temp_variable = { APDC_roof_skin = 284 } }
+    }
+    else_if = { limit = { original_tag = OKN }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 285 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 286 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = OMA }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 287 } }
+        else = { set_temp_variable = { APDC_roof_skin = 287 } }
+    }
+    else_if = { limit = { original_tag = ORO }
+        set_temp_variable = { APDC_roof_skin = 288 }
+    }
+    else_if = { limit = { original_tag = OVO }
+        set_temp_variable = { APDC_roof_skin = 289 }
+    }
+    else_if = { limit = { original_tag = PAK }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 290 } }
+        else = { set_temp_variable = { APDC_roof_skin = 290 } }
+    }
+    else_if = { limit = { original_tag = PAL }
+        set_temp_variable = { APDC_roof_skin = 291 }
+    }
+    else_if = { limit = { original_tag = PAN }
+        set_temp_variable = { APDC_roof_skin = 292 }
+    }
+    else_if = { limit = { original_tag = PAP }
+        set_temp_variable = { APDC_roof_skin = 293 }
+    }
+    else_if = { limit = { original_tag = PAR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 294 } }
+        else = { set_temp_variable = { APDC_roof_skin = 294 } }
+    }
+    else_if = { limit = { original_tag = PER }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 295 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 296 } }
+        else = { set_temp_variable = { APDC_roof_skin = 295 } }
+    }
+    else_if = { limit = { original_tag = PHI }
+        set_temp_variable = { APDC_roof_skin = 297 }
+    }
+    else_if = { limit = { original_tag = PLU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 299 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 298 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 300 } }
+        else = { set_temp_variable = { APDC_roof_skin = 298 } }
+    }
+    else_if = { limit = { original_tag = PNG }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 301 } }
+        else = { set_temp_variable = { APDC_roof_skin = 301 } }
+    }
+    else_if = { limit = { original_tag = POL }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 302 } }
+        else = { set_temp_variable = { APDC_roof_skin = 302 } }
+    }
+    else_if = { limit = { original_tag = POR }
+        set_temp_variable = { APDC_roof_skin = 304 }
+    }
+    else_if = { limit = { original_tag = PRC }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 305 } }
+        else = { set_temp_variable = { APDC_roof_skin = 305 } }
+    }
+    else_if = { limit = { original_tag = PRE }
+        set_temp_variable = { APDC_roof_skin = 306 }
+    }
+    else_if = { limit = { original_tag = PRU }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 307 } }
+        else = { set_temp_variable = { APDC_roof_skin = 307 } }
+    }
+    else_if = { limit = { original_tag = PTG }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 308 } }
+        else = { set_temp_variable = { APDC_roof_skin = 308 } }
+    }
+    else_if = { limit = { original_tag = PUE }
+        set_temp_variable = { APDC_roof_skin = 309 }
+    }
+    else_if = { limit = { original_tag = QAT }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 310 } }
+        else = { set_temp_variable = { APDC_roof_skin = 310 } }
+    }
+    else_if = { limit = { original_tag = QEM }
+        set_temp_variable = { APDC_roof_skin = 311 }
+    }
+    else_if = { limit = { original_tag = QUE }
+        set_temp_variable = { APDC_roof_skin = 312 }
+    }
+    else_if = { limit = { original_tag = RAJ }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 313 } }
+        else = { set_temp_variable = { APDC_roof_skin = 313 } }
+    }
+    else_if = { limit = { original_tag = RAP }
+        set_temp_variable = { APDC_roof_skin = 314 }
+    }
+    else_if = { limit = { original_tag = RAS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 316 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 317 } }
+        else = { set_temp_variable = { APDC_roof_skin = 315 } }
+    }
+    else_if = { limit = { original_tag = RCG }
+        set_temp_variable = { APDC_roof_skin = 318 }
+    }
+    else_if = { limit = { original_tag = RHI }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 319 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 320 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = RIF }
+        set_temp_variable = { APDC_roof_skin = 321 }
+    }
+    else_if = { limit = { original_tag = RIG }
+        set_temp_variable = { APDC_roof_skin = 322 }
+    }
+    else_if = { limit = { original_tag = ROM }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 326 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 325 } }
+        else = { set_temp_variable = { APDC_roof_skin = 325 } }
+    }
+    else_if = { limit = { original_tag = RWA }
+        set_temp_variable = { APDC_roof_skin = 327 }
+    }
+    else_if = { limit = { original_tag = RZE }
+        set_temp_variable = { APDC_roof_skin = 1 }
+    }
+    else_if = { limit = { original_tag = SAB }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 328 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 329 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = SAF }
+        set_temp_variable = { APDC_roof_skin = 330 }
+    }
+    else_if = { limit = { original_tag = SAM }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 331 } }
+        else = { set_temp_variable = { APDC_roof_skin = 331 } }
+    }
+    else_if = { limit = { original_tag = SAR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 332 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 333 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = SAU }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 334 } }
+        else = { set_temp_variable = { APDC_roof_skin = 334 } }
+    }
+    else_if = { limit = { original_tag = SAX }
+        set_temp_variable = { APDC_roof_skin = 335 }
+    }
+    else_if = { limit = { original_tag = SCO }
+        set_temp_variable = { APDC_roof_skin = 336 }
+    }
+    else_if = { limit = { original_tag = SEN }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 337 } }
+        else = { set_temp_variable = { APDC_roof_skin = 337 } }
+    }
+    else_if = { limit = { original_tag = SER }
+        set_temp_variable = { APDC_roof_skin = 338 }
+    }
+    else_if = { limit = { original_tag = SHL }
+        set_temp_variable = { APDC_roof_skin = 339 }
+    }
+    else_if = { limit = { original_tag = SHX }
+        set_temp_variable = { APDC_roof_skin = 340 }
+    }
+    else_if = { limit = { original_tag = SIA }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 342 } }
+        else = { set_temp_variable = { APDC_roof_skin = 341 } }
+    }
+    else_if = { limit = { original_tag = SID }
+        set_temp_variable = { APDC_roof_skin = 343 }
+    }
+    else_if = { limit = { original_tag = SIE }
+        set_temp_variable = { APDC_roof_skin = 344 }
+    }
+    else_if = { limit = { original_tag = SIK }
+        set_temp_variable = { APDC_roof_skin = 345 }
+    }
+    else_if = { limit = { original_tag = SIL }
+        set_temp_variable = { APDC_roof_skin = 346 }
+    }
+    else_if = { limit = { original_tag = SLO }
+        set_temp_variable = { APDC_roof_skin = 351 }
+    }
+    else_if = { limit = { original_tag = SLV }
+        set_temp_variable = { APDC_roof_skin = 352 }
+    }
+    else_if = { limit = { original_tag = SMI }
+        set_temp_variable = { APDC_roof_skin = 353 }
+    }
+    else_if = { limit = { original_tag = SML }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 354 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 354 } }
+    }
+    else_if = { limit = { original_tag = SMR }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 355 } }
+        else = { set_temp_variable = { APDC_roof_skin = 355 } }
+    }
+    else_if = { limit = { original_tag = SNG }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 357 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 356 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 358 } }
+        else = { set_temp_variable = { APDC_roof_skin = 356 } }
+    }
+    else_if = { limit = { original_tag = SOL }
+        set_temp_variable = { APDC_roof_skin = 359 }
+    }
+    else_if = { limit = { original_tag = SOM }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 360 } }
+        else = { set_temp_variable = { APDC_roof_skin = 360 } }
+    }
+    else_if = { limit = { original_tag = SOV }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 361 } }
+        else = { set_temp_variable = { APDC_roof_skin = 361 } }
+    }
+    else_if = { limit = { original_tag = SPE }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 362 } }
+        else = { set_temp_variable = { APDC_roof_skin = 362 } }
+    }
+    else_if = { limit = { original_tag = SPM }
+        set_temp_variable = { APDC_roof_skin = 363 }
+    }
+    else_if = { limit = { original_tag = SPR }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 364 } }
+        else = { set_temp_variable = { APDC_roof_skin = 364 } }
+    }
+    else_if = { limit = { original_tag = SRL }
+        set_temp_variable = { APDC_roof_skin = 365 }
+    }
+    else_if = { limit = { original_tag = SSD }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 366 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 367 } }
+        else = { set_temp_variable = { APDC_roof_skin = 366 } }
+    }
+    else_if = { limit = { original_tag = SSI }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 368 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 369 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = SUD }
+        if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 370 } }
+        else = { set_temp_variable = { APDC_roof_skin = 370 } }
+    }
+    else_if = { limit = { original_tag = SUR }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 371 } }
+        else = { set_temp_variable = { APDC_roof_skin = 371 } }
+    }
+    else_if = { limit = { original_tag = SWE }
+        set_temp_variable = { APDC_roof_skin = 372 }
+    }
+    else_if = { limit = { original_tag = SWI }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 373 } }
+        else = { set_temp_variable = { APDC_roof_skin = 373 } }
+    }
+    else_if = { limit = { original_tag = SWZ }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 374 } }
+        else = { set_temp_variable = { APDC_roof_skin = 374 } }
+    }
+    else_if = { limit = { original_tag = SYR }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 375 } }
+        else = { set_temp_variable = { APDC_roof_skin = 375 } }
+    }
+    else_if = { limit = { original_tag = TAH }
+        set_temp_variable = { APDC_roof_skin = 377 }
+    }
+    else_if = { limit = { original_tag = TAJ }
+        set_temp_variable = { APDC_roof_skin = 378 }
+    }
+    else_if = { limit = { original_tag = TAN }
+        set_temp_variable = { APDC_roof_skin = 379 }
+    }
+    else_if = { limit = { original_tag = TAT }
+        set_temp_variable = { APDC_roof_skin = 380 }
+    }
+    else_if = { limit = { original_tag = TAY }
+        set_temp_variable = { APDC_roof_skin = 381 }
+    }
+    else_if = { limit = { original_tag = THU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 382 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 383 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = TIB }
+        set_temp_variable = { APDC_roof_skin = 384 }
+    }
+    else_if = { limit = { original_tag = TIG }
+        set_temp_variable = { APDC_roof_skin = 385 }
+    }
+    else_if = { limit = { original_tag = TML }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 387 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 388 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 386 } }
+        else = { set_temp_variable = { APDC_roof_skin = 386 } }
+    }
+    else_if = { limit = { original_tag = TMS }
+        set_temp_variable = { APDC_roof_skin = 389 }
+    }
+    else_if = { limit = { original_tag = TNE }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 390 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 391 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = TOG }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 392 } }
+        else = { set_temp_variable = { APDC_roof_skin = 392 } }
+    }
+    else_if = { limit = { original_tag = TON }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 393 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 393 } }
+    }
+    else_if = { limit = { original_tag = TOS }
+        set_temp_variable = { APDC_roof_skin = 394 }
+    }
+    else_if = { limit = { original_tag = TRA }
+        set_temp_variable = { APDC_roof_skin = 395 }
+    }
+    else_if = { limit = { original_tag = TRI }
+        set_temp_variable = { APDC_roof_skin = 396 }
+    }
+    else_if = { limit = { original_tag = TTS }
+        set_temp_variable = { APDC_roof_skin = 397 }
+    }
+    else_if = { limit = { original_tag = TUN }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 398 } }
+        else = { set_temp_variable = { APDC_roof_skin = 398 } }
+    }
+    else_if = { limit = { original_tag = TUR }
+        set_temp_variable = { APDC_roof_skin = 399 }
+    }
+    else_if = { limit = { original_tag = TUV }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 400 } }
+        else = { set_temp_variable = { APDC_roof_skin = 400 } }
+    }
+    else_if = { limit = { original_tag = TZN }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 401 } }
+        else = { set_temp_variable = { APDC_roof_skin = 401 } }
+    }
+    else_if = { limit = { original_tag = UAE }
+        if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 402 } }
+        else = { set_temp_variable = { APDC_roof_skin = 402 } }
+    }
+    else_if = { limit = { original_tag = UDM }
+        set_temp_variable = { APDC_roof_skin = 403 }
+    }
+    else_if = { limit = { original_tag = UGA }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 404 } }
+        else = { set_temp_variable = { APDC_roof_skin = 404 } }
+    }
+    else_if = { limit = { original_tag = UKR }
+        set_temp_variable = { APDC_roof_skin = 405 }
+    }
+    else_if = { limit = { original_tag = URG }
+        set_temp_variable = { APDC_roof_skin = 406 }
+    }
+    else_if = { limit = { original_tag = USA }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 407 } }
+        else = { set_temp_variable = { APDC_roof_skin = 407 } }
+    }
+    else_if = { limit = { original_tag = UZB }
+        set_temp_variable = { APDC_roof_skin = 408 }
+    }
+    else_if = { limit = { original_tag = VAN }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 410 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 411 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 409 } }
+        else = { set_temp_variable = { APDC_roof_skin = 409 } }
+    }
+    else_if = { limit = { original_tag = VAT }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 412 } }
+        else = { set_temp_variable = { APDC_roof_skin = 412 } }
+    }
+    else_if = { limit = { original_tag = VCT }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 413 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 27 } }
+        else = { set_temp_variable = { APDC_roof_skin = 413 } }
+    }
+    else_if = { limit = { original_tag = VEN }
+        if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 414 } }
+        else = { set_temp_variable = { APDC_roof_skin = 414 } }
+    }
+    else_if = { limit = { original_tag = VFR }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = conservatism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = dictatorship } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = fundamentalism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 415 } }
+        else = { set_temp_variable = { APDC_roof_skin = 415 } }
+    }
+    else_if = { limit = { original_tag = VGE }
+        set_temp_variable = { APDC_roof_skin = 416 }
+    }
+    else_if = { limit = { original_tag = VIN }
+        set_temp_variable = { APDC_roof_skin = 417 }
+    }
+    else_if = { limit = { original_tag = VLA }
+        set_temp_variable = { APDC_roof_skin = 418 }
+    }
+    else_if = { limit = { original_tag = VOL }
+        set_temp_variable = { APDC_roof_skin = 419 }
+    }
+    else_if = { limit = { original_tag = WES }
+        set_temp_variable = { APDC_roof_skin = 420 }
+    }
+    else_if = { limit = { original_tag = WGR }
+        set_temp_variable = { APDC_roof_skin = 421 }
+    }
+    else_if = { limit = { original_tag = WIS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 423 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 424 } }
+        else = { set_temp_variable = { APDC_roof_skin = 422 } }
+    }
+    else_if = { limit = { original_tag = WLA }
+        set_temp_variable = { APDC_roof_skin = 425 }
+    }
+    else_if = { limit = { original_tag = WLS }
+        set_temp_variable = { APDC_roof_skin = 426 }
+    }
+    else_if = { limit = { original_tag = WPG }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 427 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 428 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { original_tag = WUR }
+        set_temp_variable = { APDC_roof_skin = 429 }
+    }
+    else_if = { limit = { original_tag = XSM }
+        set_temp_variable = { APDC_roof_skin = 430 }
+    }
+    else_if = { limit = { original_tag = YAK }
+        set_temp_variable = { APDC_roof_skin = 431 }
+    }
+    else_if = { limit = { original_tag = YAM }
+        set_temp_variable = { APDC_roof_skin = 432 }
+    }
+    else_if = { limit = { original_tag = YEM }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 433 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 434 } }
+        else = { set_temp_variable = { APDC_roof_skin = 433 } }
+    }
+    else_if = { limit = { original_tag = YUC }
+        set_temp_variable = { APDC_roof_skin = 435 }
+    }
+    else_if = { limit = { original_tag = YUG }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 436 } }
+        else_if = { limit = { has_government = socialism } set_temp_variable = { APDC_roof_skin = 437 } }
+        else = { set_temp_variable = { APDC_roof_skin = 436 } }
+    }
+    else_if = { limit = { original_tag = YUN }
+        set_temp_variable = { APDC_roof_skin = 438 }
+    }
+    else_if = { limit = { original_tag = ZAM }
+        if = { limit = { has_government = liberalism } set_temp_variable = { APDC_roof_skin = 439 } }
+        else = { set_temp_variable = { APDC_roof_skin = 439 } }
+    }
+    else_if = { limit = { original_tag = ZIM }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 440 } }
+        else = { set_temp_variable = { APDC_roof_skin = 440 } }
+    }
+    else_if = { limit = { original_tag = ZZZ }
+        if = { limit = { has_government = authoritarianism } set_temp_variable = { APDC_roof_skin = 1 } }
+        else = { set_temp_variable = { APDC_roof_skin = 1 } }
+    }
+    if = { limit = { has_cosmetic_tag = AFG_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 6 }
+    }
+    else_if = { limit = { has_cosmetic_tag = AGM_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 7 }
+    }
+    else_if = { limit = { has_cosmetic_tag = AND_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 14 }
+    }
+    else_if = { limit = { has_cosmetic_tag = ASM_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 22 }
+    }
+    else_if = { limit = { has_cosmetic_tag = ATG_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 26 }
+    }
+    else_if = { limit = { has_cosmetic_tag = ATU_unknown_field }
+        if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 30 } }
+        else = { set_temp_variable = { APDC_roof_skin = 30 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = BAH_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 33 }
+    }
+    else_if = { limit = { has_cosmetic_tag = BHU }
+        set_temp_variable = { APDC_roof_skin = 45 }
+    }
+    else_if = { limit = { has_cosmetic_tag = BLC }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 49 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 50 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = BOT_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 57 }
+    }
+    else_if = { limit = { has_cosmetic_tag = BRB_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 61 }
+    }
+    else_if = { limit = { has_cosmetic_tag = CBV_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 77 }
+    }
+    else_if = { limit = { has_cosmetic_tag = CIP }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 86 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 87 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = CMT_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 90 }
+    }
+    else_if = { limit = { has_cosmetic_tag = COS_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 95 }
+    }
+    else_if = { limit = { has_cosmetic_tag = DEN }
+        set_temp_variable = { APDC_roof_skin = 111 }
+    }
+    else_if = { limit = { has_cosmetic_tag = DMA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 114 }
+    }
+    else_if = { limit = { has_cosmetic_tag = DOM_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 116 }
+    }
+    else_if = { limit = { has_cosmetic_tag = ELS_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 121 }
+    }
+    else_if = { limit = { has_cosmetic_tag = EZO }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 129 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 130 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = FRA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 136 }
+    }
+    else_if = { limit = { has_cosmetic_tag = GER_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 147 }
+    }
+    else_if = { limit = { has_cosmetic_tag = GHA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 149 }
+    }
+    else_if = { limit = { has_cosmetic_tag = GRD_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 155 }
+    }
+    else_if = { limit = { has_cosmetic_tag = GUA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 158 }
+    }
+    else_if = { limit = { has_cosmetic_tag = GYA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 161 }
+    }
+    else_if = { limit = { has_cosmetic_tag = Go_tell_planes_and_tanks }
+        set_temp_variable = { APDC_roof_skin = 162 }
+    }
+    else_if = { limit = { has_cosmetic_tag = ITA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 188 }
+    }
+    else_if = { limit = { has_cosmetic_tag = KAS }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 199 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 200 } }
+        else = { set_temp_variable = { APDC_roof_skin = 198 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = KLT }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 214 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 215 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = KNA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 216 }
+    }
+    else_if = { limit = { has_cosmetic_tag = LCA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 233 }
+    }
+    else_if = { limit = { has_cosmetic_tag = MAL_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 242 }
+    }
+    else_if = { limit = { has_cosmetic_tag = MCO_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 245 }
+    }
+    else_if = { limit = { has_cosmetic_tag = MLT_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 254 }
+    }
+    else_if = { limit = { has_cosmetic_tag = MPU }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 260 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 261 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = MYS_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 263 }
+    }
+    else_if = { limit = { has_cosmetic_tag = NEP }
+        set_temp_variable = { APDC_roof_skin = 270 }
+    }
+    else_if = { limit = { has_cosmetic_tag = NWF }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 280 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 281 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = PAN_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 292 }
+    }
+    else_if = { limit = { has_cosmetic_tag = PHI_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 297 }
+    }
+    else_if = { limit = { has_cosmetic_tag = POL_carter }
+        set_temp_variable = { APDC_roof_skin = 303 }
+    }
+    else_if = { limit = { has_cosmetic_tag = PTG_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 308 }
+    }
+    else_if = { limit = { has_cosmetic_tag = RAS_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 315 }
+    }
+    else_if = { limit = { has_cosmetic_tag = RJP }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 323 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 324 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = SAF_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 330 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SIA_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 341 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SIE_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 344 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SIN }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 347 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 348 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = SKK }
+        if = { limit = { has_government = communism } set_temp_variable = { APDC_roof_skin = 349 } }
+        else_if = { limit = { has_government = fascism } set_temp_variable = { APDC_roof_skin = 350 } }
+        else = { set_temp_variable = { APDC_roof_skin = 16 } }
+    }
+    else_if = { limit = { has_cosmetic_tag = SMR_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 355 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SOL_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 359 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SPE_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 362 }
+    }
+    else_if = { limit = { has_cosmetic_tag = SRL_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 365 }
+    }
+    else_if = { limit = { has_cosmetic_tag = Say_goodbye_to_sovereignty }
+        set_temp_variable = { APDC_roof_skin = 376 }
+    }
+    else_if = { limit = { has_cosmetic_tag = TRI_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 396 }
+    }
+    else_if = { limit = { has_cosmetic_tag = TUR_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 399 }
+    }
+    else_if = { limit = { has_cosmetic_tag = URG_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 406 }
+    }
+    else_if = { limit = { has_cosmetic_tag = VAT_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 412 }
+    }
+    else_if = { limit = { has_cosmetic_tag = VFR_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 415 }
+    }
+    else_if = { limit = { has_cosmetic_tag = WES_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 420 }
+    }
+    else_if = { limit = { has_cosmetic_tag = WIS_social_democracy }
+        set_temp_variable = { APDC_roof_skin = 422 }
+    }
+}
+APDC_sync_roof_flag = {
+    owner = { APDC_select_roof_flag = yes }
+    meta_effect = { text = { APDC_roof_at_[SID] = yes } SID = "[THIS.GetID]" }
+    set_state_flag = APDC_roof_had_building
+    set_state_flag = { flag = APDC_roof_flag_present value = 1 days = 7 }
+}
+APDC_poll_roof_flag = {
+    if = { limit = { check_variable = { building_level@APDC_government_building > 0 } }
+        if = { limit = { NOT = { has_state_flag = APDC_roof_flag_present } } APDC_sync_roof_flag = yes }
+    }
+    else_if = { limit = { has_state_flag = APDC_roof_had_building }
+        meta_effect = { text = { destroy_entity = 732[SID] } SID = "[THIS.GetID]" }
+        clr_state_flag = APDC_roof_flag_present
+        clr_state_flag = APDC_roof_had_building
+    }
+}

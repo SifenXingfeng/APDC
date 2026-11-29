@@ -1,4 +1,7 @@
 apdc_parl_refresh_law_options = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 clear_array = apdc_parl_law_options
 if = {
 limit = { check_variable = { apdc_parl_selected_group = 1 } }
@@ -69,8 +72,13 @@ add_to_array = { apdc_parl_law_options = 6009 }
 }
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_initialize_ui_arrays = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 clear_array = apdc_parl_reform_groups
 add_to_array = { apdc_parl_reform_groups = 1 }
 add_to_array = { apdc_parl_reform_groups = 2 }
@@ -79,4 +87,6 @@ add_to_array = { apdc_parl_reform_groups = 4 }
 add_to_array = { apdc_parl_reform_groups = 5 }
 add_to_array = { apdc_parl_reform_groups = 6 }
 
+
+}
 }

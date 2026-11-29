@@ -1,136 +1,41 @@
-state = {
-	id = 489
-	name = "STATE_489"
-	manpower = 1576373
-	state_category = town
-	resources = {
-		oil = 35
-		coal = 1
+state={
+	id=489
+	name="STATE_489"
+	resources={ oil = 12 }
+	provinces={
+		1944 1997 2052 5088 7931 8092 12772 17370 17372 17383 17384 17385 
 	}
+	manpower=5187029
+	buildings_max_level_factor=1
+	state_category=metropolis
+	local_supplies=6
 	history = {
-		owner = VEN
-		controller = VEN
+		owner = VFR
+		controller = VFR
+		add_core_of = VFR
 		add_core_of = VEN
-		victory_points = {
-			1944
-			15
-		}
-		victory_points = {
-			2052
-			3
-		}
-		victory_points = {
-			4526
-			3
-		}
-		victory_points = {
-			4942
-			3
-		}
-		victory_points = {
-			5000
-			1
-		}
-		victory_points = {
-			5056
-			2
-		}
-		victory_points = {
-			5088
-			2
-		}
-		victory_points = {
-			8048
-			2
-		}
-		victory_points = {
-			8092
-			1
-		}
-		victory_points = {
-			9611
-			1
-		}
-		victory_points = {
-			10855
-			5
-		}
-		victory_points = {
-			12824
-			3
-		}
-		victory_points = {
-			17369
-			3
-		}
-		victory_points = {
-			17370
-			3
-		}
-		victory_points = {
-			17371
-			1
-		}
-		victory_points = {
-			17372
-			1
-		}
-		victory_points = {
-			17383
-			3
-		}
-		victory_points = {
-			17384
-			1
-		}
-		victory_points = {
-			17388
-			2
-		}
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 1944 15 }
+		victory_points = { 2052 3 }
+		victory_points = { 5088 2 }
+		victory_points = { 8092 1 }
+		victory_points = { 17370 3 }
+		victory_points = { 17372 1 }
+		victory_points = { 17383 3 }
+		victory_points = { 17384 1 }
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 2
 			1944 = {
 				naval_base = 5
 			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		1944
-		1997
-		2034
-		2052
-		4526
-		4892
-		4942
-		5000
-		5056
-		5088
-		6608
-		7161
-		7219
-		7931
-		8048
-		8092
-		9611
-		10855
-		12772
-		12824
-		14434
-		17369
-		17370
-		17371
-		17372
-		17373
-		17383
-		17384
-		17385
-		17388
-		17389
-		17390
-		17396
-		17397
-		17400
-	}
-	local_supplies = 6.0
 }

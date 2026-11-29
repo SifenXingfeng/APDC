@@ -1,8 +1,19 @@
 """Shared, display-only base-1000 formatting for economy quantities."""
 from dataclasses import dataclass
+from decimal import Decimal
 from common import block, calc, cond, setv
 
 UNITS = ('', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc')
+
+
+def compact_literal(value):
+    amount = Decimal(str(value))
+    unit = 0
+    while abs(amount) >= 1000 and unit < len(UNITS) - 1:
+        amount /= 1000
+        unit += 1
+    formatted = format(amount, '.2f').rstrip('0').rstrip('.')
+    return formatted + UNITS[unit]
 
 
 def compare(expression, op, number):
@@ -102,13 +113,49 @@ def panel_numbers(numbers, loc):
     ruble = '£APDC_ruble_texticon£'
     loc['APDC_ECO_CASH'] = '国库：' + numbers.formatted('APDCEconomyCashAmount', cash) + ruble
     loc['APDC_ECO_WEEKLY'] = '每周变化：' + numbers.formatted('APDCEconomyWeeklyAmount', numbers.scalar('APDC_eco_weekly_balance_m'), signed=True) + ruble
-    for key, label, variable in [('DOMESTIC', '总消费品', 'domestic_m'), ('SUPPLY', '供给', 'supply_m'), ('DEMAND', '需求', 'demand_m'),
-                                 ('EXTRA_IN', '额外输入消费品', 'extra_input'), ('EXTRA_OUT', '额外输出消费品', 'extra_output'), ('TRADE', '贸易消费品', 'trade_net_m')]:
+    for key, label, variable in [('DOMESTIC', '总消费品', 'domestic_display_m'), ('SUPPLY', '供给', 'supply_m'), ('DEMAND', '需求', 'demand_m'),
+                                 ('EXTRA_IN', '额外输入消费品', 'extra_input_display_m'), ('EXTRA_OUT', '额外输出消费品', 'extra_output'), ('TRADE', '贸易消费品', 'trade_net_m')]:
         name = 'APDCEconomy' + key.title().replace('_', '') + 'Value'
         field = numbers.formatted(name, numbers.scalar('APDC_eco_' + variable), signed=key == 'TRADE')
         loc['APDC_ECO_' + key] = label + '\\n' + field
         if key in ['SUPPLY', 'DEMAND']:
             loc['APDC_ECO_' + key + '_VALUE'] = field
-    loc['APDC_ECO_PURCHASE_COST'] = '总价：' + numbers.formatted('APDCEconomyPurchaseAmount', purchase) + ruble
+    loc['APDC_ECO_PURCHASE_COST_LABEL'] = '总价：'
+    loc['APDC_ECO_FACTORY_SALE_LABEL'] = '总收入：'
+    selling = 'OR = { ' + compare('APDC_eco_purchase_mode', '=', 2) + ' ' + compare('APDC_eco_purchase_mode', '=', 4) + ' }'
+    numbers.sl += numbers.defined('APDCEconomyPurchasePriceLabel', [(selling, 'APDC_ECO_FACTORY_SALE_LABEL')], 'APDC_ECO_PURCHASE_COST_LABEL')
+    loc['APDC_ECO_PURCHASE_COST'] = '[APDCEconomyPurchasePriceLabel]' + numbers.formatted('APDCEconomyPurchaseAmount', purchase) + ruble
     loc['APDC_ECO_TRADE_COUNTRY_AMOUNT'] = numbers.formatted('APDCEconomyTradeCountryAmount', numbers.trade_array(), signed=True)
     return purchase
+
+
+def purchase_tooltip(numbers, loc, economic_ideas, selling):
+    ruble = '£APDC_ruble_texticon£'
+    base = numbers.scalar('APDC_eco_purchase_base_k', base_unit=1)
+    amount = numbers.formatted('APDCEconomyPurchaseBaseAmount', base)
+    loc['APDC_ECO_PURCHASE_COST_TIP'] = (
+        '基础单价：§Y' + amount + '§!' + ruble
+        + '[APDCEconomyPurchaseSystemRate][APDCEconomyPurchaseSpeedRate]')
+    loc['APDC_ECO_PURCHASE_SYSTEM_GENERIC'] = '经济体制'
+    numbers.sl += numbers.defined('APDCEconomyPurchaseSystemName',
+                                  [('has_idea = ' + idea, idea) for idea in economic_ideas],
+                                  'APDC_ECO_PURCHASE_SYSTEM_GENERIC')
+    system_name = '[APDCEconomyPurchaseSystemName]'
+    sources = [
+        ('System', 'APDC_eco_purchase_system_adjustment', system_name, system_name, ''),
+        ('Speed', 'APDC_eco_factory_speed_adjustment', '建设产能', '倒闭速度',
+         compare('APDC_eco_purchase_mode', '>', 0)),
+    ]
+    buying = 'NOT = { ' + selling + ' }'
+    for name, field, increase_label, decrease_label, active in sources:
+        rows = []
+        for direction, op, sign, label in [('INCREASE', '>', '+', increase_label),
+                                            ('DECREASE', '<', '', decrease_label)]:
+            for trade, condition in [('BUY', buying), ('SALE', selling)]:
+                colour = 'G' if (op == '>') == (trade == 'SALE') else 'R'
+                key = f'APDC_ECO_PURCHASE_RATE_{name.upper()}_{trade}_{direction}'
+                loc[key] = f'\\n{label}：§{colour}{sign}[?{field}|2%]§!'
+                rows.append((' '.join(filter(None, (active, condition, compare(field, op, 0)))), key))
+        numbers.sl += numbers.defined('APDCEconomyPurchase' + name + 'Rate',
+                                      rows, 'APDC_ECO_EMPTY')
+    return base.effect

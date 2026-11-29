@@ -1,14 +1,16 @@
 state = {
 	id = 313
 	name = "STATE_313"
-	manpower = 1771000
+	manpower = 10249852
 	resources = {
 		chromium = 4
 	}
-	state_category = town
+	state_category = megalopolis
 	history = {
-		owner = GUA
-		controller = GUA
+		add_extra_state_shared_building_slots = 43
+		owner = MEX
+		controller = MEX
+		set_demilitarized_zone = yes
 		add_core_of = GUA
 		victory_points = {
 			4991
@@ -28,8 +30,6 @@ state = {
 		}
 		buildings = {
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 2
 			air_base = 1
 			10886 = {
 				naval_base = 1
@@ -38,7 +38,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4991
 		10842

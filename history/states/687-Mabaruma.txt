@@ -1,0 +1,25 @@
+state={
+	id=687
+	name="STATE_687"
+	resources={ aluminium = 28 }
+	provinces={
+		12716 15122 15123 15124 
+	}
+	manpower=228000
+	buildings_max_level_factor=1
+	state_category=rural
+	local_supplies=5
+	history = {
+		owner = AGM
+		controller = AGM
+		add_core_of = GYA
+		add_extra_state_shared_building_slots = 8
+		buildings = {
+			APDC_agricultural_park = 1
+			infrastructure = 1
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+}

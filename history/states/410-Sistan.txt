@@ -1,9 +1,10 @@
 state = {
 	id = 410
 	name = "STATE_410"
-	manpower = 341053
-	state_category = rural
+	manpower = 1512131
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = PER
 		controller = PER
 		add_core_of = PER
@@ -38,7 +39,11 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1889
 		2039

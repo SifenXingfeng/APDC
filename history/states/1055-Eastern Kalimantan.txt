@@ -7,6 +7,7 @@ state = {
 		coal = 11
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = INS
 		controller = INS
 		add_core_of = GOW
@@ -76,7 +77,6 @@ state = {
 		}
 		buildings = {
 			infrastructure = 1
-			industrial_complex = 1
 			synthetic_refinery = 1
 			10325 = {
 				naval_base = 1
@@ -85,7 +85,11 @@ state = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1225
 		1252
@@ -115,7 +119,7 @@ state = {
 		19288
 		19292
 	}
-	manpower = 1412581
-	state_category = rural
+	manpower = 7979995
+	state_category = city
 	local_supplies = 0.0
 }

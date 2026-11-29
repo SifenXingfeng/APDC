@@ -97,6 +97,15 @@ scripted_gui = {
 			}
 		}
 
+		triggers = {
+			APDC_cooperation_organization_entry_button_visible = {
+				APDC_has_cooperation_organization = yes
+			}
+			APDC_cooperation_organization_entry_none_visible = {
+				APDC_has_cooperation_organization = no
+			}
+		}
+
 		effects = {
 			APDC_cooperation_organization_entry_button_click = {
 				if = {

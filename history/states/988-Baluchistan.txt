@@ -12,9 +12,10 @@ state = {
 		15994
 		15996
 	}
-	state_category = rural
-	manpower = 512000
+	state_category = large_town
+	manpower = 6900000
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = PAK
 		controller = PAK
 		add_core_of = PAK
@@ -36,9 +37,18 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 3
+			industrial_complex = 5
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
 }

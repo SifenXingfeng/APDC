@@ -14,11 +14,12 @@ state = {
 		18022
 		18042
 	}
-	manpower = 245851
+	manpower = 1631403
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = AGR
 		controller = AGR
 		add_core_of = AGR
@@ -47,7 +48,12 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_complex = 2
 			infrastructure = 0
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

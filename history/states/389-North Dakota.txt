@@ -1,14 +1,15 @@
 state = {
 	id = 389
 	name = "STATE_389"
-	manpower = 680844
-	state_category = rural
+	manpower = 132534
+	state_category = wasteland
 	resources = {
 		steel = 17
 		oil = 7
 		coal = 12
 	}
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -18,9 +19,12 @@ state = {
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1752
 		1836

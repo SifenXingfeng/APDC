@@ -5,21 +5,28 @@ state = {
 		chromium = 8
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		buildings = {
+			energy_infrastructure = 1
+			industrial_complex = 2
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		685
 		9628
 		18332
 		18334
 	}
-	manpower = 387990
+	manpower = 1273554
 	buildings_max_level_factor = 1.000
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0.0
 }

@@ -1,12 +1,13 @@
 state = {
 	id = 825
 	name = "STATE_825"
-	manpower = 21795
-	state_category = rural
+	manpower = 28314
+	state_category = wasteland
 	resources = {
 		oil = 7
 	}
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -19,7 +20,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		105
 		198

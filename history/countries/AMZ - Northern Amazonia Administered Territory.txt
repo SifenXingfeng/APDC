@@ -28,48 +28,67 @@ set_politics = {
 # generation can never win the opening-party selection order.
 
 
-set_popularities = {
-	communism = 3
-	socialism = 4
-	social_democracy = 8
-	conservatism = 10
-	liberalism = 30
-	authoritarianism = 21
-	dictatorship = 21
-	fascism = 3
-	fundamentalism = 0
-}
 
 
 
 
 
 
-APDC_create_international_rossartrism_cooperation_organization_from_template = yes
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = AMZ_duncan_general ideology = military_political_communism }
-promote_character = { character = AMZ_garcia_salvador ideology = syndicalism }
-promote_character = { character = AMZ_taylor_hawke ideology = frontier_progressivism }
-promote_character = { character = AMZ_namara_cochran ideology = populist_conservatism }
-promote_character = { character = AMZ_hokeler_bowie ideology = anarcho_capitalism }
-promote_character = { character = AMZ_eric_bordeaux_authoritarianism ideology = transitional_government }
-promote_character = { character = AMZ_eric_bordeaux_dictatorship ideology = military_junta }
-promote_character = { character = AMZ_cid_general ideology = military_political_fascism }
-promote_character = { character = AMZ_disorder ideology = mysticism }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_dependent_economy = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 3 socialism = 4 social_democracy = 8 conservatism = 10 liberalism = 30 authoritarianism = 21 dictatorship = 21 fascism = 3 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_liberalism_to_governing_coalition = yes
 APDC_add_authoritarianism_to_governing_coalition = yes
 APDC_add_dictatorship_to_governing_coalition = yes
-APDC_add_liberalism_to_governing_coalition = yes
+APDC_set_economic_system_dependent_economy = yes
+promote_character = { character = AMZ_duncan_general ideology = military_political_communism }
 set_variable = { APDC_document_party_leader_communism = token:AMZ_duncan_general }
+promote_character = { character = AMZ_garcia_salvador ideology = syndicalism }
 set_variable = { APDC_document_party_leader_socialism = token:AMZ_garcia_salvador }
+promote_character = { character = AMZ_taylor_hawke ideology = frontier_progressivism }
 set_variable = { APDC_document_party_leader_social_democracy = token:AMZ_taylor_hawke }
+promote_character = { character = AMZ_namara_cochran ideology = populist_conservatism }
 set_variable = { APDC_document_party_leader_conservatism = token:AMZ_namara_cochran }
+promote_character = { character = AMZ_hokeler_bowie ideology = anarcho_capitalism }
 set_variable = { APDC_document_party_leader_liberalism = token:AMZ_hokeler_bowie }
+promote_character = { character = AMZ_eric_bordeaux_authoritarianism ideology = transitional_government }
 set_variable = { APDC_document_party_leader_authoritarianism = token:AMZ_eric_bordeaux_authoritarianism }
+promote_character = { character = AMZ_eric_bordeaux_dictatorship ideology = military_junta }
 set_variable = { APDC_document_party_leader_dictatorship = token:AMZ_eric_bordeaux_dictatorship }
+promote_character = { character = AMZ_cid_general ideology = military_political_fascism }
 set_variable = { APDC_document_party_leader_fascism = token:AMZ_cid_general }
+promote_character = { character = AMZ_disorder ideology = mysticism }
 set_variable = { APDC_document_party_leader_fundamentalism = token:AMZ_disorder }
+promote_character = { character = AMZ_eric_bordeaux_authoritarianism ideology = transitional_government }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -9,11 +9,12 @@ state = {
 		14788
 		17444
 	}
-	manpower = 18685
+	manpower = 2167167
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
@@ -27,7 +28,16 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			industrial_complex = 3
 			infrastructure = 0
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

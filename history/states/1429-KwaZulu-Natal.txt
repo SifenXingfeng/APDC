@@ -25,15 +25,16 @@ state = {
 		15387
 		17833
 	}
-	manpower = 1743349
+	manpower = 7872358
 	resources = {
 		chromium = 26
 		coal = 2
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SAF
 		controller = SAF
 		add_core_of = SAF
@@ -58,10 +59,19 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 3
 			1468 = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

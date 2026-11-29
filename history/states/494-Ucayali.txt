@@ -1,57 +1,25 @@
-state = {
-	id = 494
-	name = "STATE_494"
-	manpower = 735826
-	state_category = rural
+state={
+	id=494
+	name="STATE_494"
+	provinces={
+		2212 2226 8160 13316 15477 15482 15573 
+	}
+	manpower=723596
+	buildings_max_level_factor=1
+	state_category=rural
+	local_supplies=0
 	history = {
 		owner = PRU
 		controller = PRU
 		add_core_of = PRU
-		victory_points = {
-			2212
-			3
-		}
-		victory_points = {
-			13286
-			3
-		}
-		victory_points = {
-			15496
-			5
-		}
-		victory_points = {
-			15571
-			1
-		}
+		add_extra_state_shared_building_slots = 8
+		victory_points = { 2212 3 }
 		buildings = {
+			APDC_agricultural_park = 1
 			infrastructure = 2
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		2182
-		2212
-		2226
-		5166
-		8160
-		8191
-		10940
-		13175
-		13286
-		13316
-		15477
-		15482
-		15483
-		15487
-		15488
-		15489
-		15493
-		15496
-		15500
-		15571
-		15573
-		17443
-		17446
-		17450
-	}
-	local_supplies = 0.0
 }

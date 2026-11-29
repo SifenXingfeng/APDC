@@ -8,18 +8,41 @@ capital = 702 # Cape Verde
 set_research_slots = 3
 
 set_politics = {
-	ruling_party = communism
+	ruling_party = social_democracy
 	last_election = "2058.3.5"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	fascism = 5
-	communism = 50
-	dictatorship = 5
-	liberalism = 40
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 60 conservatism = 10 liberalism = 30 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = CBV_APDC_2060_0c2272e9871d
+promote_character = { character = CBV_APDC_2060_0c2272e9871d ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:CBV_APDC_2060_0c2272e9871d }
+recruit_character = CBV_APDC_2060_1bb3c46ec46d
+promote_character = { character = CBV_APDC_2060_1bb3c46ec46d ideology = christian_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:CBV_APDC_2060_1bb3c46ec46d }
+recruit_character = CBV_APDC_2060_4c7c6b1f4ded
+promote_character = { character = CBV_APDC_2060_4c7c6b1f4ded ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:CBV_APDC_2060_4c7c6b1f4ded }
+promote_character = { character = CBV_APDC_2060_0c2272e9871d ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

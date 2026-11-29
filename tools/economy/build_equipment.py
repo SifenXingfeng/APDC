@@ -177,7 +177,12 @@ def build():
    'subtract_from_variable = { '+stock+' = APDC_eco_purchase_quantity }\n'+deliver)
   nationalize+=cond('check_variable = { '+stock+' > 0 }',
    setv('purchase_quantity',stock)+deliver+'set_variable = { '+stock+' = 0 }\n')
- price_factor='set_temp_variable = { APDC_eco_purchase_price_factor = modifier@APDC_eco_private_equipment_purchase_factor }\nadd_to_temp_variable = { APDC_eco_purchase_price_factor = 1 }\nclamp_temp_variable = { var = APDC_eco_purchase_price_factor min = 0 }\nmultiply_variable = { APDC_eco_purchase_unit_k = APDC_eco_purchase_price_factor }\n'
+ price_factor=setv('purchase_base_k',var('purchase_unit_k'))+(
+  'set_temp_variable = { APDC_eco_purchase_price_factor = modifier@APDC_eco_private_equipment_purchase_factor }\n'
+  'add_to_temp_variable = { APDC_eco_purchase_price_factor = 1 }\n'
+  'clamp_temp_variable = { var = APDC_eco_purchase_price_factor min = 0 }\n'
+  'multiply_variable = { APDC_eco_purchase_unit_k = APDC_eco_purchase_price_factor }\n'
+ )+calc('purchase_system_adjustment',var('purchase_price_factor'),('subtract',1))
  s+=effect('prepare_purchase','APDC_eco_ensure_equipment = yes\n'+prepare+price_factor+'clamp_variable = { var = APDC_eco_purchase_quantity min = 0 max = APDC_eco_purchase_stock }\n'+
   calc('purchase_cost_m',var('purchase_quantity'),('divide',1000),('round','down'))+
   calc('purchase_tail',var('purchase_quantity'),('mod',1000),('multiply',var('purchase_unit_k')))+

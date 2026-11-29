@@ -700,17 +700,17 @@ technology_sharing_group = {
     available = {
        OR = {
 			AND = {
-				original_tag = DEN
+				original_tag = NOR
 				is_subject = no
 				NOT = {
-					has_war_with = var:DEN.DEN_guaranteeing_nation
+					has_war_with = var:NOR.DEN_guaranteeing_nation
 				}
 			}
 			AND = {
-				tag = var:DEN.DEN_guaranteeing_nation
+				tag = var:NOR.DEN_guaranteeing_nation
 				is_subject = no
 				NOT = {
-					var:DEN.DEN_guaranteeing_nation = {	has_war_with = DEN }
+					var:NOR.DEN_guaranteeing_nation = {	has_war_with = NOR }
 				}
 			}
 		}
@@ -729,17 +729,17 @@ technology_sharing_group = {
     available = {
        OR = {
 			AND = {
-				original_tag = DEN
+				original_tag = NOR
 				is_subject = no
 				NOT = {
-					has_war_with = var:DEN.DEN_allied_nation
+					has_war_with = var:NOR.DEN_allied_nation
 				}
 			}
 			AND = {
-				tag = var:DEN.DEN_allied_nation
+				tag = var:NOR.DEN_allied_nation
 				is_subject = no
 				NOT = {
-					var:DEN.DEN_allied_nation = { has_war_with = DEN }
+					var:NOR.DEN_allied_nation = { has_war_with = NOR }
 				}
 			}
 		}
@@ -759,8 +759,8 @@ technology_sharing_group = {
 
     available = {
 		OR = {
-			original_tag = DEN
-			is_in_faction_with = DEN
+			original_tag = NOR
+			is_in_faction_with = NOR
 		}
 	}
 }
@@ -776,8 +776,8 @@ technology_sharing_group = {
 
 	available = {
 		OR = {
-			original_tag = DEN
-			is_in_faction_with = DEN
+			original_tag = NOR
+			is_in_faction_with = NOR
 		}
 	}
 }

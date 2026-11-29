@@ -1,13 +1,16 @@
 state = {
 	id = 727
 	name = "STATE_727"
-	manpower = 5367
+	manpower = 8552
 	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = KIR
 		controller = KIR
 		add_core_of = KIR
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
 			infrastructure = 1
 			13048 = {
 				naval_base = 1
@@ -28,7 +31,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13048
 		13049

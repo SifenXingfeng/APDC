@@ -8,14 +8,15 @@ state = {
 		19351
 		19362
 	}
-	manpower = 1255580
+	manpower = 7794536
 	resources = {
 		rubber = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = COG
 		controller = COG
 		add_core_of = UGA
@@ -36,7 +37,21 @@ state = {
 			2
 		}
 		buildings = {
-			infrastructure = 2
+			APDC_supercomputer_complex = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 10
+			APDC_medical_center = 9
+			APDC_office_park = 2
+			APDC_administrative_hub = 1
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 3
+			APDC_research_center = 3
+			air_base = 1
+			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

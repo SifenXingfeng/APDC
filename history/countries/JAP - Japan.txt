@@ -34,41 +34,61 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 5
-	socialism = 1
-	social_democracy = 20
-	conservatism = 20
-	liberalism = 20
-	authoritarianism = 4
-	dictatorship = 20
-	fascism = 5
-	fundamentalism = 5
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = JAP_APDC_doc_dbca500755bb
 recruit_character = JAP_APDC_doc_e218a91ebf36
-promote_character = { character = JAP_APDC_doc_dbca500755bb ideology = left_wing_terrorism }
-promote_character = { character = JAP_kawaharagi_kiichi ideology = syndicalism }
-promote_character = { character = JAP_kotobuki_naruyuki ideology = humanitarian_capitalism }
-promote_character = { character = JAP_toyokawa_naru ideology = oligarchic_liberalism }
-promote_character = { character = JAP_tsurumaki_yuko ideology = anarcho_capitalism }
-promote_character = { character = JAP_iwanaga_kashiwa ideology = right_technocracy }
-promote_character = { character = JAP_kamiki_takahisa ideology = criminal_state }
-promote_character = { character = JAP_APDC_doc_e218a91ebf36 ideology = esoteric_theocracy }
+
+
+
+
+
+
+
+
 APDC_set_economic_system_free_market = yes
-APDC_add_conservatism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 5 socialism = 1 social_democracy = 20 conservatism = 20 liberalism = 20 authoritarianism = 4 dictatorship = 20 fascism = 5 fundamentalism = 5 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
 APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+promote_character = { character = JAP_APDC_doc_dbca500755bb ideology = left_wing_terrorism }
 set_variable = { APDC_document_party_leader_communism = token:JAP_APDC_doc_dbca500755bb }
+promote_character = { character = JAP_kawaharagi_kiichi ideology = syndicalism }
 set_variable = { APDC_document_party_leader_socialism = token:JAP_kawaharagi_kiichi }
+promote_character = { character = JAP_kotobuki_naruyuki ideology = humanitarian_capitalism }
 set_variable = { APDC_document_party_leader_social_democracy = token:JAP_kotobuki_naruyuki }
+promote_character = { character = JAP_toyokawa_naru ideology = oligarchic_liberalism }
 set_variable = { APDC_document_party_leader_conservatism = token:JAP_toyokawa_naru }
+promote_character = { character = JAP_tsurumaki_yuko ideology = anarcho_capitalism }
 set_variable = { APDC_document_party_leader_liberalism = token:JAP_tsurumaki_yuko }
+promote_character = { character = JAP_yuzaki_chikusei ideology = broad_rossartrism }
+set_variable = { APDC_document_party_leader_authoritarianism = token:JAP_yuzaki_chikusei }
+promote_character = { character = JAP_iwanaga_kashiwa ideology = right_technocracy }
 set_variable = { APDC_document_party_leader_dictatorship = token:JAP_iwanaga_kashiwa }
+promote_character = { character = JAP_kamiki_takahisa ideology = criminal_state }
 set_variable = { APDC_document_party_leader_fascism = token:JAP_kamiki_takahisa }
+promote_character = { character = JAP_APDC_doc_e218a91ebf36 ideology = esoteric_theocracy }
 set_variable = { APDC_document_party_leader_fundamentalism = token:JAP_APDC_doc_e218a91ebf36 }
+promote_character = { character = JAP_toyokawa_naru ideology = oligarchic_liberalism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

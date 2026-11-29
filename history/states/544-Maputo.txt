@@ -6,11 +6,12 @@ state = {
 		15381
 		17854
 	}
-	manpower = 262714
+	manpower = 3439352
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MZB
 		controller = MZB
 		add_core_of = MZB
@@ -23,11 +24,17 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
 			infrastructure = 2
-			industrial_complex = 1
 			8245 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

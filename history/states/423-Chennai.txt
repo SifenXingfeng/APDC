@@ -5,11 +5,12 @@ state={
 	provinces={
 		1268 1409 4420 7436 8067 10149 10278 10808 12164 12734 16094 16150 18959 18968 18983 
 	}
-	manpower=11949950
+	manpower=35384463
 	buildings_max_level_factor=1
-	state_category=rural
+	state_category=megalopolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = RAS
 		controller = RAS
 		add_core_of = IPL
@@ -36,10 +37,27 @@ state={
 		victory_points = { 18968 3 }
 		victory_points = { 18983 2 }
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_basic_education_school = 2
+			APDC_eco_private_civ = 9
+			APDC_eco_private_mil = 4
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			arms_factory = 1
+			industrial_complex = 3
 			infrastructure = 2
 			10149 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

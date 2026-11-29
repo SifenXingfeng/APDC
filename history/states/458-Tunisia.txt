@@ -1,12 +1,13 @@
 state = {
 	id = 458
 	name = "STATE_458"
-	manpower = 1982940
-	state_category = town
+	manpower = 7246450
+	state_category = metropolis
 	resources = {
 		steel = 31
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = TUN
 		controller = TUN
 		add_core_of = TUN
@@ -59,14 +60,25 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 8
 			9994 = {
 				naval_base = 8
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1037
 		1046

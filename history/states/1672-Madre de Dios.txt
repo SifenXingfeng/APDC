@@ -1,0 +1,25 @@
+state={
+	id=1672
+	name="STATE_1672"
+	provinces={
+		8191 15483 15488 15489 15571 17443 17446 
+	}
+	manpower=297076
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = SPE
+		controller = SPE
+		add_core_of = SPE
+		add_extra_state_shared_building_slots = 8
+		victory_points = { 15571 1 }
+		buildings = {
+			APDC_agricultural_park = 2
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	state_category = rural
+}

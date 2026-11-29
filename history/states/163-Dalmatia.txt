@@ -1,9 +1,10 @@
 state = {
 	id = 163
 	name = "STATE_163"
-	manpower = 18000
-	state_category = enclave
+	manpower = 783893
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = YUG
 		controller = YUG
 		add_core_of = YUG
@@ -17,7 +18,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3943
 	}

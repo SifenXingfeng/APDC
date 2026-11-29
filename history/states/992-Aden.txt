@@ -1,9 +1,10 @@
 state = {
 	id = 992
 	name = "STATE_992"
-	state_category = rural
-	manpower = 80516
+	state_category = metropolis
+	manpower = 3613547
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = YEM
 		controller = YEM
 		add_core_of = YEM
@@ -23,7 +24,11 @@ state = {
 			}
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		5074
 		13374

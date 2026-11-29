@@ -4,10 +4,11 @@ state={
 	provinces={
 		7090 7372 10469 12241 
 	}
-	manpower=875897
+	manpower=9899999
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = HYD
 		controller = HYD
 		add_core_of = IPL
@@ -22,9 +23,17 @@ state={
 		victory_points = { 10469 1 }
 		victory_points = { 12241 2 }
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 3
+			industrial_complex = 2
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { chromium = 2 steel = 3 }
-	state_category = rural
+	state_category = large_city
 }

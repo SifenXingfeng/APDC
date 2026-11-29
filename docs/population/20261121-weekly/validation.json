@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "functional_cases": [
+    "black_clear_no_manpower_gift",
+    "black_stays_zero_after_month",
+    "black_stays_zero_weekly",
+    "compensation_does_not_change_other_populations",
+    "fraction_accumulates_last_person_to_zero",
+    "fractional_deaths_no_manpower_gift",
+    "large_population_correct",
+    "leaving_red_removes_death_rate",
+    "natural_week_1",
+    "natural_week_2",
+    "natural_week_3",
+    "natural_week_4",
+    "one_week_ten_percent",
+    "opening_black_zero_1172",
+    "opening_black_zero_1174",
+    "opening_black_zero_1175",
+    "opening_black_zero_1176",
+    "opening_black_zero_1239",
+    "opening_black_zero_1297",
+    "opening_black_zero_1325",
+    "opening_black_zero_1326",
+    "opening_black_zero_145",
+    "opening_black_zero_613",
+    "opening_black_zero_926",
+    "owner_controller_manpower_both_preserved",
+    "population_loss_no_manpower_gift",
+    "positive_change_no_manpower_gift",
+    "positive_weekly_change",
+    "red_rate_is_state_modifier",
+    "script_black_clears_immediately",
+    "state_modifiers_stack"
+  ],
+  "corrected_build_native_initial_tests_passed": true,
+  "corrected_build_population_errors": [],
+  "four_natural_weeks_verified": true,
+  "black_zero_across_month_verified": true,
+  "tooltips_resolved": true,
+  "user_files_unchanged": true,
+  "state_population_overrides": {
+    "history/states/1172-Shasta.txt": {
+      "before": 93070,
+      "after": 0
+    },
+    "history/states/1174-Phoenix.txt": {
+      "before": 31112,
+      "after": 0
+    },
+    "history/states/1175-Salt Lake City.txt": {
+      "before": 63481,
+      "after": 0
+    },
+    "history/states/1176-China Lake.txt": {
+      "before": 186139,
+      "after": 0
+    },
+    "history/states/1239-Maizuru.txt": {
+      "before": 667500,
+      "after": 0
+    },
+    "history/states/1297-Stockholm.txt": {
+      "before": 673994,
+      "after": 0
+    },
+    "history/states/1325-Eureka.txt": {
+      "before": 6070,
+      "after": 0
+    },
+    "history/states/1326-Olympia.txt": {
+      "before": 67974,
+      "after": 0
+    },
+    "history/states/145-Aland.txt": {
+      "before": 28139,
+      "after": 0
+    },
+    "history/states/613-China 12.txt": {
+      "before": 6180392,
+      "after": 0
+    },
+    "history/states/926-Turku.txt": {
+      "before": 499382,
+      "after": 0
+    }
+  },
+  "other_1635_state_histories_unchanged": true,
+  "art_and_interface_files_unchanged": true,
+  "test_processes": {
+    "A": {
+      "closed_helpers": [],
+      "still_running": false,
+      "pid": 41148,
+      "remaining_helpers": [],
+      "steam_app_running": true,
+      "stopped": "2026-11-21T22:53:08.1371997+08:00"
+    },
+    "B": {
+      "closed_helpers": [],
+      "still_running": false,
+      "pid": 39160,
+      "remaining_helpers": [],
+      "steam_app_running": true,
+      "stopped": "2026-11-21T22:56:47.3876098+08:00"
+    }
+  },
+  "test_notes": [
+    "Run A had an incorrect QA assertion expecting 4 weekly updates by day 33; the calendar produced 5 (Jan 6,13,20,27 and Feb 3). All first four population assertions and cross-month black population assertions passed. The test expectation is corrected to 5.",
+    "Run A warned of a missing synchronized modifier token; registration was added. Fresh run B passed all initial cases, the first natural week and tooltip parsing with no population-related parser warnings. B was stopped after targeted verification; a second full month was not repeated."
+  ],
+  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261121-224150-weekly-population"
+}

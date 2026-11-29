@@ -8,27 +8,47 @@ capital = 541 # Windhoek
 set_convoys = 20
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = socialism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 5
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 50
-	authoritarianism = 0
-	dictatorship = 25
-	fascism = 20
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = socialism }
+set_popularities = { communism = 0 socialism = 50 social_democracy = 20 conservatism = 0 liberalism = 30 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_socialism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = NMB_APDC_2060_43ad2e003454
+promote_character = { character = NMB_APDC_2060_43ad2e003454 ideology = reform_socialism }
+set_variable = { APDC_document_party_leader_socialism = token:NMB_APDC_2060_43ad2e003454 }
+recruit_character = NMB_APDC_2060_539dbc014036
+promote_character = { character = NMB_APDC_2060_539dbc014036 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:NMB_APDC_2060_539dbc014036 }
+recruit_character = NMB_APDC_2060_a4910160d05b
+promote_character = { character = NMB_APDC_2060_a4910160d05b ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:NMB_APDC_2060_a4910160d05b }
+promote_character = { character = NMB_APDC_2060_43ad2e003454 ideology = reform_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

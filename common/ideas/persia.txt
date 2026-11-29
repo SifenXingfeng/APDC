@@ -191,6 +191,8 @@ PER_national_bank_iran_idea = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -222,6 +224,8 @@ PER_iranian_oil_company_idea = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -255,6 +259,8 @@ tank_manufacturer = {
 	
 	
 PER_tehran_armor_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		picture = PER_tehran_armor
 		allowed = {
 			original_tag = PER
@@ -278,6 +284,8 @@ PER_tehran_armor_manufacturer = {
 	}
 
 PER_skoda_armor = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		name = CZE_skoda_armor
 		picture = CZE_skoda_armor
 		allowed = {
@@ -302,6 +310,8 @@ PER_skoda_armor = {
 	}
 
 PER_henschel = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			name = henschel
 			picture = henschel
@@ -333,6 +343,8 @@ materiel_manufacturer = {
 	
 
 PER_bofors = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 		picture = SWE_bofors
 		
@@ -361,6 +373,8 @@ PER_bofors = {
 	}
 
 PER_qorkhaneh = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 		picture = PER_qorkhaneh
 		
@@ -395,7 +409,9 @@ naval_manufacturer = {
 
 	
 
-PER_iranian_shipyards = { 
+PER_iranian_shipyards = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+ 
 		name = PER_iranian_shipyards_organization
 		picture = PER_iranian_shipyards
 		
@@ -416,7 +432,9 @@ PER_iranian_shipyards = {
 		traits = { convoy_escort_naval_manufacturer }
 	}
 
-PER_iranian_shipyards_improved = { 
+PER_iranian_shipyards_improved = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+ 
 		name = PER_iranian_shipyards_organization
 		picture = PER_iranian_shipyards
 		

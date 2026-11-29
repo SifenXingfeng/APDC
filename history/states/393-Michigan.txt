@@ -7,6 +7,7 @@ state = {
 	}
 	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -39,12 +40,22 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 4
+			APDC_medical_center = 4
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 6
 			air_base = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		691
 		695
@@ -76,7 +87,7 @@ state = {
 		15734
 		15735
 	}
-	manpower = 4842323
+	manpower = 3992672
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.0
 }

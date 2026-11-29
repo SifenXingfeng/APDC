@@ -6,9 +6,10 @@ state = {
 		14464
 		16222
 	}
-	manpower = 234379
-	state_category = enclave
+	manpower = 2850841
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SYR
 		controller = SYR
 		add_core_of = SYR
@@ -26,8 +27,13 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	local_supplies = 0.0
 }

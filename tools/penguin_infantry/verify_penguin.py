@@ -21,26 +21,32 @@ pkg=types.ModuleType('io_pdx_mesh');pkg.__path__=[args.exporter];pkg.IO_PDX_LOG=
 sub=types.ModuleType('io_pdx_mesh.pdx_blender');sub.__path__=[str(Path(args.exporter)/'pdx_blender')];sys.modules[sub.__name__]=sub
 backend=importlib.import_module('io_pdx_mesh.pdx_blender.blender_import_export')
 pdx=importlib.import_module('io_pdx_mesh.pdx_data')
+mapping=(ROOT/'gfx/entities/APDC_penguin_infantry.gfx').read_text()
+mesh_files=set(re.findall(r'\bfile\s*=\s*"([^"]+\.mesh)"',mapping))
+assert len(mesh_files)==1,mesh_files
+mesh_path=ROOT/mesh_files.pop()
+tree=pdx.read_meshfile(str(mesh_path))
+slots=tree.find('object/APDC_penguinShape/mesh/material')
+fields={'diffuse':'diff','normal':'n','specular':'spec'}
 bpy.ops.wm.open_mainfile(filepath=str(SOURCE/'APDC_penguin.blend'))
 material=bpy.data.materials['APDC_penguin_material']
 for node in material.node_tree.nodes:
     if node.type=='TEX_IMAGE' and node.image:
-        image=bpy.data.images.load(str(MODEL/(Path(node.image.filepath).stem+'.dds')),check_existing=False)
-        image.colorspace_settings.name='sRGB' if image.name.startswith('APDC_penguin_diffuse') else 'Non-Color'
+        field=fields[Path(node.image.filepath).stem.rsplit('_',1)[-1]]
+        image=bpy.data.images.load(str(mesh_path.parent/slots.get(field)[0]),check_existing=False)
+        image.colorspace_settings.name='sRGB' if field=='diff' else 'Non-Color'
         node.image=image
 for obj in list(bpy.data.objects):
     if obj.type in ('MESH','ARMATURE','EMPTY'):bpy.data.objects.remove(obj,do_unlink=True)
 backend.create_material=lambda definition,mesh,texture_path:mesh.materials.append(material)
-backend.import_meshfile(str(MODEL/'APDC_penguin.mesh'),imp_mesh=True,imp_skel=True,imp_locs=True)
+backend.import_meshfile(str(mesh_path),imp_mesh=True,imp_skel=True,imp_locs=True)
 body=next(o for o in bpy.data.objects if o.type=='MESH')
 rig=next(m.object for m in body.modifiers if m.type=='ARMATURE')
 scene=bpy.context.scene
 record=json.loads((SOURCE/'validation.json').read_text(encoding='utf-8'))
 assert len(rig.data.bones)==33
-tree=pdx.read_meshfile(str(MODEL/'APDC_penguin.mesh'))
 original=pdx.read_meshfile(str(UNITS/'GER_infantry.mesh'))
 assert [b.tag for b in tree.find('object/APDC_penguinShape/skeleton')]==[b.tag for b in original.find('object/GER_infantryShape/skeleton')]
-mapping=(ROOT/'gfx/entities/APDC_penguin_infantry.gfx').read_text()
 animation_types=set(re.findall(r'type\s*=\s*"([^"]+)"',mapping))
 registry=(MODEL/'animations/animation.asset').read_text(encoding='utf-8-sig')
 animation_files={m[0]:m[1] for m in re.findall(r'animation\s*=\s*\{\s*name\s*=\s*"([^"]+)"\s*file\s*=\s*"([^"]+)"',registry)}

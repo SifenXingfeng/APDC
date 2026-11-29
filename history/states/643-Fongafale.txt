@@ -1,9 +1,10 @@
 state = {
 	id = 643
 	name = "STATE_643"
-	manpower = 493
-	state_category = tiny_island
+	manpower = 8565
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = TUV
 		controller = TUV
 		add_core_of = FIJ
@@ -13,6 +14,9 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			industrial_complex = 1
 			infrastructure = 2
 			13056 = {
 				naval_base = 1
@@ -21,7 +25,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13054
 		13055

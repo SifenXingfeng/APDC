@@ -1,9 +1,10 @@
 state = {
 	id = 769
 	name = "STATE_769"
-	state_category = pastoral
-	manpower = 2145731
+	state_category = megalopolis
+	manpower = 7977972
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = COG
 		controller = COG
 		add_core_of = BRD
@@ -20,9 +21,23 @@ state = {
 			2
 		}
 		buildings = {
-			infrastructure = 1
+			APDC_basic_education_research_center = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 10
+			APDC_medical_center = 10
+			APDC_office_park = 3
+			APDC_administrative_hub = 1
+			APDC_officer_school = 3
+			APDC_social_sciences_school = 3
+			APDC_research_center = 3
+			air_base = 1
+			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2220
 		13363

@@ -1,11 +1,11 @@
 state = {
 	id = 503
 	name = "STATE_503"
-	manpower = 961350
+	manpower = 8415348
 	resources = {
 		coal = 1
 	}
-	state_category = rural
+	state_category = large_city
 	history = {
 		owner = BRA
 		controller = BRA
@@ -31,10 +31,20 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 10
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 2
+			industrial_complex = 1
 			infrastructure = 2
 		}
-		add_extra_state_shared_building_slots = 6
-	}
+		add_extra_state_shared_building_slots = 33
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1529
 		4548

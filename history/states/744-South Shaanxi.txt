@@ -16,11 +16,12 @@ state = {
 		19663
 		19713
 	}
-	manpower = 3461538
+	manpower = 7368056
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -45,6 +46,9 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 5
 			infrastructure = 2
 		}
 		set_state_flag = GDP_regions_south_shaanxi
@@ -54,5 +58,9 @@ state = {
 		set_variable = {
 			china_region_ref = 5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

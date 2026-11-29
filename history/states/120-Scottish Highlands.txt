@@ -1,28 +1,32 @@
 state = {
 	id = 120
 	name = "STATE_120"
-	manpower = 247873
-	state_category = rural
+	manpower = 47429
+	state_category = wasteland
 	resources = {
 		chromium = 1
 		tungsten = 16
 		aluminium = 9
 	}
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
 		buildings = {
 			infrastructure = 2
 			anti_air_building = 2
-			industrial_complex = 1
 			air_base = 1
 			11064 = {
 				naval_base = 8
 				naval_supply_hub = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		131
 		3159

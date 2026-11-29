@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		12505
 	}
-	manpower = 51012
+	manpower = 1967005
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -17,10 +18,22 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 4
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			dockyard = 2
+			industrial_complex = 3
 			infrastructure = 2
 			12505 = {
 				naval_base = 1
 			}
+			APDC_isolation_wall = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

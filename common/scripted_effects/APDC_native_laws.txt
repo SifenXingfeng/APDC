@@ -1,0 +1,9 @@
+APDC_eco_enforce_native_economy = {
+if = { limit = { NOT = { has_war_support > 0.15 } NOT = { has_idea = undisturbed_isolation } }
+add_ideas = undisturbed_isolation
+}
+else_if = { limit = { has_war_support > 0.15 NOT = { has_war_support > 0.25 }
+NOT = { OR = { has_idea = undisturbed_isolation has_idea = isolation } } }
+add_ideas = isolation
+}
+}

@@ -1,55 +1,33 @@
-state = {
-	id = 382
-	name = "STATE_382"
-	resources = {
-		oil = 9
-		coal = 4
+state={
+	id=382
+	name="STATE_382"
+	resources={ coal = 3 oil = 7 }
+	provinces={
+		1738 1809 1827 9792 10588 11772 12570 12627 12642 
 	}
-	provinces = {
-		1738
-		1809
-		1827
-		7780
-		9792
-		10588
-		11772
-		12570
-		12627
-		12642
-		15348
-		17297
-	}
-	manpower = 654183
-	buildings_max_level_factor = 1
-	state_category = town
-	local_supplies = 8
+	manpower=125567
+	buildings_max_level_factor=1
+	state_category=town
+	local_supplies=8
 	history = {
 		owner = USA
 		controller = USA
 		add_core_of = USA
-		victory_points = {
-			1809
-			1
-		}
-		victory_points = {
-			1827
-			20
-		}
-		victory_points = {
-			7780
-			2
-		}
-		victory_points = {
-			10588
-			3
-		}
-		victory_points = {
-			15348
-			1
-		}
+		add_extra_state_shared_building_slots = 18
+		victory_points = { 1809 1 }
+		victory_points = { 1827 20 }
+		victory_points = { 10588 3 }
 		buildings = {
+			APDC_agricultural_park = 4
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			APDC_purification_tower = 3
+			arms_factory = 2
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 3
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
 	}
 }

@@ -2,6 +2,7 @@ state = {
 	id = 119
 	name = "STATE_119"
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
@@ -19,16 +20,24 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_dockyard_industrial_complex = 1
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 3
 			infrastructure = 3
 			arms_factory = 1
-			industrial_complex = 2
+			industrial_complex = 1
 			air_base = 1
-			dockyard = 2
+			dockyard = 3
 			3379 = {
 				naval_base = 4
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		276
 		385
@@ -41,9 +50,9 @@ state = {
 		18600
 		18606
 	}
-	manpower = 1198537
+	manpower = 2339900
 	buildings_max_level_factor = 1
-	state_category = "city"
+	state_category = "large_city"
 	resources = {
 		aluminium = 2
 		coal = 2

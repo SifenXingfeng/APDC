@@ -1,9 +1,10 @@
 state = {
 	id = 186
 	name = "STATE_186"
-	manpower = 945000
-	state_category = town
+	manpower = 1021963
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = GRE
 		controller = GRE
 		add_core_of = GRE
@@ -12,8 +13,10 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			industrial_complex = 2
 			infrastructure = 2
-			arms_factory = 1
+			arms_factory = 2
 			11965 = {
 				naval_base = 1
 			}
@@ -21,7 +24,11 @@ state = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1173
 		3988

@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		13883
 	}
-	manpower = 92739
+	manpower = 5334172
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = COG
 		controller = COG
 		add_core_of = COG
@@ -17,7 +18,28 @@ state = {
 			50
 		}
 		buildings = {
-			infrastructure = 2
+			APDC_government_building = 1
+			air_base = 3
+			radar_station = 2
+			anti_air_building = 2
+			fuel_silo = 1
+			13883 = {
+				bunker = 2
+				air_facility = 1
+			}
+			APDC_administrative_hub = 4
+			energy_infrastructure = 1
+			APDC_basic_education_school = 9
+			APDC_medical_center = 9
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			infrastructure = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

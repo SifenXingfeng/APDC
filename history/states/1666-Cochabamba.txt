@@ -1,0 +1,30 @@
+state={
+	id=1666
+	name="STATE_1666"
+	provinces={
+		8240 15342 17528 
+	}
+	manpower=2059651
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = BOL
+		controller = BOL
+		add_core_of = BOL
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 8240 10 }
+		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { tungsten = 5 }
+	state_category = city
+}

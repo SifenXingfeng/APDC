@@ -1,52 +1,40 @@
-state = {
-	id = 123
-	name = "STATE_123"
-	manpower = 1221013
-	state_category = town
+state={
+	id=123
+	name="STATE_123"
+	provinces={
+		540 3422 3463 6526 9562 11406 16323 16324 
+	}
+	manpower=2448634
+	buildings_max_level_factor=1
+	state_category=large_city
+	local_supplies=0
 	history = {
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
-		victory_points = {
-			540
-			3
-		}
-		victory_points = {
-			3463
-			1
-		}
-		victory_points = {
-			9562
-			2
-		}
-		victory_points = {
-			14611
-			2
-		}
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 540 3 }
+		victory_points = { 3463 1 }
+		victory_points = { 9562 2 }
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 3
+			APDC_military_industrial_complex = 1
+			arms_factory = 1
+			dockyard = 2
 			infrastructure = 4
-			industrial_complex = 1
-			anti_air_building = 2
-			radar_station = 1
 			air_base = 6
+			anti_air_building = 1
+			industrial_complex = 1
+			radar_station = 1
 			540 = {
 				naval_base = 8
 			}
-			14611 = {
-				naval_base = 1
-			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		540
-		3422
-		3463
-		6526
-		9562
-		11406
-		14611
-		16323
-		16324
-	}
-	local_supplies = 0.0
 }

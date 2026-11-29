@@ -3,6 +3,8 @@ on_actions = {
 	on_startup = {
 		effect = {
 			every_country = {
+limit = { APDC_country_is_active = yes }
+
 				APDC_add_current_ruling_party_to_governing_coalition = yes
 				APDC_update_cabinet_statistics = yes
 			}
@@ -27,7 +29,9 @@ if = { limit = { NOT = { has_global_flag = APDC_cabinet_daily_lock } }
 set_global_flag = { flag = APDC_cabinet_daily_lock value = 1 days = 1 }
 
 			every_country = {
-				limit = { has_variable = APDC_cabinet_selected_slot }
+				limit = {
+APDC_country_is_active = yes
+ has_variable = APDC_cabinet_selected_slot }
 				APDC_update_cabinet_statistics = yes
 			}
 		

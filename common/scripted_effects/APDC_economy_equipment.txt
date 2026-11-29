@@ -1,4 +1,7 @@
 APDC_eco_initialize_equipment_constants = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { NOT = { has_global_flag = APDC_eco_equipment_constants_61b25c733e4e } }
 clear_array = global.APDC_eco_equipment_costs
 resize_array = { array = global.APDC_eco_equipment_costs size = 196 value = 0 }
@@ -166,8 +169,13 @@ set_global_flag = APDC_eco_equipment_constants_61b25c733e4e
 
 }
 
+
+}
 }
 APDC_eco_initialize_stock_arrays = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { NOT = { has_country_flag = APDC_eco_array_stocks_v1 } }
 resize_array = { array = APDC_eco_stocks size = 196 value = 0 }
 resize_array = { array = APDC_eco_production_progress size = 196 value = 0 }
@@ -574,13 +582,23 @@ resize_array = { array = APDC_eco_production_progress size = 196 value = 0 }
 
 }
 
+
+}
 }
 APDC_eco_equipment_unlocked = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_country_flag = APDC_eco_equipment_dirty
 clr_country_flag = APDC_eco_research_counted_today
 
+
+}
 }
 APDC_eco_refresh_equipment = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_eco_initialize_equipment_constants = yes
 APDC_eco_initialize_stock_arrays = yes
 clear_array = APDC_eco_equipment_rows
@@ -3210,15 +3228,25 @@ add_to_array = { array = APDC_eco_equipment_rows value = 195 }
 }
 clr_country_flag = APDC_eco_equipment_dirty
 
+
+}
 }
 APDC_eco_ensure_equipment = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { OR = { has_country_flag = APDC_eco_equipment_dirty NOT = { has_country_flag = APDC_eco_array_stocks_v1 } NOT = { has_global_flag = APDC_eco_equipment_constants_61b25c733e4e } } }
 APDC_eco_refresh_equipment = yes
 
 }
 
+
+}
 }
 APDC_eco_produce_equipment = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_eco_ensure_equipment = yes
 set_temp_variable = { APDC_eco_math_1 = modifier@production_factory_max_efficiency_factor }
 add_to_temp_variable = { APDC_eco_math_1 = 0.5 }
@@ -3268,8 +3296,13 @@ set_country_flag = APDC_eco_private_stock_dirty
 
 }
 
+
+}
 }
 APDC_eco_prepare_purchase = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_eco_ensure_equipment = yes
 if = { limit = { check_variable = { APDC_eco_purchase_id = 1 } }
 set_variable = { APDC_eco_purchase_stock = APDC_eco_stocks^1 }
@@ -4071,48 +4104,57 @@ set_variable = { APDC_eco_purchase_stock = APDC_eco_stocks^195 }
 set_variable = { APDC_eco_purchase_unit_k = 16 }
 
 }
+set_variable = { APDC_eco_purchase_base_k = APDC_eco_purchase_unit_k }
 set_temp_variable = { APDC_eco_purchase_price_factor = modifier@APDC_eco_private_equipment_purchase_factor }
 add_to_temp_variable = { APDC_eco_purchase_price_factor = 1 }
 clamp_temp_variable = { var = APDC_eco_purchase_price_factor min = 0 }
 multiply_variable = { APDC_eco_purchase_unit_k = APDC_eco_purchase_price_factor }
+set_temp_variable = { APDC_eco_math_7 = APDC_eco_purchase_price_factor }
+subtract_from_temp_variable = { APDC_eco_math_7 = 1 }
+set_variable = { APDC_eco_purchase_system_adjustment = APDC_eco_math_7 }
 clamp_variable = { var = APDC_eco_purchase_quantity min = 0 max = APDC_eco_purchase_stock }
-set_temp_variable = { APDC_eco_math_7 = APDC_eco_purchase_quantity }
-divide_temp_variable = { APDC_eco_math_7 = 1000 }
-set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_7 }
-set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
-round_variable = APDC_eco_purchase_cost_m
-if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
 set_temp_variable = { APDC_eco_math_8 = APDC_eco_purchase_quantity }
-modulo_temp_variable = { APDC_eco_math_8 = 1000 }
-multiply_temp_variable = { APDC_eco_math_8 = APDC_eco_purchase_unit_k }
-set_variable = { APDC_eco_purchase_tail = APDC_eco_math_8 }
-set_temp_variable = { APDC_eco_math_9 = APDC_eco_purchase_cost_m }
-multiply_temp_variable = { APDC_eco_math_9 = APDC_eco_purchase_unit_k }
-set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_9 }
-set_temp_variable = { APDC_eco_math_10 = APDC_eco_purchase_cost_m }
-modulo_temp_variable = { APDC_eco_math_10 = 1 }
-multiply_temp_variable = { APDC_eco_math_10 = 1000 }
-add_to_temp_variable = { APDC_eco_math_10 = APDC_eco_purchase_tail }
-set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_10 }
-set_temp_variable = { APDC_eco_math_11 = APDC_eco_purchase_cost_m }
-set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_11 }
+divide_temp_variable = { APDC_eco_math_8 = 1000 }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_8 }
 set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
 round_variable = APDC_eco_purchase_cost_m
 if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
-set_temp_variable = { APDC_eco_math_12 = APDC_eco_purchase_cost_k }
-divide_temp_variable = { APDC_eco_math_12 = 1000 }
-set_variable = { APDC_eco_purchase_carry = APDC_eco_math_12 }
+set_temp_variable = { APDC_eco_math_9 = APDC_eco_purchase_quantity }
+modulo_temp_variable = { APDC_eco_math_9 = 1000 }
+multiply_temp_variable = { APDC_eco_math_9 = APDC_eco_purchase_unit_k }
+set_variable = { APDC_eco_purchase_tail = APDC_eco_math_9 }
+set_temp_variable = { APDC_eco_math_10 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_10 = APDC_eco_purchase_unit_k }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_10 }
+set_temp_variable = { APDC_eco_math_11 = APDC_eco_purchase_cost_m }
+modulo_temp_variable = { APDC_eco_math_11 = 1 }
+multiply_temp_variable = { APDC_eco_math_11 = 1000 }
+add_to_temp_variable = { APDC_eco_math_11 = APDC_eco_purchase_tail }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_11 }
+set_temp_variable = { APDC_eco_math_12 = APDC_eco_purchase_cost_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_12 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_13 = APDC_eco_purchase_cost_k }
+divide_temp_variable = { APDC_eco_math_13 = 1000 }
+set_variable = { APDC_eco_purchase_carry = APDC_eco_math_13 }
 set_variable = { APDC_eco_round_original = APDC_eco_purchase_carry }
 round_variable = APDC_eco_purchase_carry
 if = { limit = { check_variable = { APDC_eco_purchase_carry > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_carry = 1 } }
 add_to_variable = { APDC_eco_purchase_cost_m = APDC_eco_purchase_carry }
-set_temp_variable = { APDC_eco_math_13 = APDC_eco_purchase_carry }
-multiply_temp_variable = { APDC_eco_math_13 = -1000 }
-add_to_temp_variable = { APDC_eco_math_13 = APDC_eco_purchase_cost_k }
-set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_13 }
+set_temp_variable = { APDC_eco_math_14 = APDC_eco_purchase_carry }
+multiply_temp_variable = { APDC_eco_math_14 = -1000 }
+add_to_temp_variable = { APDC_eco_math_14 = APDC_eco_purchase_cost_k }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_14 }
+
 
 }
+}
 APDC_eco_purchase_equipment = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_eco_prepare_purchase = yes
 if = { limit = { check_variable = { APDC_eco_purchase_quantity > 0 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { check_variable = { APDC_eco_cash_m > APDC_eco_purchase_cost_m } AND = { check_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m } NOT = { check_variable = { APDC_eco_cash_k < APDC_eco_purchase_cost_k } } } } }
 subtract_from_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m }
@@ -4923,8 +4965,13 @@ APDC_eco_calculate_budget = yes
 
 }
 
+
+}
 }
 APDC_eco_nationalize_stock = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { check_variable = { APDC_eco_stocks^1 > 0 } }
 set_variable = { APDC_eco_purchase_quantity = APDC_eco_stocks^1 }
 add_equipment_to_stockpile = { type = amphibious_mechanized_equipment_1 amount = APDC_eco_purchase_quantity producer = THIS }
@@ -5887,4 +5934,6 @@ set_variable = { APDC_eco_stocks^195 = 0 }
 }
 clr_country_flag = APDC_eco_private_stock_dirty
 
+
+}
 }

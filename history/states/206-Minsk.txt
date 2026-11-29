@@ -1,9 +1,10 @@
 state = {
 	id = 206
 	name = "STATE_206"
-	manpower = 1163163
-	state_category = city
+	manpower = 468670
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -16,12 +17,23 @@ state = {
 			20
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 3
+			APDC_office_park = 2
+			APDC_officer_school = 3
+			APDC_purification_tower = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 2
 			air_base = 8
 		}
 		set_state_flag = GDP_regions_belarus
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3267
 		3759

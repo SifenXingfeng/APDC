@@ -4,6 +4,7 @@ state = {
 	resources = {
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -32,6 +33,12 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 8
+			APDC_eco_private_mil = 4
+			arms_factory = 1
+			dockyard = 1
+			industrial_complex = 2
 			infrastructure = 1
 			4301 = {
 				naval_base = 1
@@ -40,7 +47,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1298
 		4301
@@ -51,7 +62,7 @@ state = {
 		13393
 		13394
 	}
-	manpower = 1385395
-	state_category = small_island
+	manpower = 9404998
+	state_category = large_city
 	local_supplies = 0.0
 }

@@ -1,0 +1,41 @@
+set_technology = { APDC_land_units_bootstrap = 1 }
+set_oob = "APDC_empty"
+capital = 492 # Arequipa
+set_research_slots = 2
+set_convoys = 0
+set_stability = 0.5
+set_war_support = 0.5
+set_politics = { ruling_party = authoritarianism last_election = "2060.1.1" election_frequency = 48 elections_allowed = yes }
+
+# APDC political reference 2026-11-27 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 5 socialism = 10 social_democracy = 0 liberalism = 0 conservatism = 25 authoritarianism = 60 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_dependent_economy = yes
+recruit_character = SPE_APDC_2060_d67305ed215b
+promote_character = { character = SPE_APDC_2060_d67305ed215b ideology = orthodox_communism }
+set_variable = { APDC_document_party_leader_communism = token:SPE_APDC_2060_d67305ed215b }
+recruit_character = SPE_APDC_2060_ab74f7cae8f3
+promote_character = { character = SPE_APDC_2060_ab74f7cae8f3 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:SPE_APDC_2060_ab74f7cae8f3 }
+recruit_character = SPE_APDC_2060_8bbe11227e83
+promote_character = { character = SPE_APDC_2060_8bbe11227e83 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SPE_APDC_2060_8bbe11227e83 }
+recruit_character = SPE_APDC_2060_55349d0b5987
+promote_character = { character = SPE_APDC_2060_55349d0b5987 ideology = non_dominant_system }
+set_variable = { APDC_document_party_leader_authoritarianism = token:SPE_APDC_2060_55349d0b5987 }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-27 END

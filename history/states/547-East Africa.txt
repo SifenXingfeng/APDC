@@ -6,11 +6,12 @@ state = {
 		13926
 		13933
 	}
-	manpower = 193182
+	manpower = 8783387
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = megalopolis
 	local_supplies = 6
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = KEN
 		controller = KEN
 		add_core_of = KEN
@@ -27,8 +28,18 @@ state = {
 			3
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

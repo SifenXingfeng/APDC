@@ -24,12 +24,12 @@ ideas = {
 	economy = {
 		law = yes
 		SPR_collectivized_society = {
+			visible = { always = no }
+
 
 			picture = SPR_collectivized_society		
 			
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			removal_cost = -1
 		
 			modifier = {
@@ -47,14 +47,36 @@ ideas = {
 				production_factory_max_efficiency_factor = -0.2
 				line_change_production_efficiency_factor = 0.1
 				factory_energy_consumption = 0.45
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_SPR_collectivized_society_COOLDOWN
+}
 			
 			allowed_to_remove = {
 				always = no
 			}
 			
 			cancel_if_invalid = no
-		}
+
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
+hidden_trigger = {
+OR = { has_idea = SPR_collectivized_society OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
 	}
 
 	country = {
@@ -283,6 +305,8 @@ ideas = {
 		
 	
 secn_vanilla = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			name = secn
 			
@@ -310,6 +334,8 @@ secn_vanilla = {
 		}
 
 secn = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = SPR_sociedad_espanola_de_construccion_naval
 
@@ -345,6 +371,8 @@ SPR_euskalduna = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -385,6 +413,8 @@ SPR_euskalduna = {
 		
 	
 casa_vanilla = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			name = casa
 			
@@ -422,6 +452,8 @@ casa = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -463,6 +495,8 @@ SPR_hispano_aviacion = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -516,6 +550,8 @@ SPR_star_bonifacio_echeverria = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -545,6 +581,8 @@ SPR_esperanza_y_cia = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -574,6 +612,8 @@ SPR_llama_gabilondo_y_cia = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -608,6 +648,8 @@ SPR_hispano_suiza = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -659,6 +701,8 @@ SPR_compania_telefonica_nacional = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -688,6 +732,8 @@ SPR_industria_de_guerra_de_cataluna = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -716,6 +762,8 @@ SPR_altos_hornos_de_vizcaya = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt
@@ -745,6 +793,8 @@ SPR_campsa = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					custom_trigger_tooltip = {
 						tooltip = SPR_scw_not_in_progress_tt

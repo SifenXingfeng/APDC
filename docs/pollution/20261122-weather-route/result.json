@@ -1,0 +1,14 @@
+{
+  "profile": "D:\\APDC_WeatherApiProbe_20261122_G",
+  "test_kind": "Native event parser check, no weather events executed",
+  "set_weather_recognized_as_event_effect": false,
+  "error_evidence": [
+    "[12:32:09][no_game_date]: Invalid effect 'set_weather' in events/QA_weather_api.txt line : 7",
+    "[12:32:09][no_game_date]: Error: \"Unknown effect-type: set_weather, near line: 7\" in file: \"events/QA_weather_api.txt\" near line: 7"
+  ],
+  "randomize_weather_numeric_control_parse_error": false,
+  "user_files_changed": [],
+  "main_runtime_modified": false,
+  "conclusion": "set_weather console command is not an ordinary script effect in this engine. No confirmed native script route for assigning pollution-driven weather type to a named strategic sea region.",
+  "weather_type_or_season_table_modified": false
+}

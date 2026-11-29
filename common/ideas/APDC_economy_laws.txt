@@ -3,9 +3,11 @@ city_idea = {
 law = yes
 use_list_view = yes
 APDC_eco_science_1 = {
-picture = poor_science_base
+picture = apdc_eco_science_1
 allowed = { always = yes }
-available = { has_idea = APDC_eco_science_1 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_science_1 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -21,15 +23,17 @@ special_forces_doctrine_cost_factor = 0.8
 special_project_speed_factor = -0.45
 APDC_eco_research_maintenance_factor = -0.8
 APDC_eco_project_maintenance_factor = -0.45
-APDC_eco_society_weekly = -0.02
-APDC_eco_defense_weekly = -0.02
+APDC_eco_society_weekly = -0.2
+APDC_eco_defense_weekly = -0.2
 }
 
 }
 APDC_eco_science_2 = {
-picture = better_science_base
+picture = apdc_eco_science_2
 allowed = { always = yes }
-available = { has_idea = APDC_eco_science_2 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_science_2 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -45,15 +49,17 @@ special_forces_doctrine_cost_factor = 0.55
 special_project_speed_factor = -0.35
 APDC_eco_research_maintenance_factor = -0.55
 APDC_eco_project_maintenance_factor = -0.35
-APDC_eco_society_weekly = -0.01
-APDC_eco_defense_weekly = -0.01
+APDC_eco_society_weekly = -0.1
+APDC_eco_defense_weekly = -0.1
 }
 
 }
 APDC_eco_science_3 = {
-picture = proper_science_base
+picture = apdc_eco_science_3
 allowed = { always = yes }
-available = { has_idea = APDC_eco_science_3 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_science_3 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -73,24 +79,28 @@ APDC_eco_project_maintenance_factor = -0.25
 
 }
 APDC_eco_science_4 = {
-picture = big_science_base
+picture = apdc_eco_science_4
 allowed = { always = yes }
-available = { has_idea = APDC_eco_science_4 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_science_4 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 traits = { science_idea }
 modifier = {
-APDC_eco_society_weekly = 0.01
-APDC_eco_defense_weekly = 0.01
+APDC_eco_society_weekly = 0.1
+APDC_eco_defense_weekly = 0.1
 }
 
 }
 APDC_eco_science_5 = {
-picture = big_science_base
+picture = apdc_eco_science_5
 allowed = { always = yes }
-available = { has_idea = APDC_eco_science_5 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_science_5 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -106,8 +116,8 @@ special_forces_doctrine_cost_factor = -0.1
 special_project_speed_factor = 0.15
 APDC_eco_research_maintenance_factor = 0.1
 APDC_eco_project_maintenance_factor = 0.15
-APDC_eco_society_weekly = 0.02
-APDC_eco_defense_weekly = 0.02
+APDC_eco_society_weekly = 0.2
+APDC_eco_defense_weekly = 0.2
 }
 
 }
@@ -117,9 +127,11 @@ society_development_idea = {
 law = yes
 use_list_view = yes
 APDC_eco_society_1 = {
-picture = tribal_society
+picture = apdc_eco_society_1
 allowed = { always = yes }
-available = { has_idea = APDC_eco_society_1 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_society_1 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -140,16 +152,19 @@ max_fuel_factor = -0.4
 APDC_eco_construction_maintenance_factor = -0.4
 APDC_eco_mil_maintenance_factor = -0.4
 APDC_eco_nav_maintenance_factor = -0.4
-APDC_eco_civ_goods = 0.1
-APDC_eco_science_weekly = -0.02
+hidden_modifier = { APDC_eco_civ_goods = 0.2 }
+custom_modifier_tooltip = APDC_eco_society_1_civ_goods_tt
+APDC_eco_science_weekly = -0.2
 }
 rule = { can_join_factions = no can_access_market = no }
 
 }
 APDC_eco_society_2 = {
-picture = agrarian_society
+picture = apdc_eco_society_2
 allowed = { always = yes }
-available = { has_idea = APDC_eco_society_2 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_society_2 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -170,15 +185,18 @@ max_fuel_factor = -0.2
 APDC_eco_construction_maintenance_factor = -0.3
 APDC_eco_mil_maintenance_factor = -0.3
 APDC_eco_nav_maintenance_factor = -0.3
-APDC_eco_civ_goods = 0.5
-APDC_eco_science_weekly = -0.01
+hidden_modifier = { APDC_eco_civ_goods = 1 }
+custom_modifier_tooltip = APDC_eco_society_2_civ_goods_tt
+APDC_eco_science_weekly = -0.1
 }
 
 }
 APDC_eco_society_3 = {
-picture = outdated_industry
+picture = apdc_eco_society_3
 allowed = { always = yes }
-available = { has_idea = APDC_eco_society_3 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_society_3 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -198,29 +216,35 @@ industry_air_damage_factor = -0.2
 APDC_eco_construction_maintenance_factor = -0.2
 APDC_eco_mil_maintenance_factor = -0.2
 APDC_eco_nav_maintenance_factor = -0.2
-APDC_eco_civ_goods = 1
+hidden_modifier = { APDC_eco_civ_goods = 2 }
+custom_modifier_tooltip = APDC_eco_society_3_civ_goods_tt
 }
 
 }
 APDC_eco_society_4 = {
-picture = modern_society
+picture = apdc_eco_society_4
 allowed = { always = yes }
-available = { has_idea = APDC_eco_society_4 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_society_4 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 traits = { society_idea }
 modifier = {
-APDC_eco_science_weekly = 0.01
-APDC_eco_civ_goods = 2
+APDC_eco_science_weekly = 0.1
+hidden_modifier = { APDC_eco_civ_goods = 4 }
+custom_modifier_tooltip = APDC_eco_society_4_civ_goods_tt
 }
 
 }
 APDC_eco_society_5 = {
-picture = modern_society
+picture = apdc_eco_society_5
 allowed = { always = yes }
-available = { has_idea = APDC_eco_society_5 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_society_5 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -236,8 +260,9 @@ industrial_capacity_dockyard = 0.1
 APDC_eco_construction_maintenance_factor = -0.1
 APDC_eco_mil_maintenance_factor = -0.1
 APDC_eco_nav_maintenance_factor = -0.1
-APDC_eco_civ_goods = 4
-APDC_eco_science_weekly = 0.02
+hidden_modifier = { APDC_eco_civ_goods = 8 }
+custom_modifier_tooltip = APDC_eco_society_5_civ_goods_tt
+APDC_eco_science_weekly = 0.2
 }
 
 }
@@ -247,9 +272,11 @@ poverty_level_idea = {
 law = yes
 use_list_view = yes
 APDC_eco_defense_1 = {
-picture = poverty5
+picture = apdc_eco_defense_1
 allowed = { always = yes }
-available = { has_idea = APDC_eco_defense_1 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_defense_1 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -274,9 +301,11 @@ APDC_eco_navy_maintenance_factor = -0.4
 
 }
 APDC_eco_defense_2 = {
-picture = poverty4
+picture = apdc_eco_defense_2
 allowed = { always = yes }
-available = { has_idea = APDC_eco_defense_2 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_defense_2 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -301,9 +330,11 @@ APDC_eco_navy_maintenance_factor = -0.25
 
 }
 APDC_eco_defense_3 = {
-picture = poverty3
+picture = apdc_eco_defense_3
 allowed = { always = yes }
-available = { has_idea = APDC_eco_defense_3 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_defense_3 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -328,9 +359,11 @@ APDC_eco_navy_maintenance_factor = -0.1
 
 }
 APDC_eco_defense_4 = {
-picture = poverty1
+picture = apdc_eco_defense_4
 allowed = { always = yes }
-available = { has_idea = APDC_eco_defense_4 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_defense_4 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -341,9 +374,11 @@ modifier = {
 
 }
 APDC_eco_defense_5 = {
-picture = no_poverty
+picture = apdc_eco_defense_5
 allowed = { always = yes }
-available = { has_idea = APDC_eco_defense_5 }
+available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_idea = APDC_eco_defense_5 }
 allowed_civil_war = { always = yes }
 cost = -1
 removal_cost = -1
@@ -385,8 +420,10 @@ conscription = -0.005
 production_speed_buildings_factor = -0.2
 research_speed_factor = -0.15
 APDC_eco_population_factor = 0.3
-APDC_eco_society_weekly = -0.02
-APDC_eco_science_weekly = -0.02
+APDC_eco_society_weekly = -0.2
+APDC_eco_science_weekly = -0.2
+APDC_eco_education_weekly = -0.4
+APDC_eco_medical_weekly = -0.4
 }
 
 }
@@ -404,8 +441,10 @@ monthly_population = -0.1
 production_speed_buildings_factor = -0.15
 research_speed_factor = -0.1
 APDC_eco_population_factor = 0.2
-APDC_eco_society_weekly = -0.01
-APDC_eco_science_weekly = -0.01
+APDC_eco_society_weekly = -0.1
+APDC_eco_science_weekly = -0.1
+APDC_eco_education_weekly = -0.2
+APDC_eco_medical_weekly = -0.2
 }
 
 }
@@ -434,8 +473,10 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_society_weekly = 0.01
-APDC_eco_science_weekly = 0.01
+APDC_eco_society_weekly = 0.1
+APDC_eco_science_weekly = 0.1
+APDC_eco_education_weekly = 0.1
+APDC_eco_medical_weekly = 0.1
 }
 
 }
@@ -452,8 +493,10 @@ monthly_population = 0.05
 production_speed_buildings_factor = 0.1
 research_speed_factor = 0.05
 APDC_eco_population_factor = -0.1
-APDC_eco_society_weekly = 0.02
-APDC_eco_science_weekly = 0.02
+APDC_eco_society_weekly = 0.2
+APDC_eco_science_weekly = 0.2
+APDC_eco_education_weekly = 0.2
+APDC_eco_medical_weekly = 0.2
 }
 
 }
@@ -472,8 +515,10 @@ land_mastery_gain_factor = -0.35
 naval_mastery_gain_factor = -0.35
 air_mastery_gain_factor = -0.35
 special_forces_mastery_gain_factor = -0.35
-APDC_eco_science_weekly = -0.02
-APDC_eco_defense_weekly = -0.02
+APDC_eco_science_weekly = -0.2
+APDC_eco_defense_weekly = -0.2
+APDC_eco_food_weekly = -0.4
+APDC_eco_medical_weekly = -0.4
 }
 
 }
@@ -492,8 +537,10 @@ land_mastery_gain_factor = -0.25
 naval_mastery_gain_factor = -0.25
 air_mastery_gain_factor = -0.25
 special_forces_mastery_gain_factor = -0.25
-APDC_eco_science_weekly = -0.01
-APDC_eco_defense_weekly = -0.01
+APDC_eco_science_weekly = -0.1
+APDC_eco_defense_weekly = -0.1
+APDC_eco_food_weekly = -0.2
+APDC_eco_medical_weekly = -0.2
 }
 
 }
@@ -524,8 +571,10 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_science_weekly = 0.01
-APDC_eco_defense_weekly = 0.01
+APDC_eco_science_weekly = 0.1
+APDC_eco_defense_weekly = 0.1
+APDC_eco_food_weekly = 0.1
+APDC_eco_medical_weekly = 0.1
 }
 
 }
@@ -544,8 +593,10 @@ land_mastery_gain_factor = 0.15
 naval_mastery_gain_factor = 0.15
 air_mastery_gain_factor = 0.15
 special_forces_mastery_gain_factor = 0.15
-APDC_eco_science_weekly = 0.02
-APDC_eco_defense_weekly = 0.02
+APDC_eco_science_weekly = 0.2
+APDC_eco_defense_weekly = 0.2
+APDC_eco_food_weekly = 0.2
+APDC_eco_medical_weekly = 0.2
 }
 
 }
@@ -564,8 +615,10 @@ production_speed_buildings_factor = -0.4
 industrial_capacity_factory = -0.4
 industrial_capacity_dockyard = -0.6
 APDC_eco_population_factor = 0.25
-APDC_eco_society_weekly = -0.02
-APDC_eco_defense_weekly = -0.02
+APDC_eco_society_weekly = -0.2
+APDC_eco_defense_weekly = -0.2
+APDC_eco_education_weekly = -0.4
+APDC_eco_food_weekly = -0.4
 }
 
 }
@@ -583,8 +636,10 @@ production_speed_buildings_factor = -0.25
 industrial_capacity_factory = -0.25
 industrial_capacity_dockyard = -0.4
 APDC_eco_population_factor = 0.15
-APDC_eco_society_weekly = -0.01
-APDC_eco_defense_weekly = -0.01
+APDC_eco_society_weekly = -0.1
+APDC_eco_defense_weekly = -0.1
+APDC_eco_education_weekly = -0.2
+APDC_eco_food_weekly = -0.2
 }
 
 }
@@ -614,8 +669,10 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_society_weekly = 0.01
-APDC_eco_defense_weekly = 0.01
+APDC_eco_society_weekly = 0.1
+APDC_eco_defense_weekly = 0.1
+APDC_eco_education_weekly = 0.1
+APDC_eco_food_weekly = 0.1
 }
 
 }
@@ -633,8 +690,10 @@ production_speed_buildings_factor = 0.1
 industrial_capacity_factory = 0.1
 industrial_capacity_dockyard = 0.2
 APDC_eco_population_factor = -0.05
-APDC_eco_society_weekly = 0.02
-APDC_eco_defense_weekly = 0.02
+APDC_eco_society_weekly = 0.2
+APDC_eco_defense_weekly = 0.2
+APDC_eco_education_weekly = 0.2
+APDC_eco_food_weekly = 0.2
 }
 
 }
@@ -648,12 +707,12 @@ removal_cost = -1
 cancel_if_invalid = no
 modifier = {
 stability_factor = 0.1
-APDC_eco_head_tax = 1
-APDC_eco_consumption_tax = 0.5
+APDC_eco_head_tax = 0.5
+APDC_eco_consumption_tax = 0.25
 APDC_eco_population_factor = 0.1
 APDC_eco_private_civ_expansion_factor = 0.2
 APDC_eco_private_mil_expansion_factor = 0.2
-APDC_eco_food_weekly = 0.02
+APDC_eco_food_weekly = 0.2
 }
 
 }
@@ -667,12 +726,12 @@ removal_cost = -1
 cancel_if_invalid = no
 modifier = {
 stability_factor = 0.05
-APDC_eco_head_tax = 2.5
-APDC_eco_consumption_tax = 1
+APDC_eco_head_tax = 1.25
+APDC_eco_consumption_tax = 0.5
 APDC_eco_population_factor = 0.05
 APDC_eco_private_civ_expansion_factor = 0.1
 APDC_eco_private_mil_expansion_factor = 0.1
-APDC_eco_food_weekly = 0.01
+APDC_eco_food_weekly = 0.1
 }
 
 }
@@ -685,8 +744,8 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_head_tax = 5
-APDC_eco_consumption_tax = 2
+APDC_eco_head_tax = 2.5
+APDC_eco_consumption_tax = 1
 }
 
 }
@@ -700,12 +759,12 @@ removal_cost = -1
 cancel_if_invalid = no
 modifier = {
 stability_factor = -0.05
-APDC_eco_head_tax = 7.5
-APDC_eco_consumption_tax = 3
+APDC_eco_head_tax = 3.75
+APDC_eco_consumption_tax = 1.5
 APDC_eco_population_factor = -0.05
 APDC_eco_private_civ_expansion_factor = -0.1
 APDC_eco_private_mil_expansion_factor = -0.1
-APDC_eco_food_weekly = -0.01
+APDC_eco_food_weekly = -0.1
 }
 
 }
@@ -719,12 +778,12 @@ removal_cost = -1
 cancel_if_invalid = no
 modifier = {
 stability_factor = -0.1
-APDC_eco_head_tax = 10
-APDC_eco_consumption_tax = 5
+APDC_eco_head_tax = 5
+APDC_eco_consumption_tax = 2.5
 APDC_eco_population_factor = -0.1
 APDC_eco_private_civ_expansion_factor = -0.2
 APDC_eco_private_mil_expansion_factor = -0.2
-APDC_eco_food_weekly = -0.02
+APDC_eco_food_weekly = -0.2
 }
 
 }
@@ -737,7 +796,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_food_weekly = -0.02
+APDC_eco_food_weekly = -0.2
 }
 
 }
@@ -750,7 +809,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_food_cost = 0.5
+APDC_eco_food_cost = 0.25
 }
 
 }
@@ -763,8 +822,8 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_food_cost = 1
-APDC_eco_food_weekly = 0.01
+APDC_eco_food_cost = 0.5
+APDC_eco_food_weekly = 0.1
 }
 
 }
@@ -777,9 +836,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_food_cost = 2.5
-APDC_eco_subsidy = 1
-APDC_eco_food_weekly = 0.02
+APDC_eco_food_cost = 1.25
+APDC_eco_subsidy = 0.5
+APDC_eco_food_weekly = 0.2
 }
 
 }
@@ -792,9 +851,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_food_cost = 5
-APDC_eco_subsidy = 2.5
-APDC_eco_food_weekly = 0.04
+APDC_eco_food_cost = 2.5
+APDC_eco_subsidy = 1.25
+APDC_eco_food_weekly = 0.4
 }
 
 }
@@ -807,7 +866,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_education_weekly = -0.02
+APDC_eco_education_weekly = -0.2
 }
 
 }
@@ -820,7 +879,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_education_cost = 0.5
+APDC_eco_education_cost = 0.25
 }
 
 }
@@ -833,8 +892,8 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_education_cost = 1
-APDC_eco_education_weekly = 0.01
+APDC_eco_education_cost = 0.5
+APDC_eco_education_weekly = 0.1
 }
 
 }
@@ -847,9 +906,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_education_cost = 2.5
-APDC_eco_subsidy = 1
-APDC_eco_education_weekly = 0.02
+APDC_eco_education_cost = 1.25
+APDC_eco_subsidy = 0.5
+APDC_eco_education_weekly = 0.2
 }
 
 }
@@ -862,9 +921,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_education_cost = 5
-APDC_eco_subsidy = 2.5
-APDC_eco_education_weekly = 0.04
+APDC_eco_education_cost = 2.5
+APDC_eco_subsidy = 1.25
+APDC_eco_education_weekly = 0.4
 }
 
 }
@@ -877,7 +936,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_medical_weekly = -0.02
+APDC_eco_medical_weekly = -0.2
 }
 
 }
@@ -890,7 +949,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_medical_cost = 0.5
+APDC_eco_medical_cost = 0.25
 }
 
 }
@@ -903,8 +962,8 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_medical_cost = 1
-APDC_eco_medical_weekly = 0.01
+APDC_eco_medical_cost = 0.5
+APDC_eco_medical_weekly = 0.1
 }
 
 }
@@ -917,9 +976,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_medical_cost = 2.5
-APDC_eco_subsidy = 1
-APDC_eco_medical_weekly = 0.02
+APDC_eco_medical_cost = 1.25
+APDC_eco_subsidy = 0.5
+APDC_eco_medical_weekly = 0.2
 }
 
 }
@@ -932,9 +991,9 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_medical_cost = 5
-APDC_eco_subsidy = 2.5
-APDC_eco_medical_weekly = 0.04
+APDC_eco_medical_cost = 2.5
+APDC_eco_subsidy = 1.25
+APDC_eco_medical_weekly = 0.4
 }
 
 }
@@ -955,7 +1014,7 @@ industrial_capacity_dockyard = -0.2
 APDC_eco_construction_maintenance = 0.02
 APDC_eco_mil_maintenance = 0.02
 APDC_eco_nav_maintenance = 0.03
-APDC_eco_society_weekly = -0.02
+APDC_eco_society_weekly = -0.2
 }
 
 }
@@ -989,7 +1048,7 @@ industrial_capacity_dockyard = 0.1
 APDC_eco_construction_maintenance = 0.1
 APDC_eco_mil_maintenance = 0.1
 APDC_eco_nav_maintenance = 0.15
-APDC_eco_society_weekly = 0.01
+APDC_eco_society_weekly = 0.1
 }
 
 }
@@ -1010,7 +1069,7 @@ industrial_capacity_dockyard = 0.2
 APDC_eco_construction_maintenance = 0.2
 APDC_eco_mil_maintenance = 0.2
 APDC_eco_nav_maintenance = 0.3
-APDC_eco_society_weekly = 0.02
+APDC_eco_society_weekly = 0.2
 }
 
 }
@@ -1031,7 +1090,7 @@ industrial_capacity_dockyard = 0.4
 APDC_eco_construction_maintenance = 0.5
 APDC_eco_mil_maintenance = 0.5
 APDC_eco_nav_maintenance = 0.75
-APDC_eco_society_weekly = 0.04
+APDC_eco_society_weekly = 0.4
 }
 
 }
@@ -1049,7 +1108,7 @@ special_project_speed_factor = -0.2
 APDC_eco_research_maintenance = 0.1
 APDC_eco_project_maintenance = 0.2
 APDC_eco_research_slots = -1
-APDC_eco_science_weekly = -0.02
+APDC_eco_science_weekly = -0.2
 }
 
 }
@@ -1080,7 +1139,7 @@ research_speed_factor = 0.1
 special_project_speed_factor = 0.1
 APDC_eco_research_maintenance = 0.5
 APDC_eco_project_maintenance = 1
-APDC_eco_science_weekly = 0.01
+APDC_eco_science_weekly = 0.1
 }
 
 }
@@ -1098,7 +1157,7 @@ special_project_speed_factor = 0.2
 APDC_eco_research_maintenance = 1
 APDC_eco_project_maintenance = 2
 APDC_eco_research_slots = 1
-APDC_eco_science_weekly = 0.02
+APDC_eco_science_weekly = 0.2
 }
 
 }
@@ -1116,7 +1175,7 @@ special_project_speed_factor = 0.4
 APDC_eco_research_maintenance = 2
 APDC_eco_project_maintenance = 5
 APDC_eco_research_slots = 2
-APDC_eco_science_weekly = 0.04
+APDC_eco_science_weekly = 0.4
 }
 
 }
@@ -1140,7 +1199,7 @@ air_mission_efficiency = -0.2
 APDC_eco_army_maintenance = 5
 APDC_eco_navy_maintenance = 10
 APDC_eco_air_maintenance = 10
-APDC_eco_defense_weekly = -0.02
+APDC_eco_defense_weekly = -0.2
 }
 
 }
@@ -1174,7 +1233,7 @@ army_defence_factor = 0.1
 APDC_eco_army_maintenance = 20
 APDC_eco_navy_maintenance = 50
 APDC_eco_air_maintenance = 50
-APDC_eco_defense_weekly = 0.01
+APDC_eco_defense_weekly = 0.1
 }
 
 }
@@ -1198,7 +1257,7 @@ air_mission_efficiency = 0.2
 APDC_eco_army_maintenance = 50
 APDC_eco_navy_maintenance = 100
 APDC_eco_air_maintenance = 100
-APDC_eco_defense_weekly = 0.02
+APDC_eco_defense_weekly = 0.2
 }
 
 }
@@ -1222,7 +1281,7 @@ air_mission_efficiency = 0.4
 APDC_eco_army_maintenance = 100
 APDC_eco_navy_maintenance = 200
 APDC_eco_air_maintenance = 200
-APDC_eco_defense_weekly = 0.04
+APDC_eco_defense_weekly = 0.4
 }
 
 }
@@ -1331,7 +1390,7 @@ political_power_gain = -0.1
 APDC_eco_distribution_bonus = 0.05
 APDC_eco_private_civ_expansion_factor = 0.2
 APDC_eco_private_mil_expansion_factor = 0.2
-APDC_eco_subsidy = 1
+APDC_eco_subsidy = 0.5
 }
 
 }
@@ -1348,7 +1407,7 @@ political_power_gain = -0.2
 APDC_eco_distribution_bonus = 0.1
 APDC_eco_private_civ_expansion_factor = 0.1
 APDC_eco_private_mil_expansion_factor = 0.1
-APDC_eco_subsidy = 1.5
+APDC_eco_subsidy = 0.75
 }
 
 }
@@ -1363,7 +1422,7 @@ cancel_if_invalid = no
 modifier = {
 political_power_gain = -0.5
 APDC_eco_distribution_bonus = 0.15
-APDC_eco_subsidy = 2
+APDC_eco_subsidy = 1
 }
 
 }
@@ -1433,7 +1492,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_subsidy = 1
+APDC_eco_subsidy = 0.5
 APDC_eco_population_factor = 0.1
 APDC_eco_private_civ_expansion_factor = 0.1
 APDC_eco_private_mil_expansion_factor = 0.1
@@ -1449,7 +1508,7 @@ cost = -1
 removal_cost = -1
 cancel_if_invalid = no
 modifier = {
-APDC_eco_subsidy = 2
+APDC_eco_subsidy = 1
 APDC_eco_population_factor = 0.2
 APDC_eco_private_civ_expansion_factor = 0.2
 APDC_eco_private_mil_expansion_factor = 0.2

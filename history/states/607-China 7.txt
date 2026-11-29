@@ -35,14 +35,15 @@ state = {
 		19881
 		19909
 	}
-	manpower = 25252783
+	manpower = 3185580
 	resources = {
 		coal = 1
 	}
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 2
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -163,9 +164,17 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 6
+			APDC_medical_center = 5
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_purification_tower = 3
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
-		}
+				APDC_isolation_wall = 5
+	}
 		set_state_flag = GDP_regions_henan_sanyang
 		set_variable = {
 			china_state_ref = 29
@@ -173,5 +182,9 @@ state = {
 		set_variable = {
 			china_region_ref = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

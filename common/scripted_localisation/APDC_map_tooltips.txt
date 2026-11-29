@@ -1,0 +1,2738 @@
+defined_text = { name = APDCMapCooperationTooltip
+text = { trigger = { APDC_has_cooperation_organization = yes } localization_key = APDC_MAP_COOP_BODY }
+text = { localization_key = APDC_MAP_COOP_NONE }
+}
+
+defined_text = { name = APDCMapPollutionTooltip
+text = { trigger = { has_state_flag = APDC_pollution_black } localization_key = APDC_MAP_POLLUTION_BLACK }
+text = { trigger = { has_variable = APDC_pollution } localization_key = APDC_MAP_POLLUTION_BODY }
+text = { localization_key = APDC_MAP_POLLUTION_ZERO }
+}
+
+defined_text = { name = APDCMapPollutionZone
+text = { trigger = { has_state_flag = APDC_pollution_black } localization_key = APDC_MAP_ZONE_BLACK }
+text = { trigger = { check_variable = { APDC_pollution > 40 } } localization_key = APDC_MAP_ZONE_RED }
+text = { trigger = { check_variable = { APDC_pollution > 10 } } localization_key = APDC_MAP_ZONE_YELLOW }
+text = { trigger = { check_variable = { APDC_pollution > 0 } } localization_key = APDC_MAP_ZONE_GREEN }
+text = { localization_key = APDC_MAP_ZONE_WHITE }
+}
+
+defined_text = { name = APDCMapMemberChunk0
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 0 } } localization_key = APDC_MAP_MEMBERS_0 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember0
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 0 } } localization_key = APDC_MAP_MEMBER_0 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember1
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 1 } } localization_key = APDC_MAP_MEMBER_1 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember2
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 2 } } localization_key = APDC_MAP_MEMBER_2 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember3
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 3 } } localization_key = APDC_MAP_MEMBER_3 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember4
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 4 } } localization_key = APDC_MAP_MEMBER_4 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember5
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 5 } } localization_key = APDC_MAP_MEMBER_5 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember6
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 6 } } localization_key = APDC_MAP_MEMBER_6 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember7
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 7 } } localization_key = APDC_MAP_MEMBER_7 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember8
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 8 } } localization_key = APDC_MAP_MEMBER_8 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember9
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 9 } } localization_key = APDC_MAP_MEMBER_9 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember10
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 10 } } localization_key = APDC_MAP_MEMBER_10 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember11
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 11 } } localization_key = APDC_MAP_MEMBER_11 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember12
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 12 } } localization_key = APDC_MAP_MEMBER_12 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember13
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 13 } } localization_key = APDC_MAP_MEMBER_13 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember14
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 14 } } localization_key = APDC_MAP_MEMBER_14 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember15
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 15 } } localization_key = APDC_MAP_MEMBER_15 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk1
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 16 } } localization_key = APDC_MAP_MEMBERS_1 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember16
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 16 } } localization_key = APDC_MAP_MEMBER_16 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember17
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 17 } } localization_key = APDC_MAP_MEMBER_17 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember18
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 18 } } localization_key = APDC_MAP_MEMBER_18 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember19
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 19 } } localization_key = APDC_MAP_MEMBER_19 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember20
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 20 } } localization_key = APDC_MAP_MEMBER_20 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember21
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 21 } } localization_key = APDC_MAP_MEMBER_21 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember22
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 22 } } localization_key = APDC_MAP_MEMBER_22 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember23
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 23 } } localization_key = APDC_MAP_MEMBER_23 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember24
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 24 } } localization_key = APDC_MAP_MEMBER_24 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember25
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 25 } } localization_key = APDC_MAP_MEMBER_25 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember26
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 26 } } localization_key = APDC_MAP_MEMBER_26 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember27
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 27 } } localization_key = APDC_MAP_MEMBER_27 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember28
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 28 } } localization_key = APDC_MAP_MEMBER_28 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember29
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 29 } } localization_key = APDC_MAP_MEMBER_29 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember30
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 30 } } localization_key = APDC_MAP_MEMBER_30 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember31
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 31 } } localization_key = APDC_MAP_MEMBER_31 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk2
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 32 } } localization_key = APDC_MAP_MEMBERS_2 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember32
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 32 } } localization_key = APDC_MAP_MEMBER_32 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember33
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 33 } } localization_key = APDC_MAP_MEMBER_33 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember34
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 34 } } localization_key = APDC_MAP_MEMBER_34 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember35
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 35 } } localization_key = APDC_MAP_MEMBER_35 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember36
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 36 } } localization_key = APDC_MAP_MEMBER_36 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember37
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 37 } } localization_key = APDC_MAP_MEMBER_37 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember38
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 38 } } localization_key = APDC_MAP_MEMBER_38 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember39
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 39 } } localization_key = APDC_MAP_MEMBER_39 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember40
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 40 } } localization_key = APDC_MAP_MEMBER_40 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember41
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 41 } } localization_key = APDC_MAP_MEMBER_41 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember42
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 42 } } localization_key = APDC_MAP_MEMBER_42 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember43
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 43 } } localization_key = APDC_MAP_MEMBER_43 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember44
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 44 } } localization_key = APDC_MAP_MEMBER_44 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember45
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 45 } } localization_key = APDC_MAP_MEMBER_45 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember46
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 46 } } localization_key = APDC_MAP_MEMBER_46 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember47
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 47 } } localization_key = APDC_MAP_MEMBER_47 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk3
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 48 } } localization_key = APDC_MAP_MEMBERS_3 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember48
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 48 } } localization_key = APDC_MAP_MEMBER_48 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember49
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 49 } } localization_key = APDC_MAP_MEMBER_49 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember50
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 50 } } localization_key = APDC_MAP_MEMBER_50 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember51
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 51 } } localization_key = APDC_MAP_MEMBER_51 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember52
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 52 } } localization_key = APDC_MAP_MEMBER_52 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember53
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 53 } } localization_key = APDC_MAP_MEMBER_53 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember54
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 54 } } localization_key = APDC_MAP_MEMBER_54 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember55
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 55 } } localization_key = APDC_MAP_MEMBER_55 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember56
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 56 } } localization_key = APDC_MAP_MEMBER_56 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember57
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 57 } } localization_key = APDC_MAP_MEMBER_57 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember58
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 58 } } localization_key = APDC_MAP_MEMBER_58 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember59
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 59 } } localization_key = APDC_MAP_MEMBER_59 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember60
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 60 } } localization_key = APDC_MAP_MEMBER_60 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember61
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 61 } } localization_key = APDC_MAP_MEMBER_61 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember62
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 62 } } localization_key = APDC_MAP_MEMBER_62 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember63
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 63 } } localization_key = APDC_MAP_MEMBER_63 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk4
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 64 } } localization_key = APDC_MAP_MEMBERS_4 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember64
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 64 } } localization_key = APDC_MAP_MEMBER_64 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember65
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 65 } } localization_key = APDC_MAP_MEMBER_65 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember66
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 66 } } localization_key = APDC_MAP_MEMBER_66 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember67
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 67 } } localization_key = APDC_MAP_MEMBER_67 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember68
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 68 } } localization_key = APDC_MAP_MEMBER_68 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember69
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 69 } } localization_key = APDC_MAP_MEMBER_69 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember70
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 70 } } localization_key = APDC_MAP_MEMBER_70 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember71
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 71 } } localization_key = APDC_MAP_MEMBER_71 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember72
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 72 } } localization_key = APDC_MAP_MEMBER_72 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember73
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 73 } } localization_key = APDC_MAP_MEMBER_73 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember74
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 74 } } localization_key = APDC_MAP_MEMBER_74 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember75
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 75 } } localization_key = APDC_MAP_MEMBER_75 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember76
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 76 } } localization_key = APDC_MAP_MEMBER_76 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember77
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 77 } } localization_key = APDC_MAP_MEMBER_77 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember78
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 78 } } localization_key = APDC_MAP_MEMBER_78 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember79
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 79 } } localization_key = APDC_MAP_MEMBER_79 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk5
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 80 } } localization_key = APDC_MAP_MEMBERS_5 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember80
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 80 } } localization_key = APDC_MAP_MEMBER_80 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember81
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 81 } } localization_key = APDC_MAP_MEMBER_81 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember82
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 82 } } localization_key = APDC_MAP_MEMBER_82 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember83
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 83 } } localization_key = APDC_MAP_MEMBER_83 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember84
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 84 } } localization_key = APDC_MAP_MEMBER_84 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember85
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 85 } } localization_key = APDC_MAP_MEMBER_85 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember86
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 86 } } localization_key = APDC_MAP_MEMBER_86 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember87
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 87 } } localization_key = APDC_MAP_MEMBER_87 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember88
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 88 } } localization_key = APDC_MAP_MEMBER_88 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember89
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 89 } } localization_key = APDC_MAP_MEMBER_89 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember90
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 90 } } localization_key = APDC_MAP_MEMBER_90 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember91
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 91 } } localization_key = APDC_MAP_MEMBER_91 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember92
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 92 } } localization_key = APDC_MAP_MEMBER_92 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember93
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 93 } } localization_key = APDC_MAP_MEMBER_93 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember94
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 94 } } localization_key = APDC_MAP_MEMBER_94 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember95
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 95 } } localization_key = APDC_MAP_MEMBER_95 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk6
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 96 } } localization_key = APDC_MAP_MEMBERS_6 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember96
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 96 } } localization_key = APDC_MAP_MEMBER_96 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember97
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 97 } } localization_key = APDC_MAP_MEMBER_97 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember98
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 98 } } localization_key = APDC_MAP_MEMBER_98 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember99
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 99 } } localization_key = APDC_MAP_MEMBER_99 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember100
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 100 } } localization_key = APDC_MAP_MEMBER_100 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember101
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 101 } } localization_key = APDC_MAP_MEMBER_101 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember102
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 102 } } localization_key = APDC_MAP_MEMBER_102 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember103
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 103 } } localization_key = APDC_MAP_MEMBER_103 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember104
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 104 } } localization_key = APDC_MAP_MEMBER_104 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember105
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 105 } } localization_key = APDC_MAP_MEMBER_105 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember106
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 106 } } localization_key = APDC_MAP_MEMBER_106 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember107
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 107 } } localization_key = APDC_MAP_MEMBER_107 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember108
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 108 } } localization_key = APDC_MAP_MEMBER_108 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember109
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 109 } } localization_key = APDC_MAP_MEMBER_109 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember110
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 110 } } localization_key = APDC_MAP_MEMBER_110 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember111
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 111 } } localization_key = APDC_MAP_MEMBER_111 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk7
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 112 } } localization_key = APDC_MAP_MEMBERS_7 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember112
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 112 } } localization_key = APDC_MAP_MEMBER_112 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember113
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 113 } } localization_key = APDC_MAP_MEMBER_113 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember114
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 114 } } localization_key = APDC_MAP_MEMBER_114 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember115
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 115 } } localization_key = APDC_MAP_MEMBER_115 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember116
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 116 } } localization_key = APDC_MAP_MEMBER_116 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember117
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 117 } } localization_key = APDC_MAP_MEMBER_117 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember118
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 118 } } localization_key = APDC_MAP_MEMBER_118 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember119
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 119 } } localization_key = APDC_MAP_MEMBER_119 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember120
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 120 } } localization_key = APDC_MAP_MEMBER_120 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember121
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 121 } } localization_key = APDC_MAP_MEMBER_121 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember122
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 122 } } localization_key = APDC_MAP_MEMBER_122 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember123
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 123 } } localization_key = APDC_MAP_MEMBER_123 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember124
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 124 } } localization_key = APDC_MAP_MEMBER_124 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember125
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 125 } } localization_key = APDC_MAP_MEMBER_125 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember126
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 126 } } localization_key = APDC_MAP_MEMBER_126 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember127
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 127 } } localization_key = APDC_MAP_MEMBER_127 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk8
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 128 } } localization_key = APDC_MAP_MEMBERS_8 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember128
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 128 } } localization_key = APDC_MAP_MEMBER_128 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember129
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 129 } } localization_key = APDC_MAP_MEMBER_129 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember130
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 130 } } localization_key = APDC_MAP_MEMBER_130 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember131
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 131 } } localization_key = APDC_MAP_MEMBER_131 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember132
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 132 } } localization_key = APDC_MAP_MEMBER_132 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember133
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 133 } } localization_key = APDC_MAP_MEMBER_133 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember134
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 134 } } localization_key = APDC_MAP_MEMBER_134 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember135
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 135 } } localization_key = APDC_MAP_MEMBER_135 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember136
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 136 } } localization_key = APDC_MAP_MEMBER_136 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember137
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 137 } } localization_key = APDC_MAP_MEMBER_137 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember138
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 138 } } localization_key = APDC_MAP_MEMBER_138 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember139
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 139 } } localization_key = APDC_MAP_MEMBER_139 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember140
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 140 } } localization_key = APDC_MAP_MEMBER_140 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember141
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 141 } } localization_key = APDC_MAP_MEMBER_141 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember142
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 142 } } localization_key = APDC_MAP_MEMBER_142 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember143
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 143 } } localization_key = APDC_MAP_MEMBER_143 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk9
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 144 } } localization_key = APDC_MAP_MEMBERS_9 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember144
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 144 } } localization_key = APDC_MAP_MEMBER_144 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember145
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 145 } } localization_key = APDC_MAP_MEMBER_145 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember146
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 146 } } localization_key = APDC_MAP_MEMBER_146 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember147
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 147 } } localization_key = APDC_MAP_MEMBER_147 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember148
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 148 } } localization_key = APDC_MAP_MEMBER_148 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember149
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 149 } } localization_key = APDC_MAP_MEMBER_149 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember150
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 150 } } localization_key = APDC_MAP_MEMBER_150 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember151
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 151 } } localization_key = APDC_MAP_MEMBER_151 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember152
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 152 } } localization_key = APDC_MAP_MEMBER_152 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember153
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 153 } } localization_key = APDC_MAP_MEMBER_153 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember154
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 154 } } localization_key = APDC_MAP_MEMBER_154 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember155
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 155 } } localization_key = APDC_MAP_MEMBER_155 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember156
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 156 } } localization_key = APDC_MAP_MEMBER_156 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember157
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 157 } } localization_key = APDC_MAP_MEMBER_157 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember158
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 158 } } localization_key = APDC_MAP_MEMBER_158 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember159
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 159 } } localization_key = APDC_MAP_MEMBER_159 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk10
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 160 } } localization_key = APDC_MAP_MEMBERS_10 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember160
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 160 } } localization_key = APDC_MAP_MEMBER_160 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember161
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 161 } } localization_key = APDC_MAP_MEMBER_161 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember162
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 162 } } localization_key = APDC_MAP_MEMBER_162 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember163
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 163 } } localization_key = APDC_MAP_MEMBER_163 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember164
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 164 } } localization_key = APDC_MAP_MEMBER_164 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember165
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 165 } } localization_key = APDC_MAP_MEMBER_165 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember166
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 166 } } localization_key = APDC_MAP_MEMBER_166 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember167
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 167 } } localization_key = APDC_MAP_MEMBER_167 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember168
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 168 } } localization_key = APDC_MAP_MEMBER_168 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember169
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 169 } } localization_key = APDC_MAP_MEMBER_169 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember170
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 170 } } localization_key = APDC_MAP_MEMBER_170 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember171
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 171 } } localization_key = APDC_MAP_MEMBER_171 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember172
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 172 } } localization_key = APDC_MAP_MEMBER_172 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember173
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 173 } } localization_key = APDC_MAP_MEMBER_173 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember174
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 174 } } localization_key = APDC_MAP_MEMBER_174 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember175
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 175 } } localization_key = APDC_MAP_MEMBER_175 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk11
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 176 } } localization_key = APDC_MAP_MEMBERS_11 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember176
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 176 } } localization_key = APDC_MAP_MEMBER_176 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember177
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 177 } } localization_key = APDC_MAP_MEMBER_177 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember178
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 178 } } localization_key = APDC_MAP_MEMBER_178 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember179
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 179 } } localization_key = APDC_MAP_MEMBER_179 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember180
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 180 } } localization_key = APDC_MAP_MEMBER_180 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember181
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 181 } } localization_key = APDC_MAP_MEMBER_181 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember182
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 182 } } localization_key = APDC_MAP_MEMBER_182 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember183
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 183 } } localization_key = APDC_MAP_MEMBER_183 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember184
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 184 } } localization_key = APDC_MAP_MEMBER_184 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember185
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 185 } } localization_key = APDC_MAP_MEMBER_185 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember186
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 186 } } localization_key = APDC_MAP_MEMBER_186 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember187
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 187 } } localization_key = APDC_MAP_MEMBER_187 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember188
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 188 } } localization_key = APDC_MAP_MEMBER_188 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember189
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 189 } } localization_key = APDC_MAP_MEMBER_189 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember190
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 190 } } localization_key = APDC_MAP_MEMBER_190 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember191
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 191 } } localization_key = APDC_MAP_MEMBER_191 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk12
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 192 } } localization_key = APDC_MAP_MEMBERS_12 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember192
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 192 } } localization_key = APDC_MAP_MEMBER_192 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember193
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 193 } } localization_key = APDC_MAP_MEMBER_193 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember194
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 194 } } localization_key = APDC_MAP_MEMBER_194 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember195
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 195 } } localization_key = APDC_MAP_MEMBER_195 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember196
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 196 } } localization_key = APDC_MAP_MEMBER_196 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember197
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 197 } } localization_key = APDC_MAP_MEMBER_197 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember198
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 198 } } localization_key = APDC_MAP_MEMBER_198 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember199
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 199 } } localization_key = APDC_MAP_MEMBER_199 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember200
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 200 } } localization_key = APDC_MAP_MEMBER_200 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember201
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 201 } } localization_key = APDC_MAP_MEMBER_201 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember202
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 202 } } localization_key = APDC_MAP_MEMBER_202 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember203
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 203 } } localization_key = APDC_MAP_MEMBER_203 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember204
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 204 } } localization_key = APDC_MAP_MEMBER_204 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember205
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 205 } } localization_key = APDC_MAP_MEMBER_205 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember206
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 206 } } localization_key = APDC_MAP_MEMBER_206 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember207
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 207 } } localization_key = APDC_MAP_MEMBER_207 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk13
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 208 } } localization_key = APDC_MAP_MEMBERS_13 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember208
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 208 } } localization_key = APDC_MAP_MEMBER_208 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember209
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 209 } } localization_key = APDC_MAP_MEMBER_209 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember210
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 210 } } localization_key = APDC_MAP_MEMBER_210 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember211
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 211 } } localization_key = APDC_MAP_MEMBER_211 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember212
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 212 } } localization_key = APDC_MAP_MEMBER_212 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember213
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 213 } } localization_key = APDC_MAP_MEMBER_213 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember214
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 214 } } localization_key = APDC_MAP_MEMBER_214 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember215
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 215 } } localization_key = APDC_MAP_MEMBER_215 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember216
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 216 } } localization_key = APDC_MAP_MEMBER_216 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember217
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 217 } } localization_key = APDC_MAP_MEMBER_217 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember218
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 218 } } localization_key = APDC_MAP_MEMBER_218 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember219
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 219 } } localization_key = APDC_MAP_MEMBER_219 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember220
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 220 } } localization_key = APDC_MAP_MEMBER_220 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember221
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 221 } } localization_key = APDC_MAP_MEMBER_221 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember222
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 222 } } localization_key = APDC_MAP_MEMBER_222 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember223
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 223 } } localization_key = APDC_MAP_MEMBER_223 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk14
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 224 } } localization_key = APDC_MAP_MEMBERS_14 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember224
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 224 } } localization_key = APDC_MAP_MEMBER_224 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember225
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 225 } } localization_key = APDC_MAP_MEMBER_225 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember226
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 226 } } localization_key = APDC_MAP_MEMBER_226 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember227
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 227 } } localization_key = APDC_MAP_MEMBER_227 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember228
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 228 } } localization_key = APDC_MAP_MEMBER_228 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember229
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 229 } } localization_key = APDC_MAP_MEMBER_229 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember230
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 230 } } localization_key = APDC_MAP_MEMBER_230 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember231
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 231 } } localization_key = APDC_MAP_MEMBER_231 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember232
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 232 } } localization_key = APDC_MAP_MEMBER_232 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember233
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 233 } } localization_key = APDC_MAP_MEMBER_233 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember234
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 234 } } localization_key = APDC_MAP_MEMBER_234 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember235
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 235 } } localization_key = APDC_MAP_MEMBER_235 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember236
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 236 } } localization_key = APDC_MAP_MEMBER_236 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember237
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 237 } } localization_key = APDC_MAP_MEMBER_237 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember238
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 238 } } localization_key = APDC_MAP_MEMBER_238 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember239
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 239 } } localization_key = APDC_MAP_MEMBER_239 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk15
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 240 } } localization_key = APDC_MAP_MEMBERS_15 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember240
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 240 } } localization_key = APDC_MAP_MEMBER_240 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember241
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 241 } } localization_key = APDC_MAP_MEMBER_241 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember242
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 242 } } localization_key = APDC_MAP_MEMBER_242 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember243
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 243 } } localization_key = APDC_MAP_MEMBER_243 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember244
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 244 } } localization_key = APDC_MAP_MEMBER_244 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember245
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 245 } } localization_key = APDC_MAP_MEMBER_245 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember246
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 246 } } localization_key = APDC_MAP_MEMBER_246 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember247
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 247 } } localization_key = APDC_MAP_MEMBER_247 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember248
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 248 } } localization_key = APDC_MAP_MEMBER_248 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember249
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 249 } } localization_key = APDC_MAP_MEMBER_249 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember250
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 250 } } localization_key = APDC_MAP_MEMBER_250 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember251
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 251 } } localization_key = APDC_MAP_MEMBER_251 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember252
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 252 } } localization_key = APDC_MAP_MEMBER_252 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember253
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 253 } } localization_key = APDC_MAP_MEMBER_253 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember254
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 254 } } localization_key = APDC_MAP_MEMBER_254 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember255
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 255 } } localization_key = APDC_MAP_MEMBER_255 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk16
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 256 } } localization_key = APDC_MAP_MEMBERS_16 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember256
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 256 } } localization_key = APDC_MAP_MEMBER_256 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember257
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 257 } } localization_key = APDC_MAP_MEMBER_257 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember258
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 258 } } localization_key = APDC_MAP_MEMBER_258 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember259
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 259 } } localization_key = APDC_MAP_MEMBER_259 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember260
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 260 } } localization_key = APDC_MAP_MEMBER_260 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember261
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 261 } } localization_key = APDC_MAP_MEMBER_261 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember262
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 262 } } localization_key = APDC_MAP_MEMBER_262 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember263
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 263 } } localization_key = APDC_MAP_MEMBER_263 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember264
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 264 } } localization_key = APDC_MAP_MEMBER_264 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember265
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 265 } } localization_key = APDC_MAP_MEMBER_265 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember266
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 266 } } localization_key = APDC_MAP_MEMBER_266 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember267
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 267 } } localization_key = APDC_MAP_MEMBER_267 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember268
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 268 } } localization_key = APDC_MAP_MEMBER_268 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember269
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 269 } } localization_key = APDC_MAP_MEMBER_269 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember270
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 270 } } localization_key = APDC_MAP_MEMBER_270 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember271
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 271 } } localization_key = APDC_MAP_MEMBER_271 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk17
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 272 } } localization_key = APDC_MAP_MEMBERS_17 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember272
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 272 } } localization_key = APDC_MAP_MEMBER_272 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember273
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 273 } } localization_key = APDC_MAP_MEMBER_273 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember274
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 274 } } localization_key = APDC_MAP_MEMBER_274 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember275
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 275 } } localization_key = APDC_MAP_MEMBER_275 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember276
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 276 } } localization_key = APDC_MAP_MEMBER_276 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember277
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 277 } } localization_key = APDC_MAP_MEMBER_277 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember278
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 278 } } localization_key = APDC_MAP_MEMBER_278 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember279
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 279 } } localization_key = APDC_MAP_MEMBER_279 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember280
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 280 } } localization_key = APDC_MAP_MEMBER_280 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember281
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 281 } } localization_key = APDC_MAP_MEMBER_281 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember282
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 282 } } localization_key = APDC_MAP_MEMBER_282 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember283
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 283 } } localization_key = APDC_MAP_MEMBER_283 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember284
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 284 } } localization_key = APDC_MAP_MEMBER_284 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember285
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 285 } } localization_key = APDC_MAP_MEMBER_285 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember286
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 286 } } localization_key = APDC_MAP_MEMBER_286 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember287
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 287 } } localization_key = APDC_MAP_MEMBER_287 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk18
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 288 } } localization_key = APDC_MAP_MEMBERS_18 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember288
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 288 } } localization_key = APDC_MAP_MEMBER_288 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember289
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 289 } } localization_key = APDC_MAP_MEMBER_289 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember290
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 290 } } localization_key = APDC_MAP_MEMBER_290 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember291
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 291 } } localization_key = APDC_MAP_MEMBER_291 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember292
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 292 } } localization_key = APDC_MAP_MEMBER_292 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember293
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 293 } } localization_key = APDC_MAP_MEMBER_293 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember294
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 294 } } localization_key = APDC_MAP_MEMBER_294 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember295
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 295 } } localization_key = APDC_MAP_MEMBER_295 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember296
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 296 } } localization_key = APDC_MAP_MEMBER_296 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember297
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 297 } } localization_key = APDC_MAP_MEMBER_297 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember298
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 298 } } localization_key = APDC_MAP_MEMBER_298 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember299
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 299 } } localization_key = APDC_MAP_MEMBER_299 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember300
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 300 } } localization_key = APDC_MAP_MEMBER_300 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember301
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 301 } } localization_key = APDC_MAP_MEMBER_301 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember302
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 302 } } localization_key = APDC_MAP_MEMBER_302 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember303
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 303 } } localization_key = APDC_MAP_MEMBER_303 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk19
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 304 } } localization_key = APDC_MAP_MEMBERS_19 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember304
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 304 } } localization_key = APDC_MAP_MEMBER_304 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember305
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 305 } } localization_key = APDC_MAP_MEMBER_305 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember306
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 306 } } localization_key = APDC_MAP_MEMBER_306 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember307
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 307 } } localization_key = APDC_MAP_MEMBER_307 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember308
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 308 } } localization_key = APDC_MAP_MEMBER_308 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember309
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 309 } } localization_key = APDC_MAP_MEMBER_309 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember310
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 310 } } localization_key = APDC_MAP_MEMBER_310 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember311
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 311 } } localization_key = APDC_MAP_MEMBER_311 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember312
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 312 } } localization_key = APDC_MAP_MEMBER_312 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember313
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 313 } } localization_key = APDC_MAP_MEMBER_313 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember314
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 314 } } localization_key = APDC_MAP_MEMBER_314 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember315
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 315 } } localization_key = APDC_MAP_MEMBER_315 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember316
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 316 } } localization_key = APDC_MAP_MEMBER_316 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember317
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 317 } } localization_key = APDC_MAP_MEMBER_317 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember318
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 318 } } localization_key = APDC_MAP_MEMBER_318 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember319
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 319 } } localization_key = APDC_MAP_MEMBER_319 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk20
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 320 } } localization_key = APDC_MAP_MEMBERS_20 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember320
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 320 } } localization_key = APDC_MAP_MEMBER_320 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember321
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 321 } } localization_key = APDC_MAP_MEMBER_321 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember322
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 322 } } localization_key = APDC_MAP_MEMBER_322 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember323
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 323 } } localization_key = APDC_MAP_MEMBER_323 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember324
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 324 } } localization_key = APDC_MAP_MEMBER_324 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember325
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 325 } } localization_key = APDC_MAP_MEMBER_325 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember326
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 326 } } localization_key = APDC_MAP_MEMBER_326 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember327
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 327 } } localization_key = APDC_MAP_MEMBER_327 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember328
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 328 } } localization_key = APDC_MAP_MEMBER_328 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember329
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 329 } } localization_key = APDC_MAP_MEMBER_329 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember330
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 330 } } localization_key = APDC_MAP_MEMBER_330 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember331
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 331 } } localization_key = APDC_MAP_MEMBER_331 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember332
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 332 } } localization_key = APDC_MAP_MEMBER_332 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember333
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 333 } } localization_key = APDC_MAP_MEMBER_333 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember334
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 334 } } localization_key = APDC_MAP_MEMBER_334 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember335
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 335 } } localization_key = APDC_MAP_MEMBER_335 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk21
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 336 } } localization_key = APDC_MAP_MEMBERS_21 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember336
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 336 } } localization_key = APDC_MAP_MEMBER_336 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember337
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 337 } } localization_key = APDC_MAP_MEMBER_337 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember338
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 338 } } localization_key = APDC_MAP_MEMBER_338 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember339
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 339 } } localization_key = APDC_MAP_MEMBER_339 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember340
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 340 } } localization_key = APDC_MAP_MEMBER_340 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember341
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 341 } } localization_key = APDC_MAP_MEMBER_341 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember342
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 342 } } localization_key = APDC_MAP_MEMBER_342 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember343
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 343 } } localization_key = APDC_MAP_MEMBER_343 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember344
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 344 } } localization_key = APDC_MAP_MEMBER_344 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember345
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 345 } } localization_key = APDC_MAP_MEMBER_345 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember346
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 346 } } localization_key = APDC_MAP_MEMBER_346 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember347
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 347 } } localization_key = APDC_MAP_MEMBER_347 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember348
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 348 } } localization_key = APDC_MAP_MEMBER_348 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember349
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 349 } } localization_key = APDC_MAP_MEMBER_349 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember350
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 350 } } localization_key = APDC_MAP_MEMBER_350 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember351
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 351 } } localization_key = APDC_MAP_MEMBER_351 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk22
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 352 } } localization_key = APDC_MAP_MEMBERS_22 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember352
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 352 } } localization_key = APDC_MAP_MEMBER_352 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember353
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 353 } } localization_key = APDC_MAP_MEMBER_353 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember354
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 354 } } localization_key = APDC_MAP_MEMBER_354 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember355
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 355 } } localization_key = APDC_MAP_MEMBER_355 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember356
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 356 } } localization_key = APDC_MAP_MEMBER_356 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember357
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 357 } } localization_key = APDC_MAP_MEMBER_357 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember358
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 358 } } localization_key = APDC_MAP_MEMBER_358 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember359
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 359 } } localization_key = APDC_MAP_MEMBER_359 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember360
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 360 } } localization_key = APDC_MAP_MEMBER_360 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember361
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 361 } } localization_key = APDC_MAP_MEMBER_361 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember362
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 362 } } localization_key = APDC_MAP_MEMBER_362 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember363
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 363 } } localization_key = APDC_MAP_MEMBER_363 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember364
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 364 } } localization_key = APDC_MAP_MEMBER_364 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember365
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 365 } } localization_key = APDC_MAP_MEMBER_365 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember366
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 366 } } localization_key = APDC_MAP_MEMBER_366 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember367
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 367 } } localization_key = APDC_MAP_MEMBER_367 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk23
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 368 } } localization_key = APDC_MAP_MEMBERS_23 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember368
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 368 } } localization_key = APDC_MAP_MEMBER_368 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember369
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 369 } } localization_key = APDC_MAP_MEMBER_369 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember370
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 370 } } localization_key = APDC_MAP_MEMBER_370 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember371
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 371 } } localization_key = APDC_MAP_MEMBER_371 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember372
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 372 } } localization_key = APDC_MAP_MEMBER_372 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember373
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 373 } } localization_key = APDC_MAP_MEMBER_373 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember374
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 374 } } localization_key = APDC_MAP_MEMBER_374 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember375
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 375 } } localization_key = APDC_MAP_MEMBER_375 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember376
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 376 } } localization_key = APDC_MAP_MEMBER_376 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember377
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 377 } } localization_key = APDC_MAP_MEMBER_377 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember378
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 378 } } localization_key = APDC_MAP_MEMBER_378 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember379
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 379 } } localization_key = APDC_MAP_MEMBER_379 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember380
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 380 } } localization_key = APDC_MAP_MEMBER_380 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember381
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 381 } } localization_key = APDC_MAP_MEMBER_381 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember382
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 382 } } localization_key = APDC_MAP_MEMBER_382 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember383
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 383 } } localization_key = APDC_MAP_MEMBER_383 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk24
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 384 } } localization_key = APDC_MAP_MEMBERS_24 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember384
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 384 } } localization_key = APDC_MAP_MEMBER_384 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember385
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 385 } } localization_key = APDC_MAP_MEMBER_385 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember386
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 386 } } localization_key = APDC_MAP_MEMBER_386 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember387
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 387 } } localization_key = APDC_MAP_MEMBER_387 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember388
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 388 } } localization_key = APDC_MAP_MEMBER_388 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember389
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 389 } } localization_key = APDC_MAP_MEMBER_389 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember390
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 390 } } localization_key = APDC_MAP_MEMBER_390 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember391
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 391 } } localization_key = APDC_MAP_MEMBER_391 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember392
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 392 } } localization_key = APDC_MAP_MEMBER_392 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember393
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 393 } } localization_key = APDC_MAP_MEMBER_393 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember394
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 394 } } localization_key = APDC_MAP_MEMBER_394 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember395
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 395 } } localization_key = APDC_MAP_MEMBER_395 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember396
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 396 } } localization_key = APDC_MAP_MEMBER_396 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember397
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 397 } } localization_key = APDC_MAP_MEMBER_397 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember398
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 398 } } localization_key = APDC_MAP_MEMBER_398 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember399
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 399 } } localization_key = APDC_MAP_MEMBER_399 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk25
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 400 } } localization_key = APDC_MAP_MEMBERS_25 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember400
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 400 } } localization_key = APDC_MAP_MEMBER_400 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember401
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 401 } } localization_key = APDC_MAP_MEMBER_401 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember402
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 402 } } localization_key = APDC_MAP_MEMBER_402 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember403
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 403 } } localization_key = APDC_MAP_MEMBER_403 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember404
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 404 } } localization_key = APDC_MAP_MEMBER_404 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember405
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 405 } } localization_key = APDC_MAP_MEMBER_405 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember406
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 406 } } localization_key = APDC_MAP_MEMBER_406 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember407
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 407 } } localization_key = APDC_MAP_MEMBER_407 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember408
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 408 } } localization_key = APDC_MAP_MEMBER_408 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember409
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 409 } } localization_key = APDC_MAP_MEMBER_409 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember410
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 410 } } localization_key = APDC_MAP_MEMBER_410 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember411
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 411 } } localization_key = APDC_MAP_MEMBER_411 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember412
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 412 } } localization_key = APDC_MAP_MEMBER_412 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember413
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 413 } } localization_key = APDC_MAP_MEMBER_413 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember414
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 414 } } localization_key = APDC_MAP_MEMBER_414 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember415
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 415 } } localization_key = APDC_MAP_MEMBER_415 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk26
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 416 } } localization_key = APDC_MAP_MEMBERS_26 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember416
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 416 } } localization_key = APDC_MAP_MEMBER_416 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember417
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 417 } } localization_key = APDC_MAP_MEMBER_417 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember418
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 418 } } localization_key = APDC_MAP_MEMBER_418 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember419
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 419 } } localization_key = APDC_MAP_MEMBER_419 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember420
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 420 } } localization_key = APDC_MAP_MEMBER_420 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember421
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 421 } } localization_key = APDC_MAP_MEMBER_421 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember422
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 422 } } localization_key = APDC_MAP_MEMBER_422 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember423
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 423 } } localization_key = APDC_MAP_MEMBER_423 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember424
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 424 } } localization_key = APDC_MAP_MEMBER_424 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember425
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 425 } } localization_key = APDC_MAP_MEMBER_425 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember426
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 426 } } localization_key = APDC_MAP_MEMBER_426 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember427
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 427 } } localization_key = APDC_MAP_MEMBER_427 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember428
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 428 } } localization_key = APDC_MAP_MEMBER_428 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember429
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 429 } } localization_key = APDC_MAP_MEMBER_429 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember430
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 430 } } localization_key = APDC_MAP_MEMBER_430 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember431
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 431 } } localization_key = APDC_MAP_MEMBER_431 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk27
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 432 } } localization_key = APDC_MAP_MEMBERS_27 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember432
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 432 } } localization_key = APDC_MAP_MEMBER_432 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember433
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 433 } } localization_key = APDC_MAP_MEMBER_433 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember434
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 434 } } localization_key = APDC_MAP_MEMBER_434 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember435
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 435 } } localization_key = APDC_MAP_MEMBER_435 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember436
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 436 } } localization_key = APDC_MAP_MEMBER_436 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember437
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 437 } } localization_key = APDC_MAP_MEMBER_437 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember438
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 438 } } localization_key = APDC_MAP_MEMBER_438 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember439
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 439 } } localization_key = APDC_MAP_MEMBER_439 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember440
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 440 } } localization_key = APDC_MAP_MEMBER_440 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember441
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 441 } } localization_key = APDC_MAP_MEMBER_441 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember442
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 442 } } localization_key = APDC_MAP_MEMBER_442 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember443
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 443 } } localization_key = APDC_MAP_MEMBER_443 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember444
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 444 } } localization_key = APDC_MAP_MEMBER_444 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember445
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 445 } } localization_key = APDC_MAP_MEMBER_445 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember446
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 446 } } localization_key = APDC_MAP_MEMBER_446 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember447
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 447 } } localization_key = APDC_MAP_MEMBER_447 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk28
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 448 } } localization_key = APDC_MAP_MEMBERS_28 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember448
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 448 } } localization_key = APDC_MAP_MEMBER_448 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember449
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 449 } } localization_key = APDC_MAP_MEMBER_449 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember450
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 450 } } localization_key = APDC_MAP_MEMBER_450 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember451
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 451 } } localization_key = APDC_MAP_MEMBER_451 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember452
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 452 } } localization_key = APDC_MAP_MEMBER_452 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember453
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 453 } } localization_key = APDC_MAP_MEMBER_453 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember454
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 454 } } localization_key = APDC_MAP_MEMBER_454 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember455
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 455 } } localization_key = APDC_MAP_MEMBER_455 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember456
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 456 } } localization_key = APDC_MAP_MEMBER_456 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember457
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 457 } } localization_key = APDC_MAP_MEMBER_457 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember458
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 458 } } localization_key = APDC_MAP_MEMBER_458 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember459
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 459 } } localization_key = APDC_MAP_MEMBER_459 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember460
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 460 } } localization_key = APDC_MAP_MEMBER_460 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember461
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 461 } } localization_key = APDC_MAP_MEMBER_461 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember462
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 462 } } localization_key = APDC_MAP_MEMBER_462 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember463
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 463 } } localization_key = APDC_MAP_MEMBER_463 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk29
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 464 } } localization_key = APDC_MAP_MEMBERS_29 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember464
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 464 } } localization_key = APDC_MAP_MEMBER_464 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember465
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 465 } } localization_key = APDC_MAP_MEMBER_465 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember466
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 466 } } localization_key = APDC_MAP_MEMBER_466 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember467
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 467 } } localization_key = APDC_MAP_MEMBER_467 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember468
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 468 } } localization_key = APDC_MAP_MEMBER_468 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember469
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 469 } } localization_key = APDC_MAP_MEMBER_469 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember470
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 470 } } localization_key = APDC_MAP_MEMBER_470 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember471
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 471 } } localization_key = APDC_MAP_MEMBER_471 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember472
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 472 } } localization_key = APDC_MAP_MEMBER_472 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember473
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 473 } } localization_key = APDC_MAP_MEMBER_473 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember474
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 474 } } localization_key = APDC_MAP_MEMBER_474 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember475
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 475 } } localization_key = APDC_MAP_MEMBER_475 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember476
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 476 } } localization_key = APDC_MAP_MEMBER_476 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember477
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 477 } } localization_key = APDC_MAP_MEMBER_477 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember478
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 478 } } localization_key = APDC_MAP_MEMBER_478 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember479
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 479 } } localization_key = APDC_MAP_MEMBER_479 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk30
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 480 } } localization_key = APDC_MAP_MEMBERS_30 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember480
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 480 } } localization_key = APDC_MAP_MEMBER_480 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember481
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 481 } } localization_key = APDC_MAP_MEMBER_481 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember482
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 482 } } localization_key = APDC_MAP_MEMBER_482 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember483
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 483 } } localization_key = APDC_MAP_MEMBER_483 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember484
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 484 } } localization_key = APDC_MAP_MEMBER_484 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember485
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 485 } } localization_key = APDC_MAP_MEMBER_485 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember486
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 486 } } localization_key = APDC_MAP_MEMBER_486 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember487
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 487 } } localization_key = APDC_MAP_MEMBER_487 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember488
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 488 } } localization_key = APDC_MAP_MEMBER_488 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember489
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 489 } } localization_key = APDC_MAP_MEMBER_489 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember490
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 490 } } localization_key = APDC_MAP_MEMBER_490 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember491
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 491 } } localization_key = APDC_MAP_MEMBER_491 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember492
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 492 } } localization_key = APDC_MAP_MEMBER_492 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember493
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 493 } } localization_key = APDC_MAP_MEMBER_493 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember494
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 494 } } localization_key = APDC_MAP_MEMBER_494 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember495
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 495 } } localization_key = APDC_MAP_MEMBER_495 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMemberChunk31
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 496 } } localization_key = APDC_MAP_MEMBERS_31 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember496
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 496 } } localization_key = APDC_MAP_MEMBER_496 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember497
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 497 } } localization_key = APDC_MAP_MEMBER_497 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember498
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 498 } } localization_key = APDC_MAP_MEMBER_498 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember499
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 499 } } localization_key = APDC_MAP_MEMBER_499 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember500
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 500 } } localization_key = APDC_MAP_MEMBER_500 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember501
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 501 } } localization_key = APDC_MAP_MEMBER_501 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember502
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 502 } } localization_key = APDC_MAP_MEMBER_502 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember503
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 503 } } localization_key = APDC_MAP_MEMBER_503 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember504
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 504 } } localization_key = APDC_MAP_MEMBER_504 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember505
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 505 } } localization_key = APDC_MAP_MEMBER_505 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember506
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 506 } } localization_key = APDC_MAP_MEMBER_506 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember507
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 507 } } localization_key = APDC_MAP_MEMBER_507 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember508
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 508 } } localization_key = APDC_MAP_MEMBER_508 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember509
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 509 } } localization_key = APDC_MAP_MEMBER_509 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember510
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 510 } } localization_key = APDC_MAP_MEMBER_510 }
+text = { localization_key = APDC_MAP_EMPTY }
+}
+
+defined_text = { name = APDCMapMember511
+text = { trigger = { check_variable = { APDC_cooperation_organization_display_members^num > 511 } } localization_key = APDC_MAP_MEMBER_511 }
+text = { localization_key = APDC_MAP_EMPTY }
+}

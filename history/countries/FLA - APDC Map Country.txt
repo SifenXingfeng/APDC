@@ -6,20 +6,42 @@ set_research_slots = 2
 set_convoys = 20
 set_stability = 0.5
 set_war_support = 0.5
-set_politics = { ruling_party = liberalism last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
-set_popularities = {
- communism = 0
- socialism = 0
- social_democracy = 0
- conservatism = 0
- liberalism = 100
- authoritarianism = 0
- dictatorship = 0
- fascism = 0
- fundamentalism = 0
-}
-APDC_add_liberalism_to_governing_coalition = yes
+set_politics = { ruling_party = dictatorship last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
+
+
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = dictatorship }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 15 liberalism = 25 authoritarianism = 0 dictatorship = 60 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+recruit_character = FLA_APDC_2060_8ffb7a3e8a98
+promote_character = { character = FLA_APDC_2060_8ffb7a3e8a98 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:FLA_APDC_2060_8ffb7a3e8a98 }
+recruit_character = FLA_APDC_2060_e37cba21ae98
+promote_character = { character = FLA_APDC_2060_e37cba21ae98 ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:FLA_APDC_2060_e37cba21ae98 }
+recruit_character = FLA_APDC_2060_28a110b4bcf4
+promote_character = { character = FLA_APDC_2060_28a110b4bcf4 ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:FLA_APDC_2060_28a110b4bcf4 }
+promote_character = { character = FLA_APDC_2060_28a110b4bcf4 ideology = military_junta }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

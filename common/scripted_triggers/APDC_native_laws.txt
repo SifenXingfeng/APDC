@@ -1,0 +1,12 @@
+# Future blockade content sets/clears the country flag APDC_fully_blockaded.
+APDC_is_fully_blockaded = { has_country_flag = APDC_fully_blockaded }
+APDC_consumer_goods_sufficient = {
+has_country_flag = APDC_eco_initialized
+NOT = { check_variable = { APDC_eco_demand_m > APDC_eco_supply_m } }
+}
+# Resource blockade lifecycle enforces this predicate through native embargoes.
+# Ending the full blockade restores imports even if its old law is retained.
+APDC_can_import_strategic_resources = {
+NOT = { AND = { APDC_is_fully_blockaded = yes
+OR = { has_idea = uncontrolled_exports has_idea = autarkic_economy_improved } } }
+}

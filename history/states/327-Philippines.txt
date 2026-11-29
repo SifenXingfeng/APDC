@@ -22,11 +22,12 @@ state = {
 		19376
 		19381
 	}
-	manpower = 1821634
+	manpower = 9186761
 	buildings_max_level_factor = 1
-	state_category = large_town
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -67,13 +68,22 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 3
 			10265 = {
 				naval_base = 5
 			}
 			air_base = 6
-			dockyard = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

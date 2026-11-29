@@ -1,19 +1,26 @@
 state = {
 	id = 937
 	name = "STATE_937"
-	manpower = 1800000
-	state_category = rural
+	manpower = 4108902
+	state_category = town
 	resources = {
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
 		buildings = {
+			APDC_agricultural_park = 10
+			APDC_eco_private_civ = 5
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 6
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2228
 		5153

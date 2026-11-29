@@ -21,11 +21,12 @@ state = {
 		11404
 		15844
 	}
-	manpower = 3066434
+	manpower = 570510
 	buildings_max_level_factor = 1
 	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -46,8 +47,17 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 3
+			arms_factory = 4
 			infrastructure = 3
-			industrial_complex = 1
+			industrial_complex = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

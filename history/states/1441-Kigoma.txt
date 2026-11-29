@@ -16,11 +16,12 @@ state = {
 		15647
 		15851
 	}
-	manpower = 918493
+	manpower = 7820351
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = TZN
 		controller = TZN
 		add_core_of = TZN
@@ -59,5 +60,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

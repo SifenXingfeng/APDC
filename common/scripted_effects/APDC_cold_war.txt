@@ -1,4 +1,7 @@
 apdc_cw_ensure = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { NOT = { has_country_flag = apdc_cw_initialized } }
 set_country_flag = apdc_cw_initialized
 add_to_array = { array = apdc_cw_sources value = THIS }
@@ -15,38 +18,61 @@ add_to_array = { array = apdc_cw_law_delta_military value = 0 }
 add_to_array = { array = apdc_cw_auto_delta value = 0 }
 }
 
+
+}
 }
 apdc_cw_notify_controls = {
+
 if = {
 limit = { NOT = { has_country_flag = apdc_na_registering } }
 
-every_country = { limit = { is_ai = no has_country_flag = apdc_cw_open } apdc_cw_refresh_view = yes }
+every_country = { limit = {
+APDC_country_is_active = yes
+ is_ai = no has_country_flag = apdc_cw_open } apdc_cw_refresh_view = yes }
 }
+
 }
 
 apdc_cw_invalidate_maps = {
+
 add_to_variable = { global.apdc_cw_map_revision = 1 }
-every_country = { limit = { is_ai = no has_country_flag = apdc_cw_open }
+every_country = { limit = {
+APDC_country_is_active = yes
+ is_ai = no has_country_flag = apdc_cw_open }
 apdc_cw_refresh_world = yes
 if = { limit = { check_variable = { apdc_cw_detail = 1 } } apdc_cw_prepare_detail = yes }
 apdc_cw_refresh_view = yes
 }
+
 }
 apdc_cw_register_active_target = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { NOT = { is_in_array = { array = global.apdc_cw_active_targets value = THIS } } }
 add_to_array = { array = global.apdc_cw_active_targets value = THIS }
 }
 
+
+}
 }
 apdc_cw_find_source = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_cw_source_index = -1 }
 for_each_loop = { array = apdc_cw_sources value = apdc_cw_source_value index = apdc_cw_source_cursor
 if = { limit = { var:apdc_cw_source_value = { tag = var:PREV.apdc_cw_actor } }
 set_variable = { apdc_cw_source_index = apdc_cw_source_cursor }
 } }
 
+
+}
 }
 apdc_cw_ensure_source = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_cw_ensure = yes
 apdc_cw_find_source = yes
 if = { limit = { check_variable = { apdc_cw_source_index < 0 } }
@@ -65,8 +91,13 @@ add_to_array = { array = apdc_cw_auto_delta value = 0 }
 }
 apdc_cw_register_active_target = yes
 
+
+}
 }
 apdc_cw_change_political = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_cw_old = apdc_cw_political^apdc_cw_source_index }
 set_temp_variable = { apdc_cw_new = apdc_cw_old }
 add_to_temp_variable = { apdc_cw_new = apdc_cw_delta }
@@ -100,8 +131,13 @@ subtract_from_variable = { apdc_cw_political^0 = apdc_cw_new }
 }
 add_to_variable = { apdc_cw_revision = 1 }
 
+
+}
 }
 apdc_cw_change_economic = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_cw_old = apdc_cw_economic^apdc_cw_source_index }
 set_temp_variable = { apdc_cw_new = apdc_cw_old }
 add_to_temp_variable = { apdc_cw_new = apdc_cw_delta }
@@ -135,8 +171,13 @@ subtract_from_variable = { apdc_cw_economic^0 = apdc_cw_new }
 }
 add_to_variable = { apdc_cw_revision = 1 }
 
+
+}
 }
 apdc_cw_change_military = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_cw_old = apdc_cw_military^apdc_cw_source_index }
 set_temp_variable = { apdc_cw_new = apdc_cw_old }
 add_to_temp_variable = { apdc_cw_new = apdc_cw_delta }
@@ -170,8 +211,13 @@ subtract_from_variable = { apdc_cw_military^0 = apdc_cw_new }
 }
 add_to_variable = { apdc_cw_revision = 1 }
 
+
+}
 }
 apdc_cw_change_control = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_cw_ensure_source = yes
 if = { limit = { check_variable = { apdc_cw_axis = 1 } }
 apdc_cw_change_political = yes
@@ -186,35 +232,60 @@ if = { limit = { NOT = { has_global_flag = apdc_cw_ticking } }
 apdc_cw_notify_controls = yes
 }
 
+
+}
 }
 apdc_cw_set_intervention = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { has_variable = apdc_cw_target }
 if = { limit = { is_in_array = { array = apdc_cw_intervenable value = var:apdc_cw_target } } remove_from_array = { array = apdc_cw_intervenable value = var:apdc_cw_target } }
 if = { limit = { check_variable = { apdc_cw_value = 1 } } add_to_array = { array = apdc_cw_intervenable value = var:apdc_cw_target } }
 apdc_cw_invalidate_maps = yes
 }
+
+}
 }
 apdc_cw_set_controlled = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { has_variable = apdc_cw_target }
 if = { limit = { is_in_array = { array = apdc_cw_controlled value = var:apdc_cw_target } } remove_from_array = { array = apdc_cw_controlled value = var:apdc_cw_target } }
 if = { limit = { check_variable = { apdc_cw_value = 1 } } add_to_array = { array = apdc_cw_controlled value = var:apdc_cw_target } }
 apdc_cw_invalidate_maps = yes
 }
+
+}
 }
 apdc_cw_set_status = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_cw_status = apdc_cw_value }
 add_to_variable = { apdc_cw_revision = 1 }
 apdc_cw_notify_controls = yes
+
+}
 }
 apdc_cw_find_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_cw_law_index = -1 }
 for_each_loop = { array = apdc_cw_law_id value = apdc_cw_record_id index = apdc_cw_record_index
 if = { limit = { check_variable = { apdc_cw_record_id = apdc_cw_id } var:apdc_cw_law_target^apdc_cw_record_index = { tag = var:PREV.apdc_cw_target } }
 set_variable = { apdc_cw_law_index = apdc_cw_record_index }
 } }
 
+
+}
 }
 apdc_cw_register_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_cw_ensure = yes
 apdc_cw_find_law = yes
 if = { limit = { check_variable = { apdc_cw_law_index < 0 } }
@@ -238,8 +309,13 @@ var:apdc_cw_target = { apdc_cw_register_active_target = yes }
 add_to_variable = { apdc_cw_revision = 1 }
 apdc_cw_notify_controls = yes
 
+
+}
 }
 apdc_cw_lock_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_cw_find_law = yes
 if = { limit = { check_variable = { apdc_cw_law_index > -1 } }
 set_variable = { apdc_cw_law_locked^apdc_cw_law_index = apdc_cw_value }
@@ -247,8 +323,13 @@ add_to_variable = { apdc_cw_revision = 1 }
 apdc_cw_notify_controls = yes
 }
 
+
+}
 }
 apdc_cw_remove_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_na_ensure = yes
 
 apdc_cw_find_law = yes
@@ -263,9 +344,14 @@ set_variable = { apdc_cw_law_unlocked^apdc_cw_law_index = 0 }
 add_to_variable = { apdc_cw_revision = 1 }
 apdc_cw_notify_controls = yes
 }
+
+}
 }
 
 apdc_cw_submit_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_na_refresh_all = yes
 
 if = { limit = { apdc_cw_can_select_law = yes }
@@ -285,9 +371,14 @@ apdc_na_on_stop = yes
 add_to_variable = { apdc_cw_revision = 1 }
 apdc_cw_refresh_view = yes
 }
+
+}
 }
 
 apdc_cw_tick_laws = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_na_refresh_all = yes
 
 for_each_loop = { array = apdc_cw_law_id index = apdc_cw_tick_record value = apdc_cw_tick_id
@@ -321,9 +412,14 @@ add_to_variable = { apdc_cw_law_delta_military^apdc_cw_source_index = apdc_cw_de
 apdc_na_on_stop = yes
 set_variable = { apdc_cw_law_running^apdc_cw_tick_record = 0 } }
 } }
+
+}
 }
 
 apdc_cw_political_attraction = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 for_loop_effect = { start = 1 end = apdc_cw_sources^num value = apdc_cw_attraction_index
 set_variable = { apdc_cw_actor = apdc_cw_sources^apdc_cw_attraction_index }
 if = { limit = { var:apdc_cw_actor = { exists = yes } }
@@ -340,8 +436,13 @@ set_variable = { apdc_cw_axis = 1 }
 apdc_cw_change_control = yes
 add_to_variable = { apdc_cw_auto_delta^apdc_cw_attraction_index = apdc_cw_delta }
 } } }
+
+}
 }
 apdc_cw_snapshot = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 clear_array = apdc_cw_old_political
 clear_array = apdc_cw_law_delta_political
 for_each_loop = { array = apdc_cw_political add_to_array = { array = apdc_cw_old_political value = var:v } add_to_array = { array = apdc_cw_law_delta_political value = 0 } }
@@ -354,8 +455,11 @@ for_each_loop = { array = apdc_cw_military add_to_array = { array = apdc_cw_old_
 clear_array = apdc_cw_auto_delta
 for_each_loop = { array = apdc_cw_sources add_to_array = { array = apdc_cw_auto_delta value = 0 } }
 
+
+}
 }
 apdc_cw_daily = {
+
 add_to_variable = { global.apdc_cw_daily_batches = 1 }
 set_global_flag = apdc_cw_ticking
 for_each_scope_loop = { array = global.apdc_cw_active_targets apdc_cw_snapshot = yes }
@@ -364,15 +468,21 @@ for_each_scope_loop = { array = global.apdc_cw_active_targets
 if = { limit = { exists = yes } apdc_cw_political_attraction = yes }
 }
 clr_global_flag = apdc_cw_ticking
-every_country = { limit = { is_ai = no has_country_flag = apdc_cw_open }
+every_country = { limit = {
+APDC_country_is_active = yes
+ is_ai = no has_country_flag = apdc_cw_open }
 apdc_cw_refresh_view = yes }
+
 
 }
 apdc_cw_bootstrap = {
+
 if = { limit = { NOT = { has_global_flag = apdc_cw_ready_v1 } }
 set_global_flag = apdc_cw_ready_v1
 apdc_cw_initialize_geometry = yes
-every_country = { apdc_cw_ensure = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ apdc_cw_ensure = yes }
 GER = {
 set_variable = { apdc_cw_target = FRA } set_variable = { apdc_cw_value = 1 } apdc_cw_set_intervention = yes
 set_variable = { apdc_cw_target = LLU } apdc_cw_set_intervention = yes
@@ -404,8 +514,12 @@ BKF = { set_variable = { apdc_cw_status = 3 } }
 apdc_cw_register_test_laws = yes
 }
 
+
 }
 apdc_cw_open_panel = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_cw_bootstrap = yes
 if = { limit = { has_country_flag = apdc_cw_open } clr_country_flag = apdc_cw_open }
 else = {
@@ -415,5 +529,7 @@ set_variable = { apdc_cw_tab = 1 }
 set_variable = { apdc_cw_detail = 0 }
 apdc_cw_bind_world_ui = yes
 apdc_cw_refresh_view = yes
+}
+
 }
 }

@@ -1,12 +1,13 @@
 state = {
 	id = 138
 	name = "STATE_138"
-	manpower = 1047701
+	manpower = 135
 	resources = {
 		coal = 2
 	}
 	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = NOR
@@ -32,7 +33,11 @@ state = {
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3307
 		6120

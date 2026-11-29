@@ -1,9 +1,10 @@
 state = {
 	id = 1124
 	name = "BOUVET_ISLAND"
-	manpower = 1
-	state_category = tiny_island
+	manpower = 0
+	state_category = wasteland
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = ATU
 		controller = ATU
 		buildings = {
@@ -11,7 +12,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		16454
 	}

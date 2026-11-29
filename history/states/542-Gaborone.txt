@@ -14,11 +14,12 @@ state = {
 		13651
 		15839
 	}
-	manpower = 38204
+	manpower = 1188933
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = large_town
 	local_supplies = 2
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = BOT
 		controller = BOT
 		add_core_of = BOT
@@ -35,7 +36,19 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,0 +1,8 @@
+on_actions = {
+    on_state_owner_changed = { effect = {
+        FROM.FROM = { if = { limit = { check_variable = { building_level@APDC_government_building > 0 } } APDC_sync_roof_flag = yes } }
+    } }
+    on_ruling_party_change = { effect = {
+        every_owned_state = { limit = { check_variable = { building_level@APDC_government_building > 0 } } APDC_sync_roof_flag = yes }
+    } }
+}

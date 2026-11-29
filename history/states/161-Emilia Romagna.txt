@@ -1,56 +1,36 @@
-state = {
-	id = 161
-	name = "STATE_161"
-	manpower = 3202401
-	state_category = large_city
-	resources = {
-		aluminium = 9
+state={
+	id=161
+	name="STATE_161"
+	resources={ aluminium = 8 }
+	provinces={
+		782 3773 3976 6606 6790 6793 6985 9752 9924 14664 
 	}
+	manpower=3502484
+	buildings_max_level_factor=1
+	state_category=metropolis
+	local_supplies=0
 	history = {
 		owner = ITA
 		controller = ITA
 		add_core_of = ITA
-		victory_points = {
-			782
-			1
-		}
-		victory_points = {
-			6606
-			3
-		}
-		victory_points = {
-			9752
-			2
-		}
-		victory_points = {
-			9924
-			2
-		}
-		victory_points = {
-			14664
-			2
-		}
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 782 1 }
+		victory_points = { 6606 3 }
+		victory_points = { 9752 2 }
+		victory_points = { 9924 2 }
+		victory_points = { 14664 2 }
 		buildings = {
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_research_center = 2
 			infrastructure = 4
-			industrial_complex = 1
 			air_base = 2
 			782 = {
 				naval_base = 2
 			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		782
-		3773
-		3976
-		6606
-		6790
-		6793
-		6985
-		9752
-		9924
-		14475
-		14664
-	}
-	local_supplies = 0.0
 }

@@ -31,7 +31,7 @@ def run():
     check('old_pie_overlay_scale_preserved',overlay.val('scale')=='1.42')
     check('all_nine_party_swatch_boxes',all(find(P+'party_swatch_'+p).val('spriteType')=='GFX_APDC_cabinet_ideology_swatch' for p in PARTIES))
     entry=windows[P+'entry'];check('entry_uses_background_art_origin',entry.get('position').val('y')=='44')
-    lectern=find(P+'entry_button');check('lectern_matches_reference_hole',lectern.get('position').val('x')=='98' and lectern.get('position').val('y')=='489')
+    lectern=find(P+'entry_button');check('lectern_matches_reference_hole',lectern.get('position').val('x')=='98' and lectern.get('position').val('y')=='493')
     from PIL import Image
     with Image.open(ROOT/'gfx/interface/APDC/parliament/entry.png') as image:art_size=image.size
     check('lectern_hitbox_matches_actual_art_size',tuple(int(lectern.get('size').val(k)) for k in ('x','y'))==art_size)

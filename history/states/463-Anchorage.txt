@@ -18,14 +18,16 @@ state = {
 		17234
 		17243
 	}
-	manpower = 15112
+	manpower = 41087
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = pastoral
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ALS
 		controller = ALS
 		add_core_of = ALS
+		add_core_of = USA
 		victory_points = {
 			13091
 			3
@@ -36,5 +38,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 31.25 }
+        # APDC_POLLUTION_END
+}
 }

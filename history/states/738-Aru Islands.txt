@@ -2,6 +2,7 @@ state = {
 	id = 738
 	name = "STATE_738"
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = INS
 		controller = INS
 		add_core_of = TNE
@@ -21,7 +22,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4579
 		13400
@@ -29,8 +34,8 @@ state = {
 		19280
 		19353
 	}
-	manpower = 36146
+	manpower = 8399999
 	buildings_max_level_factor = 1
-	state_category = "small_island"
+	state_category = "city"
 	local_supplies = 0.0
 }

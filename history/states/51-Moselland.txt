@@ -1,13 +1,14 @@
 state = {
 	id = 51
 	name = "STATE_51"
-	manpower = 6144743
+	manpower = 4488890
 	resources = {
 		steel = 35
 		coal = 60
 	}
 	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -48,12 +49,23 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			APDC_supercomputer_complex = 1
 			infrastructure = 4
-			arms_factory = 3
-			industrial_complex = 4
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		529
 		587

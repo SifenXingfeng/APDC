@@ -1,0 +1,853 @@
+{
+  "completed": "2026-11-19T21:24:30.061738",
+  "passed": true,
+  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261119-211202-law-tooltip-format",
+  "installed_runtime_hashes": {
+    "common/ideas/_economic.txt": "e84b2e1ab1028d94a30327b2a681b557d634acb1f39d3f781fc0e95a1cd0044d",
+    "common/scripted_localisation/APDC_economy_ui.txt": "a24bc0c128da76c9e6b4637c55a4827a1d8b418af090025719e98f66ed751327",
+    "localisation/simp_chinese/APDC_economy_l_simp_chinese.yml": "db45dada6588b8d3f313759e4aa0756fd08eafaab86d78e52be0d1ae117e32f1",
+    "localisation/simp_chinese/APDC_economy_panel_l_simp_chinese.yml": "f798d15d354926cc14f6d108f4561eeba2380697b409964b2fb5588c5bed7cd2",
+    "localisation/english/APDC_economy_l_english.yml": "229a07fe41008ced71cb7470db6b36a7f7165d3d38e5869c2b9a3444beb85c54",
+    "localisation/english/APDC_economy_panel_l_english.yml": "78e15b314035118bf7adf2690a2f12a8a9d979e0435ed09042cb5f4336947d1c"
+  },
+  "static": {
+    "native_idea_values_triggers_rules_costs_callbacks_unchanged": true,
+    "political_development_ideas_byte_unchanged": true,
+    "native_consumer_allocation_runtime_byte_unchanged": true,
+    "python_syntax_passed": true,
+    "localisation_bom_and_unique_keys_passed": true,
+    "narrow_generator_idempotent": true
+  },
+  "runtime": {
+    "passed": true,
+    "profile": "D:\\APDC_LawTooltipQA_20261119",
+    "cases": 150,
+    "failures": [],
+    "hidden_tariff_rates_verified": 2,
+    "society_labels_verified": 5,
+    "user_files_unchanged": true,
+    "visual_verified": false,
+    "native_cost_format": "花费（£pol_power ）：§R150§!",
+    "native_cost_format_scope": "Standalone country-scope number formatter; does not exercise native idea-controller affordability colouring",
+    "samples": [
+      {
+        "law": "tax_1",
+        "mode": "rich",
+        "text": "§Y近零税率§!\n\n稳定度：§G+10%§!\n每周基础人口税：§Y1.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y0.50£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周温饱水平增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_1",
+        "mode": "poor",
+        "text": "§Y近零税率§!\n\n稳定度：§G+10%§!\n每周基础人口税：§Y1.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y0.50£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周温饱水平增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "tax_1",
+        "mode": "cooldown",
+        "text": "§Y近零税率§!\n\n稳定度：§G+10%§!\n每周基础人口税：§Y1.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y0.50£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周温饱水平增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_2",
+        "mode": "rich",
+        "text": "§Y低额税率§!\n\n稳定度：§G+5%§!\n每周基础人口税：§Y2.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+5.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周温饱水平增长：§G+0.01§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_2",
+        "mode": "poor",
+        "text": "§Y低额税率§!\n\n稳定度：§G+5%§!\n每周基础人口税：§Y2.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+5.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周温饱水平增长：§G+0.01§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "tax_2",
+        "mode": "cooldown",
+        "text": "§Y低额税率§!\n\n稳定度：§G+5%§!\n每周基础人口税：§Y2.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+5.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周温饱水平增长：§G+0.01§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_3",
+        "mode": "rich",
+        "text": "§Y平衡税率§!\n\n每周基础人口税：§Y5.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y2.00£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "tax_3",
+        "mode": "poor",
+        "text": "§Y平衡税率§!\n\n每周基础人口税：§Y5.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y2.00£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "tax_3",
+        "mode": "cooldown",
+        "text": "§Y平衡税率§!\n\n每周基础人口税：§Y5.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y2.00£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "tax_4",
+        "mode": "rich",
+        "text": "§Y高额税率§!\n\n稳定度：§R-5%§!\n每周基础人口税：§Y7.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y3.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-5.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n每周温饱水平增长：§R-0.01§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_4",
+        "mode": "poor",
+        "text": "§Y高额税率§!\n\n稳定度：§R-5%§!\n每周基础人口税：§Y7.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y3.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-5.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n每周温饱水平增长：§R-0.01§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "tax_4",
+        "mode": "cooldown",
+        "text": "§Y高额税率§!\n\n稳定度：§R-5%§!\n每周基础人口税：§Y7.50£APDC_ruble_texticon£§!\n每周基础消费税：§Y3.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-5.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n每周温饱水平增长：§R-0.01§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_5",
+        "mode": "rich",
+        "text": "§Y苛捐杂税§!\n\n稳定度：§R-10%§!\n每周基础人口税：§Y10.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y5.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n每周温饱水平增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "tax_5",
+        "mode": "poor",
+        "text": "§Y苛捐杂税§!\n\n稳定度：§R-10%§!\n每周基础人口税：§Y10.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y5.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n每周温饱水平增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "tax_5",
+        "mode": "cooldown",
+        "text": "§Y苛捐杂税§!\n\n稳定度：§R-10%§!\n每周基础人口税：§Y10.00£APDC_ruble_texticon£§!\n每周基础消费税：§Y5.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n每周温饱水平增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_1",
+        "mode": "rich",
+        "text": "§Y无温饱支出§!\n\n每周温饱水平增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_1",
+        "mode": "poor",
+        "text": "§Y无温饱支出§!\n\n每周温饱水平增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "food_spending_1",
+        "mode": "cooldown",
+        "text": "§Y无温饱支出§!\n\n每周温饱水平增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_2",
+        "mode": "rich",
+        "text": "§Y低额温饱支出§!\n\n每周温饱人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_2",
+        "mode": "poor",
+        "text": "§Y低额温饱支出§!\n\n每周温饱人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "food_spending_2",
+        "mode": "cooldown",
+        "text": "§Y低额温饱支出§!\n\n每周温饱人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_3",
+        "mode": "rich",
+        "text": "§Y足额温饱支出§!\n\n每周温饱人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.01§!"
+      },
+      {
+        "law": "food_spending_3",
+        "mode": "poor",
+        "text": "§Y足额温饱支出§!\n\n每周温饱人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.01§!"
+      },
+      {
+        "law": "food_spending_3",
+        "mode": "cooldown",
+        "text": "§Y足额温饱支出§!\n\n每周温饱人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.01§!"
+      },
+      {
+        "law": "food_spending_4",
+        "mode": "rich",
+        "text": "§Y高额温饱支出§!\n\n每周温饱人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_4",
+        "mode": "poor",
+        "text": "§Y高额温饱支出§!\n\n每周温饱人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "food_spending_4",
+        "mode": "cooldown",
+        "text": "§Y高额温饱支出§!\n\n每周温饱人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_5",
+        "mode": "rich",
+        "text": "§Y极高温饱支出§!\n\n每周温饱人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "food_spending_5",
+        "mode": "poor",
+        "text": "§Y极高温饱支出§!\n\n每周温饱人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "food_spending_5",
+        "mode": "cooldown",
+        "text": "§Y极高温饱支出§!\n\n每周温饱人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周温饱水平增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_1",
+        "mode": "rich",
+        "text": "§Y无教育支出§!\n\n每周教育水平增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_1",
+        "mode": "poor",
+        "text": "§Y无教育支出§!\n\n每周教育水平增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "education_spending_1",
+        "mode": "cooldown",
+        "text": "§Y无教育支出§!\n\n每周教育水平增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_2",
+        "mode": "rich",
+        "text": "§Y低额教育支出§!\n\n每周教育人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_2",
+        "mode": "poor",
+        "text": "§Y低额教育支出§!\n\n每周教育人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "education_spending_2",
+        "mode": "cooldown",
+        "text": "§Y低额教育支出§!\n\n每周教育人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_3",
+        "mode": "rich",
+        "text": "§Y足额教育支出§!\n\n每周教育人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.01§!"
+      },
+      {
+        "law": "education_spending_3",
+        "mode": "poor",
+        "text": "§Y足额教育支出§!\n\n每周教育人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.01§!"
+      },
+      {
+        "law": "education_spending_3",
+        "mode": "cooldown",
+        "text": "§Y足额教育支出§!\n\n每周教育人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.01§!"
+      },
+      {
+        "law": "education_spending_4",
+        "mode": "rich",
+        "text": "§Y高额教育支出§!\n\n每周教育人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_4",
+        "mode": "poor",
+        "text": "§Y高额教育支出§!\n\n每周教育人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "education_spending_4",
+        "mode": "cooldown",
+        "text": "§Y高额教育支出§!\n\n每周教育人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_5",
+        "mode": "rich",
+        "text": "§Y极高教育支出§!\n\n每周教育人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "education_spending_5",
+        "mode": "poor",
+        "text": "§Y极高教育支出§!\n\n每周教育人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "education_spending_5",
+        "mode": "cooldown",
+        "text": "§Y极高教育支出§!\n\n每周教育人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周教育水平增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_1",
+        "mode": "rich",
+        "text": "§Y无医疗支出§!\n\n每周医疗水平增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_1",
+        "mode": "poor",
+        "text": "§Y无医疗支出§!\n\n每周医疗水平增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "medical_spending_1",
+        "mode": "cooldown",
+        "text": "§Y无医疗支出§!\n\n每周医疗水平增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_2",
+        "mode": "rich",
+        "text": "§Y低额医疗支出§!\n\n每周医疗人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_2",
+        "mode": "poor",
+        "text": "§Y低额医疗支出§!\n\n每周医疗人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "medical_spending_2",
+        "mode": "cooldown",
+        "text": "§Y低额医疗支出§!\n\n每周医疗人口支出：§R+0.50£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_3",
+        "mode": "rich",
+        "text": "§Y足额医疗支出§!\n\n每周医疗人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.01§!"
+      },
+      {
+        "law": "medical_spending_3",
+        "mode": "poor",
+        "text": "§Y足额医疗支出§!\n\n每周医疗人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.01§!"
+      },
+      {
+        "law": "medical_spending_3",
+        "mode": "cooldown",
+        "text": "§Y足额医疗支出§!\n\n每周医疗人口支出：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.01§!"
+      },
+      {
+        "law": "medical_spending_4",
+        "mode": "rich",
+        "text": "§Y高额医疗支出§!\n\n每周医疗人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_4",
+        "mode": "poor",
+        "text": "§Y高额医疗支出§!\n\n每周医疗人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "medical_spending_4",
+        "mode": "cooldown",
+        "text": "§Y高额医疗支出§!\n\n每周医疗人口支出：§R+2.50£APDC_ruble_texticon£§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_5",
+        "mode": "rich",
+        "text": "§Y极高医疗支出§!\n\n每周医疗人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "medical_spending_5",
+        "mode": "poor",
+        "text": "§Y极高医疗支出§!\n\n每周医疗人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "medical_spending_5",
+        "mode": "cooldown",
+        "text": "§Y极高医疗支出§!\n\n每周医疗人口支出：§R+5.00£APDC_ruble_texticon£§!\n每周消费补贴：§R+2.50£APDC_ruble_texticon£§!\n每周医疗水平增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_1",
+        "mode": "rich",
+        "text": "§Y发展废弛§!\n\n每周基础建造维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y30.00K£APDC_ruble_texticon£§!\n稳定度：§R-10%§!\n建设速度：§R-20.00%§!\n生产效率上限：§R-10.00%§!\n工厂产出：§R-20.00%§!\n海军船坞产出：§R-20.00%§!\n每周社会发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_1",
+        "mode": "poor",
+        "text": "§Y发展废弛§!\n\n每周基础建造维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y30.00K£APDC_ruble_texticon£§!\n稳定度：§R-10%§!\n建设速度：§R-20.00%§!\n生产效率上限：§R-10.00%§!\n工厂产出：§R-20.00%§!\n海军船坞产出：§R-20.00%§!\n每周社会发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "development_1",
+        "mode": "cooldown",
+        "text": "§Y发展废弛§!\n\n每周基础建造维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y20.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y30.00K£APDC_ruble_texticon£§!\n稳定度：§R-10%§!\n建设速度：§R-20.00%§!\n生产效率上限：§R-10.00%§!\n工厂产出：§R-20.00%§!\n海军船坞产出：§R-20.00%§!\n每周社会发展等级增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_2",
+        "mode": "rich",
+        "text": "§Y低额发展开支§!\n\n每周基础建造维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y75.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_2",
+        "mode": "poor",
+        "text": "§Y低额发展开支§!\n\n每周基础建造维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y75.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "development_2",
+        "mode": "cooldown",
+        "text": "§Y低额发展开支§!\n\n每周基础建造维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y50.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y75.00K£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_3",
+        "mode": "rich",
+        "text": "§Y平衡发展开支§!\n\n每周基础建造维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y150.00K£APDC_ruble_texticon£§!\n建设速度：§G+10.00%§!\n工厂产出：§G+10.00%§!\n海军船坞产出：§G+10.00%§!\n每周社会发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "development_3",
+        "mode": "poor",
+        "text": "§Y平衡发展开支§!\n\n每周基础建造维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y150.00K£APDC_ruble_texticon£§!\n建设速度：§G+10.00%§!\n工厂产出：§G+10.00%§!\n海军船坞产出：§G+10.00%§!\n每周社会发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "development_3",
+        "mode": "cooldown",
+        "text": "§Y平衡发展开支§!\n\n每周基础建造维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y150.00K£APDC_ruble_texticon£§!\n建设速度：§G+10.00%§!\n工厂产出：§G+10.00%§!\n海军船坞产出：§G+10.00%§!\n每周社会发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "development_4",
+        "mode": "rich",
+        "text": "§Y高额发展开支§!\n\n每周基础建造维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y300.00K£APDC_ruble_texticon£§!\n稳定度：§G+10%§!\n建设速度：§G+20.00%§!\n生产效率上限：§G+10.00%§!\n工厂产出：§G+20.00%§!\n海军船坞产出：§G+20.00%§!\n每周社会发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_4",
+        "mode": "poor",
+        "text": "§Y高额发展开支§!\n\n每周基础建造维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y300.00K£APDC_ruble_texticon£§!\n稳定度：§G+10%§!\n建设速度：§G+20.00%§!\n生产效率上限：§G+10.00%§!\n工厂产出：§G+20.00%§!\n海军船坞产出：§G+20.00%§!\n每周社会发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "development_4",
+        "mode": "cooldown",
+        "text": "§Y高额发展开支§!\n\n每周基础建造维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y300.00K£APDC_ruble_texticon£§!\n稳定度：§G+10%§!\n建设速度：§G+20.00%§!\n生产效率上限：§G+10.00%§!\n工厂产出：§G+20.00%§!\n海军船坞产出：§G+20.00%§!\n每周社会发展等级增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_5",
+        "mode": "rich",
+        "text": "§Y极高发展开支§!\n\n每周基础建造维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y750.00K£APDC_ruble_texticon£§!\n稳定度：§G+20%§!\n建设速度：§G+40.00%§!\n生产效率上限：§G+20.00%§!\n工厂产出：§G+40.00%§!\n海军船坞产出：§G+40.00%§!\n每周社会发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "development_5",
+        "mode": "poor",
+        "text": "§Y极高发展开支§!\n\n每周基础建造维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y750.00K£APDC_ruble_texticon£§!\n稳定度：§G+20%§!\n建设速度：§G+40.00%§!\n生产效率上限：§G+20.00%§!\n工厂产出：§G+40.00%§!\n海军船坞产出：§G+40.00%§!\n每周社会发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "development_5",
+        "mode": "cooldown",
+        "text": "§Y极高发展开支§!\n\n每周基础建造维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础军工生产维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础船坞生产维护费：§Y750.00K£APDC_ruble_texticon£§!\n稳定度：§G+20%§!\n建设速度：§G+40.00%§!\n生产效率上限：§G+20.00%§!\n工厂产出：§G+40.00%§!\n海军船坞产出：§G+40.00%§!\n每周社会发展等级增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_1",
+        "mode": "rich",
+        "text": "§Y科研废弛§!\n\n每周基础科研维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y200.00K£APDC_ruble_texticon£§!\n科研速度：§R-20.00%§!\n专项计划速度：§R-20.00%§!\n科研槽：§R-1§!\n每周科研发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_1",
+        "mode": "poor",
+        "text": "§Y科研废弛§!\n\n每周基础科研维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y200.00K£APDC_ruble_texticon£§!\n科研速度：§R-20.00%§!\n专项计划速度：§R-20.00%§!\n科研槽：§R-1§!\n每周科研发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "research_1",
+        "mode": "cooldown",
+        "text": "§Y科研废弛§!\n\n每周基础科研维护费：§Y100.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y200.00K£APDC_ruble_texticon£§!\n科研速度：§R-20.00%§!\n专项计划速度：§R-20.00%§!\n科研槽：§R-1§!\n每周科研发展等级增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_2",
+        "mode": "rich",
+        "text": "§Y低额科研开支§!\n\n每周基础科研维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y500.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_2",
+        "mode": "poor",
+        "text": "§Y低额科研开支§!\n\n每周基础科研维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y500.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "research_2",
+        "mode": "cooldown",
+        "text": "§Y低额科研开支§!\n\n每周基础科研维护费：§Y200.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y500.00K£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_3",
+        "mode": "rich",
+        "text": "§Y平衡科研开支§!\n\n每周基础科研维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y1.00M£APDC_ruble_texticon£§!\n科研速度：§G+10.00%§!\n专项计划速度：§G+10.00%§!\n每周科研发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "research_3",
+        "mode": "poor",
+        "text": "§Y平衡科研开支§!\n\n每周基础科研维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y1.00M£APDC_ruble_texticon£§!\n科研速度：§G+10.00%§!\n专项计划速度：§G+10.00%§!\n每周科研发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "research_3",
+        "mode": "cooldown",
+        "text": "§Y平衡科研开支§!\n\n每周基础科研维护费：§Y500.00K£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y1.00M£APDC_ruble_texticon£§!\n科研速度：§G+10.00%§!\n专项计划速度：§G+10.00%§!\n每周科研发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "research_4",
+        "mode": "rich",
+        "text": "§Y高额科研开支§!\n\n每周基础科研维护费：§Y1.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y2.00M£APDC_ruble_texticon£§!\n科研速度：§G+20.00%§!\n专项计划速度：§G+20.00%§!\n科研槽：§G+1§!\n每周科研发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_4",
+        "mode": "poor",
+        "text": "§Y高额科研开支§!\n\n每周基础科研维护费：§Y1.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y2.00M£APDC_ruble_texticon£§!\n科研速度：§G+20.00%§!\n专项计划速度：§G+20.00%§!\n科研槽：§G+1§!\n每周科研发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "research_4",
+        "mode": "cooldown",
+        "text": "§Y高额科研开支§!\n\n每周基础科研维护费：§Y1.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y2.00M£APDC_ruble_texticon£§!\n科研速度：§G+20.00%§!\n专项计划速度：§G+20.00%§!\n科研槽：§G+1§!\n每周科研发展等级增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_5",
+        "mode": "rich",
+        "text": "§Y极高科研开支§!\n\n每周基础科研维护费：§Y2.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y5.00M£APDC_ruble_texticon£§!\n科研速度：§G+40.00%§!\n专项计划速度：§G+40.00%§!\n科研槽：§G+2§!\n每周科研发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "research_5",
+        "mode": "poor",
+        "text": "§Y极高科研开支§!\n\n每周基础科研维护费：§Y2.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y5.00M£APDC_ruble_texticon£§!\n科研速度：§G+40.00%§!\n专项计划速度：§G+40.00%§!\n科研槽：§G+2§!\n每周科研发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "research_5",
+        "mode": "cooldown",
+        "text": "§Y极高科研开支§!\n\n每周基础科研维护费：§Y2.00M£APDC_ruble_texticon£§!\n每周基础专项计划维护费：§Y5.00M£APDC_ruble_texticon£§!\n科研速度：§G+40.00%§!\n专项计划速度：§G+40.00%§!\n科研槽：§G+2§!\n每周科研发展等级增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_1",
+        "mode": "rich",
+        "text": "§Y国防废弛§!\n\n每周基础陆军人口维护费：§Y5.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n战争支持度：§R-20%§!\n陆军组织度：§R-20.0%§!\n陆军师攻击：§R-20%§!\n陆军师防御：§R-20%§!\n海军组织度：§R-20%§!\n舰队协同性：§R-20%§!\n空军事故几率：§R+20%§!\n空军任务效率：§R-20%§!\n每周国防发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_1",
+        "mode": "poor",
+        "text": "§Y国防废弛§!\n\n每周基础陆军人口维护费：§Y5.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n战争支持度：§R-20%§!\n陆军组织度：§R-20.0%§!\n陆军师攻击：§R-20%§!\n陆军师防御：§R-20%§!\n海军组织度：§R-20%§!\n舰队协同性：§R-20%§!\n空军事故几率：§R+20%§!\n空军任务效率：§R-20%§!\n每周国防发展等级增长：§R-0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "military_1",
+        "mode": "cooldown",
+        "text": "§Y国防废弛§!\n\n每周基础陆军人口维护费：§Y5.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n战争支持度：§R-20%§!\n陆军组织度：§R-20.0%§!\n陆军师攻击：§R-20%§!\n陆军师防御：§R-20%§!\n海军组织度：§R-20%§!\n舰队协同性：§R-20%§!\n空军事故几率：§R+20%§!\n空军任务效率：§R-20%§!\n每周国防发展等级增长：§R-0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_2",
+        "mode": "rich",
+        "text": "§Y低额国防开支§!\n\n每周基础陆军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_2",
+        "mode": "poor",
+        "text": "§Y低额国防开支§!\n\n每周基础陆军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "military_2",
+        "mode": "cooldown",
+        "text": "§Y低额国防开支§!\n\n每周基础陆军人口维护费：§Y10.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_3",
+        "mode": "rich",
+        "text": "§Y平衡国防开支§!\n\n每周基础陆军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n陆军组织度：§G+10.0%§!\n陆军师攻击：§G+10%§!\n陆军师防御：§G+10%§!\n每周国防发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "military_3",
+        "mode": "poor",
+        "text": "§Y平衡国防开支§!\n\n每周基础陆军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n陆军组织度：§G+10.0%§!\n陆军师攻击：§G+10%§!\n陆军师防御：§G+10%§!\n每周国防发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "military_3",
+        "mode": "cooldown",
+        "text": "§Y平衡国防开支§!\n\n每周基础陆军人口维护费：§Y20.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n陆军组织度：§G+10.0%§!\n陆军师攻击：§G+10%§!\n陆军师防御：§G+10%§!\n每周国防发展等级增长：§G+0.01§!"
+      },
+      {
+        "law": "military_4",
+        "mode": "rich",
+        "text": "§Y高额国防开支§!\n\n每周基础陆军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n战争支持度：§G+10%§!\n陆军组织度：§G+20.0%§!\n陆军师攻击：§G+20%§!\n陆军师防御：§G+20%§!\n海军组织度：§G+20%§!\n舰队协同性：§G+20%§!\n空军事故几率：§G-20%§!\n空军任务效率：§G+20%§!\n每周国防发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_4",
+        "mode": "poor",
+        "text": "§Y高额国防开支§!\n\n每周基础陆军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n战争支持度：§G+10%§!\n陆军组织度：§G+20.0%§!\n陆军师攻击：§G+20%§!\n陆军师防御：§G+20%§!\n海军组织度：§G+20%§!\n舰队协同性：§G+20%§!\n空军事故几率：§G-20%§!\n空军任务效率：§G+20%§!\n每周国防发展等级增长：§G+0.02§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "military_4",
+        "mode": "cooldown",
+        "text": "§Y高额国防开支§!\n\n每周基础陆军人口维护费：§Y50.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n战争支持度：§G+10%§!\n陆军组织度：§G+20.0%§!\n陆军师攻击：§G+20%§!\n陆军师防御：§G+20%§!\n海军组织度：§G+20%§!\n舰队协同性：§G+20%§!\n空军事故几率：§G-20%§!\n空军任务效率：§G+20%§!\n每周国防发展等级增长：§G+0.02§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_5",
+        "mode": "rich",
+        "text": "§Y极高国防开支§!\n\n每周基础陆军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n战争支持度：§G+20%§!\n陆军组织度：§G+40.0%§!\n陆军师攻击：§G+40%§!\n陆军师防御：§G+40%§!\n海军组织度：§G+40%§!\n舰队协同性：§G+40%§!\n空军事故几率：§G-40%§!\n空军任务效率：§G+40%§!\n每周国防发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "military_5",
+        "mode": "poor",
+        "text": "§Y极高国防开支§!\n\n每周基础陆军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n战争支持度：§G+20%§!\n陆军组织度：§G+40.0%§!\n陆军师攻击：§G+40%§!\n陆军师防御：§G+40%§!\n海军组织度：§G+40%§!\n舰队协同性：§G+40%§!\n空军事故几率：§G-40%§!\n空军任务效率：§G+40%§!\n每周国防发展等级增长：§G+0.04§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "military_5",
+        "mode": "cooldown",
+        "text": "§Y极高国防开支§!\n\n每周基础陆军人口维护费：§Y100.00£APDC_ruble_texticon£§!\n每周基础海军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n每周基础空军人口维护费：§Y200.00£APDC_ruble_texticon£§!\n战争支持度：§G+20%§!\n陆军组织度：§G+40.0%§!\n陆军师攻击：§G+40%§!\n陆军师防御：§G+40%§!\n海军组织度：§G+40%§!\n舰队协同性：§G+40%§!\n空军事故几率：§G-40%§!\n空军任务效率：§G+40%§!\n每周国防发展等级增长：§G+0.04§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_1",
+        "mode": "rich",
+        "text": "§Y无额外投资§!\n\n每日基础私营民工扩张速度：§Y5§!\n每日基础私营军工扩张速度：§Y5§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_1",
+        "mode": "poor",
+        "text": "§Y无额外投资§!\n\n每日基础私营民工扩张速度：§Y5§!\n每日基础私营军工扩张速度：§Y5§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "investment_1",
+        "mode": "cooldown",
+        "text": "§Y无额外投资§!\n\n每日基础私营民工扩张速度：§Y5§!\n每日基础私营军工扩张速度：§Y5§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_2",
+        "mode": "rich",
+        "text": "§Y少量投资§!\n\n民用工厂消费品系数：§G+10%§!\n每日基础私营民工扩张速度：§Y10§!\n每日基础私营军工扩张速度：§Y10§!\n每周消费品民用工厂投资：§R+100.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_2",
+        "mode": "poor",
+        "text": "§Y少量投资§!\n\n民用工厂消费品系数：§G+10%§!\n每日基础私营民工扩张速度：§Y10§!\n每日基础私营军工扩张速度：§Y10§!\n每周消费品民用工厂投资：§R+100.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "investment_2",
+        "mode": "cooldown",
+        "text": "§Y少量投资§!\n\n民用工厂消费品系数：§G+10%§!\n每日基础私营民工扩张速度：§Y10§!\n每日基础私营军工扩张速度：§Y10§!\n每周消费品民用工厂投资：§R+100.00K£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_3",
+        "mode": "rich",
+        "text": "§Y持续投资§!\n\n民用工厂消费品系数：§G+20%§!\n每日基础私营民工扩张速度：§Y15§!\n每日基础私营军工扩张速度：§Y15§!\n每周消费品民用工厂投资：§R+200.00K£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "investment_3",
+        "mode": "poor",
+        "text": "§Y持续投资§!\n\n民用工厂消费品系数：§G+20%§!\n每日基础私营民工扩张速度：§Y15§!\n每日基础私营军工扩张速度：§Y15§!\n每周消费品民用工厂投资：§R+200.00K£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "investment_3",
+        "mode": "cooldown",
+        "text": "§Y持续投资§!\n\n民用工厂消费品系数：§G+20%§!\n每日基础私营民工扩张速度：§Y15§!\n每日基础私营军工扩张速度：§Y15§!\n每周消费品民用工厂投资：§R+200.00K£APDC_ruble_texticon£§!"
+      },
+      {
+        "law": "investment_4",
+        "mode": "rich",
+        "text": "§Y大量投资§!\n\n民用工厂消费品系数：§G+50%§!\n每日基础私营民工扩张速度：§Y20§!\n每日基础私营军工扩张速度：§Y20§!\n每周消费品民用工厂投资：§R+500.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_4",
+        "mode": "poor",
+        "text": "§Y大量投资§!\n\n民用工厂消费品系数：§G+50%§!\n每日基础私营民工扩张速度：§Y20§!\n每日基础私营军工扩张速度：§Y20§!\n每周消费品民用工厂投资：§R+500.00K£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "investment_4",
+        "mode": "cooldown",
+        "text": "§Y大量投资§!\n\n民用工厂消费品系数：§G+50%§!\n每日基础私营民工扩张速度：§Y20§!\n每日基础私营军工扩张速度：§Y20§!\n每周消费品民用工厂投资：§R+500.00K£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_5",
+        "mode": "rich",
+        "text": "§Y巨额投资§!\n\n民用工厂消费品系数：§G+100%§!\n每日基础私营民工扩张速度：§Y25§!\n每日基础私营军工扩张速度：§Y25§!\n每周消费品民用工厂投资：§R+1.00M£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "investment_5",
+        "mode": "poor",
+        "text": "§Y巨额投资§!\n\n民用工厂消费品系数：§G+100%§!\n每日基础私营民工扩张速度：§Y25§!\n每日基础私营军工扩张速度：§Y25§!\n每周消费品民用工厂投资：§R+1.00M£APDC_ruble_texticon£§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "investment_5",
+        "mode": "cooldown",
+        "text": "§Y巨额投资§!\n\n民用工厂消费品系数：§G+100%§!\n每日基础私营民工扩张速度：§Y25§!\n每日基础私营军工扩张速度：§Y25§!\n每周消费品民用工厂投资：§R+1.00M£APDC_ruble_texticon£§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_1",
+        "mode": "rich",
+        "text": "§Y无分配控制§!\n\n私营民工扩张速度：§G+50%§!\n私营军工扩张速度：§G+50%§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_1",
+        "mode": "poor",
+        "text": "§Y无分配控制§!\n\n私营民工扩张速度：§G+50%§!\n私营军工扩张速度：§G+50%§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "distribution_1",
+        "mode": "cooldown",
+        "text": "§Y无分配控制§!\n\n私营民工扩张速度：§G+50%§!\n私营军工扩张速度：§G+50%§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_2",
+        "mode": "rich",
+        "text": "§Y少量控制§!\n\n每日政治点数获取：§R-0.10§!\n分配率：§G+5%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_2",
+        "mode": "poor",
+        "text": "§Y少量控制§!\n\n每日政治点数获取：§R-0.10§!\n分配率：§G+5%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "distribution_2",
+        "mode": "cooldown",
+        "text": "§Y少量控制§!\n\n每日政治点数获取：§R-0.10§!\n分配率：§G+5%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_3",
+        "mode": "rich",
+        "text": "§Y平衡市场§!\n\n每日政治点数获取：§R-0.20§!\n分配率：§G+10%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周消费补贴：§R+1.50£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!"
+      },
+      {
+        "law": "distribution_3",
+        "mode": "poor",
+        "text": "§Y平衡市场§!\n\n每日政治点数获取：§R-0.20§!\n分配率：§G+10%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周消费补贴：§R+1.50£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!"
+      },
+      {
+        "law": "distribution_3",
+        "mode": "cooldown",
+        "text": "§Y平衡市场§!\n\n每日政治点数获取：§R-0.20§!\n分配率：§G+10%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n每周消费补贴：§R+1.50£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!"
+      },
+      {
+        "law": "distribution_4",
+        "mode": "rich",
+        "text": "§Y大量控制§!\n\n每日政治点数获取：§R-0.50§!\n分配率：§G+15%§!\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_4",
+        "mode": "poor",
+        "text": "§Y大量控制§!\n\n每日政治点数获取：§R-0.50§!\n分配率：§G+15%§!\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "distribution_4",
+        "mode": "cooldown",
+        "text": "§Y大量控制§!\n\n每日政治点数获取：§R-0.50§!\n分配率：§G+15%§!\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n\n£trigger_yes 经济体制不为§Y中央计划经济§!\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_5",
+        "mode": "rich",
+        "text": "§Y计划分配§!\n\n基础政治点数获取分配率：§G+15%§!\n\n£trigger_no 经济体制为§Y中央计划经济§!\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "distribution_5",
+        "mode": "poor",
+        "text": "§Y计划分配§!\n\n基础政治点数获取分配率：§G+15%§!\n\n£trigger_no 经济体制为§Y中央计划经济§!\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "distribution_5",
+        "mode": "cooldown",
+        "text": "§Y计划分配§!\n\n基础政治点数获取分配率：§G+15%§!\n\n£trigger_no 经济体制为§Y中央计划经济§!\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_1",
+        "mode": "rich",
+        "text": "§Y大幅抑制§!\n\n每日政治点数获取：§R-0.50§!\n生活消费品人口系数：§G-20.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_1",
+        "mode": "poor",
+        "text": "§Y大幅抑制§!\n\n每日政治点数获取：§R-0.50§!\n生活消费品人口系数：§G-20.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "consumption_1",
+        "mode": "cooldown",
+        "text": "§Y大幅抑制§!\n\n每日政治点数获取：§R-0.50§!\n生活消费品人口系数：§G-20.0%§!\n私营民工扩张速度：§R-20%§!\n私营军工扩张速度：§R-20%§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_2",
+        "mode": "rich",
+        "text": "§Y消费降温§!\n\n每日政治点数获取：§R-0.25§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_2",
+        "mode": "poor",
+        "text": "§Y消费降温§!\n\n每日政治点数获取：§R-0.25§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "consumption_2",
+        "mode": "cooldown",
+        "text": "§Y消费降温§!\n\n每日政治点数获取：§R-0.25§!\n生活消费品人口系数：§G-10.0%§!\n私营民工扩张速度：§R-10%§!\n私营军工扩张速度：§R-10%§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_3",
+        "mode": "rich",
+        "text": "§Y需求平衡§!"
+      },
+      {
+        "law": "consumption_3",
+        "mode": "poor",
+        "text": "§Y需求平衡§!"
+      },
+      {
+        "law": "consumption_3",
+        "mode": "cooldown",
+        "text": "§Y需求平衡§!"
+      },
+      {
+        "law": "consumption_4",
+        "mode": "rich",
+        "text": "§Y消费升温§!\n\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_4",
+        "mode": "poor",
+        "text": "§Y消费升温§!\n\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "consumption_4",
+        "mode": "cooldown",
+        "text": "§Y消费升温§!\n\n每周消费补贴：§R+1.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+10.0%§!\n私营民工扩张速度：§G+10%§!\n私营军工扩张速度：§G+10%§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_5",
+        "mode": "rich",
+        "text": "§Y高额补贴§!\n\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+20.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n\n花费（£pol_power ）：§Y150§!"
+      },
+      {
+        "law": "consumption_5",
+        "mode": "poor",
+        "text": "§Y高额补贴§!\n\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+20.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n\n花费（£pol_power ）：§R150§!"
+      },
+      {
+        "law": "consumption_5",
+        "mode": "cooldown",
+        "text": "§Y高额补贴§!\n\n每周消费补贴：§R+2.00£APDC_ruble_texticon£§!\n生活消费品人口系数：§R+20.0%§!\n私营民工扩张速度：§G+20%§!\n私营军工扩张速度：§G+20%§!\n\n£trigger_no §Y2060.07.01§!后可再次变更\n花费（£pol_power ）：§Y150§!"
+      }
+    ],
+    "installed_runtime_matches_first_verified_version": true
+  },
+  "processes": [
+    {
+      "profile": "D:\\APDC_LawTooltipQA_20261119",
+      "start": {
+        "job_kill_on_close": true,
+        "profile": "D:/APDC_LawTooltipQA_20261119",
+        "input_desktop_switched": false,
+        "pid": 26356,
+        "command": "\"D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe\" -userdir=D:/APDC_LawTooltipQA_20261119 -start_tag=GER -start_speed=3 -gamelog",
+        "started": "2026-11-19T21:17:04.5293510+08:00",
+        "debug_mode": false,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe",
+        "desktop": "APDC_PerformanceQA_20261119_211704",
+        "preexisting_steam_running": true
+      },
+      "stop": {
+        "still_running": false,
+        "closed_helpers": [],
+        "remaining_helpers": [],
+        "stopped": "2026-11-19T21:20:11.7245505+08:00",
+        "steam_app_running": true,
+        "pid": 26356
+      },
+      "stage": "final matching yellow/red version"
+    },
+    {
+      "profile": "D:\\APDC_LawTooltipQA_20261119_native_cost",
+      "start": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe",
+        "debug_mode": false,
+        "pid": 33824,
+        "started": "2026-11-19T21:20:53.7926699+08:00",
+        "preexisting_steam_running": true,
+        "desktop": "APDC_PerformanceQA_20261119_212053",
+        "input_desktop_switched": false,
+        "profile": "D:/APDC_LawTooltipQA_20261119_native_cost",
+        "command": "\"D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe\" -userdir=D:/APDC_LawTooltipQA_20261119_native_cost -start_tag=GER -start_speed=3 -gamelog",
+        "job_kill_on_close": true
+      },
+      "stop": {
+        "still_running": false,
+        "remaining_helpers": [],
+        "closed_helpers": [],
+        "stopped": "2026-11-19T21:24:18.1084189+08:00",
+        "steam_app_running": true,
+        "pid": 33824
+      },
+      "stage": "rejected always-red interpretation; superseded by user correction"
+    }
+  ],
+  "user_files_unchanged": true,
+  "new_related_engine_errors": [],
+  "display_rules": {
+    "affordable_tooltip_cost": "yellow",
+    "unaffordable_tooltip_cost": "red",
+    "selected_option_cost": "hidden",
+    "political_development_cost": "not added per user correction"
+  },
+  "source_hashes": {
+    "tools/economy/build_data.py": "9ed137b9dc5665b89f2044fe2c1953e75861e57c39be5216712afa5370e7b9b1",
+    "tools/economy/law_rules.py": "a3d975344f134001c68b4d78ca5c71b431861b3174a2fbead3c696c6cbe430be",
+    "tools/economy/law_presentation.py": "3b6c501540be1d9ecf19b026d9ed34a260551f990b2ea280c85b7558b1894e46",
+    "tools/economy/law_tooltip_qa.py": "a196e83369597bf6e5cc937abae12478d9fa2843e19356b8309a2c0b5f605615",
+    "tools/compile.py": "29618f27f9cd0ef3717fd855117cd270c36385a48f4164a9275388f0fffc1219",
+    "tools/README.md": "60874a1f08d1623c9c0b1923671179d61e0afce9479eebc0070edf0f0dfb2655"
+  },
+  "visual_game_check_performed": false
+}

@@ -12,23 +12,13 @@ set_technology = {
 }
 
 set_politics = {
-	ruling_party = fundamentalism
+	ruling_party = authoritarianism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 10
-	socialism = 5
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 27
-	authoritarianism = 0
-	dictatorship = 50
-	fascism = 8
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = MAD_APDC_doc_37064d5d6d00
@@ -40,25 +30,46 @@ recruit_character = MAD_APDC_doc_b4bbe0e1fe5d
 recruit_character = MAD_APDC_doc_0f654562b366
 recruit_character = MAD_APDC_doc_7b66c670b799
 recruit_character = MAD_APDC_doc_80e2120a5c28
-promote_character = { character = MAD_APDC_doc_37064d5d6d00 ideology = frontier_communism }
-promote_character = { character = MAD_APDC_doc_9b5d9ecf11ff ideology = popular_front }
-promote_character = { character = MAD_APDC_doc_e90b602796ee ideology = democratic_socialism }
-promote_character = { character = MAD_APDC_doc_d09dc7544b07 ideology = oligarchic_liberalism }
-promote_character = { character = MAD_APDC_doc_cc41ab207815 ideology = progressive_liberalism }
-promote_character = { character = MAD_APDC_doc_b4bbe0e1fe5d ideology = corporate_council }
-promote_character = { character = MAD_APDC_doc_0f654562b366 ideology = absolute_monarchy }
-promote_character = { character = MAD_APDC_doc_7b66c670b799 ideology = fundamental_fascism }
-promote_character = { character = MAD_APDC_doc_80e2120a5c28 ideology = mysticism }
-APDC_add_fundamentalism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_communism = token:MAD_APDC_doc_37064d5d6d00 }
-set_variable = { APDC_document_party_leader_socialism = token:MAD_APDC_doc_9b5d9ecf11ff }
-set_variable = { APDC_document_party_leader_social_democracy = token:MAD_APDC_doc_e90b602796ee }
-set_variable = { APDC_document_party_leader_conservatism = token:MAD_APDC_doc_d09dc7544b07 }
-set_variable = { APDC_document_party_leader_liberalism = token:MAD_APDC_doc_cc41ab207815 }
-set_variable = { APDC_document_party_leader_authoritarianism = token:MAD_APDC_doc_b4bbe0e1fe5d }
-set_variable = { APDC_document_party_leader_dictatorship = token:MAD_APDC_doc_0f654562b366 }
-set_variable = { APDC_document_party_leader_fascism = token:MAD_APDC_doc_7b66c670b799 }
-set_variable = { APDC_document_party_leader_fundamentalism = token:MAD_APDC_doc_80e2120a5c28 }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 100 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_state_capitalism = yes
+recruit_character = MAD_APDC_2060_e19796712f1c
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = security_socialism }
+set_variable = { APDC_document_party_leader_communism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = syndicalism }
+set_variable = { APDC_document_party_leader_socialism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = left_agrarianism }
+set_variable = { APDC_document_party_leader_social_democracy = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = christian_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = anarcho_capitalism }
+set_variable = { APDC_document_party_leader_liberalism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = scientific_technocracy }
+set_variable = { APDC_document_party_leader_authoritarianism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = military_state }
+set_variable = { APDC_document_party_leader_dictatorship = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = military_political_fascism }
+set_variable = { APDC_document_party_leader_fascism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = mysticism }
+set_variable = { APDC_document_party_leader_fundamentalism = token:MAD_APDC_2060_e19796712f1c }
+promote_character = { character = MAD_APDC_2060_e19796712f1c ideology = scientific_technocracy }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

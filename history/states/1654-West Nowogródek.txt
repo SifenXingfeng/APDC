@@ -1,0 +1,28 @@
+state={
+	id=1654
+	name="STATE_1654"
+	provinces={
+		318 3281 3366 3393 6546 13206 15602 
+	}
+	manpower=29115
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = SOV
+		controller = SOV
+		add_core_of = SOV
+		add_extra_state_shared_building_slots = 23
+		victory_points = { 3393 3 }
+		buildings = {
+			energy_infrastructure = 1
+			APDC_purification_tower = 3
+			industrial_complex = 2
+			APDC_isolation_wall = 3
+			infrastructure = 3
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+	}
+	state_category = large_town
+}

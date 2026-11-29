@@ -16,21 +16,43 @@ set_politics = {
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 100
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 0 socialism = 10 social_democracy = 35 conservatism = 5 liberalism = 50 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_liberalism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = ECU_APDC_2060_0b2d3421c3ec
+promote_character = { character = ECU_APDC_2060_0b2d3421c3ec ideology = bolivarianism }
+set_variable = { APDC_document_party_leader_socialism = token:ECU_APDC_2060_0b2d3421c3ec }
+recruit_character = ECU_APDC_2060_e882a85490d4
+promote_character = { character = ECU_APDC_2060_e882a85490d4 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:ECU_APDC_2060_e882a85490d4 }
+recruit_character = ECU_APDC_2060_26356e46e31b
+promote_character = { character = ECU_APDC_2060_26356e46e31b ideology = christian_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:ECU_APDC_2060_26356e46e31b }
+recruit_character = ECU_APDC_2060_ab4c18d77543
+promote_character = { character = ECU_APDC_2060_ab4c18d77543 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:ECU_APDC_2060_ab4c18d77543 }
+promote_character = { character = ECU_APDC_2060_ab4c18d77543 ideology = liberal_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

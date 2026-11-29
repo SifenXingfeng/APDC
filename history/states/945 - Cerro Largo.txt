@@ -1,12 +1,13 @@
 state = {
 	id = 945
 	name = "STATE_945"
-	manpower = 500230
+	manpower = 776323
 	state_category = town
 	resources = {
 		steel = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = URG
 		controller = URG
 		add_core_of = URG
@@ -15,11 +16,18 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
 			infrastructure = 2
-			industrial_complex = 2
+			industrial_complex = 1
 			dockyard = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1641
 		1654

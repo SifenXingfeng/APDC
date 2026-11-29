@@ -1,0 +1,51 @@
+add_namespace = apdc_resource_blockade
+
+# Establish a target ROOT before forwarding to senders, so FROM is unambiguous.
+country_event = {
+trigger = { hidden_trigger = { APDC_country_is_active = yes } }
+
+    id = apdc_resource_blockade.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { NOT = { APDC_can_import_strategic_resources = yes } }
+            every_country = {
+                limit = {
+APDC_country_is_active = yes
+
+                    NOT = { tag = ROOT }
+                    OR = {
+                        NOT = { has_variable = APDC_resource_blockade_origin@ROOT }
+                        NOT = { is_embargoing = ROOT }
+                    }
+                }
+                country_event = { id = apdc_resource_blockade.2 hours = 1 }
+            }
+        }
+        else = {
+            every_country = {
+                limit = {
+APDC_country_is_active = yes
+ has_variable = APDC_resource_blockade_origin@ROOT }
+                country_event = { id = apdc_resource_blockade.3 hours = 1 }
+            }
+        }
+    }
+}
+country_event = {
+trigger = { hidden_trigger = { APDC_country_is_active = yes } }
+
+    id = apdc_resource_blockade.2
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { APDC_resource_blockade_ensure_from = yes }
+}
+country_event = {
+trigger = { hidden_trigger = { APDC_country_is_active = yes } }
+
+    id = apdc_resource_blockade.3
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { APDC_resource_blockade_release_inactive = yes }
+}

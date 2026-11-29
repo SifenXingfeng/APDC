@@ -1,12 +1,13 @@
 state = {
 	id = 1018
 	name = "STATE_1018"
-	manpower = 3023000
-	state_category = rural
+	manpower = 199
+	state_category = large_city
 	resources = {
 		chromium = 20
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -40,7 +41,11 @@ state = {
 			dockyard = 1
 			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1020
 		1183

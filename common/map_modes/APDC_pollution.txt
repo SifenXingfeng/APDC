@@ -1,0 +1,19 @@
+scripted_map_modes = {
+    APDC_pollution_map_mode = {
+        top = { type = none }
+        bottom = { type = state color = {
+            set_temp_variable = { red = 1 }
+            set_temp_variable = { green = 1 }
+            set_temp_variable = { blue = 1 }
+            if = { limit = { FROM = { has_variable = APDC_pollution } }
+                set_temp_variable = { red = FROM.APDC_pollution_r }
+                set_temp_variable = { green = FROM.APDC_pollution_g }
+                set_temp_variable = { blue = FROM.APDC_pollution_b }
+            }
+            set_temp_variable = { alpha = 1 }
+        } }
+        far_text = state
+        near_text = state
+        update_daily = yes
+    }
+}

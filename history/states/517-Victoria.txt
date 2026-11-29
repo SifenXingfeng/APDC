@@ -6,6 +6,7 @@ state = {
 		chromium = 4
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = AST
 		controller = AST
 		add_core_of = AST
@@ -18,16 +19,25 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 2
+			APDC_research_center = 2
+			APDC_supercomputer_complex = 1
+			dockyard = 2
 			infrastructure = 3
-			arms_factory = 2
-			industrial_complex = 5
+			industrial_complex = 1
 			air_base = 3
 			7798 = {
 				naval_base = 4
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1759
 		2130
@@ -45,8 +55,8 @@ state = {
 		12932
 		19931
 	}
-	manpower = 1850000
+	manpower = 4767818
 	buildings_max_level_factor = 1.000
-	state_category = large_city
+	state_category = large_town
 	local_supplies = 0.0
 }

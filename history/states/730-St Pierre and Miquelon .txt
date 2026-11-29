@@ -1,9 +1,10 @@
 state = {
 	id = 730
 	name = "STATE_730"
-	manpower = 3426
-	state_category = tiny_island
+	manpower = 171782
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = FRA
 		controller = FRA
 		add_claim_by = FRA
@@ -12,12 +13,17 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 7
 			infrastructure = 2
 			373 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		373
 	}

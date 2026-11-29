@@ -12,11 +12,12 @@ state = {
 		13467
 		18567
 	}
-	manpower = 286667
+	manpower = 2500199
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SAU
 		controller = SAU
 		add_core_of = SAU
@@ -29,6 +30,12 @@ state = {
 			15
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 1
+			industrial_complex = 1
 			infrastructure = 1
 			12702 = {
 				naval_base = 6
@@ -36,5 +43,9 @@ state = {
 		}
 		set_state_flag = GDP_category_metropolis
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

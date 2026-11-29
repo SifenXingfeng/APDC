@@ -6,11 +6,12 @@ state = {
 		13610
 		15147
 	}
-	manpower = 167202
+	manpower = 1890754
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = IRQ
 		controller = IRQ
 		add_core_of = IRQ
@@ -20,8 +21,14 @@ state = {
 			2
 		}
 		buildings = {
+			arms_factory = 1
+			industrial_complex = 2
 			infrastructure = 1
 		}
 		set_state_flag = GDP_category_town
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

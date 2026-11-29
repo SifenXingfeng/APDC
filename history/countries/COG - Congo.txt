@@ -18,10 +18,43 @@ set_politics = {
 	elections_allowed = no
 }
 
-set_popularities = {
-	dictatorship = 80
-	liberalism = 20
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = dictatorship }
+set_popularities = { communism = 1 socialism = 1 social_democracy = 3 conservatism = 11 liberalism = 6 authoritarianism = 10 dictatorship = 56 fascism = 11 fundamentalism = 1 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_add_fascism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = COG_APDC_2060_3e5c374f5b6d
+promote_character = { character = COG_APDC_2060_3e5c374f5b6d ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:COG_APDC_2060_3e5c374f5b6d }
+recruit_character = COG_APDC_2060_f4c47534659b
+promote_character = { character = COG_APDC_2060_f4c47534659b ideology = broad_rossartrism }
+set_variable = { APDC_document_party_leader_authoritarianism = token:COG_APDC_2060_f4c47534659b }
+recruit_character = COG_APDC_2060_a6819ff03ffa
+promote_character = { character = COG_APDC_2060_a6819ff03ffa ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:COG_APDC_2060_a6819ff03ffa }
+recruit_character = COG_APDC_2060_b7771031f562
+promote_character = { character = COG_APDC_2060_b7771031f562 ideology = extreme_militarism }
+set_variable = { APDC_document_party_leader_fascism = token:COG_APDC_2060_b7771031f562 }
+recruit_character = COG_APDC_2060_90c42cbd6c54
+promote_character = { character = COG_APDC_2060_90c42cbd6c54 ideology = esoteric_theocracy }
+set_variable = { APDC_document_party_leader_fundamentalism = token:COG_APDC_2060_90c42cbd6c54 }
+promote_character = { character = COG_APDC_2060_a6819ff03ffa ideology = military_junta }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

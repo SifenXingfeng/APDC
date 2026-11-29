@@ -1,0 +1,21 @@
+guiTypes = {
+containerWindowType = {
+    name = "APDC_pollution_window"
+    position = { x = 5 y = 5 }
+    size = { width = 524 height = 86 }
+    clipping = no
+    instantTextboxType = { name = "pollution_title" position = { x = 84 y = 7 } font = "hoi_20bs" text = "APDC_POLLUTION_TITLE" maxWidth = 356 maxHeight = 25 format = center }
+    iconType = { name = "pollution_bar" position = { x = 84 y = 38 } spriteType = "GFX_APDC_pollution_bar" pdx_tooltip = "APDC_POLLUTION_LEVEL_TOOLTIP" }
+    instantTextboxType = { name = "pollution_weekly_title" position = { x = 449 y = 34 } font = "hoi_16mbs" text = "APDC_POLLUTION_WEEKLY_LABEL" maxWidth = 69 maxHeight = 20 format = center }
+    instantTextboxType = { name = "pollution_weekly_value" position = { x = 449 y = 54 } font = "hoi_16mbs" text = "APDC_POLLUTION_WEEKLY_VALUE" maxWidth = 69 maxHeight = 20 format = center pdx_tooltip = "APDC_POLLUTION_WEEKLY_TOOLTIP" }
+    iconType = { name = "pollution_cap" position = { x = 86 y = 37 } spriteType = "GFX_APDC_pollution_cap" pdx_tooltip = "APDC_POLLUTION_CAP_TOOLTIP" }
+    iconType = { name = "pollution_marker" position = { x = 82 y = 30 } spriteType = "GFX_APDC_pollution_marker" frame = 1 alwaystransparent = yes }
+    iconType = { name = "pollution_left" position = { x = 73 y = 51 } spriteType = "GFX_APDC_pollution_left" alwaystransparent = yes }
+    iconType = { name = "pollution_right" position = { x = 93 y = 51 } spriteType = "GFX_APDC_pollution_right" alwaystransparent = yes }
+    # Keep the smoke above the regular pollution controls.
+    iconType = { name = "pollution_black_art" position = { x = -19 y = -57 } spriteType = "GFX_APDC_pollution_black" alwaystransparent = yes }
+    # The artwork's full 561x212 alpha silhouette is NOT its mouse recognition region.
+    iconType = { name = "pollution_black_hitbox" position = { x = 84 y = 38 } spriteType = "GFX_APDC_pollution_hitbox" pdx_tooltip = "APDC_POLLUTION_BLACK_TOOLTIP" }
+    iconType = { name = "pollution_status" position = { x = 12 y = 24 } spriteType = "GFX_APDC_pollution_status" pdx_tooltip = "APDC_POLLUTION_STATUS_TOOLTIP" }
+}
+}

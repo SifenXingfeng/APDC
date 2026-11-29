@@ -4,18 +4,24 @@ state={
 	provinces={
 		4210 
 	}
-	manpower=78376
+	manpower=2569634
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BRM
 		controller = BRM
 		add_core_of = BRM
 		victory_points = { 4210 1 }
 		buildings = {
+			industrial_complex = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { tungsten = 4 }
-	state_category = rural
+	state_category = city
 }

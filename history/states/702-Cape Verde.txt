@@ -1,9 +1,10 @@
 state = {
 	id = 702
 	name = "STATE_702"
-	manpower = 150600
-	state_category = small_island
+	manpower = 444108
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = CBV
 		controller = CBV
 		add_core_of = CBV
@@ -12,12 +13,19 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
 			infrastructure = 2
 			13014 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13014
 	}

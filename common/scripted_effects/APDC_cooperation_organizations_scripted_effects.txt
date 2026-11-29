@@ -80,6 +80,9 @@ clear_array = apdc_nr_view_visibles
 # both this array and the open flag local to the selected country prevents a
 # panel opened for one country from leaking into another country's view.
 APDC_sync_diplomacy_cooperation_organization_member_view = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	clear_array = APDC_diplomacy_cooperation_organization_display_members
 	clear_variable = APDC_diplomacy_cooperation_organization_panel_open
 	if = {
@@ -109,11 +112,16 @@ APDC_sync_diplomacy_cooperation_organization_member_view = {
 		clear_variable = global.APDC_diplomacy_cooperation_sync_member
 		set_variable = { APDC_diplomacy_cooperation_organization_panel_open = 1 }
 	}
+
+}
 }
 
 # Run in a member country scope. All GUI arrays are read-only local mirrors;
 # authoritative organization state remains inside the anchor container.
 APDC_sync_cooperation_organization_member_view = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 
 	APDC_clear_cooperation_organization_member_view_data = yes
@@ -433,6 +441,8 @@ limit = { check_variable = { APDC_cooperation_organization_selected_tab = 5 } }
 APDC_load_cooperation_law_tab_5 = yes
 }
 
+
+}
 }
 
 
@@ -440,6 +450,9 @@ APDC_load_cooperation_law_tab_5 = yes
 # Lightweight daily mirror update for an open panel. Structural arrays are
 # synchronized only when they change; the timer needs a daily refresh.
 APDC_sync_cooperation_organization_member_scalar_view = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -451,21 +464,31 @@ APDC_sync_cooperation_organization_member_scalar_view = {
 			}
 		}
 	}
+
+}
 }
 
 # Run in a container anchor scope.
 APDC_sync_cooperation_organization_all_member_views = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_nr_refresh_rules = yes
 
 	for_each_scope_loop = {
 		array = APDC_cooperation_organization_container_members
 		APDC_sync_cooperation_organization_member_view = yes
 	}
+
+}
 }
 
 
 # Run in a container anchor scope.
 APDC_sync_cooperation_organization_all_member_scalar_views = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_nr_refresh_rules = yes
 if = {
 limit = { check_variable = { apdc_nr_metadata_changed = 1 } }
@@ -477,10 +500,15 @@ APDC_sync_cooperation_organization_all_member_views = yes
 		APDC_sync_cooperation_organization_member_scalar_view = yes
 	}
 
+
+}
 }
 
 
 APDC_create_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			has_variable = APDC_cooperation_organization_definition_id
@@ -521,6 +549,17 @@ APDC_create_cooperation_organization = {
 		limit = { has_country_flag = APDC_cooperation_organization_container }
 		APDC_initialize_cooperation_legislation_container = yes
 	}
+
+}
+}
+
+APDC_update_cooperation_map_colors = {
+
+	force_update_map_mode = {
+		limit = { always = yes }
+		mapmode = APDC_cooperation_organization_map_mode
+	}
+
 }
 
 APDC_remove_cooperation_organization = {
@@ -546,6 +585,7 @@ for_each_scope_loop = {
 		clear_variable = APDC_cooperation_organization_icon_id
 		clear_variable = APDC_cooperation_organization_has_legislation
 		clr_country_flag = APDC_cooperation_organization_container
+		APDC_update_cooperation_map_colors = yes
 	}
 }
 
@@ -567,6 +607,7 @@ apdc_nr_member_leave = yes
 			APDC_sync_cooperation_organization_all_member_views = yes
 		}
 		clear_variable = APDC_cooperation_organization_container
+		APDC_update_cooperation_map_colors = yes
 	}
 	clr_country_flag = APDC_cooperation_organization_fifth_international_member
 	clr_country_flag = APDC_cooperation_organization_international_rossartrism_member
@@ -576,6 +617,9 @@ apdc_nr_member_leave = yes
 
 
 APDC_join_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes var:APDC_cooperation_organization_join_target = { APDC_country_is_active = yes } }
+
 set_temp_variable = { apdc_nr_previous_anchor = APDC_cooperation_organization_container }
 
 	if = {
@@ -605,6 +649,7 @@ set_temp_variable = { apdc_nr_previous_anchor = APDC_cooperation_organization_co
 				add_to_array = { array = APDC_cooperation_container_vote_abstainers value = PREV }
 			}
 			APDC_sync_cooperation_organization_all_member_views = yes
+			APDC_update_cooperation_map_colors = yes
 		}
 	}
 	clear_variable = APDC_cooperation_organization_join_target
@@ -612,6 +657,8 @@ set_temp_variable = { apdc_nr_previous_anchor = APDC_cooperation_organization_co
 if = {
 limit = { APDC_has_cooperation_organization = yes NOT = { check_variable = { apdc_nr_previous_anchor = APDC_cooperation_organization_container } } }
 apdc_nr_member_join = yes
+}
+
 }
 }
 
@@ -623,45 +670,71 @@ APDC_leave_cooperation_organization = {
 # Author-facing aliases. Both run in the member country's scope; the add alias
 # uses APDC_cooperation_organization_join_target exactly like the join effect.
 APDC_add_country_to_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_join_cooperation_organization = yes
+
+}
 }
 
 APDC_remove_country_from_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_leave_cooperation_organization = yes
+
+}
 }
 
 # Template helper. Run on the new container anchor after filling the scoped
 # APDC_cooperation_organization_template_opening_members array.
 APDC_apply_cooperation_organization_template_opening_members = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	for_each_scope_loop = {
 		array = APDC_cooperation_organization_template_opening_members
 		set_variable = { APDC_cooperation_organization_join_target = PREV }
 		APDC_add_country_to_cooperation_organization = yes
 	}
 	clear_array = APDC_cooperation_organization_template_opening_members
+
+}
 }
 
 # Run in the new chair country's scope. The country must already be a member.
 APDC_set_cooperation_organization_chair = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
 			clear_array = APDC_cooperation_organization_container_chair
 			add_to_array = { array = APDC_cooperation_organization_container_chair value = PREV }
 			APDC_sync_cooperation_organization_all_member_views = yes
+			APDC_update_cooperation_map_colors = yes
 		}
 	}
+
+}
 }
 
 # Rebuild a container's member array from the authoritative scoped variable.
 # Run in the container anchor scope.
 APDC_refresh_cooperation_organization_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { has_country_flag = APDC_cooperation_organization_container }
 		clear_array = APDC_cooperation_organization_container_members
 		set_variable = { global.APDC_cooperation_refresh_container = THIS }
 		every_country = {
 			limit = {
+APDC_country_is_active = yes
+
 				has_variable = APDC_cooperation_organization_container
 				var:APDC_cooperation_organization_container = { tag = var:global.APDC_cooperation_refresh_container }
 			}
@@ -672,20 +745,35 @@ APDC_refresh_cooperation_organization_container = {
 		clear_variable = global.APDC_cooperation_refresh_container
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 # Compatibility creation aliases. The full template definitions, including
 # names, icons, chairs and opening members, live in the template file.
 APDC_create_fifth_international_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_create_fifth_international_cooperation_organization_from_template = yes
+
+}
 }
 
 APDC_create_international_rossartrism_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_create_international_rossartrism_cooperation_organization_from_template = yes
+
+}
 }
 
 # Compatibility wrappers retained for existing country histories and saves.
 APDC_join_fifth_international_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	SOV = {
 		if = {
 			limit = { NOT = { has_country_flag = APDC_cooperation_organization_container } }
@@ -697,9 +785,14 @@ APDC_join_fifth_international_cooperation_organization = {
 		SOV = { PREV = { set_variable = { APDC_cooperation_organization_join_target = PREV } } }
 		APDC_join_cooperation_organization = yes
 	}
+
+}
 }
 
 APDC_join_international_rossartrism_cooperation_organization = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	AMZ = {
 		if = {
 			limit = { NOT = { has_country_flag = APDC_cooperation_organization_container } }
@@ -711,25 +804,44 @@ APDC_join_international_rossartrism_cooperation_organization = {
 		AMZ = { PREV = { set_variable = { APDC_cooperation_organization_join_target = PREV } } }
 		APDC_join_cooperation_organization = yes
 	}
+
+}
 }
 
 APDC_set_fifth_international_cooperation_chair = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_set_cooperation_organization_chair = yes
+
+}
 }
 
 APDC_refresh_fifth_international_cooperation_scope_arrays = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	SOV = { APDC_refresh_cooperation_organization_container = yes }
+
+}
 }
 
 # Rebuild the registry and migrate saves made by the old flag-based system.
 APDC_initialize_cooperation_organization_containers = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	clear_array = global.APDC_cooperation_organization_containers
 	every_country = {
-		limit = { has_country_flag = APDC_cooperation_organization_container }
+		limit = {
+APDC_country_is_active = yes
+ has_country_flag = APDC_cooperation_organization_container }
 		add_to_array = { array = global.APDC_cooperation_organization_containers value = THIS }
 	}
 
 	every_country = {
+limit = { APDC_country_is_active = yes }
+
 		if = {
 			limit = {
 				has_country_flag = APDC_cooperation_organization_fifth_international_member
@@ -764,4 +876,6 @@ APDC_initialize_cooperation_organization_containers = {
 		APDC_initialize_cooperation_legislation_container = yes
 		APDC_repair_cooperation_timer_daily_rate_container = yes
 	}
+
+}
 }

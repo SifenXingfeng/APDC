@@ -1,4 +1,7 @@
 apdc_parl_enact_doll_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -11,8 +14,13 @@ set_variable = { apdc_parl_law_1 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -23,8 +31,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -37,8 +50,13 @@ set_variable = { apdc_parl_law_1 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -49,8 +67,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -63,8 +86,13 @@ set_variable = { apdc_parl_law_1 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -75,8 +103,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -89,8 +122,13 @@ set_variable = { apdc_parl_law_1 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -101,8 +139,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -115,8 +158,13 @@ set_variable = { apdc_parl_law_1 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -127,8 +175,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -141,8 +194,13 @@ set_variable = { apdc_parl_law_1 = 6 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 6 } } has_political_power > 149 }
 add_political_power = -150
@@ -153,8 +211,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_doll_rights_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_doll_rights_1
 remove_ideas = apdc_parl_law_doll_rights_2
 remove_ideas = apdc_parl_law_doll_rights_3
@@ -167,8 +230,13 @@ set_variable = { apdc_parl_law_1 = 7 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_doll_rights_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_1 = 7 } } has_political_power > 149 }
 add_political_power = -150
@@ -179,8 +247,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -192,8 +265,13 @@ set_variable = { apdc_parl_law_2 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -204,8 +282,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -217,8 +300,13 @@ set_variable = { apdc_parl_law_2 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -229,8 +317,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -242,8 +335,13 @@ set_variable = { apdc_parl_law_2 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -254,8 +352,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -267,8 +370,13 @@ set_variable = { apdc_parl_law_2 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -279,8 +387,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -292,8 +405,13 @@ set_variable = { apdc_parl_law_2 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -304,8 +422,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_infected_rights_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_infected_rights_1
 remove_ideas = apdc_parl_law_infected_rights_2
 remove_ideas = apdc_parl_law_infected_rights_3
@@ -317,8 +440,13 @@ set_variable = { apdc_parl_law_2 = 6 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_infected_rights_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_2 = 6 } } has_political_power > 149 }
 add_political_power = -150
@@ -329,8 +457,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_women_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_women_rights_1
 remove_ideas = apdc_parl_law_women_rights_2
 remove_ideas = apdc_parl_law_women_rights_3
@@ -341,8 +474,13 @@ set_variable = { apdc_parl_law_3 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_women_rights_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_3 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -353,8 +491,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_women_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_women_rights_1
 remove_ideas = apdc_parl_law_women_rights_2
 remove_ideas = apdc_parl_law_women_rights_3
@@ -365,8 +508,13 @@ set_variable = { apdc_parl_law_3 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_women_rights_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_3 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -377,8 +525,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_women_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_women_rights_1
 remove_ideas = apdc_parl_law_women_rights_2
 remove_ideas = apdc_parl_law_women_rights_3
@@ -389,8 +542,13 @@ set_variable = { apdc_parl_law_3 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_women_rights_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_3 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -401,8 +559,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_women_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_women_rights_1
 remove_ideas = apdc_parl_law_women_rights_2
 remove_ideas = apdc_parl_law_women_rights_3
@@ -413,8 +576,13 @@ set_variable = { apdc_parl_law_3 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_women_rights_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_3 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -425,8 +593,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_women_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_women_rights_1
 remove_ideas = apdc_parl_law_women_rights_2
 remove_ideas = apdc_parl_law_women_rights_3
@@ -437,8 +610,13 @@ set_variable = { apdc_parl_law_3 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_women_rights_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_3 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -449,8 +627,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -463,8 +646,13 @@ set_variable = { apdc_parl_law_4 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -475,8 +663,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -489,8 +682,13 @@ set_variable = { apdc_parl_law_4 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -501,8 +699,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -515,8 +718,13 @@ set_variable = { apdc_parl_law_4 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -527,8 +735,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -541,8 +754,13 @@ set_variable = { apdc_parl_law_4 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -553,8 +771,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -567,8 +790,13 @@ set_variable = { apdc_parl_law_4 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -579,8 +807,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_relic_technology_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_law_relic_technology_1
 remove_ideas = apdc_parl_law_relic_technology_2
 remove_ideas = apdc_parl_law_relic_technology_3
@@ -593,8 +826,13 @@ set_variable = { apdc_parl_law_4 = 6 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_relic_technology_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_4 = 6 } } has_political_power > 149 }
 add_political_power = -150
@@ -605,15 +843,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_bandit_economy = yes
 set_variable = { apdc_parl_law_5 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -624,15 +872,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_traditional_agriculture = yes
 set_variable = { apdc_parl_law_5 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -643,15 +901,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_dependent_economy = yes
 set_variable = { apdc_parl_law_5 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -662,15 +930,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_free_market = yes
 set_variable = { apdc_parl_law_5 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -681,15 +959,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_mixed_market = yes
 set_variable = { apdc_parl_law_5 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -700,15 +988,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_state_guided = yes
 set_variable = { apdc_parl_law_5 = 6 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 6 } } has_political_power > 149 }
 add_political_power = -150
@@ -719,15 +1017,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_state_capitalism = yes
 set_variable = { apdc_parl_law_5 = 7 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 7 } } has_political_power > 149 }
 add_political_power = -150
@@ -738,15 +1046,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_market_socialism = yes
 set_variable = { apdc_parl_law_5 = 8 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 8 } } has_political_power > 149 }
 add_political_power = -150
@@ -757,15 +1075,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_decentralized_planning = yes
 set_variable = { apdc_parl_law_5 = 9 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 9 } } has_political_power > 149 }
 add_political_power = -150
@@ -776,15 +1104,25 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_economic_system_10 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_set_economic_system_central_planning = yes
 set_variable = { apdc_parl_law_5 = 10 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_economic_system_10 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_5 = 10 } } has_political_power > 149 }
 add_political_power = -150
@@ -795,16 +1133,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 1 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 1 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 1 } } has_political_power > 149 }
 add_political_power = -150
@@ -815,16 +1163,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 2 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 2 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 2 } } has_political_power > 149 }
 add_political_power = -150
@@ -835,16 +1193,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 3 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 3 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 3 } } has_political_power > 149 }
 add_political_power = -150
@@ -855,16 +1223,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 4 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 4 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 4 } } has_political_power > 149 }
 add_political_power = -150
@@ -875,16 +1253,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 5 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 5 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 5 } } has_political_power > 149 }
 add_political_power = -150
@@ -895,16 +1283,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 6 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 6 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 6 } } has_political_power > 149 }
 add_political_power = -150
@@ -915,16 +1313,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 7 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 7 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 7 } } has_political_power > 149 }
 add_political_power = -150
@@ -935,16 +1343,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 8 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 8 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 8 } } has_political_power > 149 }
 add_political_power = -150
@@ -955,16 +1373,26 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_enact_political_system_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_regime = 9 }
 apdc_parl_refresh_regime = yes
 set_variable = { apdc_parl_law_6 = 9 }
 force_update_dynamic_modifier = yes
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_propose_political_system_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_law_6 = 9 } } has_political_power > 149 }
 add_political_power = -150
@@ -975,8 +1403,13 @@ apdc_parl_submit_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_register_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { is_in_array = { array = apdc_parl_special_ids value = apdc_parl_arg_ID } } }
 add_to_array = { apdc_parl_special_ids = apdc_parl_arg_ID }
@@ -988,6 +1421,8 @@ add_to_variable = { apdc_parl_dirty = 1 }
 
 }
 
+
+}
 }
 apdc_parl_remove_special_bill = {
 set_variable = { apdc_parl_special_remove_id = apdc_parl_arg_ID }
@@ -1013,6 +1448,9 @@ add_to_variable = { apdc_parl_dirty = 1 }
 
 }
 apdc_parl_set_special_bill_availability = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_special_scan = 0 }
 while_loop_effect = {
 limit = { check_variable = { apdc_parl_special_scan < apdc_parl_special_ids^num } }
@@ -1026,8 +1464,13 @@ add_to_variable = { apdc_parl_special_scan = 1 }
 }
 add_to_variable = { apdc_parl_dirty = 1 }
 
+
+}
 }
 apdc_parl_submit_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { apdc_parl_can_submit = yes NOT = { check_variable = { apdc_parl_selected_special_index < 0 } } check_variable = { apdc_parl_selected_special_index < apdc_parl_special_ids^num } check_variable = { apdc_parl_special_enabled^apdc_parl_selected_special_index = 1 } }
 set_variable = { apdc_parl_special_cost = apdc_parl_special_costs^apdc_parl_selected_special_index }
@@ -1058,10 +1501,17 @@ apdc_parl_validate_agenda = yes
 
 }
 
+
+}
 }
 apdc_parl_execute_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_last_passed_special_id = apdc_parl_bill_target }
 apdc_parl_special_passed_dispatch = yes
 apdc_parl_special_passed_hook = yes
 
+
+}
 }

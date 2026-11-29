@@ -1,9 +1,10 @@
 state = {
 	id = 126
 	name = "STATE_126"
-	manpower = 9824296
+	manpower = 2898414
 	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
@@ -32,10 +33,17 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 4
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_purification_tower = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 5
-			arms_factory = 3
-			industrial_complex = 3
-			dockyard = 1
 			anti_air_building = 5
 			radar_station = 1
 			air_base = 10
@@ -57,7 +65,11 @@ state = {
 				}
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		6103
 		11333

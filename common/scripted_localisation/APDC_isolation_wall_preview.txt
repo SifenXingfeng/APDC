@@ -1,0 +1,935 @@
+defined_text = { name = APDC_wall_weekly_live
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_weekly_0 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_0 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_weekly_0 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_0 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_weekly_1 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_1 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_weekly_1 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_1 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_weekly_2 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_2 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_weekly_2 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_2 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_weekly_3 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_3 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_weekly_3 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_3 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_weekly_4 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_4 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_weekly_4 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_4 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_weekly_5 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_5 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_weekly_5 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_5 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_weekly_6 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_6 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_weekly_6 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_6 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_weekly_7 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_7 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_weekly_7 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_7 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_weekly_8 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_8 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_weekly_8 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_8 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_weekly_9 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_9 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_weekly_9 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_9 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_weekly_10 > 0 } } } localization_key = APDC_WALL_WEEKLY_POSITIVE_10 }
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_weekly_10 < 0 } } } localization_key = APDC_WALL_WEEKLY_NEGATIVE_10 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_weekly > 0 } } localization_key = APDC_POLLUTION_WEEKLY_POSITIVE }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_weekly < 0 } } localization_key = APDC_POLLUTION_WEEKLY_NEGATIVE }
+ text = { localization_key = APDC_POLLUTION_WEEKLY_ZERO }
+}
+defined_text = { name = APDC_wall_land_source_0
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 0 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^0 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_0 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 0 } } localization_key = APDC_POLLUTION_SOURCE_0 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_0
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_0 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_1
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 1 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^1 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_1 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 1 } } localization_key = APDC_POLLUTION_SOURCE_1 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_1
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_1 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_2
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 2 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^2 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_2 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 2 } } localization_key = APDC_POLLUTION_SOURCE_2 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_2
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_2 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_3
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 3 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^3 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_3 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 3 } } localization_key = APDC_POLLUTION_SOURCE_3 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_3
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_3 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_4
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 4 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^4 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_4 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 4 } } localization_key = APDC_POLLUTION_SOURCE_4 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_4
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_4 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_5
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 5 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^5 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^5 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_5 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 5 } } localization_key = APDC_POLLUTION_SOURCE_5 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_5
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_5 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_5 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_6
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 6 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^6 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^6 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_6 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 6 } } localization_key = APDC_POLLUTION_SOURCE_6 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_6
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_6 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_6 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_7
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 7 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^7 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^7 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_7 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 7 } } localization_key = APDC_POLLUTION_SOURCE_7 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_7
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_7 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_7 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_8
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 8 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^8 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^8 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_8 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 8 } } localization_key = APDC_POLLUTION_SOURCE_8 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_8
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_8 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_8 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_9
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 9 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^9 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^9 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_9 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 9 } } localization_key = APDC_POLLUTION_SOURCE_9 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_9
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_9 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_9 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_10
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 10 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^10 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^10 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_10 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 10 } } localization_key = APDC_POLLUTION_SOURCE_10 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_10
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_10 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_10 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_11
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 11 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^11 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^11 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_11 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 11 } } localization_key = APDC_POLLUTION_SOURCE_11 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_11
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_11 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_11 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_source_12
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_land_sources^num > 12 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_land_amounts_0^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_land_amounts_1^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_land_amounts_2^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_land_amounts_3^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_land_amounts_4^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_land_amounts_5^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_land_amounts_6^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_land_amounts_7^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_land_amounts_8^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_land_amounts_9^12 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_land_amounts_10^12 > 0 } } } } localization_key = APDC_WALL_LAND_SOURCE_12 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sources^num > 12 } } localization_key = APDC_POLLUTION_SOURCE_12 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_land_amount_12
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_LAND_AMOUNT_0_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_LAND_AMOUNT_1_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_LAND_AMOUNT_2_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_LAND_AMOUNT_3_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_LAND_AMOUNT_4_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_LAND_AMOUNT_5_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_LAND_AMOUNT_6_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_LAND_AMOUNT_7_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_LAND_AMOUNT_8_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_LAND_AMOUNT_9_12 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_LAND_AMOUNT_10_12 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_source_0
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_sea_sources^num > 0 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_sea_amounts_0^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_sea_amounts_1^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_sea_amounts_2^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_sea_amounts_3^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_sea_amounts_4^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_sea_amounts_5^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_sea_amounts_6^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_sea_amounts_7^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_sea_amounts_8^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_sea_amounts_9^0 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_sea_amounts_10^0 > 0 } } } } localization_key = APDC_WALL_SEA_SOURCE_0 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sea_sources^num > 0 } } localization_key = APDC_POLLUTION_SEA_SOURCE_0 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_amount_0
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_SEA_AMOUNT_0_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_SEA_AMOUNT_1_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_SEA_AMOUNT_2_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_SEA_AMOUNT_3_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_SEA_AMOUNT_4_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_SEA_AMOUNT_5_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_SEA_AMOUNT_6_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_SEA_AMOUNT_7_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_SEA_AMOUNT_8_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_SEA_AMOUNT_9_0 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_SEA_AMOUNT_10_0 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_name_0
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 9 } } localization_key = STRATEGICREGION_9 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 16 } } localization_key = STRATEGICREGION_16 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 18 } } localization_key = STRATEGICREGION_18 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 29 } } localization_key = STRATEGICREGION_29 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 30 } } localization_key = STRATEGICREGION_30 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 32 } } localization_key = STRATEGICREGION_32 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 42 } } localization_key = STRATEGICREGION_42 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 43 } } localization_key = STRATEGICREGION_43 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 44 } } localization_key = STRATEGICREGION_44 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 45 } } localization_key = STRATEGICREGION_45 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 46 } } localization_key = STRATEGICREGION_46 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 47 } } localization_key = STRATEGICREGION_47 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 48 } } localization_key = STRATEGICREGION_48 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 49 } } localization_key = STRATEGICREGION_49 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 50 } } localization_key = STRATEGICREGION_50 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 51 } } localization_key = STRATEGICREGION_51 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 52 } } localization_key = STRATEGICREGION_52 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 53 } } localization_key = STRATEGICREGION_53 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 54 } } localization_key = STRATEGICREGION_54 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 55 } } localization_key = STRATEGICREGION_55 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 56 } } localization_key = STRATEGICREGION_56 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 57 } } localization_key = STRATEGICREGION_57 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 58 } } localization_key = STRATEGICREGION_58 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 59 } } localization_key = STRATEGICREGION_59 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 60 } } localization_key = STRATEGICREGION_60 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 61 } } localization_key = STRATEGICREGION_61 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 62 } } localization_key = STRATEGICREGION_62 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 63 } } localization_key = STRATEGICREGION_63 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 64 } } localization_key = STRATEGICREGION_64 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 65 } } localization_key = STRATEGICREGION_65 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 66 } } localization_key = STRATEGICREGION_66 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 67 } } localization_key = STRATEGICREGION_67 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 68 } } localization_key = STRATEGICREGION_68 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 69 } } localization_key = STRATEGICREGION_69 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 70 } } localization_key = STRATEGICREGION_70 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 71 } } localization_key = STRATEGICREGION_71 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 72 } } localization_key = STRATEGICREGION_72 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 73 } } localization_key = STRATEGICREGION_73 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 74 } } localization_key = STRATEGICREGION_74 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 75 } } localization_key = STRATEGICREGION_75 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 76 } } localization_key = STRATEGICREGION_76 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 77 } } localization_key = STRATEGICREGION_77 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 78 } } localization_key = STRATEGICREGION_78 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 79 } } localization_key = STRATEGICREGION_79 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 80 } } localization_key = STRATEGICREGION_80 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 81 } } localization_key = STRATEGICREGION_81 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 82 } } localization_key = STRATEGICREGION_82 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 83 } } localization_key = STRATEGICREGION_83 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 84 } } localization_key = STRATEGICREGION_84 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 85 } } localization_key = STRATEGICREGION_85 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 86 } } localization_key = STRATEGICREGION_86 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 87 } } localization_key = STRATEGICREGION_87 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 88 } } localization_key = STRATEGICREGION_88 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 89 } } localization_key = STRATEGICREGION_89 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 90 } } localization_key = STRATEGICREGION_90 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 91 } } localization_key = STRATEGICREGION_91 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 92 } } localization_key = STRATEGICREGION_92 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 93 } } localization_key = STRATEGICREGION_93 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 94 } } localization_key = STRATEGICREGION_94 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 95 } } localization_key = STRATEGICREGION_95 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 96 } } localization_key = STRATEGICREGION_96 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 97 } } localization_key = STRATEGICREGION_97 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 98 } } localization_key = STRATEGICREGION_98 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 99 } } localization_key = STRATEGICREGION_99 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 100 } } localization_key = STRATEGICREGION_100 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 101 } } localization_key = STRATEGICREGION_101 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 102 } } localization_key = STRATEGICREGION_102 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 103 } } localization_key = STRATEGICREGION_103 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 104 } } localization_key = STRATEGICREGION_104 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 105 } } localization_key = STRATEGICREGION_105 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 106 } } localization_key = STRATEGICREGION_106 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 107 } } localization_key = STRATEGICREGION_107 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 108 } } localization_key = STRATEGICREGION_108 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 109 } } localization_key = STRATEGICREGION_109 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 110 } } localization_key = STRATEGICREGION_110 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 111 } } localization_key = STRATEGICREGION_111 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 112 } } localization_key = STRATEGICREGION_112 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 113 } } localization_key = STRATEGICREGION_113 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 114 } } localization_key = STRATEGICREGION_114 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 115 } } localization_key = STRATEGICREGION_115 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 166 } } localization_key = STRATEGICREGION_166 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 168 } } localization_key = STRATEGICREGION_168 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 169 } } localization_key = STRATEGICREGION_169 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 170 } } localization_key = STRATEGICREGION_170 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 171 } } localization_key = STRATEGICREGION_171 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 172 } } localization_key = STRATEGICREGION_172 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 173 } } localization_key = STRATEGICREGION_173 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 174 } } localization_key = STRATEGICREGION_174 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 175 } } localization_key = STRATEGICREGION_175 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 176 } } localization_key = STRATEGICREGION_176 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 177 } } localization_key = STRATEGICREGION_177 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 178 } } localization_key = STRATEGICREGION_178 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 179 } } localization_key = STRATEGICREGION_179 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 180 } } localization_key = STRATEGICREGION_180 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 202 } } localization_key = STRATEGICREGION_202 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 203 } } localization_key = STRATEGICREGION_203 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 206 } } localization_key = STRATEGICREGION_206 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 207 } } localization_key = STRATEGICREGION_207 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 279 } } localization_key = STRATEGICREGION_279 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 305 } } localization_key = STRATEGICREGION_305 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 306 } } localization_key = STRATEGICREGION_306 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 307 } } localization_key = STRATEGICREGION_307 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 308 } } localization_key = STRATEGICREGION_308 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 309 } } localization_key = STRATEGICREGION_309 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 314 } } localization_key = STRATEGICREGION_314 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 315 } } localization_key = STRATEGICREGION_315 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 316 } } localization_key = STRATEGICREGION_316 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 317 } } localization_key = STRATEGICREGION_317 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 318 } } localization_key = STRATEGICREGION_318 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 319 } } localization_key = STRATEGICREGION_319 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^0 = 320 } } localization_key = STRATEGICREGION_320 }
+text = { localization_key = APDC_POLLUTION_EMPTY } }
+defined_text = { name = APDC_wall_sea_source_1
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_sea_sources^num > 1 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_sea_amounts_0^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_sea_amounts_1^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_sea_amounts_2^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_sea_amounts_3^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_sea_amounts_4^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_sea_amounts_5^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_sea_amounts_6^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_sea_amounts_7^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_sea_amounts_8^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_sea_amounts_9^1 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_sea_amounts_10^1 > 0 } } } } localization_key = APDC_WALL_SEA_SOURCE_1 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sea_sources^num > 1 } } localization_key = APDC_POLLUTION_SEA_SOURCE_1 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_amount_1
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_SEA_AMOUNT_0_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_SEA_AMOUNT_1_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_SEA_AMOUNT_2_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_SEA_AMOUNT_3_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_SEA_AMOUNT_4_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_SEA_AMOUNT_5_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_SEA_AMOUNT_6_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_SEA_AMOUNT_7_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_SEA_AMOUNT_8_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_SEA_AMOUNT_9_1 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_SEA_AMOUNT_10_1 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_name_1
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 9 } } localization_key = STRATEGICREGION_9 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 16 } } localization_key = STRATEGICREGION_16 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 18 } } localization_key = STRATEGICREGION_18 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 29 } } localization_key = STRATEGICREGION_29 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 30 } } localization_key = STRATEGICREGION_30 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 32 } } localization_key = STRATEGICREGION_32 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 42 } } localization_key = STRATEGICREGION_42 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 43 } } localization_key = STRATEGICREGION_43 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 44 } } localization_key = STRATEGICREGION_44 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 45 } } localization_key = STRATEGICREGION_45 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 46 } } localization_key = STRATEGICREGION_46 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 47 } } localization_key = STRATEGICREGION_47 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 48 } } localization_key = STRATEGICREGION_48 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 49 } } localization_key = STRATEGICREGION_49 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 50 } } localization_key = STRATEGICREGION_50 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 51 } } localization_key = STRATEGICREGION_51 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 52 } } localization_key = STRATEGICREGION_52 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 53 } } localization_key = STRATEGICREGION_53 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 54 } } localization_key = STRATEGICREGION_54 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 55 } } localization_key = STRATEGICREGION_55 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 56 } } localization_key = STRATEGICREGION_56 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 57 } } localization_key = STRATEGICREGION_57 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 58 } } localization_key = STRATEGICREGION_58 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 59 } } localization_key = STRATEGICREGION_59 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 60 } } localization_key = STRATEGICREGION_60 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 61 } } localization_key = STRATEGICREGION_61 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 62 } } localization_key = STRATEGICREGION_62 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 63 } } localization_key = STRATEGICREGION_63 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 64 } } localization_key = STRATEGICREGION_64 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 65 } } localization_key = STRATEGICREGION_65 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 66 } } localization_key = STRATEGICREGION_66 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 67 } } localization_key = STRATEGICREGION_67 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 68 } } localization_key = STRATEGICREGION_68 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 69 } } localization_key = STRATEGICREGION_69 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 70 } } localization_key = STRATEGICREGION_70 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 71 } } localization_key = STRATEGICREGION_71 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 72 } } localization_key = STRATEGICREGION_72 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 73 } } localization_key = STRATEGICREGION_73 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 74 } } localization_key = STRATEGICREGION_74 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 75 } } localization_key = STRATEGICREGION_75 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 76 } } localization_key = STRATEGICREGION_76 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 77 } } localization_key = STRATEGICREGION_77 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 78 } } localization_key = STRATEGICREGION_78 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 79 } } localization_key = STRATEGICREGION_79 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 80 } } localization_key = STRATEGICREGION_80 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 81 } } localization_key = STRATEGICREGION_81 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 82 } } localization_key = STRATEGICREGION_82 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 83 } } localization_key = STRATEGICREGION_83 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 84 } } localization_key = STRATEGICREGION_84 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 85 } } localization_key = STRATEGICREGION_85 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 86 } } localization_key = STRATEGICREGION_86 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 87 } } localization_key = STRATEGICREGION_87 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 88 } } localization_key = STRATEGICREGION_88 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 89 } } localization_key = STRATEGICREGION_89 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 90 } } localization_key = STRATEGICREGION_90 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 91 } } localization_key = STRATEGICREGION_91 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 92 } } localization_key = STRATEGICREGION_92 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 93 } } localization_key = STRATEGICREGION_93 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 94 } } localization_key = STRATEGICREGION_94 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 95 } } localization_key = STRATEGICREGION_95 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 96 } } localization_key = STRATEGICREGION_96 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 97 } } localization_key = STRATEGICREGION_97 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 98 } } localization_key = STRATEGICREGION_98 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 99 } } localization_key = STRATEGICREGION_99 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 100 } } localization_key = STRATEGICREGION_100 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 101 } } localization_key = STRATEGICREGION_101 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 102 } } localization_key = STRATEGICREGION_102 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 103 } } localization_key = STRATEGICREGION_103 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 104 } } localization_key = STRATEGICREGION_104 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 105 } } localization_key = STRATEGICREGION_105 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 106 } } localization_key = STRATEGICREGION_106 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 107 } } localization_key = STRATEGICREGION_107 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 108 } } localization_key = STRATEGICREGION_108 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 109 } } localization_key = STRATEGICREGION_109 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 110 } } localization_key = STRATEGICREGION_110 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 111 } } localization_key = STRATEGICREGION_111 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 112 } } localization_key = STRATEGICREGION_112 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 113 } } localization_key = STRATEGICREGION_113 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 114 } } localization_key = STRATEGICREGION_114 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 115 } } localization_key = STRATEGICREGION_115 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 166 } } localization_key = STRATEGICREGION_166 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 168 } } localization_key = STRATEGICREGION_168 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 169 } } localization_key = STRATEGICREGION_169 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 170 } } localization_key = STRATEGICREGION_170 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 171 } } localization_key = STRATEGICREGION_171 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 172 } } localization_key = STRATEGICREGION_172 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 173 } } localization_key = STRATEGICREGION_173 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 174 } } localization_key = STRATEGICREGION_174 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 175 } } localization_key = STRATEGICREGION_175 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 176 } } localization_key = STRATEGICREGION_176 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 177 } } localization_key = STRATEGICREGION_177 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 178 } } localization_key = STRATEGICREGION_178 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 179 } } localization_key = STRATEGICREGION_179 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 180 } } localization_key = STRATEGICREGION_180 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 202 } } localization_key = STRATEGICREGION_202 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 203 } } localization_key = STRATEGICREGION_203 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 206 } } localization_key = STRATEGICREGION_206 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 207 } } localization_key = STRATEGICREGION_207 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 279 } } localization_key = STRATEGICREGION_279 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 305 } } localization_key = STRATEGICREGION_305 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 306 } } localization_key = STRATEGICREGION_306 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 307 } } localization_key = STRATEGICREGION_307 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 308 } } localization_key = STRATEGICREGION_308 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 309 } } localization_key = STRATEGICREGION_309 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 314 } } localization_key = STRATEGICREGION_314 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 315 } } localization_key = STRATEGICREGION_315 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 316 } } localization_key = STRATEGICREGION_316 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 317 } } localization_key = STRATEGICREGION_317 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 318 } } localization_key = STRATEGICREGION_318 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 319 } } localization_key = STRATEGICREGION_319 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^1 = 320 } } localization_key = STRATEGICREGION_320 }
+text = { localization_key = APDC_POLLUTION_EMPTY } }
+defined_text = { name = APDC_wall_sea_source_2
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_sea_sources^num > 2 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_sea_amounts_0^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_sea_amounts_1^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_sea_amounts_2^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_sea_amounts_3^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_sea_amounts_4^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_sea_amounts_5^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_sea_amounts_6^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_sea_amounts_7^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_sea_amounts_8^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_sea_amounts_9^2 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_sea_amounts_10^2 > 0 } } } } localization_key = APDC_WALL_SEA_SOURCE_2 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sea_sources^num > 2 } } localization_key = APDC_POLLUTION_SEA_SOURCE_2 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_amount_2
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_SEA_AMOUNT_0_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_SEA_AMOUNT_1_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_SEA_AMOUNT_2_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_SEA_AMOUNT_3_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_SEA_AMOUNT_4_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_SEA_AMOUNT_5_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_SEA_AMOUNT_6_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_SEA_AMOUNT_7_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_SEA_AMOUNT_8_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_SEA_AMOUNT_9_2 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_SEA_AMOUNT_10_2 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_name_2
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 9 } } localization_key = STRATEGICREGION_9 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 16 } } localization_key = STRATEGICREGION_16 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 18 } } localization_key = STRATEGICREGION_18 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 29 } } localization_key = STRATEGICREGION_29 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 30 } } localization_key = STRATEGICREGION_30 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 32 } } localization_key = STRATEGICREGION_32 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 42 } } localization_key = STRATEGICREGION_42 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 43 } } localization_key = STRATEGICREGION_43 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 44 } } localization_key = STRATEGICREGION_44 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 45 } } localization_key = STRATEGICREGION_45 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 46 } } localization_key = STRATEGICREGION_46 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 47 } } localization_key = STRATEGICREGION_47 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 48 } } localization_key = STRATEGICREGION_48 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 49 } } localization_key = STRATEGICREGION_49 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 50 } } localization_key = STRATEGICREGION_50 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 51 } } localization_key = STRATEGICREGION_51 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 52 } } localization_key = STRATEGICREGION_52 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 53 } } localization_key = STRATEGICREGION_53 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 54 } } localization_key = STRATEGICREGION_54 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 55 } } localization_key = STRATEGICREGION_55 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 56 } } localization_key = STRATEGICREGION_56 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 57 } } localization_key = STRATEGICREGION_57 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 58 } } localization_key = STRATEGICREGION_58 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 59 } } localization_key = STRATEGICREGION_59 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 60 } } localization_key = STRATEGICREGION_60 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 61 } } localization_key = STRATEGICREGION_61 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 62 } } localization_key = STRATEGICREGION_62 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 63 } } localization_key = STRATEGICREGION_63 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 64 } } localization_key = STRATEGICREGION_64 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 65 } } localization_key = STRATEGICREGION_65 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 66 } } localization_key = STRATEGICREGION_66 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 67 } } localization_key = STRATEGICREGION_67 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 68 } } localization_key = STRATEGICREGION_68 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 69 } } localization_key = STRATEGICREGION_69 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 70 } } localization_key = STRATEGICREGION_70 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 71 } } localization_key = STRATEGICREGION_71 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 72 } } localization_key = STRATEGICREGION_72 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 73 } } localization_key = STRATEGICREGION_73 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 74 } } localization_key = STRATEGICREGION_74 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 75 } } localization_key = STRATEGICREGION_75 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 76 } } localization_key = STRATEGICREGION_76 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 77 } } localization_key = STRATEGICREGION_77 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 78 } } localization_key = STRATEGICREGION_78 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 79 } } localization_key = STRATEGICREGION_79 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 80 } } localization_key = STRATEGICREGION_80 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 81 } } localization_key = STRATEGICREGION_81 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 82 } } localization_key = STRATEGICREGION_82 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 83 } } localization_key = STRATEGICREGION_83 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 84 } } localization_key = STRATEGICREGION_84 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 85 } } localization_key = STRATEGICREGION_85 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 86 } } localization_key = STRATEGICREGION_86 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 87 } } localization_key = STRATEGICREGION_87 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 88 } } localization_key = STRATEGICREGION_88 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 89 } } localization_key = STRATEGICREGION_89 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 90 } } localization_key = STRATEGICREGION_90 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 91 } } localization_key = STRATEGICREGION_91 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 92 } } localization_key = STRATEGICREGION_92 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 93 } } localization_key = STRATEGICREGION_93 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 94 } } localization_key = STRATEGICREGION_94 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 95 } } localization_key = STRATEGICREGION_95 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 96 } } localization_key = STRATEGICREGION_96 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 97 } } localization_key = STRATEGICREGION_97 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 98 } } localization_key = STRATEGICREGION_98 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 99 } } localization_key = STRATEGICREGION_99 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 100 } } localization_key = STRATEGICREGION_100 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 101 } } localization_key = STRATEGICREGION_101 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 102 } } localization_key = STRATEGICREGION_102 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 103 } } localization_key = STRATEGICREGION_103 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 104 } } localization_key = STRATEGICREGION_104 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 105 } } localization_key = STRATEGICREGION_105 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 106 } } localization_key = STRATEGICREGION_106 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 107 } } localization_key = STRATEGICREGION_107 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 108 } } localization_key = STRATEGICREGION_108 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 109 } } localization_key = STRATEGICREGION_109 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 110 } } localization_key = STRATEGICREGION_110 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 111 } } localization_key = STRATEGICREGION_111 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 112 } } localization_key = STRATEGICREGION_112 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 113 } } localization_key = STRATEGICREGION_113 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 114 } } localization_key = STRATEGICREGION_114 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 115 } } localization_key = STRATEGICREGION_115 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 166 } } localization_key = STRATEGICREGION_166 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 168 } } localization_key = STRATEGICREGION_168 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 169 } } localization_key = STRATEGICREGION_169 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 170 } } localization_key = STRATEGICREGION_170 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 171 } } localization_key = STRATEGICREGION_171 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 172 } } localization_key = STRATEGICREGION_172 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 173 } } localization_key = STRATEGICREGION_173 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 174 } } localization_key = STRATEGICREGION_174 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 175 } } localization_key = STRATEGICREGION_175 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 176 } } localization_key = STRATEGICREGION_176 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 177 } } localization_key = STRATEGICREGION_177 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 178 } } localization_key = STRATEGICREGION_178 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 179 } } localization_key = STRATEGICREGION_179 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 180 } } localization_key = STRATEGICREGION_180 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 202 } } localization_key = STRATEGICREGION_202 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 203 } } localization_key = STRATEGICREGION_203 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 206 } } localization_key = STRATEGICREGION_206 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 207 } } localization_key = STRATEGICREGION_207 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 279 } } localization_key = STRATEGICREGION_279 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 305 } } localization_key = STRATEGICREGION_305 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 306 } } localization_key = STRATEGICREGION_306 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 307 } } localization_key = STRATEGICREGION_307 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 308 } } localization_key = STRATEGICREGION_308 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 309 } } localization_key = STRATEGICREGION_309 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 314 } } localization_key = STRATEGICREGION_314 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 315 } } localization_key = STRATEGICREGION_315 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 316 } } localization_key = STRATEGICREGION_316 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 317 } } localization_key = STRATEGICREGION_317 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 318 } } localization_key = STRATEGICREGION_318 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 319 } } localization_key = STRATEGICREGION_319 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^2 = 320 } } localization_key = STRATEGICREGION_320 }
+text = { localization_key = APDC_POLLUTION_EMPTY } }
+defined_text = { name = APDC_wall_sea_source_3
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_sea_sources^num > 3 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_sea_amounts_0^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_sea_amounts_1^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_sea_amounts_2^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_sea_amounts_3^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_sea_amounts_4^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_sea_amounts_5^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_sea_amounts_6^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_sea_amounts_7^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_sea_amounts_8^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_sea_amounts_9^3 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_sea_amounts_10^3 > 0 } } } } localization_key = APDC_WALL_SEA_SOURCE_3 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sea_sources^num > 3 } } localization_key = APDC_POLLUTION_SEA_SOURCE_3 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_amount_3
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_SEA_AMOUNT_0_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_SEA_AMOUNT_1_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_SEA_AMOUNT_2_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_SEA_AMOUNT_3_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_SEA_AMOUNT_4_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_SEA_AMOUNT_5_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_SEA_AMOUNT_6_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_SEA_AMOUNT_7_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_SEA_AMOUNT_8_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_SEA_AMOUNT_9_3 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_SEA_AMOUNT_10_3 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_name_3
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 9 } } localization_key = STRATEGICREGION_9 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 16 } } localization_key = STRATEGICREGION_16 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 18 } } localization_key = STRATEGICREGION_18 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 29 } } localization_key = STRATEGICREGION_29 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 30 } } localization_key = STRATEGICREGION_30 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 32 } } localization_key = STRATEGICREGION_32 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 42 } } localization_key = STRATEGICREGION_42 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 43 } } localization_key = STRATEGICREGION_43 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 44 } } localization_key = STRATEGICREGION_44 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 45 } } localization_key = STRATEGICREGION_45 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 46 } } localization_key = STRATEGICREGION_46 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 47 } } localization_key = STRATEGICREGION_47 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 48 } } localization_key = STRATEGICREGION_48 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 49 } } localization_key = STRATEGICREGION_49 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 50 } } localization_key = STRATEGICREGION_50 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 51 } } localization_key = STRATEGICREGION_51 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 52 } } localization_key = STRATEGICREGION_52 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 53 } } localization_key = STRATEGICREGION_53 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 54 } } localization_key = STRATEGICREGION_54 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 55 } } localization_key = STRATEGICREGION_55 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 56 } } localization_key = STRATEGICREGION_56 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 57 } } localization_key = STRATEGICREGION_57 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 58 } } localization_key = STRATEGICREGION_58 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 59 } } localization_key = STRATEGICREGION_59 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 60 } } localization_key = STRATEGICREGION_60 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 61 } } localization_key = STRATEGICREGION_61 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 62 } } localization_key = STRATEGICREGION_62 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 63 } } localization_key = STRATEGICREGION_63 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 64 } } localization_key = STRATEGICREGION_64 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 65 } } localization_key = STRATEGICREGION_65 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 66 } } localization_key = STRATEGICREGION_66 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 67 } } localization_key = STRATEGICREGION_67 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 68 } } localization_key = STRATEGICREGION_68 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 69 } } localization_key = STRATEGICREGION_69 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 70 } } localization_key = STRATEGICREGION_70 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 71 } } localization_key = STRATEGICREGION_71 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 72 } } localization_key = STRATEGICREGION_72 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 73 } } localization_key = STRATEGICREGION_73 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 74 } } localization_key = STRATEGICREGION_74 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 75 } } localization_key = STRATEGICREGION_75 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 76 } } localization_key = STRATEGICREGION_76 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 77 } } localization_key = STRATEGICREGION_77 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 78 } } localization_key = STRATEGICREGION_78 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 79 } } localization_key = STRATEGICREGION_79 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 80 } } localization_key = STRATEGICREGION_80 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 81 } } localization_key = STRATEGICREGION_81 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 82 } } localization_key = STRATEGICREGION_82 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 83 } } localization_key = STRATEGICREGION_83 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 84 } } localization_key = STRATEGICREGION_84 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 85 } } localization_key = STRATEGICREGION_85 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 86 } } localization_key = STRATEGICREGION_86 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 87 } } localization_key = STRATEGICREGION_87 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 88 } } localization_key = STRATEGICREGION_88 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 89 } } localization_key = STRATEGICREGION_89 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 90 } } localization_key = STRATEGICREGION_90 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 91 } } localization_key = STRATEGICREGION_91 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 92 } } localization_key = STRATEGICREGION_92 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 93 } } localization_key = STRATEGICREGION_93 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 94 } } localization_key = STRATEGICREGION_94 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 95 } } localization_key = STRATEGICREGION_95 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 96 } } localization_key = STRATEGICREGION_96 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 97 } } localization_key = STRATEGICREGION_97 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 98 } } localization_key = STRATEGICREGION_98 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 99 } } localization_key = STRATEGICREGION_99 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 100 } } localization_key = STRATEGICREGION_100 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 101 } } localization_key = STRATEGICREGION_101 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 102 } } localization_key = STRATEGICREGION_102 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 103 } } localization_key = STRATEGICREGION_103 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 104 } } localization_key = STRATEGICREGION_104 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 105 } } localization_key = STRATEGICREGION_105 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 106 } } localization_key = STRATEGICREGION_106 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 107 } } localization_key = STRATEGICREGION_107 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 108 } } localization_key = STRATEGICREGION_108 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 109 } } localization_key = STRATEGICREGION_109 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 110 } } localization_key = STRATEGICREGION_110 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 111 } } localization_key = STRATEGICREGION_111 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 112 } } localization_key = STRATEGICREGION_112 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 113 } } localization_key = STRATEGICREGION_113 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 114 } } localization_key = STRATEGICREGION_114 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 115 } } localization_key = STRATEGICREGION_115 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 166 } } localization_key = STRATEGICREGION_166 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 168 } } localization_key = STRATEGICREGION_168 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 169 } } localization_key = STRATEGICREGION_169 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 170 } } localization_key = STRATEGICREGION_170 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 171 } } localization_key = STRATEGICREGION_171 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 172 } } localization_key = STRATEGICREGION_172 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 173 } } localization_key = STRATEGICREGION_173 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 174 } } localization_key = STRATEGICREGION_174 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 175 } } localization_key = STRATEGICREGION_175 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 176 } } localization_key = STRATEGICREGION_176 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 177 } } localization_key = STRATEGICREGION_177 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 178 } } localization_key = STRATEGICREGION_178 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 179 } } localization_key = STRATEGICREGION_179 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 180 } } localization_key = STRATEGICREGION_180 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 202 } } localization_key = STRATEGICREGION_202 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 203 } } localization_key = STRATEGICREGION_203 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 206 } } localization_key = STRATEGICREGION_206 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 207 } } localization_key = STRATEGICREGION_207 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 279 } } localization_key = STRATEGICREGION_279 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 305 } } localization_key = STRATEGICREGION_305 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 306 } } localization_key = STRATEGICREGION_306 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 307 } } localization_key = STRATEGICREGION_307 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 308 } } localization_key = STRATEGICREGION_308 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 309 } } localization_key = STRATEGICREGION_309 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 314 } } localization_key = STRATEGICREGION_314 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 315 } } localization_key = STRATEGICREGION_315 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 316 } } localization_key = STRATEGICREGION_316 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 317 } } localization_key = STRATEGICREGION_317 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 318 } } localization_key = STRATEGICREGION_318 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 319 } } localization_key = STRATEGICREGION_319 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^3 = 320 } } localization_key = STRATEGICREGION_320 }
+text = { localization_key = APDC_POLLUTION_EMPTY } }
+defined_text = { name = APDC_wall_sea_source_4
+ text = { trigger = { has_state_flag = APDC_wall_live_preview_v1 check_variable = { APDC_wall_raw_sea_sources^num > 4 } OR = { AND = { check_variable = { building_level@APDC_isolation_wall = 0 } check_variable = { APDC_wall_sea_amounts_0^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_sea_amounts_1^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 2 } check_variable = { APDC_wall_sea_amounts_2^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 3 } check_variable = { APDC_wall_sea_amounts_3^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 4 } check_variable = { APDC_wall_sea_amounts_4^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_sea_amounts_5^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_sea_amounts_6^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 7 } check_variable = { APDC_wall_sea_amounts_7^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 8 } check_variable = { APDC_wall_sea_amounts_8^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 9 } check_variable = { APDC_wall_sea_amounts_9^4 > 0 } } AND = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_sea_amounts_10^4 > 0 } } } } localization_key = APDC_WALL_SEA_SOURCE_4 }
+ text = { trigger = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } check_variable = { APDC_pollution_sea_sources^num > 4 } } localization_key = APDC_POLLUTION_SEA_SOURCE_4 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_amount_4
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 0 } } localization_key = APDC_WALL_SEA_AMOUNT_0_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 1 } } localization_key = APDC_WALL_SEA_AMOUNT_1_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 2 } } localization_key = APDC_WALL_SEA_AMOUNT_2_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 3 } } localization_key = APDC_WALL_SEA_AMOUNT_3_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 4 } } localization_key = APDC_WALL_SEA_AMOUNT_4_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 5 } } localization_key = APDC_WALL_SEA_AMOUNT_5_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 6 } } localization_key = APDC_WALL_SEA_AMOUNT_6_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 7 } } localization_key = APDC_WALL_SEA_AMOUNT_7_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 8 } } localization_key = APDC_WALL_SEA_AMOUNT_8_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 9 } } localization_key = APDC_WALL_SEA_AMOUNT_9_4 }
+ text = { trigger = { check_variable = { building_level@APDC_isolation_wall = 10 } } localization_key = APDC_WALL_SEA_AMOUNT_10_4 }
+ text = { localization_key = APDC_POLLUTION_EMPTY }
+}
+defined_text = { name = APDC_wall_sea_name_4
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 9 } } localization_key = STRATEGICREGION_9 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 16 } } localization_key = STRATEGICREGION_16 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 18 } } localization_key = STRATEGICREGION_18 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 29 } } localization_key = STRATEGICREGION_29 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 30 } } localization_key = STRATEGICREGION_30 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 32 } } localization_key = STRATEGICREGION_32 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 42 } } localization_key = STRATEGICREGION_42 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 43 } } localization_key = STRATEGICREGION_43 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 44 } } localization_key = STRATEGICREGION_44 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 45 } } localization_key = STRATEGICREGION_45 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 46 } } localization_key = STRATEGICREGION_46 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 47 } } localization_key = STRATEGICREGION_47 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 48 } } localization_key = STRATEGICREGION_48 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 49 } } localization_key = STRATEGICREGION_49 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 50 } } localization_key = STRATEGICREGION_50 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 51 } } localization_key = STRATEGICREGION_51 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 52 } } localization_key = STRATEGICREGION_52 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 53 } } localization_key = STRATEGICREGION_53 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 54 } } localization_key = STRATEGICREGION_54 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 55 } } localization_key = STRATEGICREGION_55 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 56 } } localization_key = STRATEGICREGION_56 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 57 } } localization_key = STRATEGICREGION_57 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 58 } } localization_key = STRATEGICREGION_58 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 59 } } localization_key = STRATEGICREGION_59 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 60 } } localization_key = STRATEGICREGION_60 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 61 } } localization_key = STRATEGICREGION_61 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 62 } } localization_key = STRATEGICREGION_62 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 63 } } localization_key = STRATEGICREGION_63 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 64 } } localization_key = STRATEGICREGION_64 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 65 } } localization_key = STRATEGICREGION_65 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 66 } } localization_key = STRATEGICREGION_66 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 67 } } localization_key = STRATEGICREGION_67 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 68 } } localization_key = STRATEGICREGION_68 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 69 } } localization_key = STRATEGICREGION_69 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 70 } } localization_key = STRATEGICREGION_70 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 71 } } localization_key = STRATEGICREGION_71 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 72 } } localization_key = STRATEGICREGION_72 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 73 } } localization_key = STRATEGICREGION_73 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 74 } } localization_key = STRATEGICREGION_74 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 75 } } localization_key = STRATEGICREGION_75 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 76 } } localization_key = STRATEGICREGION_76 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 77 } } localization_key = STRATEGICREGION_77 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 78 } } localization_key = STRATEGICREGION_78 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 79 } } localization_key = STRATEGICREGION_79 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 80 } } localization_key = STRATEGICREGION_80 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 81 } } localization_key = STRATEGICREGION_81 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 82 } } localization_key = STRATEGICREGION_82 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 83 } } localization_key = STRATEGICREGION_83 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 84 } } localization_key = STRATEGICREGION_84 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 85 } } localization_key = STRATEGICREGION_85 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 86 } } localization_key = STRATEGICREGION_86 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 87 } } localization_key = STRATEGICREGION_87 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 88 } } localization_key = STRATEGICREGION_88 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 89 } } localization_key = STRATEGICREGION_89 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 90 } } localization_key = STRATEGICREGION_90 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 91 } } localization_key = STRATEGICREGION_91 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 92 } } localization_key = STRATEGICREGION_92 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 93 } } localization_key = STRATEGICREGION_93 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 94 } } localization_key = STRATEGICREGION_94 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 95 } } localization_key = STRATEGICREGION_95 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 96 } } localization_key = STRATEGICREGION_96 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 97 } } localization_key = STRATEGICREGION_97 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 98 } } localization_key = STRATEGICREGION_98 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 99 } } localization_key = STRATEGICREGION_99 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 100 } } localization_key = STRATEGICREGION_100 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 101 } } localization_key = STRATEGICREGION_101 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 102 } } localization_key = STRATEGICREGION_102 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 103 } } localization_key = STRATEGICREGION_103 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 104 } } localization_key = STRATEGICREGION_104 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 105 } } localization_key = STRATEGICREGION_105 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 106 } } localization_key = STRATEGICREGION_106 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 107 } } localization_key = STRATEGICREGION_107 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 108 } } localization_key = STRATEGICREGION_108 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 109 } } localization_key = STRATEGICREGION_109 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 110 } } localization_key = STRATEGICREGION_110 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 111 } } localization_key = STRATEGICREGION_111 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 112 } } localization_key = STRATEGICREGION_112 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 113 } } localization_key = STRATEGICREGION_113 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 114 } } localization_key = STRATEGICREGION_114 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 115 } } localization_key = STRATEGICREGION_115 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 166 } } localization_key = STRATEGICREGION_166 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 168 } } localization_key = STRATEGICREGION_168 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 169 } } localization_key = STRATEGICREGION_169 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 170 } } localization_key = STRATEGICREGION_170 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 171 } } localization_key = STRATEGICREGION_171 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 172 } } localization_key = STRATEGICREGION_172 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 173 } } localization_key = STRATEGICREGION_173 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 174 } } localization_key = STRATEGICREGION_174 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 175 } } localization_key = STRATEGICREGION_175 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 176 } } localization_key = STRATEGICREGION_176 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 177 } } localization_key = STRATEGICREGION_177 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 178 } } localization_key = STRATEGICREGION_178 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 179 } } localization_key = STRATEGICREGION_179 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 180 } } localization_key = STRATEGICREGION_180 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 202 } } localization_key = STRATEGICREGION_202 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 203 } } localization_key = STRATEGICREGION_203 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 206 } } localization_key = STRATEGICREGION_206 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 207 } } localization_key = STRATEGICREGION_207 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 279 } } localization_key = STRATEGICREGION_279 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 305 } } localization_key = STRATEGICREGION_305 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 306 } } localization_key = STRATEGICREGION_306 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 307 } } localization_key = STRATEGICREGION_307 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 308 } } localization_key = STRATEGICREGION_308 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 309 } } localization_key = STRATEGICREGION_309 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 314 } } localization_key = STRATEGICREGION_314 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 315 } } localization_key = STRATEGICREGION_315 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 316 } } localization_key = STRATEGICREGION_316 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 317 } } localization_key = STRATEGICREGION_317 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 318 } } localization_key = STRATEGICREGION_318 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 319 } } localization_key = STRATEGICREGION_319 }
+text = { trigger = { check_variable = { APDC_wall_raw_sea_sources^4 = 320 } } localization_key = STRATEGICREGION_320 }
+text = { localization_key = APDC_POLLUTION_EMPTY } }
+

@@ -4,19 +4,25 @@ state={
 	provinces={
 		4492 10506 12340 12487 12640 
 	}
-	manpower=854468
+	manpower=1045281
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		victory_points = { 12640 3 }
 		buildings = {
+			energy_infrastructure = 1
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { aluminium = 3 chromium = 4 steel = 7 tungsten = 1 }
-	state_category = city
+	state_category = town
 }

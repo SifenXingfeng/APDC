@@ -1,12 +1,13 @@
 state = {
 	id = 518
 	name = "STATE_518"
-	manpower = 230000
+	manpower = 1479560
 	resources = {
 		tungsten = 14
 	}
 	state_category = large_island
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = AST
 		controller = AST
 		add_core_of = AST
@@ -15,13 +16,23 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 3
+			APDC_eco_private_mil = 2
+			APDC_military_industrial_complex = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 3
 			5187 = {
 				naval_base = 2
 				dam = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2183
 		2189

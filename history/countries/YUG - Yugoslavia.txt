@@ -14,7 +14,7 @@ recruit_character = YUG_filip_josic
 recruit_character = YUG_petar_vlajkovic
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = communism
 	last_election = "2059.5.3"
 	election_frequency = 36
 	elections_allowed = no
@@ -22,30 +22,46 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 100
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
 
 
 
 
 
-set_variable = { APDC_prime_minister_character = token:YUG_filip_josic }
-set_variable = { APDC_deputy_prime_minister_character = token:YUG_petar_vlajkovic }
+
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = YUG_walter_markovic ideology = left_nationalism }
+
 APDC_set_economic_system_market_socialism = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 100 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_socialism = token:YUG_walter_markovic }
+APDC_add_communism_to_governing_coalition = yes
+APDC_set_economic_system_market_socialism = yes
+promote_character = { character = YUG_walter_markovic ideology = neo_titoism }
+set_variable = { APDC_document_party_leader_communism = token:YUG_walter_markovic }
+promote_character = { character = YUG_walter_markovic ideology = neo_titoism }
+set_temp_variable = { apdc_nc_id = 23561 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 23561 }
+set_variable = { APDC_prime_minister_character = token:YUG_filip_josic }
+set_temp_variable = { apdc_nc_id = 83479 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 83479 }
+set_variable = { APDC_deputy_prime_minister_character = token:YUG_petar_vlajkovic }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

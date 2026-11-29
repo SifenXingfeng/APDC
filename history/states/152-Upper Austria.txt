@@ -1,7 +1,7 @@
 state = {
 	id = 152
 	name = "STATE_152"
-	manpower = 675377
+	manpower = 774394
 	state_category = city
 	resources = {
 		steel = 15
@@ -9,6 +9,7 @@ state = {
 		coal = 4
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = AUS
 		controller = AUS
 		add_core_of = AUS
@@ -25,10 +26,20 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_civilian_industrial_complex = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
 			infrastructure = 3
-			industrial_complex = 1
+			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		688
 		3675

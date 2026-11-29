@@ -5,6 +5,7 @@ state = {
 		coal = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AST
 		controller = AST
 		add_core_of = AST
@@ -17,15 +18,19 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 3
-			industrial_complex = 1
 			air_base = 1
 			1652 = {
 				naval_base = 1
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1498
 		1511
@@ -50,8 +55,8 @@ state = {
 		10983
 		12323
 	}
-	manpower = 310000
+	manpower = 1171011
 	buildings_max_level_factor = 1.000
-	state_category = pastoral
+	state_category = rural
 	local_supplies = 0.000
 }

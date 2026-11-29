@@ -15,11 +15,12 @@ state = {
 		18505
 		18512
 	}
-	manpower = 2204095
+	manpower = 5130526
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = EGY
 		controller = EGY
 		add_core_of = EGY
@@ -36,10 +37,18 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 3
+			APDC_eco_private_mil = 3
+			arms_factory = 9
+			industrial_complex = 12
 			infrastructure = 2
 			11999 = {
 				dam = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

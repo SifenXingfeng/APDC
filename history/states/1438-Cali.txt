@@ -6,11 +6,12 @@ state = {
 		17334
 		17347
 	}
-	manpower = 209284
+	manpower = 2980590
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = city
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = COL
 		controller = COL
 		add_core_of = COL
@@ -19,7 +20,13 @@ state = {
 			15
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_office_park = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

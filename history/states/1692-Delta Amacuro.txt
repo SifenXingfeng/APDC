@@ -1,0 +1,29 @@
+state={
+	id=1692
+	name="STATE_1692"
+	provinces={
+		10767 14424 17374 
+	}
+	manpower=835249
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = VEN
+		controller = VEN
+		add_core_of = VFR
+		add_core_of = VEN
+		add_extra_state_shared_building_slots = 18
+		victory_points = { 14424 2 }
+		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 3
+			industrial_complex = 3
+			infrastructure = 1
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	state_category = town
+}

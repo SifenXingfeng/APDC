@@ -1,0 +1,158 @@
+{
+  "checks_passed": 64,
+  "initial_fixture_false_failures": [
+    "completion_waits_for_infrastructure",
+    "insufficient_infrastructure_disables"
+  ],
+  "calendar_observation": "Reloading the test events cleared the scheduled observation callbacks. The original 90-day project ran continuously and its outcome was checked later directly in the native battle.",
+  "fixture_fix": "The native set_building_level operation returned level 0 when the initial fixture requested level 3. Both cases were re-run in-engine with native level removal from 5 to 3 / 4 to 3 and passed.",
+  "passed": [
+    "cancelling_preserves_infrastructure",
+    "completed_upgrade_cannot_charge_twice",
+    "completion_releases_factories",
+    "countdown_advanced",
+    "decision_and_upgrade_reservations_add",
+    "decisions_close_upgrade",
+    "duration_city_to_large_city",
+    "duration_enclave_to_rural",
+    "duration_large_city_to_metropolis",
+    "duration_large_town_to_city",
+    "duration_metropolis_to_megalopolis",
+    "duration_rural_to_large_town",
+    "duration_rural_to_town",
+    "duration_small_island_to_large_island",
+    "duration_small_island_to_rural",
+    "duration_tiny_island_to_small_island",
+    "duration_wasteland_to_pastoral",
+    "duration_wasteland_to_rural",
+    "exact_infrastructure_cost_allows_start",
+    "external_category_change_cancels",
+    "factory_shortage_cannot_start",
+    "factory_shortage_disables",
+    "infrastructure_city_to_large_city",
+    "infrastructure_enclave_to_rural",
+    "infrastructure_large_city_to_metropolis",
+    "infrastructure_large_town_to_city",
+    "infrastructure_metropolis_to_megalopolis",
+    "infrastructure_rural_to_large_town",
+    "infrastructure_rural_to_town",
+    "infrastructure_small_island_to_large_island",
+    "infrastructure_small_island_to_rural",
+    "infrastructure_tiny_island_to_small_island",
+    "infrastructure_wasteland_to_pastoral",
+    "infrastructure_wasteland_to_rural",
+    "insufficient_infrastructure_does_not_start",
+    "loss_of_ownership_cancels",
+    "new_category_modifier",
+    "ninety_day_project_started",
+    "old_project_without_saved_cost_completes",
+    "one_project_reserves_five",
+    "one_tier_completion_removes_two",
+    "one_upgrade_per_state",
+    "ready_city_to_large_city",
+    "ready_enclave_to_rural",
+    "ready_large_city_to_metropolis",
+    "ready_large_town_to_city",
+    "ready_metropolis_to_megalopolis",
+    "ready_rural_to_large_town",
+    "ready_rural_to_town",
+    "ready_small_island_to_large_island",
+    "ready_small_island_to_rural",
+    "ready_tiny_island_to_small_island",
+    "ready_wasteland_to_pastoral",
+    "ready_wasteland_to_rural",
+    "reservations_released",
+    "three_tier_completion_removes_five",
+    "two_states_reserve_ten",
+    "two_tier_completion_removes_four",
+    "upgrade_closes_decisions",
+    "upgrade_completed_after_day_ninety"
+  ],
+  "focused_native_retest": [
+    "completion_waits_for_infrastructure",
+    "exact_two_is_sufficient",
+    "finish_after_replenishment",
+    "insufficient_infrastructure_disables"
+  ],
+  "initial_scenario_dates": {
+    "ninety_day_project_started": "2060.01.01.14",
+    "one_tier_completion_removes_two": "2060.05.24.05"
+  },
+  "paths": [
+    {
+      "source": "wasteland",
+      "target": "pastoral",
+      "infrastructure": 2
+    },
+    {
+      "source": "tiny_island",
+      "target": "small_island",
+      "infrastructure": 2
+    },
+    {
+      "source": "wasteland",
+      "target": "rural",
+      "infrastructure": 4
+    },
+    {
+      "source": "enclave",
+      "target": "rural",
+      "infrastructure": 4
+    },
+    {
+      "source": "small_island",
+      "target": "rural",
+      "infrastructure": 2
+    },
+    {
+      "source": "small_island",
+      "target": "large_island",
+      "infrastructure": 4
+    },
+    {
+      "source": "rural",
+      "target": "town",
+      "infrastructure": 4
+    },
+    {
+      "source": "rural",
+      "target": "large_town",
+      "infrastructure": 5
+    },
+    {
+      "source": "large_town",
+      "target": "city",
+      "infrastructure": 2
+    },
+    {
+      "source": "city",
+      "target": "large_city",
+      "infrastructure": 2
+    },
+    {
+      "source": "large_city",
+      "target": "metropolis",
+      "infrastructure": 2
+    },
+    {
+      "source": "metropolis",
+      "target": "megalopolis",
+      "infrastructure": 2
+    }
+  ],
+  "ui_markers": [
+    "DISABLED_CLICK",
+    "STARTED_WITHOUT_CHARGE",
+    "DONE"
+  ],
+  "manual_visual_cases": [
+    "eligible state category lines have individual green/red colors",
+    "locked capital and private concession have the red manual-change label",
+    "cost resides immediately below the civilian-factory reservation",
+    "insufficient number is red and infrastructure word yellow",
+    "running cost numbers stay yellow despite the subsequent shortfall",
+    "unrelated category tooltip contains no cost"
+  ],
+  "related_errors": [],
+  "unchanged_user_files": 6
+}

@@ -27,7 +27,10 @@ assert len(entities)==9 and len(set(entities))==9 and all(n.startswith('MAD_infa
 assert entity.count('scale = 0.77')==3
 for parent in re.findall(r'clone\s*=\s*"([^"]+)"',entity):
     assert parent in entities or re.search(r'name\s*=\s*"'+re.escape(parent)+'"',(GAME/'gfx/entities/units_infantry.asset').read_text())
-tree=pdx.read_meshfile(str(MODEL/'APDC_penguin.mesh'))
+mesh_files=set(re.findall(r'\bfile\s*=\s*"([^"]+\.mesh)"',config_paths[0].read_text()))
+assert len(mesh_files)==1,mesh_files
+mesh_path=ROOT/mesh_files.pop()
+tree=pdx.read_meshfile(str(mesh_path))
 mesh=tree.find('object/APDC_penguinShape/mesh');skeleton=tree.find('object/APDC_penguinShape/skeleton')
 original=pdx.read_meshfile(str(GAME/'gfx/models/units/GER_infantry.mesh')).find('object/GER_infantryShape/skeleton')
 assert len(skeleton)==33
@@ -47,7 +50,7 @@ for start in range(0,len(weights),4):
         assert weights[i]>=0
         if weights[i]>0:assert 0<=indices[i]<33
 for field in ['diff','n','spec']:
-    path=MODEL/mesh.find('material').get(field)[0];raw=path.read_bytes()
+    path=mesh_path.parent/mesh.find('material').get(field)[0];raw=path.read_bytes()
     assert raw[:4]==b'DDS ' and raw[84:88]==b'DXT5' and struct.unpack_from('<I',raw,28)[0]==11
     expected=128+sum(max(1,(max(1,1024>>i)+3)//4)**2*16 for i in range(11))
     assert len(raw)==expected

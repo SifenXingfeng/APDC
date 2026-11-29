@@ -7,11 +7,12 @@ state = {
 		17471
 		17474
 	}
-	manpower = 34286
+	manpower = 643926
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = rural
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
@@ -23,5 +24,9 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

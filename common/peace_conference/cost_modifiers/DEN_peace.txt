@@ -8,7 +8,7 @@ peace_action_modifiers = {
         peace_action_type = { puppet }
         enable = {
             ROOT = {
-                original_tag = DEN
+                original_tag = NOR
                 always = no
                 OR = {
                     has_government = fascism
@@ -17,12 +17,12 @@ peace_action_modifiers = {
             }
             FROM.FROM = { #Only puppet former overlord if they're close by
                 OR = {
-                    check_variable = { DEN.DEN_overlord_nation = GER }
-                    check_variable = { DEN.DEN_overlord_nation = ENG }
-                    check_variable = { DEN.DEN_overlord_nation = SWE }
-                    check_variable = { DEN.DEN_overlord_nation = NOR }
-                    check_variable = { DEN.DEN_overlord_nation = HOL }
-                    check_variable = { DEN.DEN_overlord_nation = POL }
+                    check_variable = { NOR.DEN_overlord_nation = GER }
+                    check_variable = { NOR.DEN_overlord_nation = ENG }
+                    check_variable = { NOR.DEN_overlord_nation = SWE }
+                    check_variable = { NOR.DEN_overlord_nation = NOR }
+                    check_variable = { NOR.DEN_overlord_nation = HOL }
+                    check_variable = { NOR.DEN_overlord_nation = POL }
                 }
             }
         }
@@ -34,7 +34,7 @@ peace_action_modifiers = {
         peace_action_type = { take_states }
         enable = {
             ROOT = {
-                original_tag = DEN
+                original_tag = NOR
                 always = no
             }
             FROM.FROM.FROM = {
@@ -49,11 +49,11 @@ peace_action_modifiers = {
         peace_action_type = { force_government liberate }
         enable = {
             ROOT = {
-                original_tag = DEN
+                original_tag = NOR
                  always = no  
             }
             FROM.FROM = {
-                original_tag = var:DEN.DEN_overlord_nation
+                original_tag = var:NOR.DEN_overlord_nation
             }
         }
         cost_multiplier = 0.7 #30% cost reduction
@@ -64,7 +64,7 @@ peace_action_modifiers = {
         peace_action_type = { take_states }
         enable = {
             ROOT = {
-                original_tag = DEN
+                original_tag = NOR
                 always = no
             }
             FROM.FROM.FROM = {

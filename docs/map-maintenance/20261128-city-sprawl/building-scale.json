@@ -1,0 +1,144 @@
+{
+  "area_units": "square map world units, after native entity scale",
+  "vanilla_method": "Within each native western city mesh material, weld position-equivalent vertices, then measure footprint of connected above-ground shells. Exclude ground/roof trim using height and area thresholds. Large connected plinths may enclose more than one structural unit.",
+  "apdc_method": "Per-building plan dimensions of the approved source layouts multiplied by the squared in-game export scale. Samples show one climate to avoid repeating congruent plans.",
+  "vanilla": {
+    "city_4_01.mesh": {
+      "source_sha256": "1dbf8c5b8d8d214e9813d73eaea538f847bbd66795351896ffb97fccf817ec27",
+      "entity_scale": 1.4,
+      "count": 28,
+      "quartiles": [
+        0.006201,
+        0.011639,
+        0.012873
+      ]
+    },
+    "city_4_02.mesh": {
+      "source_sha256": "fbde32bdcf48f9500fd5e3eaed80f6774d07ede7f30f5d52f360ff8d0741abdb",
+      "entity_scale": 1.8,
+      "count": 25,
+      "quartiles": [
+        0.015616,
+        0.041438,
+        0.041485
+      ]
+    },
+    "city_4_03.mesh": {
+      "source_sha256": "c44143938f59229ab1aeb923ff429d0c231a4192229a720614a0032f26cfaf41",
+      "entity_scale": 1.8,
+      "count": 5,
+      "quartiles": [
+        0.121719,
+        0.147369,
+        0.161339
+      ]
+    },
+    "city_4_04.mesh": {
+      "source_sha256": "b18f2858a43cc836f09359849c368fd4e09191a534577d05c2387822d6f1ef46",
+      "entity_scale": 2.0,
+      "count": 16,
+      "quartiles": [
+        0.023806,
+        0.06339,
+        0.245539
+      ]
+    }
+  },
+  "apdc": {
+    "分散低层住宅": {
+      "count": 42,
+      "quartiles": [
+        0.011773,
+        0.012346,
+        0.015065
+      ],
+      "building_counts_per_map_pixel": [
+        14,
+        14,
+        14
+      ]
+    },
+    "紧凑低层窄街": {
+      "count": 92,
+      "quartiles": [
+        0.011374,
+        0.015337,
+        0.019715
+      ],
+      "building_counts_per_map_pixel": [
+        23,
+        23,
+        23,
+        23
+      ]
+    },
+    "沿街围合中层": {
+      "count": 17,
+      "quartiles": [
+        0.044931,
+        0.05621,
+        0.071445
+      ],
+      "building_counts_per_map_pixel": [
+        4,
+        4,
+        4,
+        5
+      ]
+    },
+    "开放式住宅组团": {
+      "count": 14,
+      "quartiles": [
+        0.04049,
+        0.063035,
+        0.071352
+      ],
+      "building_counts_per_map_pixel": [
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    "密集高层商住": {
+      "count": 11,
+      "quartiles": [
+        0.0777,
+        0.08415,
+        0.1121
+      ],
+      "building_counts_per_map_pixel": [
+        1,
+        3,
+        4,
+        3
+      ]
+    },
+    "商务核心": {
+      "count": 9,
+      "quartiles": [
+        0.075525,
+        0.0826,
+        0.118925
+      ],
+      "building_counts_per_map_pixel": [
+        2,
+        3,
+        4
+      ]
+    },
+    "工业仓储园": {
+      "count": 9,
+      "quartiles": [
+        0.072852,
+        0.077299,
+        0.197107
+      ],
+      "building_counts_per_map_pixel": [
+        3,
+        3,
+        3
+      ]
+    }
+  }
+}

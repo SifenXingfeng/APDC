@@ -10,11 +10,12 @@ state = {
 		14251
 		14298
 	}
-	manpower = 506028
+	manpower = 689510
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = FPL
 		controller = FPL
 		add_core_of = FPL
@@ -30,6 +31,11 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -2,6 +2,7 @@
 import argparse
 import subprocess
 from common import *
+from opening_calendar import MARKER, detach_opening_calendar
 
 
 def main():
@@ -43,7 +44,7 @@ def main():
     loc[P+'relic_project_factor']='遗迹专项计划速度'
     loc[P+'monthly_manpower_factor']='每月人力系数'
     loc[P+'weekly_manpower_factor']='每周人力系数'
-    loc['APDC_eco_private_acquisition_factor']='私营企业收购价格'
+    loc['APDC_eco_private_acquisition_factor']='私营工厂市场价格'
     loc['APDC_eco_private_equipment_purchase_factor']='私营军工装备购买费用'
     loc[P+'party_bonuses']='议会党派影响'
     loc_write(loc)
@@ -56,8 +57,7 @@ def main():
         tag=path.name[:3]
         if tag not in opening:continue
         c=opening[tag];body=path.read_bytes().decode('utf-8-sig')
-        start='# APDC parliament election calendar schema 1'
-        if start in body:body=body[:body.index(start)].rstrip()+'\n'
+        body,_=detach_opening_calendar(body,PARTIES)
         original_path=backup/'files'/path.relative_to(ROOT)
         if original_path.exists():
             original=original_path.read_bytes().decode('utf-8-sig')
@@ -68,7 +68,7 @@ def main():
         # Runtime history effects also require an explicit ruling party. Test
         # the already-resolved party, preserving dated/conditional history.
         calendar=''.join(iff('has_government = '+party,'set_politics = { ruling_party = '+party+' last_election = "2060.1.1" election_frequency = '+str(month)+' elections_allowed = '+allowed+' }\n') for party in PARTIES)
-        body+=newline+newline+start+newline+calendar.replace('\n',newline)
+        body=body.rstrip()+newline+newline+MARKER+newline+calendar.replace('\n',newline)
         write(path.relative_to(ROOT).as_posix(),body)
     json_write('docs/parliament/20261107-implementation/build.json',{'status':'generated_not_yet_runtime_verified','backup':str(backup),'law_groups':6,'law_options':43,'seats':500,'candidates':len(native_candidate_ids()),'source_settings':settings})
     print(json.dumps({'backup':str(backup),'phase':'runtime_generated','localisation_keys':len(loc),'candidates':len(native_candidate_ids())},ensure_ascii=False))

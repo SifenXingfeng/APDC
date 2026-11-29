@@ -11,14 +11,15 @@ state = {
 		6732
 		17302
 	}
-	manpower = 1921077
+	manpower = 4115622
 	resources = {
 		steel = 3
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = metropolis
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -47,10 +48,23 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			energy_infrastructure = 1
+			APDC_academy_of_social_sciences = 1
+			APDC_basic_education_school = 4
+			APDC_medical_center = 4
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 4
 			6732 = {
 				naval_base = 8
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

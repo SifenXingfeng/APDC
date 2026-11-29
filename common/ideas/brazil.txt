@@ -146,6 +146,8 @@ BRA_fiat_company = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 			research_bonus = {
@@ -167,6 +169,8 @@ BRA_bernadini_manufacturer = {
 		 	}
 
 		 	available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 		 		IF = {
 		 			limit = {
 		 				FROM = { NOT = { original_tag = BRA } }
@@ -206,6 +210,8 @@ BRA_embraer_manufacturer = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				IF = {
 					limit = {
 						FROM = { NOT = { original_tag = BRA } }
@@ -244,6 +250,8 @@ ARG_BRA_mig = {
 
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					AND = {
 						FROM = { original_tag = ARG }
@@ -287,6 +295,8 @@ BRA_amrj_manufacturer = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				IF = {
 					limit = {
 						FROM = { NOT = { original_tag = BRA } }
@@ -327,6 +337,8 @@ SOV_ARG_BRA_rubin_design_bureau_manufacturer = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					AND = {
 						original_tag = ARG
@@ -378,6 +390,8 @@ SOV_BRA_ARG_gaz = {
 				has_dlc = "Trial of Allegiance"
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					AND = {
 						original_tag = ARG
@@ -412,6 +426,8 @@ BRA_ford_motor_company = {
 			
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 			research_bonus = {
@@ -425,6 +441,8 @@ BRA_ford_motor_company = {
 		}
 
 BRA_fnm_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = BRA_fnm
 			allowed = { 
 				has_dlc = "Trial of Allegiance"
@@ -440,6 +458,8 @@ BRA_fnm_manufacturer = {
 		}
 
 BRA_rossi_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = BRA_rossi
 			allowed = { 
 
@@ -455,6 +475,8 @@ BRA_rossi_manufacturer = {
 		}
 
 BRA_ddam_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = generic_artillery_manufacturer_1
 			allowed = { 
 				has_dlc = "Trial of Allegiance"
@@ -489,6 +511,8 @@ BRA_banco_do_brasil_idea = {
 				original_tag = BRA
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 			visible = {
@@ -512,6 +536,8 @@ BRA_cprm_idea = {
 				original_tag = BRA
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 			}
 			visible = {
@@ -534,6 +560,8 @@ BRA_ef_central_do_brasil_idea = {
 				original_tag = BRA
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 			}
 			visible = {
@@ -555,6 +583,8 @@ BRA_lloyd_brasileiro_idea = {
 				original_tag = BRA
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 			}
 			visible = {
@@ -583,6 +613,8 @@ BRA_departamento_nacional_do_cafe_idea = {
 				original_tag = BRA
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 			visible = {

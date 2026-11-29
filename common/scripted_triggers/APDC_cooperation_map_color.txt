@@ -1,0 +1,20 @@
+# Color variables are local to the map renderer's current evaluation.
+APDC_cooperation_map_color = {
+	set_temp_variable = { red = 0.37 }
+	set_temp_variable = { green = 0.37 }
+	set_temp_variable = { blue = 0.37 }
+	set_temp_variable = { alpha = 1 }
+	if = {
+		limit = { APDC_has_cooperation_organization = yes }
+		var:APDC_cooperation_organization_container = {
+			if = {
+				limit = { check_variable = { APDC_cooperation_organization_container_chair^num > 0 } }
+				var:APDC_cooperation_organization_container_chair^0 = {
+					APDC_cooperation_map_country_rgb = yes
+				}
+			}
+			else = { always = yes }
+		}
+	}
+	else = { always = yes }
+}

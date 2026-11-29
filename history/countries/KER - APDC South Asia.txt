@@ -1,9 +1,52 @@
 # Minimal playable placeholder; formal politics and leaders are deferred.
 set_technology = { APDC_land_units_bootstrap = 1 }
 set_oob = "APDC_empty"
-capital = 982
-set_politics = { ruling_party = authoritarianism elections_allowed = no }
-set_popularities = { authoritarianism = 100 }
+capital = 1574 # Kozhikode
+set_politics = { ruling_party = socialism elections_allowed = no }
+
+
+
+
+
+# The documented Deccan pact includes several main ideologies.
+set_rule = { can_join_opposite_factions = yes }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = socialism }
+set_popularities = { communism = 5 socialism = 75 social_democracy = 20 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_add_socialism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = KER_APDC_2060_562cc1550e89
+promote_character = { character = KER_APDC_2060_562cc1550e89 ideology = orthodox_communism }
+set_variable = { APDC_document_party_leader_communism = token:KER_APDC_2060_562cc1550e89 }
+recruit_character = KER_APDC_2060_b2b8a7bb7fe1
+promote_character = { character = KER_APDC_2060_b2b8a7bb7fe1 ideology = reform_socialism }
+set_variable = { APDC_document_party_leader_socialism = token:KER_APDC_2060_b2b8a7bb7fe1 }
+recruit_character = KER_APDC_2060_d87f8829c8b4
+promote_character = { character = KER_APDC_2060_d87f8829c8b4 ideology = left_agrarianism }
+set_variable = { APDC_document_party_leader_social_democracy = token:KER_APDC_2060_d87f8829c8b4 }
+promote_character = { character = KER_APDC_2060_b2b8a7bb7fe1 ideology = reform_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
+
+# APDC Deccan AI BEGIN
+add_ai_strategy = { type = alliance id = WIS value = 200 }
+add_ai_strategy = { type = befriend id = WIS value = 200 }
+# APDC Deccan AI END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -16,11 +16,12 @@ state = {
 		18459
 		18468
 	}
-	manpower = 998281
+	manpower = 2560204
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -53,10 +54,20 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			APDC_purification_tower = 1
+			dockyard = 2
 			infrastructure = 2
 			11881 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 }

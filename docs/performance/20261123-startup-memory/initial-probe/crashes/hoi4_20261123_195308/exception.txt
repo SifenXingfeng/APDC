@@ -1,0 +1,21 @@
+Application: HOI4 
+Version: Operation Postern v1.20.0.0.8873 
+Date/Time: 2026-11-23 19:53:09
+
+Unhandled Exception E06D7363 (UNKNOWN EXCEPTION) at address 0x00007FFD2A05055C
+
+Stack Trace: 
+  1    KERNELBASE.dll           RaiseException (+ 108)
+  2    hoi4.exe                 PHYSFS_writeULE64 (+ 141047)
+  3    hoi4.exe                 PHYSFS_swapSLE32 (+ 2018849)
+  4    hoi4.exe                 PHYSFS_swapULE64 (+ 9050577)
+  5    hoi4.exe                 (function-name not available) (+ 0)
+  6    hoi4.exe                 PHYSFS_swapULE64 (+ 9970576)
+  7    hoi4.exe                 PHYSFS_swapULE64 (+ 34114087)
+  8    hoi4.exe                 PHYSFS_swapULE64 (+ 34111674)
+  9    hoi4.exe                 (function-name not available) (+ 0)
+  10   hoi4.exe                 PHYSFS_writeULE64 (+ 423042)
+  11   hoi4.exe                 PHYSFS_writeULE64 (+ 558)
+  12   KERNEL32.DLL             BaseThreadInitThunk (+ 29)
+  13   ntdll.dll                RtlUserThreadStart (+ 40)
+  14   ntdll.dll                RtlUserThreadStart (+ 40)

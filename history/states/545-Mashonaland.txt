@@ -15,11 +15,12 @@ state = {
 		17846
 		17858
 	}
-	manpower = 540617
+	manpower = 5722030
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = city
 	local_supplies = 3
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ZIM
 		controller = ZIM
 		add_core_of = ZIM
@@ -44,7 +45,16 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

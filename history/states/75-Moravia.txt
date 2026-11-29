@@ -17,11 +17,12 @@ state = {
 		11511
 		11525
 	}
-	manpower = 2716317
+	manpower = 515478
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = large_city
 	local_supplies = 3
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = CZE
 		controller = CZE
 		add_core_of = CZE
@@ -38,9 +39,14 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_research_center = 1
 			infrastructure = 4
-			industrial_complex = 4
 			air_base = 5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

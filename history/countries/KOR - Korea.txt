@@ -8,18 +8,43 @@ capital = 525 # Keiki
 set_convoys = 5
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = communism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 35
-	fascism = 25
-	communism = 30
-	dictatorship = 10
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 85 socialism = 0 social_democracy = 10 conservatism = 5 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_central_planning = yes
+recruit_character = KOR_APDC_2060_71b39601a062
+promote_character = { character = KOR_APDC_2060_71b39601a062 ideology = juche }
+set_variable = { APDC_document_party_leader_communism = token:KOR_APDC_2060_71b39601a062 }
+recruit_character = KOR_APDC_2060_46106436e62b
+promote_character = { character = KOR_APDC_2060_46106436e62b ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:KOR_APDC_2060_46106436e62b }
+recruit_character = KOR_APDC_2060_7d2a2c83019b
+promote_character = { character = KOR_APDC_2060_7d2a2c83019b ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:KOR_APDC_2060_7d2a2c83019b }
+promote_character = { character = KOR_APDC_2060_71b39601a062 ideology = juche }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

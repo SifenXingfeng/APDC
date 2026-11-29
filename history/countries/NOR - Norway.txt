@@ -3,7 +3,7 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 142 # Oslo
+capital = 37 # Copenhagen
 
 set_research_slots = 3
 
@@ -20,11 +20,53 @@ set_politics = {
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 96
-	fascism = 2
-	communism = 2
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 2 socialism = 10 social_democracy = 15 conservatism = 30 liberalism = 37 authoritarianism = 5 dictatorship = 1 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = NOR_APDC_2060_8f23ef563ee6
+promote_character = { character = NOR_APDC_2060_8f23ef563ee6 ideology = frontier_communism }
+set_variable = { APDC_document_party_leader_communism = token:NOR_APDC_2060_8f23ef563ee6 }
+recruit_character = NOR_APDC_2060_70f8b99ee2f1
+promote_character = { character = NOR_APDC_2060_70f8b99ee2f1 ideology = popular_front }
+set_variable = { APDC_document_party_leader_socialism = token:NOR_APDC_2060_70f8b99ee2f1 }
+recruit_character = NOR_APDC_2060_4b4e238e19b2
+promote_character = { character = NOR_APDC_2060_4b4e238e19b2 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:NOR_APDC_2060_4b4e238e19b2 }
+recruit_character = NOR_APDC_2060_832761485f14
+promote_character = { character = NOR_APDC_2060_832761485f14 ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:NOR_APDC_2060_832761485f14 }
+recruit_character = NOR_APDC_2060_1c227ab66c24
+promote_character = { character = NOR_APDC_2060_1c227ab66c24 ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:NOR_APDC_2060_1c227ab66c24 }
+recruit_character = NOR_APDC_2060_1876ef7f3977
+promote_character = { character = NOR_APDC_2060_1876ef7f3977 ideology = broad_rossartrism }
+set_variable = { APDC_document_party_leader_authoritarianism = token:NOR_APDC_2060_1876ef7f3977 }
+recruit_character = NOR_APDC_2060_132ff97e6625
+promote_character = { character = NOR_APDC_2060_132ff97e6625 ideology = right_technocracy }
+set_variable = { APDC_document_party_leader_dictatorship = token:NOR_APDC_2060_132ff97e6625 }
+promote_character = { character = NOR_APDC_2060_1c227ab66c24 ideology = constitutional_liberalism }
+set_temp_variable = { apdc_nc_id = 65041 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 65041 }
+set_variable = { APDC_prime_minister_character = token:NOR_APDC_2060_1c227ab66c24 }
+set_temp_variable = { apdc_nc_id = 34826 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 34826 }
+set_variable = { APDC_deputy_prime_minister_character = token:NOR_APDC_2060_832761485f14 }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

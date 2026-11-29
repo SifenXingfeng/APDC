@@ -7,12 +7,14 @@ ideas = {
 		
 	
 htk_orlogsvaerftet = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_air_manufacturer_3
 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 			}
 			
 			research_bonus = {
@@ -36,12 +38,14 @@ htk_orlogsvaerftet = {
 		
 	
 burmeister_wain = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_naval_manufacturer_1
 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 			}
 			
 			research_bonus = {
@@ -59,12 +63,14 @@ burmeister_wain = {
 		
 	
 disa = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_infantry_equipment_manufacturer_2
 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 			}
 			
 			research_bonus = {
@@ -97,7 +103,7 @@ DEN_aalborg_portland = {
 			picture = DEN_aalborg_portland 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 				has_dlc = "Arms Against Tyranny"
 			}
 
@@ -106,6 +112,8 @@ DEN_aalborg_portland = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				DEN_designer_can_be_improved = yes
 			}
 			
@@ -122,7 +130,7 @@ DEN_aalborg_portland_improved = {
 			picture = DEN_aalborg_portland 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 				has_dlc = "Arms Against Tyranny"
 			}
 
@@ -131,6 +139,8 @@ DEN_aalborg_portland_improved = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				DEN_improved_designer = yes
 			}
 			
@@ -150,11 +160,13 @@ DEN_danske_stalvalsevaerket_ns = {
 			picture = idea_DEN_danske_stalvalsevaerket_ns 
 			
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 				has_dlc = "Arms Against Tyranny"
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 			
@@ -244,7 +256,7 @@ DEN_danske_stalvalsevaerket_ns = {
 			removal_cost = -1	
 	
 			allowed = {
-				original_tag = DEN
+				original_tag = NOR
 			}
 	
 			research_bonus = {
@@ -266,7 +278,7 @@ DEN_danske_stalvalsevaerket_ns = {
 				has_dynamic_modifier = { modifier = DEN_resistance_dynamic_modifier_improved } 
 			}
 			targeted_modifier = {
-				tag = DEN.DEN_overlord_nation
+				tag = NOR.DEN_overlord_nation
 				attack_bonus_against = 0.1
 				defense_bonus_against = 0.1
 			}

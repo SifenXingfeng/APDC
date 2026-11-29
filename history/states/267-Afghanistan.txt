@@ -1,14 +1,15 @@
 state = {
 	id = 267
 	name = "STATE_267"
-	manpower = 1976110
-	state_category = town
+	manpower = 7991640
+	state_category = megalopolis
 	resources = {
 		tungsten = 3
 		chromium = 2
 		steel = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = AFG
 		controller = AFG
 		add_core_of = AFG
@@ -29,11 +30,15 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
+			APDC_officer_school = 1
 			infrastructure = 1
-			arms_factory = 1
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		7916
 		10737

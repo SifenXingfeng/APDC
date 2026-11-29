@@ -10,16 +10,21 @@ state = {
 		13334
 		17473
 	}
-	manpower = 26076
+	manpower = 715944
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
 		add_core_of = BRA
 		buildings = {
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

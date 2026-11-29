@@ -1,0 +1,226 @@
+{
+  "completed": "2026-11-19T16:01:23.802654",
+  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261119-154757-native-consumer-allocation",
+  "runtime_files": {
+    "common/dynamic_modifiers/APDC_economy_dynamic_modifiers.txt": {
+      "before": "5938579270ee8505542854a8d5f0eabb8adaa0b5caf1daab18183a2fb1615e29",
+      "after": "7d78ed99125b930484cebf88ac6b49d236ff780c015d9e1053f9cb55fb479f44",
+      "tested_overlay_equal": true
+    },
+    "common/scripted_effects/APDC_economy_native_allocation.txt": {
+      "before": null,
+      "after": "8740cda11bcc6185615b64a15b4da67d4bdb18876753bf03ab86a39d5b342d8d",
+      "tested_overlay_equal": true
+    },
+    "common/scripted_effects/APDC_economy_backend.txt": {
+      "before": "25c0d865627874f40da6f27a5663e45fa76bc95cc1092a6ef30911d135238a1a",
+      "after": "2d4aa064c88ea217cac1b82b85b116dc8b5f097012d5c49a0dcb250dbf5677f3",
+      "tested_overlay_equal": true
+    },
+    "common/scripted_effects/APDC_economy_factory_market.txt": {
+      "before": "34d3c31fc0cf2c2a17b9afdf95cdec223eb9acf4e7bbc1785cd6505ef7956b4f",
+      "after": "524ae7c5e3dcfc90d00bd3965b5ff888f6aaebe4bef4edf518554078c2ec4d84",
+      "tested_overlay_equal": true
+    },
+    "common/on_actions/zz_APDC_economy.txt": {
+      "before": "830877c1e7d6dc3d98ea7e22d0df3c78843656151f7f57968ccf3589e2f6a94e",
+      "after": "26da3358d793d176ea905b1af7aee3e7d078ed373c61e0d0339f663642d51436",
+      "tested_overlay_equal": true
+    },
+    "common/scripted_guis/APDC_economy_panel_ui.txt": {
+      "before": "e967debf6260467bb44b13eef71656dc63523ceca4232b41889df5f5684b629d",
+      "after": "0aa5443d0b2deb0572d26a0414ae6f43999800e9127e408e3ec220639aba584d",
+      "tested_overlay_equal": true
+    }
+  },
+  "changed_scopes": {
+    "common/dynamic_modifiers/APDC_economy_dynamic_modifiers.txt": [
+      "<file>"
+    ],
+    "common/scripted_effects/APDC_economy_native_allocation.txt": [
+      "<file>"
+    ],
+    "common/scripted_effects/APDC_economy_backend.txt": [
+      "APDC_eco_calculate_country",
+      "APDC_eco_reconcile_planned"
+    ],
+    "common/scripted_effects/APDC_economy_factory_market.txt": [
+      "APDC_eco_execute_factory_trade"
+    ],
+    "common/on_actions/zz_APDC_economy.txt": [
+      "on_state_control_changed"
+    ],
+    "common/scripted_guis/APDC_economy_panel_ui.txt": [
+      "APDC_eco_public_plus_click",
+      "APDC_eco_public_minus_click"
+    ]
+  },
+  "tests": {
+    "component": {
+      "profile": "D:\\APDC_NativeAllocationQA_20261119_component_v2",
+      "passes": [
+        "naive_boundary",
+        "zero",
+        "one_full",
+        "three_one",
+        "three_two",
+        "floor_14",
+        "floor_15",
+        "floor_19999",
+        "floor_20",
+        "literal_below",
+        "literal_above",
+        "full_civ_with_mil",
+        "almost_full",
+        "full_113",
+        "large_one",
+        "large_almost_full",
+        "large_full",
+        "middle_97",
+        "factor_reduction",
+        "factor_product",
+        "other_projects",
+        "dockyards",
+        "offsite_civ",
+        "no_factories",
+        "round_trip_0",
+        "round_trip_1",
+        "round_trip_2",
+        "round_trip_3",
+        "round_trip_4",
+        "round_trip_5",
+        "round_trip_6",
+        "legacy_project_cache",
+        "other_project_capacity_clamp",
+        "factor_full_civ_calibration",
+        "later_capacity_and_allocation"
+      ],
+      "failures": [],
+      "complete": true,
+      "new_module_errors": [],
+      "start": {
+        "preexisting_steam_running": true,
+        "started": "2026-11-19T15:55:41.6135191+08:00",
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe",
+        "profile": "D:/APDC_NativeAllocationQA_20261119_component_v2",
+        "pid": 34744,
+        "command": "\"D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe\" -userdir=D:/APDC_NativeAllocationQA_20261119_component_v2 -start_tag=QAA -start_speed=3 -gamelog",
+        "desktop": "APDC_PerformanceQA_20261119_155541",
+        "debug_mode": false,
+        "input_desktop_switched": false,
+        "job_kill_on_close": true
+      },
+      "stop": {
+        "stopped": "2026-11-19T15:57:06.1544665+08:00",
+        "pid": 34744,
+        "remaining_helpers": [],
+        "closed_helpers": [],
+        "steam_app_running": true,
+        "still_running": false
+      },
+      "metadata": {
+        "project_runtime_modified": false,
+        "game_version": "Operation Postern v1.19.5.0.7c6c (c184)",
+        "game_exe_sha256": "709f916afbebcfe64a26678702691aeb40945d206074c2a80de8e9d601fce148",
+        "profile": "D:\\APDC_NativeAllocationQA_20261119_component_v2",
+        "player": "QAA",
+        "cases": 24,
+        "fixture": "Actual compiled APDC allocation API on native-engine fixtures",
+        "implementation": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\apdc-native-allocation-implementation-o4j2_g53\\merged"
+      }
+    },
+    "apdc": {
+      "profile": "D:\\APDC_NativeAllocationQA_20261119_apdc",
+      "passes": [
+        "zero",
+        "requested_24_or_cap",
+        "button_minus_0",
+        "button_minus_1",
+        "button_minus_2",
+        "button_minus_3",
+        "button_plus_0",
+        "button_plus_1",
+        "button_plus_2",
+        "button_plus_3",
+        "full_capacity",
+        "full_capacity_down_up",
+        "legacy_numerical_cache",
+        "restore_original",
+        "after_daily_refresh"
+      ],
+      "failures": [],
+      "complete": true,
+      "new_module_errors": [],
+      "start": {
+        "command": "\"D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe\" -userdir=D:/APDC_NativeAllocationQA_20261119_apdc -start_tag=GER -start_speed=3 -gamelog",
+        "debug_mode": false,
+        "preexisting_steam_running": true,
+        "profile": "D:/APDC_NativeAllocationQA_20261119_apdc",
+        "desktop": "APDC_PerformanceQA_20261119_155745",
+        "started": "2026-11-19T15:57:45.5433484+08:00",
+        "job_kill_on_close": true,
+        "input_desktop_switched": false,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe",
+        "pid": 33648
+      },
+      "stop": {
+        "stopped": "2026-11-19T16:00:30.3337604+08:00",
+        "steam_app_running": true,
+        "still_running": false,
+        "pid": 33648,
+        "closed_helpers": [],
+        "remaining_helpers": []
+      },
+      "metadata": {
+        "profile": "D:\\APDC_NativeAllocationQA_20261119_apdc",
+        "project": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\APDC",
+        "implementation": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\apdc-native-allocation-implementation-o4j2_g53\\merged",
+        "player": "GER",
+        "fixture": "APDC normal 2060 history; actual GUI triggers and callbacks; no map or building-level fixture overrides"
+      }
+    }
+  },
+  "user_files_before": {
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\settings.txt": "36aa5f8bc3fbe21768f719be7b1edabd6429a801fa2ebf264a06f721e6a2e3a2",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\pdx_settings.txt": "b267fef4ff1860da1ae6ffbcac57ab0eaeebae2630ddc31a4eb6492a2ac521ca",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\dlc_load.json": "e779f1d102cc4688e26a302ad5f3235748cb44d93848820f3e5f5e1bae4bd877",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\continue_game.json": "03b5176955a86a57fcdae60e06426cdda108a4d9cfd2cff026e11028af60ad3d",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\gameplaysettings.txt": "34fee458b1523e98716d8ccc90c13f2a85d8f569f3ad046143b27ed8609f68e1",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\launcher-v2.sqlite": "0dae2e2ceef47d779aba4e5b0f0bb726e0c1a8eeddebf09725bd2b51a10a62be",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\save games\\autosave.hoi4": "33b30be9dd7723a10b1415406e65fcdc623799097856bc4b03da51fc2911dd4c"
+  },
+  "user_files_after": {
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\settings.txt": "36aa5f8bc3fbe21768f719be7b1edabd6429a801fa2ebf264a06f721e6a2e3a2",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\pdx_settings.txt": "b267fef4ff1860da1ae6ffbcac57ab0eaeebae2630ddc31a4eb6492a2ac521ca",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\dlc_load.json": "e779f1d102cc4688e26a302ad5f3235748cb44d93848820f3e5f5e1bae4bd877",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\continue_game.json": "03b5176955a86a57fcdae60e06426cdda108a4d9cfd2cff026e11028af60ad3d",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\gameplaysettings.txt": "34fee458b1523e98716d8ccc90c13f2a85d8f569f3ad046143b27ed8609f68e1",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\launcher-v2.sqlite": "0dae2e2ceef47d779aba4e5b0f0bb726e0c1a8eeddebf09725bd2b51a10a62be",
+    "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\save games\\autosave.hoi4": "33b30be9dd7723a10b1415406e65fcdc623799097856bc4b03da51fc2911dd4c"
+  },
+  "user_files_unchanged": true,
+  "previous_research_user_files_still_unchanged": true,
+  "initial_harness_failure": {
+    "profile": "D:/APDC_NativeAllocationQA_20261119_component",
+    "reason": "QA_impl_test invoked without country scope; implementation did not execute",
+    "excluded_from_passing_results": true
+  },
+  "checks": {
+    "python_syntax": true,
+    "runtime_script_parse": true,
+    "untouched_backend_effects_byte_identical": true,
+    "weekly_schedule_byte_identical": true,
+    "runtime_equals_tested_overlay": true,
+    "visual_check_performed": false,
+    "user_save_continue_test_performed": false
+  },
+  "source_hashes": {
+    "tools/economy/native_allocation.py": "5156be313309f3c3e55d9dbbdcdf81a02ee278efb205643d054dc51c50573a89",
+    "tools/economy/native_allocation_qa.py": "4f53a7a1b024337591b18c70c648eb8efb3fd481bfbbb939f0e74f7c2b3e46de",
+    "tools/economy/build_backend.py": "a5b8b79ff1b2d3758b78b3f20fcf5f692bf590a83949bca985f7822eeec67fd5",
+    "tools/economy/build_ui.py": "247edaae16939ce89483ea7f08d954f7449f0970b7e386c6f887be449b011744",
+    "tools/economy/factory_market.py": "dc073b59f0efb351032718953b51c49bbd5a4895e5d705972d08d9e7a2fac09c",
+    "tools/compile.py": "fa2b0a7fe7a5b4a3d4f0545b4876bcb4c7c0abc35bdd0ad2455b60bc0d9c9168",
+    "tools/README.md": "c9b0347bd4f48b6717881e7c848046feaae0142be23ab3ffacb80359e2f68773"
+  }
+}

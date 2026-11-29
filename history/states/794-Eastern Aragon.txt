@@ -2,13 +2,21 @@ state = {
 	id = 794
 	name = "STATE_794"
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = SPR
 		controller = SPR
 		add_core_of = SPR
 		buildings = {
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		790
 		798
@@ -25,8 +33,8 @@ state = {
 		17970
 		17976
 	}
-	manpower = 387366
+	manpower = 1026129
 	buildings_max_level_factor = 1.000
-	state_category = pastoral
+	state_category = town
 	local_supplies = 0.0
 }

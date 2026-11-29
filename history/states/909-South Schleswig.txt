@@ -1,9 +1,10 @@
 state = {
 	id = 909
 	name = "STATE_909"
-	manpower = 152520
-	state_category = rural
+	manpower = 62776
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 26
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -12,10 +13,21 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 3
+			APDC_purification_tower = 3
+			dockyard = 3
+			industrial_complex = 4
 			infrastructure = 3
-			arms_factory = 1
+			arms_factory = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		317
 		3231

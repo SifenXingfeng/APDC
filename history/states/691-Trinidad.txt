@@ -1,12 +1,13 @@
 state = {
 	id = 691
 	name = "STATE_691"
-	manpower = 413119
+	manpower = 1140238
 	resources = {
 		oil = 12
 	}
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = TRI
 		controller = TRI
 		add_core_of = TRI
@@ -15,12 +16,22 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			3284 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3284
 		13012

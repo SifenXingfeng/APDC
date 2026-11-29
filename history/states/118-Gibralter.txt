@@ -1,9 +1,10 @@
 state = {
 	id = 118
 	name = "STATE_118"
-	manpower = 21372
-	state_category = enclave
+	manpower = 2930007
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ENG
 		controller = ENG
 		add_claim_by = SPR
@@ -19,7 +20,11 @@ state = {
 				coastal_bunker = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4135
 	}

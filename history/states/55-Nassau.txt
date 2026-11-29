@@ -1,58 +1,39 @@
-state = {
-	id = 55
-	name = "STATE_55"
-	manpower = 3798235
-	resources = {
-		coal = 8
+state={
+	id=55
+	name="STATE_55"
+	resources={ coal = 7 }
+	provinces={
+		564 3397 3524 6444 6488 6549 9486 9524 11445 11533 18133 
 	}
-	state_category = large_city
+	manpower=3909344
+	buildings_max_level_factor=1
+	state_category=megalopolis
+	local_supplies=15
 	history = {
 		owner = GER
 		controller = GER
 		add_core_of = GER
-		victory_points = {
-			564
-			3
-		}
-		victory_points = {
-			589
-			5
-		}
-		victory_points = {
-			3524
-			1
-		}
-		victory_points = {
-			6488
-			3
-		}
-		victory_points = {
-			11445
-			1
-		}
+		add_extra_state_shared_building_slots = 43
+		victory_points = { 564 3 }
+		victory_points = { 3524 1 }
+		victory_points = { 6488 3 }
+		victory_points = { 11445 1 }
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_academy_of_social_sciences = 1
+			APDC_basic_education_school = 1
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 4
-			arms_factory = 1
-			industrial_complex = 2
 			11533 = {
 				dam = 1
 			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		564
-		589
-		3397
-		3524
-		3574
-		6444
-		6488
-		6549
-		9486
-		9524
-		11445
-		11533
-		18133
-	}
-	local_supplies = 15.0
 }

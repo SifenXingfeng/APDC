@@ -11,7 +11,7 @@ recruit_character = SIA_new_soviet_naval_authority
 recruit_character = SIA_rama_xv
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
@@ -19,25 +19,44 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 10
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 90
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = SIA_new_soviet_naval_authority ideology = red_military_government }
-promote_character = { character = SIA_rama_xv ideology = absolute_monarchy }
+
+
 APDC_set_economic_system_state_guided = yes
-APDC_add_dictatorship_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_communism = token:SIA_new_soviet_naval_authority }
-set_variable = { APDC_document_party_leader_dictatorship = token:SIA_rama_xv }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 60 conservatism = 15 liberalism = 25 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = SIA_APDC_2060_5675cf8c5cab
+promote_character = { character = SIA_APDC_2060_5675cf8c5cab ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:SIA_APDC_2060_5675cf8c5cab }
+recruit_character = SIA_APDC_2060_dee38e903abe
+promote_character = { character = SIA_APDC_2060_dee38e903abe ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SIA_APDC_2060_dee38e903abe }
+recruit_character = SIA_APDC_2060_1036eed7bef9
+promote_character = { character = SIA_APDC_2060_1036eed7bef9 ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:SIA_APDC_2060_1036eed7bef9 }
+promote_character = { character = SIA_APDC_2060_5675cf8c5cab ideology = left_populism }
+set_temp_variable = { apdc_nc_id = 74677 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 74677 }
+set_variable = { APDC_prime_minister_character = token:SIA_APDC_2060_5675cf8c5cab }
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

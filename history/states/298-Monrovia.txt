@@ -10,11 +10,12 @@ state = {
 		15289
 		15290
 	}
-	manpower = 248333
+	manpower = 1778214
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = LIB
 		controller = LIB
 		add_core_of = LIB
@@ -23,12 +24,15 @@ state = {
 			20
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 1
-			arms_factory = 1
-			industrial_complex = 1
 			7959 = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

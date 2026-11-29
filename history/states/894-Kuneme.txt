@@ -1,16 +1,22 @@
 state = {
 	id = 894
 	name = "STATE_894"
-	manpower = 69300
-	state_category = wasteland
+	manpower = 416237
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = NMB
 		controller = NMB
 		add_core_of = NMB
 		buildings = {
+			APDC_eco_private_civ = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		10957
 		10978

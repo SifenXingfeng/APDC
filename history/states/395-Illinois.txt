@@ -30,11 +30,12 @@ state = {
 		12497
 		13200
 	}
-	manpower = 7325425
+	manpower = 4890067
 	buildings_max_level_factor = 1
-	state_category = megalopolis
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -55,10 +56,23 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_academy_of_social_sciences = 1
+			APDC_basic_education_school = 4
+			APDC_medical_center = 4
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_purification_tower = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 4
-			arms_factory = 1
-			industrial_complex = 11
 			air_base = 3
+			APDC_isolation_wall = 5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

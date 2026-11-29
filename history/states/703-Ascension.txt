@@ -1,9 +1,10 @@
 state = {
 	id = 703
 	name = "STATE_703"
-	manpower = 458
-	state_category = tiny_island
+	manpower = 0
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ENG
 		controller = ENG
 		add_claim_by = ENG
@@ -16,7 +17,11 @@ state = {
 		strategic_state_location = {
 			favorable_approach = 13013
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13013
 	}

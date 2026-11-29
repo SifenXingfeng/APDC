@@ -9,7 +9,9 @@ FRA_instigate_workers_revolution_britain = { ### 1/25
 	allowed = {
 		original_tag = FRA
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		ENG = {
 			NOT = {
 				has_war_with = ROOT
@@ -165,7 +167,9 @@ FRA_instigate_workers_revolution_italy = { ### 1/25
 	allowed = {
 		original_tag = FRA
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		always = no
 		ITA = {
 			NOT = {
@@ -204,9 +208,12 @@ FRA_instigate_workers_revolution_italy = { ### 1/25
 		ITA = {
 			random_list = {
 				33 = {
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 					}
+}
 				}
 				67 = {
 					add_popularity = { ideology = communism popularity = 0.25 } 
@@ -228,18 +235,26 @@ FRA_instigate_workers_revolution_italy = { ### 1/25
 		ITA = {
 			random_list = {
 				33 = { 
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 						size = 0.3
 						states = { 158 159 161 160 39 }
 					}
+}
 					random_other_country = {
 						limit = {
+APDC_country_is_active = yes
+
 							original_tag = ITA
 							has_government = communism
 						}
 						ROOT = {
-							add_to_faction = PREV
+							# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes PREV = { APDC_country_is_active = yes } }
+add_to_faction = PREV
+}
 						}
 					}
 				}
@@ -291,7 +306,9 @@ FRA_instigate_workers_revolution_spain = { ### 1/25
 	allowed = {
 		original_tag = FRA
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		always = no
 		SPR = {
 			NOT = {
@@ -331,9 +348,12 @@ FRA_instigate_workers_revolution_spain = { ### 1/25
 		SPR = {
 			random_list = {
 				33 = {
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 					}
+}
 				}
 				67 = {
 					add_popularity = { ideology = communism popularity = 0.25 } 
@@ -353,18 +373,26 @@ FRA_instigate_workers_revolution_spain = { ### 1/25
 		SPR = {
 			random_list = {
 				33 = { 
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 						size = 0.3
 						states = { 165 794 166 172 }
 					}
+}
 					random_other_country = {
 						limit = {
+APDC_country_is_active = yes
+
 							original_tag = SPR
 							has_government = communism
 						}
 						ROOT = {
-							add_to_faction = PREV
+							# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes PREV = { APDC_country_is_active = yes } }
+add_to_faction = PREV
+}
 						}
 					}
 				}
@@ -416,7 +444,9 @@ FRA_instigate_workers_revolution_germany = { ### 1/25
 	allowed = {
 		original_tag = FRA
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		always = no
 		GER = {
 			NOT = {
@@ -455,9 +485,12 @@ FRA_instigate_workers_revolution_germany = { ### 1/25
 		GER = {
 			random_list = {
 				33 = {
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 					}
+}
 				}
 				67 = {
 					add_popularity = { ideology = communism popularity = 0.25 } 
@@ -477,18 +510,26 @@ FRA_instigate_workers_revolution_germany = { ### 1/25
 		GER = {
 			random_list = {
 				33 = { 
-					start_civil_war = {
+					# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 						ideology = communism
 						size = 0.3
 						states = { 42 51 55 50 }
 					}
+}
 					random_other_country = {
 						limit = {
+APDC_country_is_active = yes
+
 							original_tag = GER
 							has_government = communism
 						}
 						ROOT = {
-							add_to_faction = PREV
+							# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes PREV = { APDC_country_is_active = yes } }
+add_to_faction = PREV
+}
 						}
 					}
 				}
@@ -552,7 +593,9 @@ FRA_coup_in_north_africa = { ### 1/50
 			controls_state = 665
 		}
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		
 	}
 
@@ -656,7 +699,9 @@ FRA_coup_in_north_africa = { ### 1/50
 	}
 }
 
-FRA_coup_in_syria = { ### 1/50
+FRA_coup_in_syria = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 1/50
 	icon = GFX_operations_coup_government
 	map_icon = GFX_operations_coup_government_map
 	name = FRA_coup_in_syria
@@ -811,6 +856,8 @@ FRA_coup_in_indochina = { ### 1/50
 		}
 	}
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 
 	}
 
@@ -937,6 +984,8 @@ FRA_coup_in_central_africa = { ### 1/50
 		}
 	}
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 
 	}
 	operatives = 1
@@ -1048,7 +1097,9 @@ FRA_coup_in_west_africa = { ### 1/50
 			state = 776
 		}
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 	}
 	visible = { 
 		has_country_flag = FRA_coup_in_west_africa_flag
@@ -1174,7 +1225,9 @@ FRA_coup_in_madagascar = { ### 1/50
 		state = 543
 	}
 
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 	}
 	visible = { 
 		has_country_flag = FRA_coup_in_madagascar_flag

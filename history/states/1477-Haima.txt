@@ -9,7 +9,7 @@ state = {
 		18553
 		18562
 	}
-	manpower = 100299
+	manpower = 77335
 	resources = {
 		oil = 1
 	}
@@ -17,6 +17,7 @@ state = {
 	local_supplies = 0
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = OMA
 		controller = OMA
 		add_core_of = OMA
@@ -24,5 +25,9 @@ state = {
 			infrastructure = 1
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

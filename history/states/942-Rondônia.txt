@@ -1,9 +1,10 @@
 state = {
 	id = 942
 	name = "STATE_942"
-	manpower = 120000
-	state_category = pastoral
+	manpower = 733640
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
@@ -24,7 +25,11 @@ state = {
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_amazonas
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		12939
 		13284

@@ -8,30 +8,45 @@ capital = 559 # Mogadishu
 set_convoys = 10
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = communism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 100
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = SOM_APDC_doc_e4be108d3d52
-promote_character = { character = SOM_APDC_doc_e4be108d3d52 ideology = left_nationalism }
+
 APDC_set_economic_system_traditional_agriculture = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 80 socialism = 20 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
 APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_socialism = token:SOM_APDC_doc_e4be108d3d52 }
+APDC_set_economic_system_central_planning = yes
+promote_character = { character = SOM_APDC_doc_e4be108d3d52 ideology = red_military_government }
+set_variable = { APDC_document_party_leader_communism = token:SOM_APDC_doc_e4be108d3d52 }
+recruit_character = SOM_APDC_2060_0c3e12a1f1e9
+promote_character = { character = SOM_APDC_2060_0c3e12a1f1e9 ideology = reform_socialism }
+set_variable = { APDC_document_party_leader_socialism = token:SOM_APDC_2060_0c3e12a1f1e9 }
+promote_character = { character = SOM_APDC_doc_e4be108d3d52 ideology = red_military_government }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -17,7 +17,7 @@ state = {
 		13554
 		13559
 	}
-	manpower = 707067
+	manpower = 4312576
 	resources = {
 		chromium = 9
 		coal = 2
@@ -27,6 +27,7 @@ state = {
 	local_supplies = 0
 	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SAF
 		controller = SAF
 		add_core_of = SAF
@@ -47,7 +48,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 2
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

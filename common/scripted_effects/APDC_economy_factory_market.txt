@@ -1,0 +1,988 @@
+APDC_eco_prepare_factory_trade = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_variable = { APDC_eco_purchase_stock = 0 }
+set_variable = { APDC_eco_factory_unit_m = 0 }
+set_variable = { APDC_eco_purchase_base_k = 0 }
+set_variable = { APDC_eco_factory_speed_adjustment = 0 }
+set_temp_variable = { APDC_eco_math_1 = modifier@APDC_eco_private_acquisition_factor }
+clamp_temp_variable = { var = APDC_eco_math_1 min = -1 }
+set_variable = { APDC_eco_purchase_system_adjustment = APDC_eco_math_1 }
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 1 } }
+set_variable = { APDC_eco_purchase_base_k = 75000 }
+if = { limit = { check_variable = { APDC_eco_civ_capacity > 0 } }
+set_temp_variable = { APDC_eco_math_2 = APDC_eco_civ_capacity }
+clamp_temp_variable = { var = APDC_eco_math_2 min = 0 max = 50 }
+multiply_temp_variable = { APDC_eco_math_2 = 0.02 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_2 }
+
+}
+if = { limit = { check_variable = { APDC_eco_civ_capacity < 0 } }
+set_temp_variable = { APDC_eco_math_3 = APDC_eco_civ_capacity }
+clamp_temp_variable = { var = APDC_eco_math_3 min = -50 }
+multiply_temp_variable = { APDC_eco_math_3 = 0.01 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_3 }
+
+}
+set_temp_variable = { APDC_eco_math_4 = 75 }
+set_temp_variable = { APDC_eco_math_5 = APDC_eco_purchase_system_adjustment }
+add_to_temp_variable = { APDC_eco_math_5 = 1 }
+multiply_temp_variable = { APDC_eco_math_4 = APDC_eco_math_5 }
+set_temp_variable = { APDC_eco_math_6 = APDC_eco_factory_speed_adjustment }
+add_to_temp_variable = { APDC_eco_math_6 = 1 }
+multiply_temp_variable = { APDC_eco_math_4 = APDC_eco_math_6 }
+set_variable = { APDC_eco_factory_unit_m = APDC_eco_math_4 }
+if = { limit = { APDC_eco_can_acquire_private = yes }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@APDC_eco_private_civ > 0 } check_variable = { building_level@industrial_complex < 40 } }
+set_temp_variable = { APDC_eco_math_7 = 40 }
+subtract_from_temp_variable = { APDC_eco_math_7 = building_level@industrial_complex }
+clamp_temp_variable = { var = APDC_eco_math_7 max = building_level@APDC_eco_private_civ }
+set_temp_variable = { APDC_eco_factory_room = APDC_eco_math_7 }
+add_to_variable = { PREV.APDC_eco_purchase_stock = APDC_eco_factory_room }
+}
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 2 } }
+set_variable = { APDC_eco_purchase_base_k = 75000 }
+if = { limit = { check_variable = { APDC_eco_civ_capacity > 0 } }
+set_temp_variable = { APDC_eco_math_8 = APDC_eco_civ_capacity }
+clamp_temp_variable = { var = APDC_eco_math_8 min = 0 max = 50 }
+multiply_temp_variable = { APDC_eco_math_8 = 0.02 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_8 }
+
+}
+if = { limit = { check_variable = { APDC_eco_civ_capacity < 0 } }
+set_temp_variable = { APDC_eco_math_9 = APDC_eco_civ_capacity }
+clamp_temp_variable = { var = APDC_eco_math_9 min = -50 }
+multiply_temp_variable = { APDC_eco_math_9 = 0.01 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_9 }
+
+}
+set_temp_variable = { APDC_eco_math_10 = 75 }
+set_temp_variable = { APDC_eco_math_11 = APDC_eco_purchase_system_adjustment }
+add_to_temp_variable = { APDC_eco_math_11 = 1 }
+multiply_temp_variable = { APDC_eco_math_10 = APDC_eco_math_11 }
+set_temp_variable = { APDC_eco_math_12 = APDC_eco_factory_speed_adjustment }
+add_to_temp_variable = { APDC_eco_math_12 = 1 }
+multiply_temp_variable = { APDC_eco_math_10 = APDC_eco_math_12 }
+set_variable = { APDC_eco_factory_unit_m = APDC_eco_math_10 }
+if = { limit = { APDC_eco_disallows_private = no }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@industrial_complex > 0 } check_variable = { building_level@APDC_eco_private_civ < 50 } }
+set_temp_variable = { APDC_eco_math_13 = 50 }
+subtract_from_temp_variable = { APDC_eco_math_13 = building_level@APDC_eco_private_civ }
+clamp_temp_variable = { var = APDC_eco_math_13 max = building_level@industrial_complex }
+set_temp_variable = { APDC_eco_factory_room = APDC_eco_math_13 }
+add_to_variable = { PREV.APDC_eco_purchase_stock = APDC_eco_factory_room }
+}
+set_temp_variable = { APDC_eco_math_14 = APDC_eco_purchase_stock }
+clamp_temp_variable = { var = APDC_eco_math_14 max = APDC_eco_public_civ }
+set_variable = { APDC_eco_purchase_stock = APDC_eco_math_14 }
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 3 } }
+set_variable = { APDC_eco_purchase_base_k = 50000 }
+if = { limit = { check_variable = { APDC_eco_mil_capacity > 0 } }
+set_temp_variable = { APDC_eco_math_15 = APDC_eco_mil_capacity }
+clamp_temp_variable = { var = APDC_eco_math_15 min = 0 max = 50 }
+multiply_temp_variable = { APDC_eco_math_15 = 0.02 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_15 }
+
+}
+if = { limit = { check_variable = { APDC_eco_mil_capacity < 0 } }
+set_temp_variable = { APDC_eco_math_16 = APDC_eco_mil_capacity }
+clamp_temp_variable = { var = APDC_eco_math_16 min = -50 }
+multiply_temp_variable = { APDC_eco_math_16 = 0.01 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_16 }
+
+}
+set_temp_variable = { APDC_eco_math_17 = 50 }
+set_temp_variable = { APDC_eco_math_18 = APDC_eco_purchase_system_adjustment }
+add_to_temp_variable = { APDC_eco_math_18 = 1 }
+multiply_temp_variable = { APDC_eco_math_17 = APDC_eco_math_18 }
+set_temp_variable = { APDC_eco_math_19 = APDC_eco_factory_speed_adjustment }
+add_to_temp_variable = { APDC_eco_math_19 = 1 }
+multiply_temp_variable = { APDC_eco_math_17 = APDC_eco_math_19 }
+set_variable = { APDC_eco_factory_unit_m = APDC_eco_math_17 }
+if = { limit = { APDC_eco_can_acquire_private = yes }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@APDC_eco_private_mil > 0 } check_variable = { building_level@arms_factory < 40 } }
+set_temp_variable = { APDC_eco_math_20 = 40 }
+subtract_from_temp_variable = { APDC_eco_math_20 = building_level@arms_factory }
+clamp_temp_variable = { var = APDC_eco_math_20 max = building_level@APDC_eco_private_mil }
+set_temp_variable = { APDC_eco_factory_room = APDC_eco_math_20 }
+add_to_variable = { PREV.APDC_eco_purchase_stock = APDC_eco_factory_room }
+}
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 4 } }
+set_variable = { APDC_eco_purchase_base_k = 50000 }
+if = { limit = { check_variable = { APDC_eco_mil_capacity > 0 } }
+set_temp_variable = { APDC_eco_math_21 = APDC_eco_mil_capacity }
+clamp_temp_variable = { var = APDC_eco_math_21 min = 0 max = 50 }
+multiply_temp_variable = { APDC_eco_math_21 = 0.02 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_21 }
+
+}
+if = { limit = { check_variable = { APDC_eco_mil_capacity < 0 } }
+set_temp_variable = { APDC_eco_math_22 = APDC_eco_mil_capacity }
+clamp_temp_variable = { var = APDC_eco_math_22 min = -50 }
+multiply_temp_variable = { APDC_eco_math_22 = 0.01 }
+set_variable = { APDC_eco_factory_speed_adjustment = APDC_eco_math_22 }
+
+}
+set_temp_variable = { APDC_eco_math_23 = 50 }
+set_temp_variable = { APDC_eco_math_24 = APDC_eco_purchase_system_adjustment }
+add_to_temp_variable = { APDC_eco_math_24 = 1 }
+multiply_temp_variable = { APDC_eco_math_23 = APDC_eco_math_24 }
+set_temp_variable = { APDC_eco_math_25 = APDC_eco_factory_speed_adjustment }
+add_to_temp_variable = { APDC_eco_math_25 = 1 }
+multiply_temp_variable = { APDC_eco_math_23 = APDC_eco_math_25 }
+set_variable = { APDC_eco_factory_unit_m = APDC_eco_math_23 }
+if = { limit = { APDC_eco_disallows_private = no }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@arms_factory > 0 } check_variable = { building_level@APDC_eco_private_mil < 50 } }
+set_temp_variable = { APDC_eco_math_26 = 50 }
+subtract_from_temp_variable = { APDC_eco_math_26 = building_level@APDC_eco_private_mil }
+clamp_temp_variable = { var = APDC_eco_math_26 max = building_level@arms_factory }
+set_temp_variable = { APDC_eco_factory_room = APDC_eco_math_26 }
+add_to_variable = { PREV.APDC_eco_purchase_stock = APDC_eco_factory_room }
+}
+
+}
+
+}
+clamp_variable = { var = APDC_eco_purchase_quantity min = 0 max = APDC_eco_purchase_stock }
+set_temp_variable = { APDC_eco_math_27 = APDC_eco_purchase_quantity }
+multiply_temp_variable = { APDC_eco_math_27 = APDC_eco_factory_unit_m }
+set_variable = { APDC_eco_purchase_total_m = APDC_eco_math_27 }
+set_temp_variable = { APDC_eco_math_28 = APDC_eco_purchase_total_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_28 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_29 = APDC_eco_purchase_total_m }
+subtract_from_temp_variable = { APDC_eco_math_29 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_29 = 1000 }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_29 }
+
+
+}
+}
+APDC_eco_prepare_transaction = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+if = { limit = { check_variable = { APDC_eco_purchase_mode > 0 } }
+APDC_eco_prepare_factory_trade = yes
+
+}
+else = {
+APDC_eco_prepare_purchase = yes
+
+}
+
+
+}
+}
+APDC_eco_execute_factory_trade = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+APDC_eco_prepare_factory_trade = yes
+set_variable = { APDC_eco_factory_completed = 0 }
+if = { limit = { check_variable = { APDC_eco_purchase_quantity > 0 } }
+set_variable = { APDC_eco_factory_remaining = APDC_eco_purchase_quantity }
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 1 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { check_variable = { APDC_eco_cash_m > APDC_eco_purchase_cost_m } AND = { check_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m } NOT = { check_variable = { APDC_eco_cash_k < APDC_eco_purchase_cost_k } } } } }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@APDC_eco_private_civ > 0 } check_variable = { building_level@industrial_complex < 40 } }
+set_temp_variable = { APDC_eco_factory_continue = 1 }
+while_loop_effect = { limit = { check_variable = { PREV.APDC_eco_factory_remaining > 0 } check_variable = { APDC_eco_factory_continue = 1 } check_variable = { building_level@APDC_eco_private_civ > 0 } check_variable = { building_level@industrial_complex < 40 } }
+set_temp_variable = { APDC_eco_factory_source_before = building_level@APDC_eco_private_civ }
+set_temp_variable = { APDC_eco_factory_destination_before = building_level@industrial_complex }
+set_temp_variable = { APDC_eco_factory_damage = damaged_building_level@APDC_eco_private_civ }
+remove_building = { type = APDC_eco_private_civ level = 1 }
+if = { limit = { check_variable = { building_level@APDC_eco_private_civ < APDC_eco_factory_source_before } }
+subtract_from_temp_variable = { APDC_eco_factory_damage = damaged_building_level@APDC_eco_private_civ }
+add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@industrial_complex > APDC_eco_factory_destination_before } }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = industrial_complex damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = industrial_complex damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = industrial_complex damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = industrial_complex damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = industrial_complex damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = industrial_complex damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = industrial_complex damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = industrial_complex damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = industrial_complex damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = industrial_complex damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = industrial_complex damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = industrial_complex damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = industrial_complex damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = industrial_complex damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = industrial_complex damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = industrial_complex damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = industrial_complex damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = industrial_complex damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+subtract_from_variable = { PREV.APDC_eco_factory_remaining = 1 }
+add_to_variable = { PREV.APDC_eco_factory_completed = 1 }
+}
+else = {
+add_building_construction = { type = APDC_eco_private_civ level = 1 instant_build = yes }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = APDC_eco_private_civ damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+set_temp_variable = { APDC_eco_factory_continue = 0 }
+}
+}
+else = { set_temp_variable = { APDC_eco_factory_continue = 0 } }
+}
+}
+if = { limit = { check_variable = { APDC_eco_factory_completed > 0 } }
+set_temp_variable = { APDC_eco_math_30 = APDC_eco_factory_completed }
+multiply_temp_variable = { APDC_eco_math_30 = APDC_eco_factory_unit_m }
+set_variable = { APDC_eco_purchase_total_m = APDC_eco_math_30 }
+set_temp_variable = { APDC_eco_math_31 = APDC_eco_purchase_total_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_31 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_32 = APDC_eco_purchase_total_m }
+subtract_from_temp_variable = { APDC_eco_math_32 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_32 = 1000 }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_32 }
+subtract_from_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m }
+subtract_from_variable = { APDC_eco_cash_k = APDC_eco_purchase_cost_k }
+add_to_variable = { APDC_eco_public_civ = APDC_eco_factory_completed }
+APDC_eco_normalize_cash = yes
+clr_country_flag = APDC_eco_statistics_today
+set_country_flag = APDC_eco_native_allocation_dirty
+APDC_eco_refresh_current_supply = yes
+APDC_eco_calculate_budget = yes
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 2 } }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@industrial_complex > 0 } check_variable = { building_level@APDC_eco_private_civ < 50 } }
+set_temp_variable = { APDC_eco_factory_continue = 1 }
+while_loop_effect = { limit = { check_variable = { PREV.APDC_eco_factory_remaining > 0 } check_variable = { APDC_eco_factory_continue = 1 } check_variable = { building_level@industrial_complex > 0 } check_variable = { building_level@APDC_eco_private_civ < 50 } }
+set_temp_variable = { APDC_eco_factory_source_before = building_level@industrial_complex }
+set_temp_variable = { APDC_eco_factory_destination_before = building_level@APDC_eco_private_civ }
+set_temp_variable = { APDC_eco_factory_damage = damaged_building_level@industrial_complex }
+remove_building = { type = industrial_complex level = 1 }
+if = { limit = { check_variable = { building_level@industrial_complex < APDC_eco_factory_source_before } }
+subtract_from_temp_variable = { APDC_eco_factory_damage = damaged_building_level@industrial_complex }
+add_building_construction = { type = APDC_eco_private_civ level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_eco_private_civ > APDC_eco_factory_destination_before } }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = APDC_eco_private_civ damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = APDC_eco_private_civ damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+subtract_from_variable = { PREV.APDC_eco_factory_remaining = 1 }
+add_to_variable = { PREV.APDC_eco_factory_completed = 1 }
+}
+else = {
+add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = industrial_complex damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = industrial_complex damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = industrial_complex damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = industrial_complex damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = industrial_complex damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = industrial_complex damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = industrial_complex damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = industrial_complex damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = industrial_complex damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = industrial_complex damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = industrial_complex damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = industrial_complex damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = industrial_complex damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = industrial_complex damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = industrial_complex damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = industrial_complex damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = industrial_complex damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = industrial_complex damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+set_temp_variable = { APDC_eco_factory_continue = 0 }
+}
+}
+else = { set_temp_variable = { APDC_eco_factory_continue = 0 } }
+}
+}
+if = { limit = { check_variable = { APDC_eco_factory_completed > 0 } }
+set_temp_variable = { APDC_eco_math_33 = APDC_eco_factory_completed }
+multiply_temp_variable = { APDC_eco_math_33 = APDC_eco_factory_unit_m }
+set_variable = { APDC_eco_purchase_total_m = APDC_eco_math_33 }
+set_temp_variable = { APDC_eco_math_34 = APDC_eco_purchase_total_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_34 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_35 = APDC_eco_purchase_total_m }
+subtract_from_temp_variable = { APDC_eco_math_35 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_35 = 1000 }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_35 }
+add_to_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m }
+add_to_variable = { APDC_eco_cash_k = APDC_eco_purchase_cost_k }
+subtract_from_variable = { APDC_eco_public_civ = APDC_eco_factory_completed }
+APDC_eco_normalize_cash = yes
+clr_country_flag = APDC_eco_statistics_today
+set_country_flag = APDC_eco_native_allocation_dirty
+APDC_eco_refresh_current_supply = yes
+APDC_eco_calculate_budget = yes
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 3 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { check_variable = { APDC_eco_cash_m > APDC_eco_purchase_cost_m } AND = { check_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m } NOT = { check_variable = { APDC_eco_cash_k < APDC_eco_purchase_cost_k } } } } }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@APDC_eco_private_mil > 0 } check_variable = { building_level@arms_factory < 40 } }
+set_temp_variable = { APDC_eco_factory_continue = 1 }
+while_loop_effect = { limit = { check_variable = { PREV.APDC_eco_factory_remaining > 0 } check_variable = { APDC_eco_factory_continue = 1 } check_variable = { building_level@APDC_eco_private_mil > 0 } check_variable = { building_level@arms_factory < 40 } }
+set_temp_variable = { APDC_eco_factory_source_before = building_level@APDC_eco_private_mil }
+set_temp_variable = { APDC_eco_factory_destination_before = building_level@arms_factory }
+set_temp_variable = { APDC_eco_factory_damage = damaged_building_level@APDC_eco_private_mil }
+remove_building = { type = APDC_eco_private_mil level = 1 }
+if = { limit = { check_variable = { building_level@APDC_eco_private_mil < APDC_eco_factory_source_before } }
+subtract_from_temp_variable = { APDC_eco_factory_damage = damaged_building_level@APDC_eco_private_mil }
+add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@arms_factory > APDC_eco_factory_destination_before } }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = arms_factory damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = arms_factory damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = arms_factory damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = arms_factory damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = arms_factory damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = arms_factory damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = arms_factory damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = arms_factory damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = arms_factory damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = arms_factory damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = arms_factory damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = arms_factory damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = arms_factory damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = arms_factory damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = arms_factory damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = arms_factory damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = arms_factory damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = arms_factory damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+subtract_from_variable = { PREV.APDC_eco_factory_remaining = 1 }
+add_to_variable = { PREV.APDC_eco_factory_completed = 1 }
+}
+else = {
+add_building_construction = { type = APDC_eco_private_mil level = 1 instant_build = yes }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = APDC_eco_private_mil damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+set_temp_variable = { APDC_eco_factory_continue = 0 }
+}
+}
+else = { set_temp_variable = { APDC_eco_factory_continue = 0 } }
+}
+}
+if = { limit = { check_variable = { APDC_eco_factory_completed > 0 } }
+set_temp_variable = { APDC_eco_math_36 = APDC_eco_factory_completed }
+multiply_temp_variable = { APDC_eco_math_36 = APDC_eco_factory_unit_m }
+set_variable = { APDC_eco_purchase_total_m = APDC_eco_math_36 }
+set_temp_variable = { APDC_eco_math_37 = APDC_eco_purchase_total_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_37 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_38 = APDC_eco_purchase_total_m }
+subtract_from_temp_variable = { APDC_eco_math_38 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_38 = 1000 }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_38 }
+subtract_from_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m }
+subtract_from_variable = { APDC_eco_cash_k = APDC_eco_purchase_cost_k }
+APDC_eco_normalize_cash = yes
+clr_country_flag = APDC_eco_statistics_today
+set_country_flag = APDC_eco_native_allocation_dirty
+APDC_eco_refresh_current_supply = yes
+APDC_eco_calculate_budget = yes
+
+}
+
+}
+if = { limit = { check_variable = { APDC_eco_purchase_mode = 4 } }
+every_owned_state = { limit = { is_controlled_by = PREV check_variable = { building_level@arms_factory > 0 } check_variable = { building_level@APDC_eco_private_mil < 50 } }
+set_temp_variable = { APDC_eco_factory_continue = 1 }
+while_loop_effect = { limit = { check_variable = { PREV.APDC_eco_factory_remaining > 0 } check_variable = { APDC_eco_factory_continue = 1 } check_variable = { building_level@arms_factory > 0 } check_variable = { building_level@APDC_eco_private_mil < 50 } }
+set_temp_variable = { APDC_eco_factory_source_before = building_level@arms_factory }
+set_temp_variable = { APDC_eco_factory_destination_before = building_level@APDC_eco_private_mil }
+set_temp_variable = { APDC_eco_factory_damage = damaged_building_level@arms_factory }
+remove_building = { type = arms_factory level = 1 }
+if = { limit = { check_variable = { building_level@arms_factory < APDC_eco_factory_source_before } }
+subtract_from_temp_variable = { APDC_eco_factory_damage = damaged_building_level@arms_factory }
+add_building_construction = { type = APDC_eco_private_mil level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_eco_private_mil > APDC_eco_factory_destination_before } }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = APDC_eco_private_mil damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = APDC_eco_private_mil damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+subtract_from_variable = { PREV.APDC_eco_factory_remaining = 1 }
+add_to_variable = { PREV.APDC_eco_factory_completed = 1 }
+}
+else = {
+add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 1.31072 } } }
+damage_building = { type = arms_factory damage = 1.31072 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 1.31072 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.65536 } } }
+damage_building = { type = arms_factory damage = 0.65536 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.65536 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.32768 } } }
+damage_building = { type = arms_factory damage = 0.32768 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.32768 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.16384 } } }
+damage_building = { type = arms_factory damage = 0.16384 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.16384 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.08192 } } }
+damage_building = { type = arms_factory damage = 0.08192 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.08192 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.04096 } } }
+damage_building = { type = arms_factory damage = 0.04096 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.04096 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.02048 } } }
+damage_building = { type = arms_factory damage = 0.02048 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.02048 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.01024 } } }
+damage_building = { type = arms_factory damage = 0.01024 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.01024 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00512 } } }
+damage_building = { type = arms_factory damage = 0.00512 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00512 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00256 } } }
+damage_building = { type = arms_factory damage = 0.00256 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00256 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00128 } } }
+damage_building = { type = arms_factory damage = 0.00128 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00128 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00064 } } }
+damage_building = { type = arms_factory damage = 0.00064 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00064 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00032 } } }
+damage_building = { type = arms_factory damage = 0.00032 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00032 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00016 } } }
+damage_building = { type = arms_factory damage = 0.00016 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00016 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00008 } } }
+damage_building = { type = arms_factory damage = 0.00008 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00008 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00004 } } }
+damage_building = { type = arms_factory damage = 0.00004 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00004 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00002 } } }
+damage_building = { type = arms_factory damage = 0.00002 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00002 }
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_factory_damage < 0.00001 } } }
+damage_building = { type = arms_factory damage = 0.00001 }
+subtract_from_temp_variable = { APDC_eco_factory_damage = 0.00001 }
+}
+set_temp_variable = { APDC_eco_factory_continue = 0 }
+}
+}
+else = { set_temp_variable = { APDC_eco_factory_continue = 0 } }
+}
+}
+if = { limit = { check_variable = { APDC_eco_factory_completed > 0 } }
+set_temp_variable = { APDC_eco_math_39 = APDC_eco_factory_completed }
+multiply_temp_variable = { APDC_eco_math_39 = APDC_eco_factory_unit_m }
+set_variable = { APDC_eco_purchase_total_m = APDC_eco_math_39 }
+set_temp_variable = { APDC_eco_math_40 = APDC_eco_purchase_total_m }
+set_variable = { APDC_eco_purchase_cost_m = APDC_eco_math_40 }
+set_variable = { APDC_eco_round_original = APDC_eco_purchase_cost_m }
+round_variable = APDC_eco_purchase_cost_m
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_purchase_cost_m = 1 } }
+set_temp_variable = { APDC_eco_math_41 = APDC_eco_purchase_total_m }
+subtract_from_temp_variable = { APDC_eco_math_41 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_41 = 1000 }
+set_variable = { APDC_eco_purchase_cost_k = APDC_eco_math_41 }
+add_to_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m }
+add_to_variable = { APDC_eco_cash_k = APDC_eco_purchase_cost_k }
+APDC_eco_normalize_cash = yes
+clr_country_flag = APDC_eco_statistics_today
+set_country_flag = APDC_eco_native_allocation_dirty
+APDC_eco_refresh_current_supply = yes
+APDC_eco_calculate_budget = yes
+
+}
+
+}
+
+}
+APDC_eco_prepare_factory_trade = yes
+
+
+}
+}
+APDC_eco_execute_transaction = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+if = { limit = { check_variable = { APDC_eco_purchase_mode > 0 } }
+APDC_eco_execute_factory_trade = yes
+
+}
+else = {
+APDC_eco_purchase_equipment = yes
+
+}
+
+
+}
+}

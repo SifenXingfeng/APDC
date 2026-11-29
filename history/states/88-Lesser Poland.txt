@@ -1,39 +1,29 @@
-state = {
-	id = 88
-	name = "STATE_88"
-	resources = {
-		steel = 3
-		oil = 1
+state={
+	id=88
+	name="STATE_88"
+	resources={ oil = 1 steel = 2 }
+	provinces={
+		417 11398 11413 15815 15816 19173 
 	}
-	provinces = {
-		417
-		11398
-		11413
-		15609
-		15815
-		15816
-		15840
-		19173
-		19177
-	}
-	manpower = 1630095
-	buildings_max_level_factor = 1
-	state_category = large_city
-	local_supplies = 12
+	manpower=232743
+	buildings_max_level_factor=1
+	state_category=city
+	local_supplies=12
 	history = {
 		owner = POL
 		controller = POL
 		add_core_of = POL
-		victory_points = {
-			417
-			1
-		}
+		add_extra_state_shared_building_slots = 28
+		set_state_flag = GDP_category_rural
+		victory_points = { 417 1 }
 		buildings = {
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 3
 			air_base = 4
+			arms_factory = 2
+			industrial_complex = 2
 		}
-		set_state_flag = GDP_category_rural
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 22.50 }
+        # APDC_POLLUTION_END
 	}
 }

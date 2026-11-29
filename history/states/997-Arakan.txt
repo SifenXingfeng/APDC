@@ -4,9 +4,10 @@ state = {
 	resources = {
 		rubber = 3
 	}
-	state_category = rural
-	manpower = 530980
+	state_category = city
+	manpower = 2624317
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BRM
 		controller = BRM
 		add_core_of = BRM
@@ -23,13 +24,20 @@ state = {
 			1
 		}
 		buildings = {
+			arms_factory = 1
+			dockyard = 1
+			industrial_complex = 2
 			infrastructure = 1
 			air_base = 1
 			12090 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1014
 		1142

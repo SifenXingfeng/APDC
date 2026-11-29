@@ -80,7 +80,10 @@ gain_random_agency_upgrade = { #Gives a random agency upgrade or grants a free a
 			limit = {
 				has_intelligence_agency = no
 			}
-			create_intelligence_agency = yes
+			# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+create_intelligence_agency = yes
+}
 		}
 		else = {
 			random_list = {

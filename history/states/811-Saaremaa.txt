@@ -2,18 +2,23 @@ state = {
 	id = 811
 	name = "STATE_811"
 	history = {
+		add_extra_state_shared_building_slots = 0
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = ZZZ
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		185
 		6201
 	}
-	manpower = 32370
+	manpower = 3
 	buildings_max_level_factor = 1.000
-	state_category = small_island
+	state_category = tiny_island
 }

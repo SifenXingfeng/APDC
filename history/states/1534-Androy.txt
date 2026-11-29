@@ -9,20 +9,26 @@ state = {
 		15939
 		15940
 	}
-	manpower = 203373
+	manpower = 1224084
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = MAD
 		controller = MAD
 		add_core_of = MAD
 		buildings = {
+			industrial_complex = 2
 			infrastructure = 1
 		}
 		victory_points = {
 			15939
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

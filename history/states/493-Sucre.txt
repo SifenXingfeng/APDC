@@ -1,0 +1,43 @@
+state={
+	id=493
+	name="STATE_493"
+	resources={ coal = 2 oil = 5 }
+	provinces={
+		1937 2582 2591 2594 2728 12790 15328 15329 15331 15332 15333 15513 15514 15515 15622 17352 20002 
+	}
+	manpower=5132134
+	buildings_max_level_factor=1
+	state_category=metropolis
+	local_supplies=0
+	history = {
+		owner = COL
+		controller = COL
+		add_core_of = COL
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 1937 1 }
+		victory_points = { 2582 1 }
+		victory_points = { 2591 1 }
+		victory_points = { 2594 1 }
+		victory_points = { 12790 5 }
+		victory_points = { 15329 1 }
+		victory_points = { 15331 3 }
+		victory_points = { 15332 3 }
+		victory_points = { 15513 3 }
+		victory_points = { 17352 1 }
+		victory_points = { 20002 1 }
+		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 2
+			infrastructure = 2
+			12790 = {
+				naval_base = 5
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+}

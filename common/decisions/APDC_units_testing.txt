@@ -1,5 +1,7 @@
 APDC_units_testing = {
     APDC_units_test_regular = {
+allowed = { hidden_trigger = { APDC_country_is_active = yes } }
+
         icon = generic_army_support
         visible = { is_ai = no }
         available = { always = yes }
@@ -9,6 +11,8 @@ APDC_units_testing = {
         ai_will_do = { factor = 0 }
     }
     APDC_units_test_eggs = {
+allowed = { hidden_trigger = { APDC_country_is_active = yes } }
+
         icon = generic_army_support
         visible = { is_ai = no NOT = { has_tech = APDC_land_units_easter_eggs } }
         available = { always = yes }

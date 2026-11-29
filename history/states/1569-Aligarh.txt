@@ -4,10 +4,11 @@ state={
 	provinces={
 		4915 5002 5086 5157 9951 10794 11955 16043 16044 17974 18892 18904 18906 18916 18929 18936 18939 
 	}
-	manpower=8287286
+	manpower=56400174
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = RAJ
 		controller = RAJ
 		add_core_of = IPL
@@ -34,6 +35,14 @@ state={
 		victory_points = { 18936 3 }
 		victory_points = { 18939 5 }
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 1
 			air_base = 4
 			4915 = {
@@ -45,7 +54,11 @@ state={
 				}
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = town
+	state_category = megalopolis
 }

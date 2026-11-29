@@ -1,15 +1,16 @@
 state = {
-	impassable = yes
+	
 	id = 1326
 	name = "STATE_1326"
 	provinces = {
 		7386
 	}
-	manpower = 67974
+	manpower = 0
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = large_town
+	state_category = wasteland
 	history = {
+		add_extra_state_shared_building_slots = 0
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = USA
@@ -18,8 +19,11 @@ state = {
 			7386
 			3
 		}
-		buildings = {
-			infrastructure = 3
-		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 100.00 }
+        set_state_flag = APDC_pollution_black
+        set_demilitarized_zone = yes
+        # APDC_POLLUTION_END
+}
 }

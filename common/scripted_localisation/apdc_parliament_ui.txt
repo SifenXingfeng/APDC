@@ -130,7 +130,7 @@ localization_key = apdc_parl_empty
 defined_text = {
 name = ApdcParlElectionDate
 text = {
-trigger = { check_variable = { apdc_parl_elections_enabled = 0 } }
+trigger = { OR = { check_variable = { apdc_parl_elections_enabled = 0 } check_variable = { days_until_next_election < 0 } } }
 localization_key = apdc_parl_no_elections
 }
 text = {

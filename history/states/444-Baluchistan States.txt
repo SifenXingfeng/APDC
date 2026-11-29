@@ -16,11 +16,12 @@ state = {
 	resources = {
 		oil = 3
 	}
-	manpower = 364000
+	manpower = 5399999
 	buildings_max_level_factor = 1.000
-	state_category = rural
+	state_category = town
 	local_supplies = 0.000
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = PAK
 		controller = PAK
 		add_core_of = PAK
@@ -41,8 +42,16 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
+			arms_factory = 3
+			dockyard = 1
 			infrastructure = 1
-			industrial_complex = 1
+			industrial_complex = 5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

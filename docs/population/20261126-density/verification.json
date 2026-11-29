@@ -1,0 +1,88 @@
+{
+  "checks": [
+    "opening_grandfathered",
+    "nine_occupied_ten_total",
+    "above_cap_growth_blocked",
+    "above_cap_losses_still_settle",
+    "overbuilt_keeps_unlocked_cap",
+    "repeated_overbuilt_read_leaves_original_slots",
+    "band_0",
+    "band_199999",
+    "band_200000",
+    "band_399999",
+    "band_400000",
+    "band_599999",
+    "band_600000",
+    "band_799999",
+    "band_800000",
+    "band_1000000",
+    "band_1200000",
+    "band_1399999",
+    "band_1400000",
+    "band_1599999",
+    "band_1600000",
+    "band_1799999",
+    "band_1800000",
+    "band_2000000",
+    "band_2300000",
+    "one_person_to_cap",
+    "scripted_growth_at_cap",
+    "empty_zero_cap_sparse",
+    "empty_zero_cap_blocks_growth",
+    "positive_zero_cap_crowded",
+    "new_slot_reopens_growth",
+    "near_cap_before_month",
+    "ui_test_crowded",
+    "monthly_growth_blocked_at_cap",
+    "monthly_growth_clipped_to_cap",
+    "monthly_growth_kept_below_cap",
+    "original_overbuilt_zero_slots"
+  ],
+  "simulation_through": "2060-02-02",
+  "ui_fixture": "61, non-core GER, 10 unlocked slots",
+  "pixel_verification": {
+    "population": {
+      "top_left": [
+        14,
+        430
+      ],
+      "matching_opaque_pixels": 209,
+      "opaque_pixels": 209
+    },
+    "icon": {
+      "top_left": [
+        14,
+        462
+      ],
+      "matching_opaque_pixels": 432,
+      "opaque_pixels": 432
+    },
+    "bar": {
+      "top_left": [
+        53,
+        465
+      ],
+      "matching_opaque_pixels": 2098,
+      "opaque_pixels": 2106
+    },
+    "needle": {
+      "top_left": [
+        127,
+        464
+      ],
+      "matching_opaque_pixels": 18,
+      "opaque_pixels": 18
+    }
+  },
+  "resistance_y_px": 492,
+  "compliance_y_px": 522,
+  "native_modifier_visually_verified": {
+    "name": "人口拥挤",
+    "local_supplies": -0.5,
+    "local_factory_energy_consumption": 0.5,
+    "local_factory_energy_consumption_per_infrastructure": 0.5
+  },
+  "first_opening_native_growth_cancelled_only_above_cap": true,
+  "user_files_unchanged": true,
+  "engine_limit": "If all 48 physical slots are occupied and unlocked capacity drops, the last measured capacity is retained until a slot is freed."
+}

@@ -1,0 +1,27 @@
+state={
+	id=1678
+	name="STATE_1678"
+	provinces={
+		10970 12969 15466 15469 15575 15576 17480 
+	}
+	manpower=2156553
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = PRU
+		controller = PRU
+		add_core_of = PRU
+		add_extra_state_shared_building_slots = 23
+		victory_points = { 10970 2 }
+		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { coal = 1 oil = 3 }
+	state_category = large_town
+}

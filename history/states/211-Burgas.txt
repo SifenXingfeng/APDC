@@ -9,11 +9,12 @@ state = {
 		9919
 		18158
 	}
-	manpower = 740942
+	manpower = 925840
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = city
 	local_supplies = 4
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BUL
 		controller = BUL
 		add_core_of = BUL
@@ -26,11 +27,18 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			arms_factory = 2
+			dockyard = 1
 			infrastructure = 2
-			industrial_complex = 2
+			industrial_complex = 4
 			9902 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 }

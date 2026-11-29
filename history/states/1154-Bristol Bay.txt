@@ -17,16 +17,24 @@ state = {
 		17225
 		17249
 	}
-	manpower = 14104
+	manpower = 4201
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = "rural"
+	state_category = "pastoral"
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ALS
 		controller = ALS
 		add_core_of = ALS
+		add_core_of = USA
 		buildings = {
+			arms_factory = 2
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 }

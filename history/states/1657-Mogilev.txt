@@ -1,0 +1,26 @@
+state={
+	id=1657
+	name="STATE_1657"
+	provinces={
+		289 1699 1890 6233 6344 6354 9247 9371 9396 11230 11271 11355 12849 18303 
+	}
+	manpower=1289225
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = SOV
+		controller = SOV
+		add_core_of = SOV
+		add_extra_state_shared_building_slots = 23
+		buildings = {
+			energy_infrastructure = 1
+			industrial_complex = 2
+			infrastructure = 3
+			air_base = 3
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+	}
+	state_category = large_town
+}

@@ -8,27 +8,46 @@ capital = 309 # Suriname
 set_convoys = 5
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 1
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 75
-	authoritarianism = 0
-	dictatorship = 23
-	fascism = 1
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 30 conservatism = 55 liberalism = 15 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = SUR_APDC_2060_2c6876cd7dd5
+promote_character = { character = SUR_APDC_2060_2c6876cd7dd5 ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:SUR_APDC_2060_2c6876cd7dd5 }
+recruit_character = SUR_APDC_2060_d1caa69e69a1
+promote_character = { character = SUR_APDC_2060_d1caa69e69a1 ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SUR_APDC_2060_d1caa69e69a1 }
+recruit_character = SUR_APDC_2060_dc3d8fe62300
+promote_character = { character = SUR_APDC_2060_dc3d8fe62300 ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:SUR_APDC_2060_dc3d8fe62300 }
+promote_character = { character = SUR_APDC_2060_d1caa69e69a1 ideology = establishment_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

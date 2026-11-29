@@ -1,0 +1,24 @@
+guiTypes = {
+containerWindowType = {
+    name = "APDC_reconstruction_window" position = { x = 5 y = 5 } size = { width = 616 height = 889 } clipping = no
+    instantTextboxType = { name = "reconstruction_weekly_title" position = { x = 524 y = 306 } font = "hoi_16mbs" text = "APDC_RECONSTRUCTION_WEEKLY_LABEL" maxWidth = 80 maxHeight = 24 format = center }
+    instantTextboxType = { name = "reconstruction_weekly_value" position = { x = 524 y = 333 } font = "hoi_16mbs" text = "APDC_RECONSTRUCTION_WEEKLY_VALUE" maxWidth = 80 maxHeight = 24 format = center pdx_tooltip = "APDC_RECONSTRUCTION_WEEKLY_TOOLTIP" }
+    containerWindowType = { name = "reconstruction_clip" position = { x = 537 y = 372 } size = { width = 50 height = 460 } clipping = yes
+        iconType = { name = "reconstruction_fill_0" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+iconType = { name = "reconstruction_fill_1" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+iconType = { name = "reconstruction_fill_2" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+iconType = { name = "reconstruction_fill_3" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+iconType = { name = "reconstruction_fill_4" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+iconType = { name = "reconstruction_fill_5" position = { x = 0 y = 460 } spriteType = "GFX_APDC_reconstruction_fill" alwaystransparent = yes }
+
+
+
+
+
+    }
+    iconType = { name = "reconstruction_hitbox" position = { x = 537 y = 372 } spriteType = "GFX_APDC_reconstruction_hitbox" pdx_tooltip = "APDC_RECONSTRUCTION_LEVEL_TOOLTIP" }
+    iconType = { name = "reconstruction_needle" position = { x = 537 y = 828 } spriteType = "GFX_APDC_reconstruction_needle" alwaystransparent = yes }
+    iconType = { name = "reconstruction_limit" position = { x = 528 y = 368 } spriteType = "GFX_APDC_reconstruction_limit" pdx_tooltip = "APDC_RECONSTRUCTION_CAP_TOOLTIP" }
+    instantTextboxType = { name = "reconstruction_title" position = { x = 524 y = 843 } font = "hoi_24header" text = "APDC_RECONSTRUCTION_TITLE" maxWidth = 80 maxHeight = 35 format = center }
+}
+}

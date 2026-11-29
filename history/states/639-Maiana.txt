@@ -1,9 +1,10 @@
 state = {
 	id = 639
 	name = "STATE_639"
-	manpower = 1035
-	state_category = small_island
+	manpower = 93103
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = KIR
 		controller = KIR
 		add_core_of = FIJ
@@ -13,6 +14,7 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 1
 			infrastructure = 2
 			13021 = {
 				naval_base = 1
@@ -33,7 +35,11 @@ state = {
 		strategic_province_location = {
 			defensible_coastline = 7393
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4387
 		7393

@@ -1,0 +1,83 @@
+# Public territorial commands are deliberately NOT wrapped here. Authors may
+# freely use transfer_state / transfer_state_to and owner/controller/core APIs.
+APDC_isolation_initialize = {
+    if = {
+        limit = { tag = ZZZ }
+        if = { limit = { NOT = { has_idea = APDC_ZZZ_isolation } } add_ideas = APDC_ZZZ_isolation }
+        if = { limit = { amount_research_slots > 0 } set_research_slots = 0 }
+        if = { limit = { NOT = { has_country_flag = APDC_isolation_initialized } }
+            country_lock_all_division_template = yes
+            set_politics = { ruling_party = authoritarianism elections_allowed = no }
+        }
+        set_rule = { can_not_declare_war = yes can_not_build_buildings = yes can_create_factions = no can_join_factions = no can_access_market = no can_send_volunteers = no can_be_spymaster = no can_host_government_in_exile = no can_create_collaboration_government = no }
+        every_operative = { force_operative_leader_into_hiding = 30 }
+        if = { limit = { is_in_faction = yes } leave_faction = yes }
+        if = { limit = { has_variable = APDC_cooperation_organization_container }
+            APDC_leave_cooperation_organization = yes
+        }
+        clr_country_flag = APDC_eco_plunder_active
+        set_variable = { APDC_eco_market_imports_0 = 0 }
+        set_variable = { APDC_eco_market_exports_0 = 0 }
+        set_variable = { APDC_eco_market_imports_1 = 0 }
+        set_variable = { APDC_eco_market_exports_1 = 0 }
+        set_variable = { APDC_eco_import_applied_m = 0 }
+        set_variable = { APDC_eco_export_applied_m = 0 }
+        clear_array = APDC_eco_trade_partners
+        clear_array = APDC_eco_trade_amounts
+        every_purchase_contract = { cancel_purchase_contract = yes }
+        set_country_flag = APDC_isolation_initialized
+    }
+}
+
+# Each normal country installs a persistent relation rule once. This does not
+# create embargoes, guarantees, pacts, opinion penalties or military relations.
+APDC_isolation_register_country = {
+    if = {
+        limit = { APDC_country_is_active = yes NOT = { has_country_flag = APDC_isolation_registered_v1 } }
+        add_relation_rule_override = { target = ZZZ can_access_market = no }
+        set_country_flag = APDC_isolation_registered_v1
+    }
+}
+
+APDC_isolation_clear_relations_with_ZZZ = {
+    if = { limit = { APDC_country_is_active = yes }
+        if = { limit = { has_guaranteed = ZZZ }
+            diplomatic_relation = { country = ZZZ relation = guarantee active = no }
+        }
+        if = { limit = { has_military_access_to = ZZZ }
+            diplomatic_relation = { country = ZZZ relation = military_access active = no }
+        }
+        if = { limit = { has_non_aggression_pact_with = ZZZ }
+            diplomatic_relation = { country = ZZZ relation = non_aggression_pact active = no }
+        }
+        ZZZ = {
+            if = { limit = { has_guaranteed = PREV } diplomatic_relation = { country = PREV relation = guarantee active = no } }
+            if = { limit = { has_military_access_to = PREV } diplomatic_relation = { country = PREV relation = military_access active = no } }
+            if = { limit = { is_embargoing = PREV } break_embargo = PREV }
+        }
+        if = { limit = { is_embargoing = ZZZ } break_embargo = ZZZ }
+        if = { limit = { is_subject_of = ZZZ } ZZZ = { end_puppet = PREV } }
+        if = { limit = { ZZZ = { is_subject_of = PREV } } end_puppet = ZZZ }
+        recall_attache = ZZZ
+    }
+}
+
+APDC_isolation_sync_world = {
+    ZZZ = { APDC_isolation_initialize = yes }
+    every_country = {
+        limit = { APDC_country_is_active = yes }
+        APDC_isolation_register_country = yes
+        APDC_isolation_clear_relations_with_ZZZ = yes
+    }
+}
+
+# The engine exposes no target veto for the hardcoded map assignment of a spy.
+# Country = operation_country is documented on operative/character scope. This
+# bounded daily fallback prevents a continuing mission without deleting agents
+# or harming relations; native operation launches have a hard available gate.
+APDC_isolation_stop_operative_missions = {
+    every_operative = {
+        limit = { check_variable = { operation_country = ZZZ } }
+        force_operative_leader_into_hiding = 1
+    }
+}

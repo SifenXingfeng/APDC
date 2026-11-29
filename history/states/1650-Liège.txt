@@ -1,0 +1,30 @@
+state={
+	id=1650
+	name="STATE_1650"
+	provinces={
+		6537 11519 18118 
+	}
+	manpower=1724364
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = LLU
+		controller = LLU
+		add_core_of = LLU
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 6537 1 }
+		victory_points = { 11519 3 }
+		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			infrastructure = 3
+			industrial_complex = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { coal = 3 steel = 6 }
+	state_category = large_city
+}

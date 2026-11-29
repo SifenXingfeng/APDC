@@ -18,6 +18,7 @@ import sys
 import zipfile
 
 from PIL import Image, ImageOps
+from compression import encode_opaque
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = Path('D:/SteamLibrary/steamapps/common/Hearts of Iron IV')
@@ -144,12 +145,15 @@ def run(source, apply):
         small_rel = f'gfx/loadingscreens/{stem}_small.dds'
         with Image.open(p) as original:
             image = original.convert('RGBA')
-        encoded = dds_bytes(image)
+        compressed, quality = encode_opaque(image, p) if role != 'main_menu_engine_added' else (None, None)
+        encoded = compressed if compressed is not None else dds_bytes(image)
         target = stage / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(encoded)
         with Image.open(target) as check:
-            assert check.size == image.size and check.convert('RGBA').tobytes() == image.tobytes(), p
+            assert check.size == image.size, p
+            if compressed is None:
+                assert check.convert('RGBA').tobytes() == image.tobytes(), p
         thumb = Image.new('RGBA', (192, 144), (0, 0, 0, 0))
         fit = ImageOps.contain(image, (192, 144), Image.Resampling.LANCZOS)
         thumb.paste(fit, ((192 - fit.width) // 2, (144 - fit.height) // 2))
@@ -171,10 +175,11 @@ def run(source, apply):
                         'path': rel, 'thumbnail': small_rel, 'dds_sha256': sha(target),
                         'thumbnail_sha256': sha(stage / small_rel),
                         'rgba_sha256': hashlib.sha256(image.tobytes()).hexdigest(),
-                        'fullsize_pixel_identical': True, 'fullsize_resized': False,
+                        'fullsize_pixel_identical': compressed is None, 'fullsize_resized': False,
+                        'dds_format': 'BC1' if compressed else 'BGRA32', 'compression_quality': quality,
                         'explicit_frontend_registration': index != 14})
         if index % 10 == 0 or index == 62:
-            print(f'Staged and pixel-verified {index}/62', flush=True)
+            print(f'Staged and checked {index}/62', flush=True)
     assert next(original_iter, None) is None
     assert len(catalog) == 61 and len({r['path'] for r in records}) == 62
     menu_record = records[13]
@@ -194,7 +199,7 @@ def run(source, apply):
                 'backup': str(backup), 'images': records, 'original_override_count': 27,
                 'new_loading_count': 34, 'exclusive_menu_image': 14,
                 'explicit_backgrounds': 61, 'expected_engine_backgrounds': 62,
-                'dds_encoding': 'uncompressed BGRA32; full-size pixels unchanged',
+                'dds_encoding': 'BC1 for opaque loading art within quality limits, BGRA32 otherwise',
                 'thumbnail_policy': '192x144, preserve aspect, transparent padding if needed',
                 'old_runtime_files': [p.relative_to(ROOT).as_posix() for p in old]}
     dump(backup / 'import-manifest.json', manifest)

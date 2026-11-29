@@ -1,0 +1,154 @@
+# State-scoped native population helpers. Include ZZZ; national participation
+# restrictions must never prevent population processing of pollution zones.
+
+# Input: APDC_population_delta, integer persons.
+APDC_population_apply_delta = {
+    APDC_population_density_sync_slots = yes
+    if = { limit = { check_variable = { APDC_population_delta > 0 } }
+        set_temp_variable = { APDC_density_available = APDC_density_cap_k }
+        subtract_from_temp_variable = { APDC_density_available = state_population_k }
+        multiply_temp_variable = { APDC_density_available = 1000 }
+        round_temp_variable = APDC_density_available
+        if = { limit = { check_variable = { APDC_density_available < 0 } }
+            set_temp_variable = { APDC_density_available = 0 }
+        }
+        if = { limit = { check_variable = { APDC_population_delta > APDC_density_available } }
+            set_variable = { APDC_population_delta = APDC_density_available }
+        }
+    }
+    APDC_population_apply_native_delta = yes
+    APDC_population_density_update_meter = yes
+}
+
+# Internal native writer. Preserve both national reserve
+# pools across the native state effect: negative add_manpower otherwise grants
+# the removed population directly to the nation's manpower pool.
+APDC_population_apply_native_delta = {
+    round_variable = APDC_population_delta
+    set_variable = { APDC_population_min_delta = state_population_k }
+    multiply_variable = { APDC_population_min_delta = -1000 }
+    if = { limit = { check_variable = { APDC_population_delta < APDC_population_min_delta } }
+        set_variable = { APDC_population_delta = APDC_population_min_delta }
+    }
+    while_loop_effect = {
+        limit = { NOT = { check_variable = { APDC_population_delta = 0 } } }
+        set_variable = { APDC_population_chunk = APDC_population_delta }
+        clamp_variable = { var = APDC_population_chunk min = -1000000 max = 1000000 }
+        owner = { set_variable = { global.APDC_population_owner_mp_k = manpower_k } }
+        controller = { set_variable = { global.APDC_population_controller_mp_k = manpower_k } }
+        add_manpower = var:APDC_population_chunk
+        owner = {
+            set_variable = { global.APDC_population_restore_mp = global.APDC_population_owner_mp_k }
+            subtract_from_variable = { global.APDC_population_restore_mp = manpower_k }
+            multiply_variable = { global.APDC_population_restore_mp = 1000 }
+            round_variable = global.APDC_population_restore_mp
+            if = { limit = { NOT = { check_variable = { global.APDC_population_restore_mp = 0 } } }
+                add_manpower = var:global.APDC_population_restore_mp
+            }
+        }
+        # When owner and controller are identical this difference is already 0.
+        controller = {
+            set_variable = { global.APDC_population_restore_mp = global.APDC_population_controller_mp_k }
+            subtract_from_variable = { global.APDC_population_restore_mp = manpower_k }
+            multiply_variable = { global.APDC_population_restore_mp = 1000 }
+            round_variable = global.APDC_population_restore_mp
+            if = { limit = { NOT = { check_variable = { global.APDC_population_restore_mp = 0 } } }
+                add_manpower = var:global.APDC_population_restore_mp
+            }
+        }
+        subtract_from_variable = { APDC_population_delta = APDC_population_chunk }
+    }
+}
+
+APDC_population_clear_black = {
+    clear_variable = APDC_population_fraction
+    if = { limit = { state_population > 0 }
+        set_variable = { APDC_population_delta = state_population_k }
+        multiply_variable = { APDC_population_delta = -1000 }
+        APDC_population_apply_delta = yes
+    }
+}
+
+# Called after pollution's ownership processing, so territory-transfer changes
+# remain legitimate and only the population command's manpower side effect is undone.
+APDC_population_update_zone = {
+    if = { limit = { check_variable = { APDC_pollution_status = 4 } }
+        if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_pollution_red } } }
+            add_dynamic_modifier = { modifier = APDC_pollution_red }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    else = {
+        if = { limit = { has_dynamic_modifier = { modifier = APDC_pollution_red } }
+            remove_dynamic_modifier = { modifier = APDC_pollution_red }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    if = { limit = { has_state_flag = APDC_pollution_black }
+        APDC_population_clear_black = yes
+    }
+    if = { limit = {
+        has_variable = APDC_density_slots
+        NOT = { check_variable = { APDC_density_last_zone = APDC_pollution_status } }
+    }
+        set_variable = { APDC_density_last_zone = APDC_pollution_status }
+        force_update_dynamic_modifier = yes
+        APDC_population_density_sync_capacity = yes
+        APDC_population_density_update_meter = yes
+    }
+}
+
+APDC_population_weekly_state = {
+    if = { limit = { has_state_flag = APDC_pollution_black }
+        APDC_population_clear_black = yes
+    }
+    else = {
+        force_update_dynamic_modifier = yes
+        set_variable = { APDC_population_rate = modifier@APDC_weekly_population_change }
+        if = { limit = {
+            NOT = { check_variable = { APDC_population_rate = 0 } }
+            state_population > 0
+        }
+            # Read thousands to avoid the raw population getter's overflow,
+            # then calculate in persons to retain fractions for small states.
+            set_variable = { APDC_population_current = state_population_k }
+            multiply_variable = { APDC_population_current = 1000 }
+            set_variable = { APDC_population_unrounded = APDC_population_current }
+            multiply_variable = { APDC_population_unrounded = APDC_population_rate }
+            add_to_variable = { APDC_population_unrounded = APDC_population_fraction }
+            set_variable = { APDC_population_delta = APDC_population_unrounded }
+            round_variable = APDC_population_delta
+            # Truncate towards 0; keep the discarded fraction for later weeks.
+            if = { limit = {
+                check_variable = { APDC_population_unrounded > 0 }
+                check_variable = { APDC_population_delta > APDC_population_unrounded }
+            } subtract_from_variable = { APDC_population_delta = 1 } }
+            else_if = { limit = {
+                check_variable = { APDC_population_unrounded < 0 }
+                check_variable = { APDC_population_delta < APDC_population_unrounded }
+            } add_to_variable = { APDC_population_delta = 1 } }
+            set_variable = { APDC_population_fraction = APDC_population_unrounded }
+            subtract_from_variable = { APDC_population_fraction = APDC_population_delta }
+            APDC_population_apply_delta = yes
+            if = { limit = { NOT = { state_population > 0 } }
+                clear_variable = APDC_population_fraction
+            }
+        }
+        else = { clear_variable = APDC_population_fraction }
+    }
+}
+
+# One-time upgrade for existing saves already using the new pollution system.
+# No pollution levels, ownership or historical starting values are replayed.
+APDC_population_initialize = {
+    if = { limit = {
+        has_global_flag = APDC_pollution_ready_v1
+        NOT = { has_global_flag = APDC_population_ready_v1 }
+    }
+        every_state = { limit = { has_variable = APDC_pollution_status }
+            APDC_population_update_zone = yes
+        }
+        set_global_flag = APDC_population_ready_v1
+        add_to_variable = { global.APDC_pollution_revision = 1 }
+    }
+}

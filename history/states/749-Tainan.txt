@@ -19,11 +19,12 @@ state = {
 		15894
 		15897
 	}
-	manpower = 3023735
+	manpower = 295569
 	buildings_max_level_factor = 1
-	state_category = large_town
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -48,11 +49,25 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_civilian_industrial_complex = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			APDC_purification_tower = 3
+			arms_factory = 1
+			dockyard = 6
+			industrial_complex = 2
 			infrastructure = 3
 			12068 = {
 				naval_base = 10
 				naval_supply_hub = 1
 			}
-		}
+				APDC_isolation_wall = 4
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

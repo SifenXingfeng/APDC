@@ -30,50 +30,73 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 9
-	socialism = 6
-	social_democracy = 10
-	conservatism = 10
-	liberalism = 13
-	authoritarianism = 26
-	dictatorship = 10
-	fascism = 14
-	fundamentalism = 2
-}
 
 
 
 
 
 
-set_variable = { APDC_prime_minister_character = token:MEX_raul_delgado }
-set_variable = { APDC_deputy_prime_minister_character = token:MEX_rosario_pacheco }
+
+
+
 
 # 原红区开局非军事区
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = MEX_enrique_huerta ideology = orthodox_communism }
-promote_character = { character = MEX_patricia_merino ideology = left_nationalism }
-promote_character = { character = MEX_ernesto_barrios ideology = democratic_socialism }
-promote_character = { character = MEX_ricardo_valero ideology = traditional_patriotism }
-promote_character = { character = MEX_rosario_pacheco ideology = constitutional_liberalism }
-promote_character = { character = MEX_hector_mendoza ideology = co_governance }
-promote_character = { character = MEX_raul_delgado ideology = military_junta }
-promote_character = { character = MEX_golden_hand_diaz ideology = criminal_state }
-promote_character = { character = MEX_armando_garcia ideology = esoteric_theocracy }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_state_guided = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 9 socialism = 6 social_democracy = 10 conservatism = 10 liberalism = 13 authoritarianism = 26 dictatorship = 10 fascism = 14 fundamentalism = 2 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_authoritarianism_to_governing_coalition = yes
 APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+promote_character = { character = MEX_enrique_huerta ideology = orthodox_communism }
 set_variable = { APDC_document_party_leader_communism = token:MEX_enrique_huerta }
+promote_character = { character = MEX_patricia_merino ideology = left_nationalism }
 set_variable = { APDC_document_party_leader_socialism = token:MEX_patricia_merino }
+promote_character = { character = MEX_ernesto_barrios ideology = democratic_socialism }
 set_variable = { APDC_document_party_leader_social_democracy = token:MEX_ernesto_barrios }
+promote_character = { character = MEX_ricardo_valero ideology = populist_conservatism }
 set_variable = { APDC_document_party_leader_conservatism = token:MEX_ricardo_valero }
+promote_character = { character = MEX_rosario_pacheco ideology = constitutional_liberalism }
 set_variable = { APDC_document_party_leader_liberalism = token:MEX_rosario_pacheco }
+promote_character = { character = MEX_hector_mendoza ideology = co_governance }
 set_variable = { APDC_document_party_leader_authoritarianism = token:MEX_hector_mendoza }
+promote_character = { character = MEX_raul_delgado ideology = military_junta }
 set_variable = { APDC_document_party_leader_dictatorship = token:MEX_raul_delgado }
+promote_character = { character = MEX_golden_hand_diaz ideology = criminal_state }
 set_variable = { APDC_document_party_leader_fascism = token:MEX_golden_hand_diaz }
+promote_character = { character = MEX_armando_garcia ideology = esoteric_theocracy }
 set_variable = { APDC_document_party_leader_fundamentalism = token:MEX_armando_garcia }
+promote_character = { character = MEX_hector_mendoza ideology = co_governance }
+set_temp_variable = { apdc_nc_id = 1147 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 1147 }
+set_variable = { APDC_prime_minister_character = token:MEX_raul_delgado }
+set_temp_variable = { apdc_nc_id = 1149 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 1149 }
+set_variable = { APDC_deputy_prime_minister_character = token:MEX_rosario_pacheco }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

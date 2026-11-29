@@ -12,11 +12,12 @@ state = {
 		16172
 		19184
 	}
-	manpower = 305060
+	manpower = 1767797
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MAD
 		controller = MAD
 		add_core_of = MAD
@@ -29,7 +30,13 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_research_center = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

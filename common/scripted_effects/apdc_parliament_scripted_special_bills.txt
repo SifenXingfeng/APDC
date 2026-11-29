@@ -4,14 +4,27 @@
 # the lifecycle callbacks because setup runs whenever the catalogue refreshes.
 
 apdc_parl_show_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     set_temp_variable = { apdc_parl_scripted_bill_visible = 1 }
+
+}
 }
 
 apdc_parl_allow_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     set_temp_variable = { apdc_parl_scripted_bill_available = 1 }
+
+}
 }
 
 apdc_parl_resolve_scripted_special_bill_key = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     # Synced-token indices can change after adding content. Resolve the
     # authored key afresh from the persistent numeric ID instead of trusting
     # the token index that happened to be serialized by an older version.
@@ -21,18 +34,28 @@ apdc_parl_resolve_scripted_special_bill_key = {
         ID = "[?apdc_parl_scripted_bill_id|0..]"
     }
     set_temp_variable = { apdc_parl_scripted_bill_key = apdc_parl_arg_KEY }
+
+}
 }
 
 apdc_parl_ensure_scripted_special_bills = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     if = {
         limit = { NOT = { has_country_flag = apdc_parl_scripted_registry_initialized } }
         clear_array = apdc_parl_scripted_special_ids
         clear_array = apdc_parl_scripted_special_keys
         set_country_flag = apdc_parl_scripted_registry_initialized
     }
+
+}
 }
 
 apdc_parl_unlock_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     apdc_parl_ensure_scripted_special_bills = yes
     if = {
         limit = { check_variable = { apdc_parl_arg_ID > 0 } }
@@ -50,9 +73,14 @@ apdc_parl_unlock_special_bill = {
             apdc_parl_refresh_one_scripted_special_bill = yes
         }
     }
+
+}
 }
 
 apdc_parl_lock_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     apdc_parl_ensure_scripted_special_bills = yes
     set_temp_variable = { apdc_parl_scripted_bill_id = apdc_parl_arg_ID }
     set_temp_variable = { apdc_parl_scripted_remove_index = 0 }
@@ -70,9 +98,14 @@ apdc_parl_lock_special_bill = {
     set_temp_variable = { apdc_parl_arg_ID = apdc_parl_scripted_bill_id }
     apdc_parl_remove_special_bill = yes
     # An already submitted bill keeps its captured ID/name and callback route.
+
+}
 }
 
 apdc_parl_refresh_scripted_special_bills = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     apdc_parl_ensure_scripted_special_bills = yes
     set_temp_variable = { apdc_parl_scripted_catalogue_index = 0 }
     while_loop_effect = {
@@ -96,9 +129,14 @@ apdc_parl_refresh_scripted_special_bills = {
             set_variable = { apdc_parl_special_active_name = apdc_parl_scripted_bill_key }
         }
     }
+
+}
 }
 
 apdc_parl_refresh_one_scripted_special_bill = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     apdc_parl_resolve_scripted_special_bill_key = yes
     set_temp_variable = { apdc_parl_arg_ID = apdc_parl_scripted_bill_id }
     if = {
@@ -146,9 +184,14 @@ apdc_parl_refresh_one_scripted_special_bill = {
         limit = { is_in_array = { array = apdc_parl_special_ids value = apdc_parl_scripted_bill_id } }
         apdc_parl_remove_special_bill = yes
     }
+
+}
 }
 
 apdc_parl_scripted_special_submitted = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     set_variable = { apdc_parl_scripted_special_active = 0 }
     if = {
         limit = { is_in_array = { array = apdc_parl_scripted_special_ids value = apdc_parl_bill_target } }
@@ -167,9 +210,14 @@ apdc_parl_scripted_special_submitted = {
             BILL = "[?apdc_parl_scripted_active_key.GetTokenKey]"
         }
     }
+
+}
 }
 
 apdc_parl_scripted_special_passed = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     if = {
         limit = { check_variable = { apdc_parl_scripted_special_active = 1 } }
         set_temp_variable = { apdc_parl_scripted_bill_id = apdc_parl_last_passed_special_id }
@@ -185,9 +233,14 @@ apdc_parl_scripted_special_passed = {
     }
     set_variable = { apdc_parl_scripted_special_active = 0 }
     apdc_parl_refresh_scripted_special_bills = yes
+
+}
 }
 
 apdc_parl_scripted_special_failed = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
     if = {
         limit = { check_variable = { apdc_parl_scripted_special_active = 1 } }
         set_temp_variable = { apdc_parl_scripted_bill_id = apdc_parl_last_failed_special_id }
@@ -203,4 +256,6 @@ apdc_parl_scripted_special_failed = {
     }
     set_variable = { apdc_parl_scripted_special_active = 0 }
     apdc_parl_refresh_scripted_special_bills = yes
+
+}
 }

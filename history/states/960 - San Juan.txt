@@ -1,9 +1,10 @@
 state = {
 	id = 960
 	name = "STATE_960"
-	manpower = 881311
+	manpower = 1648472
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = ARG
 		controller = ARG
 		add_core_of = ARG
@@ -20,10 +21,15 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_catamarca
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2136
 		2179

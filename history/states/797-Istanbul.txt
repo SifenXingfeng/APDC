@@ -6,11 +6,12 @@ state = {
 		11829
 		16254
 	}
-	manpower = 1042276
+	manpower = 1006062
 	resources = {
 	}
-	state_category = city
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = SOV
 		controller = SOV
 		add_core_of = TUR
@@ -24,8 +25,6 @@ state = {
 		}
 		buildings = {
 			infrastructure = 3
-			industrial_complex = 2
-			arms_factory = 2
 			air_base = 4
 			9833 = {
 				naval_base = 8
@@ -37,6 +36,10 @@ state = {
 				}
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	local_supplies = 0.0
 }

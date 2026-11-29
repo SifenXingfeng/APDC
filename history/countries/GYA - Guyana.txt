@@ -3,32 +3,51 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 687 # Guyana
+capital = 1696 # Guyana
 
 set_convoys = 5
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 1
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 75
-	authoritarianism = 0
-	dictatorship = 23
-	fascism = 1
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 40 conservatism = 25 liberalism = 35 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = GYA_APDC_2060_cde74f55be4c
+promote_character = { character = GYA_APDC_2060_cde74f55be4c ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:GYA_APDC_2060_cde74f55be4c }
+recruit_character = GYA_APDC_2060_f870916a8b30
+promote_character = { character = GYA_APDC_2060_f870916a8b30 ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:GYA_APDC_2060_f870916a8b30 }
+recruit_character = GYA_APDC_2060_e89fe1cb0757
+promote_character = { character = GYA_APDC_2060_e89fe1cb0757 ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:GYA_APDC_2060_e89fe1cb0757 }
+promote_character = { character = GYA_APDC_2060_cde74f55be4c ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

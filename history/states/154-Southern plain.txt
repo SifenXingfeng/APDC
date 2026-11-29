@@ -1,9 +1,10 @@
 state = {
 	id = 154
 	name = "STATE_154"
-	manpower = 2155383
+	manpower = 333918
 	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = HUN
 		controller = HUN
 		add_core_of = HUN
@@ -16,12 +17,18 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
 			infrastructure = 3
-			industrial_complex = 2
-			arms_factory = 1
+			industrial_complex = 3
+			arms_factory = 2
 			air_base = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		679
 		699

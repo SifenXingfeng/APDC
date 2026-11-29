@@ -4,10 +4,11 @@ state={
 	provinces={
 		1778 1855 4777 7943 10560 10695 12614 14343 19393 19395 19416 19431 
 	}
-	manpower=7992
+	manpower=126929
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = MON
 		controller = MON
 		add_core_of = MON
@@ -19,9 +20,15 @@ state={
 		}
 		set_state_flag = GDP_regions_outer_mongolia
 		buildings = {
+			arms_factory = 1
+			industrial_complex = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = wasteland
+	state_category = pastoral
 }

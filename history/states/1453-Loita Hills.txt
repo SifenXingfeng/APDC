@@ -6,11 +6,12 @@ state = {
 		15531
 		17862
 	}
-	manpower = 198674
+	manpower = 4557752
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = KEN
 		controller = KEN
 		add_core_of = KEN
@@ -19,7 +20,14 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

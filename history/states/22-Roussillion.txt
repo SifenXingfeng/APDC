@@ -1,58 +1,30 @@
-state = {
-	id = 22
-	name = "STATE_22"
-	manpower = 1691200
-	state_category = town
-	resources = {
-		steel = 27
-		aluminium = 50
+state={
+	id=22
+	name="STATE_22"
+	resources={ aluminium = 28 steel = 15 }
+	provinces={
+		760 6770 6915 6917 6960 9898 11711 11877 15182 15185 15186 15187 15188 15197 15198 15199 15200 15201 15202 15217 
 	}
+	manpower=1877861
+	buildings_max_level_factor=1
+	state_category=large_city
+	local_supplies=12
 	history = {
 		owner = FRA
 		controller = FRA
 		add_core_of = FRA
-		victory_points = {
-			9898
-			3
-		}
-		victory_points = {
-			11877
-			2
-		}
-		victory_points = {
-			15186
-			1
-		}
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 9898 3 }
+		victory_points = { 11877 2 }
+		victory_points = { 15182 2 }
+		victory_points = { 15186 1 }
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 3
-			industrial_complex = 2
 			air_base = 2
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		752
-		760
-		3948
-		6770
-		6960
-		6962
-		9723
-		9898
-		11709
-		11711
-		11877
-		15186
-		15197
-		15198
-		15199
-		15200
-		15201
-		15202
-		15222
-		15223
-		15224
-		15229
-		15230
-	}
-	local_supplies = 12.0
 }

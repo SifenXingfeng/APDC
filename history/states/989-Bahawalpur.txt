@@ -16,6 +16,7 @@ state = {
 		19002
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PAK
 		controller = PAK
 		add_core_of = PAK
@@ -68,12 +69,22 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_officer_school = 4
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_punjab
-	}
-	manpower = 984612
-	state_category = rural
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
+	manpower = 38491782
+	state_category = megalopolis
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
 }

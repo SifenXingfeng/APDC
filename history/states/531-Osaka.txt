@@ -23,11 +23,12 @@ state = {
 		15876
 		15879
 	}
-	manpower = 11347500
+	manpower = 1396
 	buildings_max_level_factor = 1
-	state_category = metropolis
+	state_category = megalopolis
 	local_supplies = 9
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -77,5 +78,9 @@ state = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

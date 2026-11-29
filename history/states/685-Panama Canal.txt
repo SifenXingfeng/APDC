@@ -1,11 +1,12 @@
 state = {
 	id = 685
 	name = "STATE_685"
-	manpower = 39467
-	state_category = enclave
+	manpower = 2868167
+	state_category = large_city
 	history = {
-		owner = PAN
-		controller = PAN
+		add_extra_state_shared_building_slots = 33
+		owner = CMT
+		controller = CMT
 		add_core_of = PAN
 		victory_points = {
 			7617
@@ -16,6 +17,7 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 2
 			air_base = 6
 			7617 = {
@@ -23,7 +25,11 @@ state = {
 			}
 		}
 		force_disable_resistance = yes
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		7617
 		14789

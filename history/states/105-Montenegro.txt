@@ -23,9 +23,9 @@ state = {
 		16201
 		18193
 	}
-	manpower = 1150193
+	manpower = 417754
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 3
 	history = {
 		owner = YUG
@@ -40,8 +40,9 @@ state = {
 			1
 		}
 		buildings = {
+			dockyard = 1
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 2
 			18193 = {
 				naval_base = 1
 			}
@@ -49,6 +50,10 @@ state = {
 				naval_base = 1
 			}
 		}
-		add_extra_state_shared_building_slots = 1
-	}
+		add_extra_state_shared_building_slots = 23
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,9 +1,10 @@
 state = {
 	id = 159
 	name = "STATE_159"
-	manpower = 5597704
-	state_category = metropolis
+	manpower = 4240333
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = ITA
 		controller = ITA
 		add_core_of = ITA
@@ -36,12 +37,20 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 4
-			arms_factory = 7
-			industrial_complex = 3
 			air_base = 10
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		607
 		773

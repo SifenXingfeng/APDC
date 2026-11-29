@@ -4,11 +4,12 @@ state={
 	provinces={
 		1377 1983 2005 2036 4045 4299 5055 7064 7334 8082 8114 9973 10751 12137 12777 12786 15116 15523 16045 16046 16047 16048 16049 16050 16051 16052 16053 16054 18826 18891 18893 18896 18897 18902 18903 18908 18909 18920 18921 18922 18923 18926 18933 18938 18943 18951 
 	}
-	manpower=33317918
+	manpower=128269956
 	buildings_max_level_factor=1
-	state_category=town
+	state_category=megalopolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = IPL
 		controller = IPL
 		add_core_of = IPL
@@ -63,9 +64,19 @@ state={
 		victory_points = { 18938 3 }
 		victory_points = { 18951 3 }
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 1
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
 }

@@ -5,18 +5,30 @@ ideas = {
 		use_list_view = yes
 
 		disarmed_nation = {
+			
+
 
 			cost = 150
 			removal_cost = -1
 			level = 7
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to = { value = 0.005 group = mobilization_laws }
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = disarmed_nation OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			modifier = {
 				conscription = 0.01
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_disarmed_nation_COOLDOWN
+}
 
 			cancel_if_invalid = no
 			on_add = {
@@ -43,16 +55,29 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = -1 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 		}
 
 		volunteer_only = {
+			
+
 
 			cost = 150
 			removal_cost = -1
 			level = 6
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to =  { value = 0.015 group = mobilization_laws }
 				IF = {
 					limit = {
@@ -116,8 +141,14 @@ ideas = {
 					NOT = { has_country_flag = DEN_had_volunteer_only_flag }
 				}
 				NOT = { has_idea = undisturbed_isolation }
-				NOT = { has_idea = isolation }
-			}
+				
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = volunteer_only OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			ai_will_do = {
    				factor = 1
@@ -130,7 +161,9 @@ ideas = {
 
 			modifier = {
 				conscription = 0.015
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_volunteer_only_COOLDOWN
+}
 
 			default = yes
 
@@ -160,16 +193,29 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 0 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 		}
 
 		limited_conscription = {
+			
+
 
 			cost = 150
 			removal_cost = -1
 			level = 5
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to =  { value = 0.025 group = mobilization_laws }
 				has_war_support > 0.1
 				NOT = { has_idea = undisturbed_isolation }
@@ -315,11 +361,19 @@ ideas = {
 					}
 					always = no
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = limited_conscription OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			modifier = {
 				conscription = 0.025
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_limited_conscription_COOLDOWN
+}
 
 			ai_will_do = {
    				factor = 1
@@ -404,17 +458,37 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 1 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 			cancel_if_invalid = no
 		}
 
 		extensive_conscription = {
+			
+
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to = { value = 0.05 group = mobilization_laws }
 				OR = {
-					has_government = fascism
 					has_government = communism
+has_government = authoritarianism
+has_government = dictatorship
+has_government = fascism
+has_government = fundamentalism
+					
+
+
+
 					if = {
 						limit = {
 							PHI_SEA = yes
@@ -460,7 +534,11 @@ ideas = {
 					else = {
 						hidden_trigger = { always = no }  #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
-				}
+				
+
+
+
+}
 				has_war_support > 0.2
 				#Special rules AST in TFV
 				if = {
@@ -604,7 +682,13 @@ ideas = {
 					}
 					always = no
 				}				
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = extensive_conscription OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 			ai_will_do = {
    				factor = 1
 
@@ -685,7 +769,9 @@ ideas = {
 				#industrial_capacity_factory = -0.1
 				#production_speed_buildings_factor = -0.1
 				training_time_factor = 0.1
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_extensive_conscription_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -713,17 +799,37 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 2 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 		}
 
 		service_by_requirement = {
+			
+
 
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to =  { value = 0.1 group = mobilization_laws }
 				OR = {
-					has_government = fascism
 					has_government = communism
+has_government = authoritarianism
+has_government = dictatorship
+has_government = fascism
+has_government = fundamentalism
+					
+
+
+
 					if = {
 						limit = {
 							PHI_SEA = yes
@@ -758,7 +864,11 @@ ideas = {
 						#	}
 						#}
 					}
-				}
+				
+
+
+
+}
 				OR = {
 					has_war_support > 0.6
 					surrender_progress > 0
@@ -908,7 +1018,13 @@ ideas = {
 					}
 					always = no
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = service_by_requirement OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			ai_will_do = {
    				factor = 1
@@ -995,7 +1111,9 @@ ideas = {
 				industrial_capacity_dockyard = -0.1
 				production_speed_buildings_factor = -0.1
 				training_time_factor = 0.2
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_service_by_requirement_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1023,13 +1141,26 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 3 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 		}
 
 		all_adults_serve = {
+			
+
 
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to =  { value = 0.2 group = mobilization_laws }
 				has_war = yes
 				OR = {
@@ -1188,7 +1319,13 @@ ideas = {
 					}
 					always = no
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = all_adults_serve OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			ai_will_do = {
    				factor = 1
@@ -1273,7 +1410,16 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 4 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1286,14 +1432,20 @@ ideas = {
 				production_speed_buildings_factor = -0.3
 				#XP from reinforcement penalty (small)
 				training_time_factor = 0.3
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_all_adults_serve_COOLDOWN
+}
 
 			cancel_if_invalid = no
 		}
 
 		scraping_the_barrel = {
+			
+
 
 			available = {
+
+
 				#has_manpower_for_recruit_change_to =  { value = 0.25 group = mobilization_laws }
 				has_war = yes
 				OR = {
@@ -1451,7 +1603,13 @@ ideas = {
 					}
 					always = no
 				}	
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = scraping_the_barrel OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+}
 
 			ai_will_do = {
    				factor = 1
@@ -1522,7 +1680,16 @@ ideas = {
 
 					set_variable = { SIA_current_manpower_law = 5 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1534,21 +1701,23 @@ ideas = {
 				industrial_capacity_dockyard = -0.4
 				production_speed_buildings_factor = -0.4
 				training_time_factor = 0.5
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_scraping_the_barrel_COOLDOWN
+}
 
 			cancel_if_invalid = no
 		}
 
 		### Ethiopian National Levy
 		ETH_chitet_law = {
+			visible = { always = no }
+
 			picture = ETH_chitet_law
 			cost = 150
 			removal_cost = -1
 			level = 6
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				always = no
 			}
@@ -1563,22 +1732,46 @@ ideas = {
 				industrial_capacity_factory = -0.05
 				industrial_capacity_dockyard = -0.05
 				production_speed_buildings_factor = -0.05
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_ETH_chitet_law_COOLDOWN
+}
 
 			default = yes
 
 			cancel_if_invalid = no
-		}
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = ETH_chitet_law OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
 		ETH_chitet_law_peace_time = {
+			visible = { always = no }
+
 			picture = ETH_chitet_law
 
 			cost = 150
 			removal_cost = -1
 			level = 6
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				always = no
 			}
@@ -1593,24 +1786,48 @@ ideas = {
 				industrial_capacity_factory = 0.05
 				industrial_capacity_dockyard = 0.05
 				production_speed_buildings_factor = 0.05
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_ETH_chitet_law_peace_time_COOLDOWN
+}
 
 			default = yes
 
 			cancel_if_invalid = no
-		}
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = ETH_chitet_law_peace_time OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
 
 		### Swiss Citizen Militia ###
 
 		SWI_citizen_militia_1 = {
+			visible = { always = no }
+
 			cost = 200
 			picture = citizen_militia_1
 			removal_cost = -1
 			level = 6
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				always = no
 				always = no
@@ -1625,18 +1842,42 @@ ideas = {
 				conscription = 0.1
 				custom_modifier_tooltip = SWI_army_limitations_TT
 				ai_desired_divisions_factor = 1
-			}
-		}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_SWI_citizen_militia_1_COOLDOWN
+}
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = SWI_citizen_militia_1 OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
 
 		SWI_citizen_militia_2 = {
+			visible = { always = no }
+
 			picture = citizen_militia_2
 			cost = 200
 			removal_cost = -1
 			level = 6
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
  				always = no
 				always = no
@@ -1651,8 +1892,32 @@ ideas = {
 				conscription = 0.2
 				custom_modifier_tooltip = SWI_army_limitations_TT
 				ai_desired_divisions_factor = 2
-			}
-		}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_SWI_citizen_militia_2_COOLDOWN
+}
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = SWI_citizen_militia_2 OR = { NOT = { has_variable = APDC_eco_law_native_mobilization_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_mobilization_laws_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_mobilization_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_mobilization_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_mobilization_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_mobilization_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
 	}
 
 

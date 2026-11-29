@@ -15,6 +15,7 @@ state = {
 		14765
 	}
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
@@ -23,9 +24,13 @@ state = {
 			14765
 			3
 		}
-	}
-	manpower = 10000
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
+	manpower = 741833
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
-	state_category = pastoral
+	state_category = rural
 }

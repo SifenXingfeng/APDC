@@ -1,0 +1,42 @@
+set_technology = { APDC_land_units_bootstrap = 1 }
+set_oob = "APDC_empty"
+capital = 307 # Caracas
+set_research_slots = 2
+set_convoys = 0
+set_stability = 0.5
+set_war_support = 0.5
+set_politics = { ruling_party = conservatism last_election = "2060.1.1" election_frequency = 48 elections_allowed = yes }
+
+# APDC political reference 2026-11-27 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 liberalism = 25 conservatism = 40 authoritarianism = 20 dictatorship = 15 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = VFR_APDC_2060_15e9ca098eed
+promote_character = { character = VFR_APDC_2060_15e9ca098eed ideology = oligarchic_liberalism }
+set_variable = { APDC_document_party_leader_conservatism = token:VFR_APDC_2060_15e9ca098eed }
+recruit_character = VFR_APDC_2060_f411be5a67fd
+promote_character = { character = VFR_APDC_2060_f411be5a67fd ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:VFR_APDC_2060_f411be5a67fd }
+recruit_character = VFR_APDC_2060_c2e93dd0d08e
+promote_character = { character = VFR_APDC_2060_c2e93dd0d08e ideology = corporate_council }
+set_variable = { APDC_document_party_leader_authoritarianism = token:VFR_APDC_2060_c2e93dd0d08e }
+recruit_character = VFR_APDC_2060_8bf1d16b6b4c
+promote_character = { character = VFR_APDC_2060_8bf1d16b6b4c ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:VFR_APDC_2060_8bf1d16b6b4c }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-27 END

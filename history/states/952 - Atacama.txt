@@ -1,9 +1,10 @@
 state = {
 	id = 952
 	name = "STATE_952"
-	manpower = 283605
+	manpower = 2169776
 	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = CHL
 		controller = CHL
 		add_core_of = CHL
@@ -20,8 +21,12 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 3
+			dockyard = 2
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 6
 			5228 = {
 				naval_base = 2
 			}
@@ -29,7 +34,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		5191
 		5192

@@ -1,9 +1,10 @@
 state = {
 	id = 1016
 	name = "STATE_1016"
-	manpower = 85000
-	state_category = pastoral
+	manpower = 391309
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = DHF
 		controller = DHF
 		add_core_of = DHF
@@ -13,13 +14,18 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_complex = 1
 			infrastructure = 1
 			2103 = {
 				naval_base = 1
 			}
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2018
 		2059

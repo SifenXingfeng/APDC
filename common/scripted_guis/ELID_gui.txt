@@ -6,9 +6,9 @@ scripted_gui = {
         parent_window_token = selected_country_view
         
         visible = {  
-            OR= {
+            hidden_trigger = { OR= {
                 AND = { original_tag = ZZZ }
-            }
+            } }
         }
 		properties = {
         }

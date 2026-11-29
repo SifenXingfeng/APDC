@@ -14,21 +14,40 @@ set_politics = {
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 5
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 55
-	authoritarianism = 0
-	dictatorship = 25
-	fascism = 15
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 15 socialism = 0 social_democracy = 30 conservatism = 0 liberalism = 55 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_liberalism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = ZAM_APDC_2060_e03c01426b68
+promote_character = { character = ZAM_APDC_2060_e03c01426b68 ideology = pan_africanism }
+set_variable = { APDC_document_party_leader_communism = token:ZAM_APDC_2060_e03c01426b68 }
+recruit_character = ZAM_APDC_2060_52faf5fc3dbe
+promote_character = { character = ZAM_APDC_2060_52faf5fc3dbe ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:ZAM_APDC_2060_52faf5fc3dbe }
+recruit_character = ZAM_APDC_2060_d3b71627358d
+promote_character = { character = ZAM_APDC_2060_d3b71627358d ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:ZAM_APDC_2060_d3b71627358d }
+promote_character = { character = ZAM_APDC_2060_d3b71627358d ideology = liberal_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

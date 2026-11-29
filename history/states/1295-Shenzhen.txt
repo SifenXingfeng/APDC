@@ -5,15 +5,16 @@ state = {
 		7108
 		19574
 	}
-	manpower = 1058333
+	manpower = 8639848
 	resources = {
 		steel = 1
 		tungsten = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = town
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -26,6 +27,15 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_academy_of_social_sciences = 1
+			APDC_basic_education_school = 6
+			APDC_medical_center = 6
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 2
 		}
 		set_variable = {
@@ -35,5 +45,9 @@ state = {
 			china_region_ref = 4
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

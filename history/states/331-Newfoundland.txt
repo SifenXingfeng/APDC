@@ -7,17 +7,21 @@ state = {
 		12680
 		12698
 	}
-	manpower = 204048
+	manpower = 39504
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = tiny_island
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = USA
 		controller = USA
 		add_core_of = USA
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

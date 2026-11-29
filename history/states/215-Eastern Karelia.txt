@@ -3,18 +3,22 @@ state={
 	name="STATE_215"
 	resources={ steel = 30 }
 	provinces={
-		3 36 80 86 94 134 155 157 170 176 2998 3008 3067 3071 3078 3189 6021 6029 6090 6096 6098 6159 6175 9045 9055 9074 9119 9158 9195 9198 11045 11054 11094 11096 11146 11175 11181 11212 13130 18423 18432 18437 18443 18445 18447 
+		3 18 26 36 80 86 94 134 155 157 170 176 2998 3008 3067 3071 3078 3189 6021 6029 6090 6096 6098 6159 6175 9045 9055 9074 9119 9158 9195 9198 11038 11045 11054 11094 11096 11146 11175 11181 11212 13130 18423 18432 18437 18443 18445 18447 
 	}
-	manpower=216401
+	manpower=16126
 	buildings_max_level_factor=1
-	state_category=rural
+	state_category=wasteland
 	local_supplies=0
 	history = {
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
+		add_extra_state_shared_building_slots = 2
 		buildings = {
 			infrastructure = 2
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
 	}
 }

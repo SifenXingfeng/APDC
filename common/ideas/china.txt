@@ -222,6 +222,8 @@ ideas = {
 		
 	
 camco = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			picture = generic_air_manufacturer_3
 
@@ -269,6 +271,8 @@ CHI_mining_commission = {
 			}
 			
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 				IF = {
 					limit = {
@@ -302,6 +306,8 @@ CHI_national_resource_commission = {
 				original_tag = CHI
 			}
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				IF = {
 					limit = {
 						has_dlc = "No Compromise, No Surrender"

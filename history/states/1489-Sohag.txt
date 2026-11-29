@@ -5,11 +5,12 @@ state = {
 		12044
 		15790
 	}
-	manpower = 367349
+	manpower = 8859280
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = EGY
 		controller = EGY
 		add_core_of = EGY
@@ -24,5 +25,9 @@ state = {
 			15790
 			3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

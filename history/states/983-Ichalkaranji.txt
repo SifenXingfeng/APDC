@@ -4,11 +4,12 @@ state={
 	provinces={
 		4395 7232 10210 12182 12295 16085 16086 
 	}
-	manpower=4447704
+	manpower=11661411
 	buildings_max_level_factor=1
-	state_category=rural
+	state_category=metropolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = KOL
 		controller = KOL
 		add_core_of = IPL
@@ -26,9 +27,16 @@ state={
 		victory_points = { 16085 3 }
 		victory_points = { 16086 5 }
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			air_base = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { tungsten = 5 }
 }

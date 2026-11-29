@@ -1,12 +1,13 @@
 state = {
 	id = 1023
 	name = "STATE_1023"
-	manpower = 249800
+	manpower = 346989
 	resources = {
 		oil = 12
 	}
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BRN
 		controller = BRN
 		add_core_of = BRN
@@ -16,6 +17,12 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			7371 = {
 				naval_base = 1
@@ -24,7 +31,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		7371
 		7387

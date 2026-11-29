@@ -7,17 +7,27 @@ state={
 	provinces={
 		4445 7629 9675 13158
 	}
-	manpower=960539
+	manpower=2042625
 	buildings_max_level_factor=1
-	state_category=metropolis
+	state_category=large_town
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = USA
 		controller = USA
 		add_core_of = USA
 		buildings = {
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			industrial_complex = 3
 			infrastructure = 4
 		}
 		set_state_flag = GDP_regions_new_england
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

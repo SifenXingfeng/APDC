@@ -1,0 +1,34 @@
+state={
+	id=1653
+	name="STATE_1653"
+	provinces={
+		3458 3482 6511 9400 12562 19167 19181 19182 19183 
+	}
+	manpower=299245
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = POL
+		controller = POL
+		add_core_of = POL
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 3458 2 }
+		victory_points = { 12562 1 }
+		victory_points = { 19167 1 }
+		victory_points = { 19183 1 }
+		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			infrastructure = 4
+			air_base = 5
+			anti_air_building = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+	}
+	state_category = metropolis
+}

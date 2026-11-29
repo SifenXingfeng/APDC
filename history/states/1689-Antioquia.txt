@@ -1,0 +1,37 @@
+state={
+	id=1689
+	name="STATE_1689"
+	provinces={
+		2023 2113 2138 2260 2296 2436 2635 2641 2802 2815 2938 4969 10864 12703 12872 15317 15318 15322 15323 15620 15621 15624 17338 17344 17353 
+	}
+	manpower=3002575
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = COL
+		controller = COL
+		add_core_of = COL
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 2023 15 }
+		victory_points = { 2436 1 }
+		victory_points = { 10864 1 }
+		victory_points = { 15318 5 }
+		victory_points = { 15621 3 }
+		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
+			infrastructure = 2
+			air_base = 4
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	resources = { coal = 2 oil = 6 }
+	state_category = large_city
+}

@@ -1,9 +1,10 @@
 state = {
 	id = 959
 	name = "STATE_959"
-	manpower = 781311
-	state_category = rural
+	manpower = 2092077
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = ARG
 		controller = ARG
 		add_core_of = ARG
@@ -21,11 +22,18 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
 			infrastructure = 1
-			industrial_complex = 1
+			industrial_complex = 3
 		}
 		set_state_flag = GDP_regions_salta_jujuy
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2224
 		13308

@@ -1,9 +1,10 @@
 state = {
 	id = 178
 	name = "STATE_178"
-	manpower = 561347
-	state_category = small_island
+	manpower = 1839585
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SPR
 		controller = SPR
 		add_core_of = SPR
@@ -12,6 +13,7 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 2
 			13071 = {
 				naval_base = 1
@@ -20,7 +22,11 @@ state = {
 		strategic_province_location = {
 			natural_harbor = 13071
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13071
 	}

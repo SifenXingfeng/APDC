@@ -6,6 +6,7 @@ state = {
 		steel = 7
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -22,19 +23,30 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 8
+			APDC_eco_private_mil = 4
+			arms_factory = 1
+			dockyard = 2
+			industrial_complex = 2
 			infrastructure = 1
 			7384 = {
 				naval_base = 1
 			}
 		}
 		set_state_flag = GDP_regions_south_sumatra
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		7384
 		7396
 		15703
 	}
-	manpower = 451231
-	state_category = small_island
+	manpower = 9405000
+	state_category = large_city
 	local_supplies = 0.0
 }

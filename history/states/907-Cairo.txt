@@ -10,11 +10,12 @@ state = {
 		15772
 		15779
 	}
-	manpower = 1910581
+	manpower = 9572333
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = EGY
 		controller = EGY
 		add_core_of = EGY
@@ -39,12 +40,24 @@ state = {
 			10
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 3
+			APDC_research_center = 4
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 1
 		}
 		victory_points = {
 			15772
 			10
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

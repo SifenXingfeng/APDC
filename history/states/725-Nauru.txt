@@ -1,9 +1,10 @@
 state = {
 	id = 725
 	name = "STATE_725"
-	manpower = 5785
-	state_category = tiny_island
+	manpower = 9612
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 6
 		owner = NRU
 		controller = NRU
 		add_core_of = FIJ
@@ -13,12 +14,20 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			13038 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13038
 	}

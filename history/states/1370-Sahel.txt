@@ -14,11 +14,12 @@ state = {
 		14163
 		14190
 	}
-	manpower = 1298075
+	manpower = 2410412
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = JNM
 		controller = JNM
 		add_core_of = BKF
@@ -39,5 +40,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

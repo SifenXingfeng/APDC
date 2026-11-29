@@ -1,14 +1,19 @@
 state = {
 	id = 1116
 	name = "WEST_ANTARCTICA"
-	manpower = 1
+	manpower = 0
 	impassable = yes
 	state_category = wasteland
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = ATU
 		controller = ATU
 		add_core_of = ATU
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		17559
 		17584

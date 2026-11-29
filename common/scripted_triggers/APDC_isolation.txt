@@ -1,0 +1,15 @@
+# Identity, not stored flags: survives annexation, release and reload.
+APDC_country_is_isolated = { hidden_trigger = { tag = ZZZ } }
+APDC_country_is_active = { hidden_trigger = { NOT = { tag = ZZZ } } }
+# Native ENABLE hooks: ROOT is actor, FROM is recipient.
+APDC_isolation_diplomacy_allowed = {
+    # One-party actions and initiator-only engine probes may omit FROM.
+    hidden_trigger = { NOT = { ROOT = { tag = ZZZ } } }
+    hidden_trigger = { NOT = { FROM = { tag = ZZZ } } }
+}
+# Native validity hooks: THIS is recipient, FROM is actor.
+# Missing FROM on an engine probe must not invalidate ordinary countries.
+APDC_isolation_valid_action = {
+    hidden_trigger = { APDC_country_is_active = yes }
+    hidden_trigger = { NOT = { FROM = { tag = ZZZ } } }
+}

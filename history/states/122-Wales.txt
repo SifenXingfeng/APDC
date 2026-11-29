@@ -1,14 +1,15 @@
 state = {
 	id = 122
 	name = "STATE_122"
-	manpower = 2309230
-	state_category = city
+	manpower = 2299840
+	state_category = large_city
 	resources = {
 		steel = 11
 		aluminium = 3
 		coal = 55
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
@@ -25,6 +26,11 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 3
+			arms_factory = 1
+			dockyard = 2
 			infrastructure = 3
 			industrial_complex = 1
 			377 = {
@@ -32,7 +38,11 @@ state = {
 			}
 		}
 		set_state_flag = GDP_regions_wales
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		253
 		311

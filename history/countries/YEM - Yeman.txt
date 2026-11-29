@@ -14,7 +14,7 @@ set_war_support = 0.1
 recruit_character = YEM_salim_alimi
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = communism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
@@ -22,23 +22,38 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 100
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = YEM_salim_alimi ideology = left_revivalism }
+
 APDC_set_economic_system_traditional_agriculture = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 60 socialism = 40 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
 APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_socialism = token:YEM_salim_alimi }
+APDC_set_economic_system_market_socialism = yes
+promote_character = { character = YEM_salim_alimi ideology = marxism_leninism }
+set_variable = { APDC_document_party_leader_communism = token:YEM_salim_alimi }
+recruit_character = YEM_APDC_2060_c4b7c6dece79
+promote_character = { character = YEM_APDC_2060_c4b7c6dece79 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:YEM_APDC_2060_c4b7c6dece79 }
+promote_character = { character = YEM_salim_alimi ideology = marxism_leninism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -23,6 +23,7 @@ state = {
 		12957
 	}
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AST
 		controller = AST
 		add_core_of = AST
@@ -33,8 +34,12 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
-	manpower = 220000
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
+	manpower = 932027
 	state_category = rural
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000

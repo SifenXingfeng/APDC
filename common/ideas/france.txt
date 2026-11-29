@@ -167,6 +167,8 @@ ideas = {
 		
 	
 renault_fra = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		
 			picture = renault
 						
@@ -187,6 +189,8 @@ FRA_AMX = {
 			picture = generic_tank_manufacturer_2
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 						
@@ -207,6 +211,8 @@ FRA_hotchkiss = {
 			picture = generic_tank_manufacturer_3
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 						
@@ -227,6 +233,8 @@ FRA_APX = {
 			
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 			}
 						
@@ -246,6 +254,8 @@ FRA_panhard = {
 			
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				
 			}
 
@@ -277,6 +287,8 @@ FRA_panhard = {
 		
 	
 somua = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		
 			allowed = {
 				original_tag = FRA
@@ -291,6 +303,8 @@ somua = {
 		}
 
 mas = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -304,6 +318,8 @@ mas = {
 		}
 
 schneider = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -327,6 +343,8 @@ FRA_alsthom_manufacturer = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 			}
 
 			visible = {
@@ -377,7 +395,9 @@ FRA_alsthom_manufacturer = {
 				original_tag = FRA
 			}
 			visible = { always = no }	
-			available = { has_country_flag = FRA_SNCAC_formed }	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_country_flag = FRA_SNCAC_formed }	
 			research_bonus = {
 				air_equipment = 0.3
 			}
@@ -387,6 +407,8 @@ FRA_alsthom_manufacturer = {
 		
 	
 morane_saulnier = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			allowed = {
 				original_tag = FRA
@@ -400,6 +422,8 @@ morane_saulnier = {
 		}
 
 bloch = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -413,6 +437,8 @@ bloch = {
 		}
 
 amiot = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -426,6 +452,8 @@ amiot = {
 		}
 
 levasseur = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -444,7 +472,9 @@ SNCAN = {
 				original_tag = FRA
 			}
 			visible = { always = no }	
-			available = { has_country_flag = FRA_SNCAN_formed }	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_country_flag = FRA_SNCAN_formed }	
 			research_bonus = {
 				air_equipment = 0.2
 			}
@@ -458,7 +488,9 @@ SNCAO = {
 				original_tag = FRA
 			}
 			visible = { always = no }	
-			available = { has_country_flag = FRA_SNCAO_formed }	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_country_flag = FRA_SNCAO_formed }	
 			research_bonus = {
 				air_equipment = 0.2
 			}
@@ -472,7 +504,9 @@ SNCASE = {
 				original_tag = FRA
 			}
 			visible = { always = no }	
-			available = { has_country_flag = FRA_SNCASE_formed }	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_country_flag = FRA_SNCASE_formed }	
 			research_bonus = {
 				air_equipment = 0.2
 			}
@@ -486,7 +520,9 @@ SNCASO = {
 				original_tag = FRA
 			}
 			visible = { always = no }	
-			available = { has_country_flag = FRA_SNCASO_formed }	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_country_flag = FRA_SNCASO_formed }	
 			research_bonus = {
 				air_equipment = 0.2
 			}
@@ -504,6 +540,8 @@ SNCASO = {
 		
 	
 fcm = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -517,6 +555,8 @@ fcm = {
 		}
 
 aeb = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = FRA_aeb		
 			allowed = {
 				original_tag = FRA
@@ -530,6 +570,8 @@ aeb = {
 		}
 
 acl = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = FRA_acl	
 			allowed = {
 				original_tag = FRA
@@ -543,6 +585,8 @@ acl = {
 		}
 
 acf = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			picture = FRA_acf			
 			allowed = {
 				original_tag = FRA
@@ -564,6 +608,8 @@ acf = {
 
 	
 famh = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 						
 			allowed = {
 				original_tag = FRA
@@ -581,6 +627,8 @@ famh = {
 		}
 
 sfr = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			picture = generic_radio_concern
 						

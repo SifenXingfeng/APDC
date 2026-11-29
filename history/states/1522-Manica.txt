@@ -7,15 +7,18 @@ state = {
 		13740
 		17855
 	}
-	manpower = 47150
+	manpower = 2524591
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = MZB
 		controller = MZB
 		add_core_of = MZB
 		buildings = {
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 2
 		}
 		victory_points = {
@@ -26,5 +29,9 @@ state = {
 			17855
 			5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

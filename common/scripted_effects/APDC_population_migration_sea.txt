@@ -1,0 +1,70 @@
+# Combine land routes with all friendly shores on the first reachable layer
+# from each adjoining strategic sea region.
+APDC_population_migration_collect_neighbors = {
+    clear_array = APDC_migration_neighbors
+    for_each_scope_loop = { array = APDC_pollution_neighbors
+        if = { limit = { is_owned_by = event_target:APDC_migration_owner }
+            add_to_array = { array = PREV.APDC_migration_neighbors value = THIS }
+        }
+    }
+    if = { limit = {
+        has_global_flag = APDC_sea_pollution_ready_v1
+        owner = { check_variable = { APDC_migration_coastal_count > 1 } }
+    }
+        for_each_loop = { array = APDC_pollution_sea_neighbors
+            set_variable = { global.APDC_migration_start_sea = v }
+            APDC_population_migration_search_sea = yes
+        }
+        clear_variable = global.APDC_migration_start_sea
+        clear_variable = global.APDC_migration_sea_node
+        clear_variable = global.APDC_migration_adjacent_sea
+        clear_variable = global.APDC_migration_sea_found
+    }
+}
+
+APDC_population_migration_search_sea = {
+    clear_array = global.APDC_migration_sea_seen
+    clear_array = global.APDC_migration_sea_frontier
+    add_to_array = { array = global.APDC_migration_sea_seen value = global.APDC_migration_start_sea }
+    add_to_array = { array = global.APDC_migration_sea_frontier value = global.APDC_migration_start_sea }
+    set_variable = { global.APDC_migration_sea_found = 0 }
+    while_loop_effect = {
+        limit = {
+            check_variable = { global.APDC_migration_sea_found = 0 }
+            check_variable = { global.APDC_migration_sea_frontier^num > 0 }
+        }
+        clear_array = global.APDC_migration_sea_next
+        for_each_loop = { array = global.APDC_migration_sea_frontier
+            set_variable = { global.APDC_migration_sea_node = v }
+            APDC_population_migration_scan_sea = yes
+        }
+        clear_array = global.APDC_migration_sea_frontier
+        for_each_loop = { array = global.APDC_migration_sea_next
+            add_to_array = { array = global.APDC_migration_sea_frontier value = v }
+        }
+    }
+    clear_array = global.APDC_migration_sea_seen
+    clear_array = global.APDC_migration_sea_frontier
+    clear_array = global.APDC_migration_sea_next
+}
+
+APDC_population_migration_add_sea_neighbor = {
+    if = { limit = {
+        NOT = { state = PREV }
+        is_owned_by = event_target:APDC_migration_owner
+    }
+        set_variable = { global.APDC_migration_sea_found = 1 }
+        if = { limit = { NOT = { is_in_array = { array = PREV.APDC_migration_neighbors value = THIS } } }
+            add_to_array = { array = PREV.APDC_migration_neighbors value = THIS }
+        }
+    }
+}
+
+APDC_population_migration_enqueue_sea = {
+    if = { limit = { NOT = {
+        is_in_array = { array = global.APDC_migration_sea_seen value = global.APDC_migration_adjacent_sea }
+    } }
+        add_to_array = { array = global.APDC_migration_sea_seen value = global.APDC_migration_adjacent_sea }
+        add_to_array = { array = global.APDC_migration_sea_next value = global.APDC_migration_adjacent_sea }
+    }
+}

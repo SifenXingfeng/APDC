@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "renderer": "DirectX 11",
+  "flag_engines": {
+    "qa": {
+      "startup": "2026-11-29T01:04:32.1566451+08:00",
+      "released": "2026-11-29T01:10:17.8500142+08:00",
+      "user_files_verified": 6,
+      "roof_model_errors": []
+    },
+    "confirm": {
+      "startup": "2026-11-29T01:10:23.1673861+08:00",
+      "released": "2026-11-29T01:16:11.2718414+08:00",
+      "user_files_verified": 6,
+      "roof_model_errors": []
+    }
+  },
+  "scenario": "GER 2060, first zoom, two successive flag silhouettes, observer mode, switched player country to SOV and back to GER",
+  "opening_zoom_screenshot_date": "2060.1.3",
+  "flag_patterns_visible_before_and_after_country_switch": true,
+  "old_stuck_single_color_reproduced_in_control": false,
+  "atlas_sampling_is_suspected_trigger_for_reported_symptom": true,
+  "new_fabric_shader": "PdxMeshStandardSkinned",
+  "static": {
+    "backup": "C:\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261129-010914-126061-government-roof-flag-uv",
+    "before": {
+      "tools/government_roof_flags.py": "6538b943393eb8d52899b8dde1173d7fe33f996b170f923419ff7bb4ae05e2c3",
+      "tools/shared_building_export.py": "5c15eaea5fbc6f8413433d4579fe3bb7918bcbc3b75ae8a0cec28ac7bdb1196e",
+      "tools/shared_building_catalog.py": "46513bfd02502431408b7c1160f9c54352b506e06994660a6ccb4bc195e6c49e",
+      "gfx/entities/APDC_government_roof_flags.gfx": "f585f1882a3bb7896b73745a30b2bc509be2f90796fa5ebfa77689d982e7cb10",
+      "gfx/models/buildings/APDC_shared_buildings/roof_flags/roof_flag.mesh": "513bd71d4d37e4a05ed40a22212867cdc1ae2b06bfc86006764b091ce98f992c",
+      "docs/economy/20261128-government-buildings/README.md": "10e83a549e0099e62d733ab83d6e7d32474929fe422dfdd818b061a96b9b2696"
+    },
+    "protected_sha256": {
+      "gfx/entities/APDC_government_roof_flags.asset": "f0fdddf74311ac94740f46bdb4ed08b54a2b70450c31b23789e25cf8ca25867a",
+      "common/on_actions/APDC_government_roof_flags.txt": "31b59fce02ecfab77d6d772cc83672af79a2067223fb57f662891c9ce8a85008",
+      "common/scripted_effects/APDC_government_roof_flags.txt": "5c1b735490b72781f46487cc290d04ae9c0c379ec0f18b15ba0344074e06d728",
+      "common/scripted_effects/APDC_government_roof_placements.txt": "3545403739125b13f638f6dc9603f7afa643ff275fd649d40df95eca3f523028",
+      "gfx/models/buildings/APDC_shared_buildings/roof_flags/roof_flag.anim": "ca58f683df7efe622d1777f93380c12fcd38f7ab2ad27b3cad4dc191c2c5d98b",
+      "gfx/models/buildings/APDC_shared_buildings/APDC_government_building.mesh": "e10cfaa99ffac21529ba5917314b5de24d1b8ea799743d9f070c078aea5d2165",
+      "map/buildings.txt": "45f59e8b3d12c249d96714affed3a40a5069244f9af1f6f3fd66257a625281d0"
+    },
+    "installed_sha256": {
+      "tools/government_roof_flags.py": "c61294b228da7eb06a1fc9b919ec86630525386fc49c52a8cc4af062b849cd03",
+      "tools/shared_building_export.py": "cc334ceb174362053867b8377c228ca2146a7c3aaad6847053bee6132a29ab6a",
+      "tools/shared_building_catalog.py": "446f9df3accfbeed9d221b5d20253fc29c5780576749764cdb17fda3283b375d",
+      "gfx/entities/APDC_government_roof_flags.gfx": "f910725cd9da7465eb38a6cd2e09514f9cec0d082f82202e624d908adf496321",
+      "gfx/models/buildings/APDC_shared_buildings/roof_flags/roof_flag.mesh": "081a2281d545c8a8213edff0b48ed33468d8ff6baa7e5da194abb5929cfa8510"
+    },
+    "checked_flag_variants": 440,
+    "only_cloth_shader_changed_in_binary_mesh": true
+  }
+}

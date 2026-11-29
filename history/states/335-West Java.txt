@@ -1,13 +1,14 @@
 state = {
 	id = 335
 	name = "STATE_335"
-	manpower = 9632183
-	state_category = large_town
+	manpower = 16389215
+	state_category = megalopolis
 	resources = {
 		rubber = 51
 		oil = 11
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -80,10 +81,19 @@ state = {
 			10
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 3
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1386
 		1398

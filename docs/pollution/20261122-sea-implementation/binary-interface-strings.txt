@@ -1,0 +1,629 @@
+gfx/cursors/selected.cur
+daily.strategic_region_update
+Human '%s' has selected %s
+context
+region_id
+Add naval mines to selected region(s)
+Teleports selected armies or ships to the specified province
+lists stats of selected units
+Create field marshal group from selected groups
+Runs a scripted effect on selected scope
+Runs the inlined effect on a selected scope
+Runs the inlined trigger on a selected scope
+Runs a scripted trigger on selected scope
+Dump AI front data to log file, needs to have a unit selected
+Get the address of the first selected unit, for debugging
+Get the address of selected group's front debug id
+Lists all variables in a scope or for the selected country/state/unitleader
+Gain xp for selected leader or for a leader trait
+Lists all flags in a scope or for the selected country/state/unitleader
+Lists all modifiers in a scope or for the selected country/state/unitleader
+Lists the leader and unit modifiers on the leader of each selected army
+Damage or heal selected units or units under pointer if there is none selected. Enter 1 argument to apply damage for both types, two for individual both types
+add critical hit to selected ships
+print the role that would be deduced for the selected task force
+Sets the weather for the selected province (and corresponding region)
+Sets mud for the selected province
+Adds rain to the selected province
+Adds snow to the selected province
+Generating JSON object for contextual localization text
+ naval mines to the selected region(s).
+No audio context initialized
+No region selected
+Selected region has no sea province
+Selected region has no neighbor
+Unit selected (
+Unit cannot be selected because it belongs to 
+Object selected.
+Selected provinces does not belong a front
+no unit selected
+Fail, no army is selected?
+Must have a unit selected.
+Selected Phases: 
+Finished preparation for selected groups
+Appending new selected units.
+No unit selected
+Selected Unit does not belong to a group
+No unit with ai front is selected
+No units selected or no units under the mouse
+no selected task forces
+No operative selected
+A province must be selected
+' in the selected province (and its corresponding region)
+Selected province is now muddy
+Water level in selected province is 
+Snow level in selected province is 
+    region = region_id
+check if country has active selected decision
+checks for amount of manpower of selected type, additionally of a specified type
+TRIGGER_IDEAS_SELECTED
+TRIGGER_IDEAS_SELECTED_IN_CAT_GROUP
+strategic_region
+strategic_region: The id of an region.
+TRIGGER_STRAT_REGION_ID_NOT
+TRIGGER_STRAT_REGION_ID
+Only one of the following type is allowed: array, continent, ai_area, strategic_region.
+is_fighting_in_strategic_region = 50
+TRIGGER_NOT_FIGHTING_IN_STRATEGIC_REGION
+TRIGGER_FIGHTING_IN_STRATEGIC_REGION
+Unnamed simple objects are not allowed in this context
+Unnamed complex objects are not allowed in this context
+simple statements are not allowed in this context
+has_enemy_naval_control = REGION_ID
+has_naval_control = REGION_ID
+Formatter %s requires a localization context to be used
+Formatter called with invalid localization context
+Trying to use ai_random from an unallowed context
+MODIFIER_NAVAL_DETECTION
+EFFECT_CONTEXT_COUNTRY
+Error reading "SOCIALVIEW_CONTEXT_MENU_MARGIN": no lua object named NFrontend
+Error reading "SOCIALVIEW_CONTEXT_MENU_MARGIN", "NFrontend" is not a lua table
+SOCIALVIEW_CONTEXT_MENU_MARGIN
+NFrontend::SOCIALVIEW_CONTEXT_MENU_MARGIN
+Error reading "SOCIALVIEW_CONTEXT_MENU_BUTTON_OFFSET": no lua object named NFrontend
+Error reading "SOCIALVIEW_CONTEXT_MENU_BUTTON_OFFSET", "NFrontend" is not a lua table
+SOCIALVIEW_CONTEXT_MENU_BUTTON_OFFSET
+NFrontend::SOCIALVIEW_CONTEXT_MENU_BUTTON_OFFSET
+Error reading "GRADIENT_BORDERS_THICKNESS_STRATEGIC_REGIONS": no lua object named NGraphics
+Error reading "GRADIENT_BORDERS_THICKNESS_STRATEGIC_REGIONS", "NGraphics" is not a lua table
+GRADIENT_BORDERS_THICKNESS_STRATEGIC_REGIONS
+NGraphics::GRADIENT_BORDERS_THICKNESS_STRATEGIC_REGIONS
+Error reading "GRADIENT_BORDERS_OUTLINE_CUTOFF_STRATEGIC_REGIONS": no lua object named NGraphics
+Error reading "GRADIENT_BORDERS_OUTLINE_CUTOFF_STRATEGIC_REGIONS", "NGraphics" is not a lua table
+GRADIENT_BORDERS_OUTLINE_CUTOFF_STRATEGIC_REGIONS
+NGraphics::GRADIENT_BORDERS_OUTLINE_CUTOFF_STRATEGIC_REGIONS
+Error reading "GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STRATEGIC_REGIONS": no lua object named NGraphics
+Error reading "GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STRATEGIC_REGIONS", "NGraphics" is not a lua table
+GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STRATEGIC_REGIONS
+NGraphics::GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STRATEGIC_REGIONS
+Error reading "MAP_ICONS_GROUP_SPLIT_SELECTED_LIMIT": no lua object named NGraphics
+Error reading "MAP_ICONS_GROUP_SPLIT_SELECTED_LIMIT", "NGraphics" is not a lua table
+MAP_ICONS_GROUP_SPLIT_SELECTED_LIMIT
+NGraphics::MAP_ICONS_GROUP_SPLIT_SELECTED_LIMIT
+Error reading "STRATEGIC_REGION_COLOR_NAVAL_HEADQUARTER": no lua object named NGraphics
+Error reading "STRATEGIC_REGION_COLOR_NAVAL_HEADQUARTER", "NGraphics" is not a lua table
+STRATEGIC_REGION_COLOR_NAVAL_HEADQUARTER
+NGraphics::STRATEGIC_REGION_COLOR_NAVAL_HEADQUARTER
+Error reading "STRATEGIC_REGION_ZOOM_HEIGHT": no lua object named NGraphics
+Error reading "STRATEGIC_REGION_ZOOM_HEIGHT", "NGraphics" is not a lua table
+STRATEGIC_REGION_ZOOM_HEIGHT
+NGraphics::STRATEGIC_REGION_ZOOM_HEIGHT
+Error reading "SUPPLY_SELECTED_NODE_COLOR": no lua object named NGraphics
+Error reading "SUPPLY_SELECTED_NODE_COLOR", "NGraphics" is not a lua table
+SUPPLY_SELECTED_NODE_COLOR
+NGraphics::SUPPLY_SELECTED_NODE_COLOR
+Error reading "FABRICATE_CLAIM_SELECTED_SECONDARY_COLOR": no lua object named NMapMode
+Error reading "FABRICATE_CLAIM_SELECTED_SECONDARY_COLOR", "NMapMode" is not a lua table
+FABRICATE_CLAIM_SELECTED_SECONDARY_COLOR
+NMapMode::FABRICATE_CLAIM_SELECTED_SECONDARY_COLOR
+Error reading "PEACE_CONFERENCE_CURRENT_SELECTED_SECONDARY_COLOR": no lua object named NMapMode
+Error reading "PEACE_CONFERENCE_CURRENT_SELECTED_SECONDARY_COLOR", "NMapMode" is not a lua table
+PEACE_CONFERENCE_CURRENT_SELECTED_SECONDARY_COLOR
+NMapMode::PEACE_CONFERENCE_CURRENT_SELECTED_SECONDARY_COLOR
+Error reading "PLAYER_MAPMODE_NOT_SELECTED_COUNTRY_TRANSPARENCY": no lua object named NMapMode
+Error reading "PLAYER_MAPMODE_NOT_SELECTED_COUNTRY_TRANSPARENCY", "NMapMode" is not a lua table
+PLAYER_MAPMODE_NOT_SELECTED_COUNTRY_TRANSPARENCY
+NMapMode::PLAYER_MAPMODE_NOT_SELECTED_COUNTRY_TRANSPARENCY
+Error reading "SELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT": no lua object named NMapMode
+Error reading "SELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT", "NMapMode" is not a lua table
+SELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT
+NMapMode::SELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT
+Error reading "RADAR_RANGE_SELECTED_COLOR": no lua object named NMapMode
+Error reading "RADAR_RANGE_SELECTED_COLOR", "NMapMode" is not a lua table
+RADAR_RANGE_SELECTED_COLOR
+NMapMode::RADAR_RANGE_SELECTED_COLOR
+Error reading "AIR_MISSION_ARROW_SELECTED_COLOR": no lua object named NMapMode
+Error reading "AIR_MISSION_ARROW_SELECTED_COLOR", "NMapMode" is not a lua table
+AIR_MISSION_ARROW_SELECTED_COLOR
+NMapMode::AIR_MISSION_ARROW_SELECTED_COLOR
+Error reading "NAVAL_REGION_FADE_WHEN_FLEET_SELECTED": no lua object named NMapMode
+Error reading "NAVAL_REGION_FADE_WHEN_FLEET_SELECTED", "NMapMode" is not a lua table
+NAVAL_REGION_FADE_WHEN_FLEET_SELECTED
+NMapMode::NAVAL_REGION_FADE_WHEN_FLEET_SELECTED
+Error reading "AIR_REGION_FADE_WHEN_WING_SELECTED": no lua object named NMapMode
+Error reading "AIR_REGION_FADE_WHEN_WING_SELECTED", "NMapMode" is not a lua table
+AIR_REGION_FADE_WHEN_WING_SELECTED
+NMapMode::AIR_REGION_FADE_WHEN_WING_SELECTED
+Error reading "STRATEGIC_REGIONS_PRIORITY_UNITS_STACK": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_UNITS_STACK", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_UNITS_STACK
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_UNITS_STACK
+Error reading "STRATEGIC_REGIONS_PRIORITY_UNITS_STACK_GROUP": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_UNITS_STACK_GROUP", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_UNITS_STACK_GROUP
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_UNITS_STACK_GROUP
+Error reading "STRATEGIC_REGIONS_PRIORITY_VICTORY_POINTS": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_VICTORY_POINTS", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_VICTORY_POINTS
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_VICTORY_POINTS
+Error reading "STRATEGIC_REGIONS_PRIORITY_RESOURCE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_RESOURCE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_RESOURCE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_RESOURCE
+Error reading "STRATEGIC_REGIONS_PRIORITY_CONSTRUCTION_INFO": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_CONSTRUCTION_INFO", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_CONSTRUCTION_INFO
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_CONSTRUCTION_INFO
+Error reading "STRATEGIC_REGIONS_PRIORITY_AIR_BASE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_AIR_BASE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_AIR_BASE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_AIR_BASE
+Error reading "STRATEGIC_REGIONS_PRIORITY_ROCKET_SITE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_ROCKET_SITE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_ROCKET_SITE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_ROCKET_SITE
+Error reading "STRATEGIC_REGIONS_PRIORITY_GUN_EMPLACEMENT": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_GUN_EMPLACEMENT", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_GUN_EMPLACEMENT
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_GUN_EMPLACEMENT
+Error reading "STRATEGIC_REGIONS_PRIORITY_FACILITY": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_FACILITY", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_FACILITY
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_FACILITY
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_BASE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_BASE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_BASE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_BASE
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT_RESULTS": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT_RESULTS", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT_RESULTS
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT_RESULTS
+Error reading "STRATEGIC_REGIONS_PRIORITY_LAND_COMBAT": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_LAND_COMBAT", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_LAND_COMBAT
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_LAND_COMBAT
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_MISSION": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_MISSION", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_MISSION
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_MISSION
+Error reading "STRATEGIC_REGIONS_PRIORITY_AIR_MISSION": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_AIR_MISSION", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_AIR_MISSION
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_AIR_MISSION
+Error reading "STRATEGIC_REGIONS_PRIORITY_CAPITAL": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_CAPITAL", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_CAPITAL
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_CAPITAL
+Error reading "STRATEGIC_REGIONS_PRIORITY_PEACE_COST": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_PEACE_COST", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_PEACE_COST
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_PEACE_COST
+Error reading "STRATEGIC_REGIONS_PRIORITY_ADJACENCY_RULE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_ADJACENCY_RULE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_ADJACENCY_RULE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_ADJACENCY_RULE
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_MINES": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_MINES", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_MINES
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_MINES
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_ACCIDENTS": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_ACCIDENTS", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_ACCIDENTS
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_ACCIDENTS
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_DOMINANCE": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_DOMINANCE", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_DOMINANCE
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_DOMINANCE
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_HEADQUARTER": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_NAVAL_HEADQUARTER", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_NAVAL_HEADQUARTER
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_NAVAL_HEADQUARTER
+Error reading "STRATEGIC_REGIONS_PRIORITY_STRATEGIC_LOCATION": no lua object named NMapIcons
+Error reading "STRATEGIC_REGIONS_PRIORITY_STRATEGIC_LOCATION", "NMapIcons" is not a lua table
+STRATEGIC_REGIONS_PRIORITY_STRATEGIC_LOCATION
+NMapIcons::STRATEGIC_REGIONS_PRIORITY_STRATEGIC_LOCATION
+Error reading "SELECTED_SORTIE_INITIAL_TIME": no lua object named NNavy
+Error reading "SELECTED_SORTIE_INITIAL_TIME", "NNavy" is not a lua table
+SELECTED_SORTIE_INITIAL_TIME
+Warning for define "NNavy.SELECTED_SORTIE_INITIAL_TIME":  Value 
+NNavy::SELECTED_SORTIE_INITIAL_TIME
+_selected
+Named inlined item have been disabled in this context
+Unexpected anonymous inlined item have been disabled in this context
+References has been disabled in this context
+ selected stations.
+_bSelected == false
+pObject->IsSelected() == false
+pObject->IsSelected() == true
+Object cannot be deselected since it is not in the selecatble list.
+!"Equipment variant has unknown usage context; not land, sea, or air."
+ThreadIsMainThread() && "Refreshing abilities from non-serialcontext, OOS may occur!"
+IsSelected() == false
+pState->GetBuildingStatus().IsValidTemplateInLocation( SelectedTemplate )
+GFX_mapmode_buttons_selected_small
+GFX_mapmode_buttons_selected_small_
+GFX_mapmode_buttons_deselected_small
+GFX_mapmode_buttons_deselected_small_
+ORDER_AREA_DEFENSE_STATE_SELECTED
+IsSelected() == false && "AR-17034: Note carefully what you did and update this JIRA"
+IsMissionType( NAirMission::MISSION_PORT_STRIKE | NAirMission::MISSION_STRATEGIC_BOMBER ) && "Expected either port strike or strategic bombing to be selected for airwing used in coordinate " "strike operation."
+NAVAL_DETECTION_CHANCE_DETAILS_BASE
+NAVAL_DETECTION_CHANCE_DETAILS_RADARS
+NAVAL_DETECTION_CHANCE_DETAILS_AIR_SUP
+NAVAL_DETECTION_CHANCE_DETAILS_FORMATION_
+NAVAL_DETECTION_CHANCE_DETAILS_SUPPLY
+NAVAL_DETECTION_CHANCE_DETAILS_WEATHER
+NAVAL_DETECTION_CHANCE_DETAILS_TRUE_VAL
+NAVAL_DETECTION_CHANCE_DETAILS_DECRYPT
+NAVAL_DETECTION_CHANCE
+NAVAL_DETECTION_CHANCE_DETAILS_SURF_DET
+NAVAL_DETECTION_CHANCE_DETAILS_SUB_DET
+SelectedIndex >= 0 && "Failed to select spirit"
+DIPLOMACY_BOOST_PARTY_POPULARITY_NO_PARTY_SELECTED
+sp_add_selected_scientist_level
+sp_set_selected_scientist_level
+sp_add_selected_scientist_trait
+sp_remove_selected_scientist_trait
+sp_remove_selected_scientist_trait my_trait_token"
+No target selected when selecting unit
+No target selected when selecting source
+Contextual localization is a way to access data from Localization Objects when localizing a string.
+When a string is contextually localized with a localization object, then there's one root object (either a [Scope](loc_objects_documentation.md#scope) or [Localization Environment](loc_objects_documentation.md#localization-environment).
+### Condition in contextual localization
+Conditions in contextual localization can be used to check if objects are null or not. The basic syntax for the condition is `[(OBJECT ? TRUE_CASE : FALSE_CASE)]`.
+   1. `'LOC_KEY` - A localization key (`LOC_KEY`, note the prepending `'` that means that it's a localization key) that will be localized using the same context as the root contextual localization.
+When a localization string is localized from a scoped context (for example effects or triggers), then the root [Scope](loc_objects_documentation.md#scope) is created
+from the event scope of that context. For example, an effect that creates a trade route between two countries `FROM` and `THIS`
+In general a scoped context (for example, effects and triggers) are localized using a [Scope](loc_objects_documentation.md#scope) object based on the scope of that context.
+for which localization objects that are defined for that context.
+Contextual Localization
+Trying to promote or get property from null object in a false branch in contextual localization, resetting to inital state as fallback.
+strategic_regions
+EFFECT_CONTEXT_STATE
+EFFECT_CONTEXT_LEADER
+EFFECT_CONTEXT_MIO
+EFFECT_CONTEXT_SPECIAL_PROJECT
+%s: no effect selected, total=%.3f
+    selected #%i, line=%u
+    selected #%i
+STRATEGIC_REGION
+Could not obtain cloud storage context.
+SELECTED_SUBUNIT
+SelectedIndex >= 0 && "Failed to select, possibly no positive weights"
+option selected for a different event than the pending one
+option selected by a country the event is not pending for
+option selected with a different scope than the pending event
+SELECTED_TEMPLATE
+selected_law
+icon_selected
+icon_deselected
+Context
+selected_division_count
+UNITS_VIEW_SELECTED_DIVISIONS_COUNT
+no_tactic_selected
+CONSTRUCTION_RAILWAY_SELECTED_DESC
+CONSTRUCTION_RAILWAY_NOT_SELECTED_DESC
+CONSTRUCTION_MACRO_SELECTED_DESC
+navalregionview
+production_line_selected
+EQUIPMENT_ARCHETYPE_DESELECTED
+_pSelectedDivisionDesignerSlotItem != &Item && "Slot is already selected"
+FACTION_THEATER_NOT_SELECTED_COUNTRIES
+FACTION_THEATER_NOT_SELECTED_REGION
+selected_icon
+CREATE_FLEET_FROM_SELECTED_TASK_FORCES
+CANNOT_CREATE_FLEET_FROM_SELECTED_TASK_FORCES
+Unable to create fleet from selected task forces
+leader_frame_selected
+CREATE_ARMY_GROUP_WITH_UNITS_SELECTED_TOOLTIP
+CREATE_ARMY_GROUP_WITH_NO_UNIT_SELECTED_TOOLTIP
+CREATE_GROUP_WITH_UNITS_SELECTED_TOOLTIP
+CREATE_GROUP_WITH_NO_UNIT_SELECTED_TOOLTIP
+SELECT_GROUP_WITH_RAILWAY_GUNS_SELECTED_TOOLTIP
+SELECT_ARMY_GROUP_WITH_UNITS_SELECTED_TOOLTIP
+SELECT_GROUP_WITH_UNITS_SELECTED_TOOLTIP
+SELECTED_TASK_FORCES_ARE_ALREADY_RESERVE_FLEET
+NAVAL_MISSION_TARGET_IS_SELECTED
+NAVAL_MISSION_TARGET_IS_DESELECTED
+ALL_TASKFORCES_SELECTED
+ONE_TASKFORCE_SELECTED
+MULTIPLE_TASKFORCES_SELECTED
+taskforces_selected
+btn_create_new_from_selected
+!"All checked range are empty but the number of selected task forces is non-zero"
+false && "Click on remove regions button with several or zero fleets selected. The button should not be shown."
+Button to auto-balance task forces was enabled but there are too few valid ships selected.  (
+count_selected
+pItem->CanAdd( &Unit, bSplitSelected, bCoarseCountryGrouping ) && "Item from free list or new item cannot hold the unit"
+INDUSTRIAL_ORG_EQUIPMENT_HEADER_NO_EQUIPMENT_IN_CONTEXT
+INDUSTRIAL_ORG_EQUIPMENT_HEADER_NOT_MATCHING_CONTEXT
+SelectedArchetypes.GetSize() <= GetMaxPossibleSelection()
+ will attack on selected ships on:
+selected ships will attack 
+command_group_selected
+TUT_SELECTED_DIVS
+TUT_COMMAND_GROUP_SELECTED
+PEACE_CONFERENCE_OVERLAPPING_SELECTED_ACTION
+ClonedPeaceActions.GetSize() == SelectedPeaceActions.GetSize()
+selectedbg
+pContext
+SelectedIndex >= 0 && "Couldn't select target, investigate weights"
+Currently %d air-wings are assigned to this region of which %d have mission(s) selected and %d are active. Air-wings in transfer are not shown.
+Breakdown of selected tick
+Breakdown of selected slice (averaged)
+Currently selected building type will be re-randomized in all states except those marked.
+Currently selected building type will be re-randomized in all states.
+strategic_region_names_
+No valid selected slot in division designer
+new one selected
+selected_nation_label
+FE_NO_COUNTRY_SELECTED
+selected_air_priority_icon
+UNITS_VIEW_SELECTED_RAILWAY_GUNS_COUNT
+!"Invalid categoty selected, this should not happen"
+TASK_FORCE_COMPOSITION_FROM_SELECTED
+OperationSelectTarget implementation not present for selected map mode
+PEACE_CONFERENCE_ON_CLICK_OPEN_SELECTED_POPUP
+PEACE_BIDDING_QUICK_ACCESS_SELECTED
+PEACE_BIDDINGS_POPUP_SELECTED_TITLE
+PEACE_BIDDINGS_POPUP_NB_SELECTED
+PEACE_SELECTED_ALL_CANCELLED
+selected_theatre_frame
+selected_group_frame
+strategic_region_alert_entry
+strategic_region_item
+GFX_selected_raid_map_icon_bg
+pSelectedType && "This should never happen"
+REPLACE_GOAL_TT_ALREADY_SELECTED
+_MIO_CONTEXT
+INDUSTRIAL_ORG_POLICY_TOOLTIP_NO_POLICY_SELECTED
+selected_glow
+selected_frame
+AIRWING_NEED_ONE_SELECTED
+AIRWING_NEED_ONE_GROUPED_SELECTED
+GFX_naval_equipment_role_icon_any_selected
+selected_choice
+No reward option is selected - cannot confirm
+QUICK_DEPLOY_SELECTED_CHECKBOX_DESC
+QUICK_DEPLOY_DESELECTED_AND_SELECTABLE_CHECKBOX_DESC
+QUICK_DEPLOY_DESELECTED_AND_NOT_SELECTABLE_CHECKBOX_DESC
+all_equipment_selected_to_buy_text
+INTERNATIONAL_MARKET_EQUIPMENT_FILTER_BUTTON_SELECTED_TOOLTIP
+GFX_career_profile_medal_display_slot_selected
+GFX_career_profile_ribbon_display_slot_selected
+profile_picture_selected
+profile_background_selected
+selected_equipment_grid_container
+selected_equipment_grid
+context_aware_tooltip
+context_aware_text
+diplomacy_target_context
+toggle_pinned_strategic_region_command
+can_be_randomly_selected
+national_focus_context
+is_fighting_in_strategic_region
+naval_detection
+pinned_strategic_regions
+strategic_region_data
+context_type
+player_context
+selected_state_context
+selected_country_context
+set_selected_fallback_order_command
+reorder_pinned_strategic_region_command
+selected_country_view_info
+selected_country_view_diplomacy
+selected_state_view
+selected_country_view
+Cannot install a mod without a valid UGC Context.
+windows_file_size: invalid context/file not opened
+windows_file_seek: invalid context/file not opened
+SDL_VIDEO_EXTERNAL_CONTEXT
+Unknown OpenGL context flag %d
+Unknown OpenGL context profile %d
+No OpenGL context has been made current
+D3D11_CreateDeviceResources, ID3D11DeviceContext to ID3D11DeviceContext1
+D3D11_UpdateTextureInternal, ID3D11DeviceContext1::Map [map staging texture]
+D3D11_LockTexture, ID3D11DeviceContext1::Map [map staging texture]
+D3D11_UpdateVertexBuffer, ID3D11DeviceContext1::Map [vertex buffer]
+%s, ID3D11DeviceContext::OMGetRenderTargets failed
+D3D11_RenderReadPixels, ID3D11DeviceContext1::Map [map staging texture]
+wglCreateContext
+wglDeleteContext
+WGL_EXT_create_context_es2_profile
+WGL_ARB_context_flush_control
+WGL_ARB_create_context_robustness
+WGL_ARB_create_context_no_error
+Could not create GL context
+wglCreateContextAttribsARB
+EGL_BAD_CONTEXT
+EGL_CONTEXT_LOST
+EGL context already created
+eglCreateContext
+Could not retrieve EGL function eglCreateContext
+eglDestroyContext
+Could not retrieve EGL function eglDestroyContext
+EGL_KHR_create_context
+Could not create EGL context (context attributes are not supported)
+EGL_KHR_create_context_no_error
+Could not create EGL context
+EGL_KHR_surfaceless_context
+GL_OES_surfaceless_context
+Unable to make EGL context current
+##PlotContext
+##XContext
+##YContext
+LightRandomLog isn't allowed in threaded context
+Error: Single Choice set while multiple choices selected.
+Cannot have multiple bound tooltip and context aware tooltip on the same object
+Cannot have multiple bound tooltip and context aware text on the same object
+Cannot have multiple bound text and context aware text on the same object
+No NetContexts Exist
+ contexts exist. Use net_debuginfo <index> instead.
+Invalid NetContext index
+Net Context Debug Info: 0x%p
+; this context does not accept incoming connections
+SteamGameServer already initialized in another context.
+master == gMasterContext.get()
+SDL_GL_CreateContext failed: 
+wglBlitContextFramebufferAMD
+wglCreateAssociatedContextAMD
+wglCreateAssociatedContextAttribsAMD
+wglDeleteAssociatedContextAMD
+wglGetContextGPUIDAMD
+wglGetCurrentAssociatedContextAMD
+wglMakeAssociatedContextCurrentAMD
+wglMakeContextCurrentARB
+wglMakeContextCurrentEXT
+wglQueryCurrentContextNV
+WGL_ARB_create_context
+WGL_ARB_create_context_profile
+AFPointSelected
+Selected %d colors for quantization
+SteamInternal_ContextInit
+ImmGetContext
+ImmReleaseContext
+ImmAssociateContext
+RtlCaptureContext
+GetThreadContext
+.?AV?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@H@ZPEAV3@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXH@ZPEAV3@AEBU?$_Ph@$00@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@@ZPEAV3@AEBU?$_Ph@$00@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@V?$CVector@H$01@@1@ZPEAV3@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@AEBU?$_Ph@$02@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXXZPEAV3@@std@@
+.?AV<lambda_1>@?1??SetupDerived@CCountryNavalRegionView@@EEAAXXZ@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@H@ZPEAV34@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXH@ZPEAV34@AEBU?$_Ph@$00@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@@ZPEAV34@AEBU?$_Ph@$00@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@V?$CVector@H$01@@1@ZPEAV34@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@AEBU?$_Ph@$02@2@@std@@
+.?AV?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXXZPEAV34@@std@@
+.?AV<lambda_1>@?4???0CDetailedOutputItem@NUi@NProject@@QEAA@AEBVCProject@3@USNarratedOutput@3@USProjectContext@3@@Z@
+.?AV<lambda_1>@?1??SetContextLocalizer@CFixedWindow@@UEAAXPEBUSContextLocalizer@NPdxLoc@@@Z@
+.?AV<lambda_1>@?1??AudioMusicFetchMetadataAsync@@YAXPEAUAudioContextAUDIO@@@Z@
+.?AUSContextLocalizer@NPdxLoc@@
+.?AVCContextLocalizationText@@
+.?AVCDefineRegistryHelper_NFrontendSOCIALVIEW_CONTEXT_MENU_MARGIN@NDefines@@
+.?AVCDefineRegistryHelper_NFrontendSOCIALVIEW_CONTEXT_MENU_BUTTON_OFFSET@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsGRADIENT_BORDERS_THICKNESS_STRATEGIC_REGIONS@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsGRADIENT_BORDERS_OUTLINE_CUTOFF_STRATEGIC_REGIONS@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsGRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STRATEGIC_REGIONS@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsMAP_ICONS_GROUP_SPLIT_SELECTED_LIMIT@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsSTRATEGIC_REGION_COLOR_NAVAL_HEADQUARTER@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsSTRATEGIC_REGION_ZOOM_HEIGHT@NDefines@@
+.?AVCDefineRegistryHelper_NGraphicsSUPPLY_SELECTED_NODE_COLOR@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeFABRICATE_CLAIM_SELECTED_SECONDARY_COLOR@NDefines@@
+.?AVCDefineRegistryHelper_NMapModePEACE_CONFERENCE_CURRENT_SELECTED_SECONDARY_COLOR@NDefines@@
+.?AVCDefineRegistryHelper_NMapModePLAYER_MAPMODE_NOT_SELECTED_COUNTRY_TRANSPARENCY@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeSELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeRADAR_RANGE_SELECTED_COLOR@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeAIR_MISSION_ARROW_SELECTED_COLOR@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeNAVAL_REGION_FADE_WHEN_FLEET_SELECTED@NDefines@@
+.?AVCDefineRegistryHelper_NMapModeAIR_REGION_FADE_WHEN_WING_SELECTED@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_UNITS_STACK@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_UNITS_STACK_GROUP@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_VICTORY_POINTS@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_RESOURCE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_CONSTRUCTION_INFO@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_AIR_BASE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_ROCKET_SITE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_GUN_EMPLACEMENT@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_FACILITY@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_BASE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_COMBAT_RESULTS@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_LAND_COMBAT@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_MISSION@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_AIR_MISSION@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_CAPITAL@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_PEACE_COST@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_ADJACENCY_RULE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_MINES@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_ACCIDENTS@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_DOMINANCE@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_NAVAL_HEADQUARTER@NDefines@@
+.?AVCDefineRegistryHelper_NMapIconsSTRATEGIC_REGIONS_PRIORITY_STRATEGIC_LOCATION@NDefines@@
+.?AVCDefineRegistryHelper_NNavySELECTED_SORTIE_INITIAL_TIME@NDefines@@
+.?AUSProjectContext@NProject@@
+.?AVCNavalRegionDominance@@
+.?AVCSetNavalRegionAccessCommand@@
+.?AV?$CCommandHelper@VCSetNavalRegionAccessCommand@@@@
+.?AVCContextEffect@@
+.?AVCContextTrigger@@
+.?AVCCountryNavalRegionView@@
+.?AV?$CLegacyButtonObserverGlue@VCCountryNavalRegionView@@@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetupDerived@CCountryNavalRegionView@@EEAAXXZ@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXXZPEAV3@@std@@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@V?$CVector@H$01@@1@ZPEAV3@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@AEBU?$_Ph@$02@2@@std@@XPEAVCGuiObject@@V?$CVector@H$01@@V4@@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@@ZPEAV3@AEBU?$_Ph@$00@2@@std@@XPEAVCGuiObject@@@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXH@ZPEAV3@AEBU?$_Ph@$00@2@@std@@XH@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CCountryNavalRegionView@@EAAXPEAVCGuiObject@@H@ZPEAV3@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@@std@@XPEAVCGuiObject@@H@std@@
+.?AVCSetSelectedArmyGroupFallback@@
+.?AV?$CCommandHelper@VCSetSelectedArmyGroupFallback@@@@
+.?AVCTutCommandGroupSelected@@
+.?AVCSelectedAirGroupsView@NAirSelectionUI@@
+.?AVCSelectedAirGroupView@NAirSelectionUI@@
+.?AV?$CLegacyButtonObserverGlue@VCSelectedAirGroupView@NAirSelectionUI@@@@
+.?AV?$CTextBufferObserverGlue@VCSelectedAirGroupView@NAirSelectionUI@@@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXXZPEAV34@@std@@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@V?$CVector@H$01@@1@ZPEAV34@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@AEBU?$_Ph@$02@2@@std@@XPEAVCGuiObject@@V?$CVector@H$01@@V4@@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@@ZPEAV34@AEBU?$_Ph@$00@2@@std@@XPEAVCGuiObject@@@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXH@ZPEAV34@AEBU?$_Ph@$00@2@@std@@XH@std@@
+.?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@AEAP8CSelectedAirGroupView@NAirSelectionUI@@EAAXPEAVCGuiObject@@H@ZPEAV34@AEBU?$_Ph@$00@2@AEBU?$_Ph@$01@2@@std@@XPEAVCGuiObject@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?4???0CDetailedOutputItem@NUi@NProject@@QEAA@AEBVCProject@4@USNarratedOutput@4@USProjectContext@4@@Z@X$$V@std@@
+.?AU?$SGuiObjectFunctorWrapper@V<lambda_1>@?1??SetContextLocalizer@CContainerWindow@@UEAAXPEBUSContextLocalizer@NPdxLoc@@@Z@@?A0xee5e2262@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??SetContextLocalizer@CFixedWindow@@UEAAXPEBUSContextLocalizer@NPdxLoc@@@Z@XPEAVCGuiObject@@@std@@
+.?AVCDummyAchievementsContext@@
+.?AVCAchievementsContext@@
+.?AVCSteamAchievementsContext@@
+.?AV?$CCallback@VCSteamAchievementsContext@@UUserStatsReceived_t@@$0A@@@
+.?AV?$CCallback@VCSteamAchievementsContext@@UUserStatsStored_t@@$0A@@@
+.?AV?$CCallback@VCSteamAchievementsContext@@UUserAchievementStored_t@@$0A@@@
+.?AV?$CCallResult@VCSteamAchievementsContext@@UGlobalStatsReceived_t@@@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??AudioMusicFetchMetadataAsync@@YAXPEAUAudioContextAUDIO@@@Z@X$$V@std@@
+.?AUSSDLAudioContext@@
+.?AUSAudioContext@@
+.?AVCBrowserContext@@
+.?AVCSteamBrowserContext@@
+.?AVCCloudStorageContext@@
+.?AVCSteamCloudStorageContext@@
+.?AVCMatchmakingContext@@
+.?AVCSteamMatchmakingContext@@
+.?AV?$CCallback@VCSteamMatchmakingContext@@UGameConnectedClanChatMsg_t@@$0A@@@
+.?AV?$CCallback@VCSteamMatchmakingContext@@UGameLobbyJoinRequested_t@@$0A@@@
+.?AV?$CCallback@VCSteamMatchmakingContext@@ULobbyDataUpdate_t@@$0A@@@
+.?AV?$CCallResult@VCSteamMatchmakingContext@@ULobbyCreated_t@@@@
+.?AV?$CCallResult@VCSteamMatchmakingContext@@ULobbyEnter_t@@@@
+.?AV?$CCallResult@VCSteamMatchmakingContext@@ULobbyMatchList_t@@@@
+.?AVCNetContext@@
+.?AVCSteamNetContext@@
+.?AV?$CCallback@VCSteamNetContext@@UP2PSessionRequest_t@@$0A@@@
+.?AV?$CCallback@VCSteamNetContext@@UP2PSessionConnectFail_t@@$0A@@@
+.?AV?$CCallback@VCSteamNetContext@@UP2PSessionRequest_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@UP2PSessionConnectFail_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@USteamServersConnected_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@USteamServerConnectFailure_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@USteamServersDisconnected_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@UGSPolicyResponse_t@@$00@@
+.?AV?$CCallback@VCSteamNetContext@@UValidateAuthTicketResponse_t@@$00@@
+.?AVCStoreContext@@
+.?AVCSteamStoreContext@@
+.?AV?$CCallback@VCSteamStoreContext@@UDlcInstalled_t@@$0A@@@
+.?AVCUGCContext@@
+.?AVCSteamUGCContext@@
+.?AV?$CCallback@VCSteamUGCContext@@URemoteStoragePublishedFileSubscribed_t@@$0A@@@
+.?AV?$CCallback@VCSteamUGCContext@@URemoteStoragePublishedFileUnsubscribed_t@@$0A@@@
+.?AV?$CCallback@VCSteamUGCContext@@URemoteStoragePublishedFileDeleted_t@@$0A@@@

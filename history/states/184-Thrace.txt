@@ -1,22 +1,28 @@
 state = {
 	id = 184
 	name = "STATE_184"
-	manpower = 382500
-	state_category = rural
+	manpower = 1284798
+	state_category = city
 	resources = {
 		chromium = 11.000
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BUL
 		controller = BUL
 		add_core_of = BUL
 		add_core_of = GRE
 		add_claim_by = BUL
 		buildings = {
+			industrial_complex = 4
 			infrastructure = 1
 			arms_factory = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		6990
 		9791

@@ -1,0 +1,129 @@
+# Percentage points, 0..100. All state loops include ZZZ.
+APDC_reconstruction_preview = {
+    set_variable = { APDC_reconstruction_cap = 100 }
+    subtract_from_variable = { APDC_reconstruction_cap = APDC_pollution }
+    clamp_variable = { var = APDC_reconstruction_cap min = 0 max = 100 }
+    clamp_variable = { var = APDC_reconstruction min = 0 max = APDC_reconstruction_cap }
+    force_update_dynamic_modifier = yes
+    set_variable = { APDC_reconstruction_zone_base = modifier@APDC_weekly_reconstruction_change }
+    multiply_variable = { APDC_reconstruction_zone_base = 100 }
+    set_variable = { APDC_reconstruction_category_pct = 0 }
+    if = { limit = { has_state_category = wasteland } set_variable = { APDC_reconstruction_category_pct = -98 } }
+    if = { limit = { has_state_category = enclave } set_variable = { APDC_reconstruction_category_pct = -98 } }
+    if = { limit = { has_state_category = tiny_island } set_variable = { APDC_reconstruction_category_pct = -98 } }
+    if = { limit = { has_state_category = pastoral } set_variable = { APDC_reconstruction_category_pct = -90 } }
+    if = { limit = { has_state_category = small_island } set_variable = { APDC_reconstruction_category_pct = -90 } }
+    if = { limit = { has_state_category = large_island } set_variable = { APDC_reconstruction_category_pct = -85 } }
+    if = { limit = { has_state_category = rural } set_variable = { APDC_reconstruction_category_pct = -60 } }
+    if = { limit = { has_state_category = town } set_variable = { APDC_reconstruction_category_pct = 0 } }
+    if = { limit = { has_state_category = large_town } set_variable = { APDC_reconstruction_category_pct = 0 } }
+    if = { limit = { has_state_category = city } set_variable = { APDC_reconstruction_category_pct = 50 } }
+    if = { limit = { has_state_category = large_city } set_variable = { APDC_reconstruction_category_pct = 200 } }
+    if = { limit = { has_state_category = metropolis } set_variable = { APDC_reconstruction_category_pct = 200 } }
+    if = { limit = { has_state_category = megalopolis } set_variable = { APDC_reconstruction_category_pct = 700 } }
+    set_variable = { APDC_reconstruction_category_factor = APDC_reconstruction_category_pct }
+    divide_variable = { APDC_reconstruction_category_factor = 100 }
+    add_to_variable = { APDC_reconstruction_category_factor = 1 }
+    set_variable = { APDC_reconstruction_damage = APDC_reconstruction_zone_base }
+    multiply_variable = { APDC_reconstruction_damage = APDC_reconstruction_category_factor }
+    set_variable = { APDC_reconstruction_population_k = state_population_k }
+    set_variable = { APDC_reconstruction_repair = APDC_reconstruction_population_k }
+    # 40,000 people add 0.01 percentage points. The contribution is continuous.
+    multiply_variable = { APDC_reconstruction_repair = 0.00025 }
+    APDC_tower_prepare_repairs = yes
+    set_variable = { APDC_reconstruction_weekly = APDC_reconstruction_damage }
+    add_to_variable = { APDC_reconstruction_weekly = APDC_reconstruction_repair }
+    APDC_reconstruction_add_weekly_sources = yes
+    set_variable = { APDC_reconstruction_population_display = APDC_reconstruction_population_k }
+    if = { limit = { check_variable = { APDC_reconstruction_population_k < 1 } }
+        multiply_variable = { APDC_reconstruction_population_display = 1000 }
+    }
+    else_if = { limit = { NOT = { check_variable = { APDC_reconstruction_population_k < 1000000 } } }
+        divide_variable = { APDC_reconstruction_population_display = 1000000 }
+    }
+    else_if = { limit = { NOT = { check_variable = { APDC_reconstruction_population_k < 1000 } } }
+        divide_variable = { APDC_reconstruction_population_display = 1000 }
+    }
+}
+APDC_reconstruction_publish = {
+    set_temp_variable = { APDC_reconstruction_next_penalty_pct = APDC_reconstruction }
+    add_to_temp_variable = { APDC_reconstruction_next_penalty_pct = -100 }
+    if = { limit = { OR = {
+            NOT = { has_variable = APDC_reconstruction_penalty_pct }
+            NOT = { check_variable = { APDC_reconstruction_penalty_pct = APDC_reconstruction_next_penalty_pct } }
+            AND = { check_variable = { APDC_reconstruction < 100 } NOT = { has_dynamic_modifier = { modifier = APDC_reconstruction_effect } } }
+            AND = { check_variable = { APDC_reconstruction = 100 } has_dynamic_modifier = { modifier = APDC_reconstruction_effect } }
+        } }
+        set_variable = { APDC_reconstruction_penalty_pct = APDC_reconstruction_next_penalty_pct }
+        set_variable = { APDC_reconstruction_penalty = APDC_reconstruction_penalty_pct }
+        divide_variable = { APDC_reconstruction_penalty = 100 }
+        if = { limit = { check_variable = { APDC_reconstruction < 100 } }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_reconstruction_effect } } }
+                add_dynamic_modifier = { modifier = APDC_reconstruction_effect }
+            }
+        }
+        else = { if = { limit = { has_dynamic_modifier = { modifier = APDC_reconstruction_effect } }
+            remove_dynamic_modifier = { modifier = APDC_reconstruction_effect }
+        } }
+        force_update_dynamic_modifier = yes
+    }
+    APDC_tower_cache_repairs = yes
+    set_variable = { APDC_reconstruction_fill_y = APDC_reconstruction }
+    multiply_variable = { APDC_reconstruction_fill_y = -4.6 }
+    add_to_variable = { APDC_reconstruction_fill_y = 460 }
+    set_variable = { APDC_reconstruction_needle_y = APDC_reconstruction_fill_y }
+    add_to_variable = { APDC_reconstruction_needle_y = 368 }
+    set_variable = { APDC_reconstruction_limit_y = APDC_reconstruction_cap }
+    multiply_variable = { APDC_reconstruction_limit_y = -4.6 }
+    add_to_variable = { APDC_reconstruction_limit_y = 828 }
+    set_variable = { APDC_reconstruction_needle_frame = 1 }
+    if = { limit = { check_variable = { APDC_reconstruction = APDC_reconstruction_cap } }
+        set_variable = { APDC_reconstruction_needle_frame = 2 }
+    }
+    set_variable = { APDC_reconstruction_fill_frame = 1 }
+    if = { limit = { check_variable = { APDC_reconstruction_weekly < 0 } }
+        set_variable = { APDC_reconstruction_fill_frame = 3 }
+    }
+    else_if = { limit = { check_variable = { APDC_reconstruction_weekly > 0 } check_variable = { APDC_reconstruction < APDC_reconstruction_cap } }
+        set_variable = { APDC_reconstruction_fill_frame = 2 }
+    }
+    add_to_variable = { global.APDC_reconstruction_revision = 1 }
+}
+APDC_reconstruction_refresh = {
+    APDC_reconstruction_preview = yes
+    APDC_reconstruction_publish = yes
+}
+APDC_reconstruction_weekly_state = {
+    APDC_reconstruction_preview = yes
+    set_temp_variable = { APDC_reconstruction_next = APDC_reconstruction }
+    add_to_temp_variable = { APDC_reconstruction_next = APDC_reconstruction_weekly }
+    clamp_temp_variable = { var = APDC_reconstruction_next min = 0 max = APDC_reconstruction_cap }
+    if = { limit = { NOT = { check_variable = { APDC_reconstruction = APDC_reconstruction_next } } }
+        set_variable = { APDC_reconstruction = APDC_reconstruction_next }
+    }
+    APDC_reconstruction_publish = yes
+}
+# Story APIs: state scope, absolute requested_level or signed requested_delta.
+APDC_reconstruction_set_level = {
+    set_variable = { APDC_reconstruction = APDC_reconstruction_requested_level }
+    APDC_reconstruction_refresh = yes
+    add_to_variable = { global.APDC_reconstruction_revision = 1 }
+}
+APDC_reconstruction_change_level = {
+    add_to_variable = { APDC_reconstruction = APDC_reconstruction_requested_delta }
+    APDC_reconstruction_refresh = yes
+    add_to_variable = { global.APDC_reconstruction_revision = 1 }
+}
+APDC_reconstruction_initialize = {
+    if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_reconstruction_ready_v1 } }
+        every_state = {
+            set_variable = { APDC_reconstruction = 100 }
+            subtract_from_variable = { APDC_reconstruction = APDC_pollution }
+            if = { limit = { check_variable = { APDC_pollution_status = 3 } } multiply_variable = { APDC_reconstruction = 0.8 } }
+            else_if = { limit = { check_variable = { APDC_pollution_status = 4 } } multiply_variable = { APDC_reconstruction = 0.6 } }
+            APDC_reconstruction_refresh = yes
+        }
+        set_global_flag = APDC_reconstruction_ready_v1
+        add_to_variable = { global.APDC_reconstruction_revision = 1 }
+    }
+}

@@ -90,6 +90,11 @@ def generate():
         interval+=iff(ck('interval_months','=',months),politics('election_frequency = '+str(months))+sv('interval_supported',1))
     interval+=iff(ck('interval_supported','=',0),'log = "APDC_PARL ERROR election interval not in compiled catalogue: [?apdc_parl_interval_months]"\n')
     s+=effect('sync_election_interval',interval)
+    # Older opening imports disabled the engine calendar without changing the saved parliament policy.
+    repair=iff(ck('elections_enabled','=',1)+' check_variable = { days_until_next_election < 0 }',
+               'apdc_parl_sync_election_interval = yes\n')
+    s+=effect('repair_opening_calendar',iff('NOT = { has_country_flag = apdc_parl_native_calendar_checked }',
+             'set_country_flag = apdc_parl_native_calendar_checked\n'+repair))
     s+=effect('set_election_interval',sv('interval_months','$MONTHS$')+iff(ck('interval_months','>',0),politics('elections_allowed = yes')+'apdc_parl_sync_election_interval = yes\n'+sv('elections_enabled',1),politics('elections_allowed = no')+sv('elections_enabled',0))+op('dirty','add',1))
     s+=effect('force_election',sv('before_election',var('election_serial'))+'hold_election = THIS\n'+iff(ck('before_election','=',var('election_serial')),'apdc_parl_run_election = yes\n'))
     # Regime and reform setters are the sole state/idea application boundary.
@@ -136,15 +141,18 @@ def generate():
     b+=sv('remaining_display',var('remaining_days'))+floor('remaining_display')+iff(ck('remaining_display','<',var('remaining_days')),op('remaining_display','add',1))
     b+=sv('latch_1',1)+sv('latch_2',1)+iff(ck('stage','>=',2),sv('latch_1',2))+iff(ck('stage','>=',3),sv('latch_2',2))
     # The native date encoding uses 0.00001 per hour (verified in-game).
-    b+=sv('next_date','global.date')+sv('election_days','days_until_next_election')+op('election_days','multiply',0.00024)+op('next_date','add',var('election_days'))
+    b+=sv('election_days','days_until_next_election')
+    date=sv('next_date','global.date')+op('election_days','multiply',0.00024)+op('next_date','add',var('election_days'))
     # Match the requested Chinese date, using the same packed native calendar.
     # A native year is 365 days; the encoded epoch includes a 5000-year offset.
-    b+=sv('date_year_encoded',var('next_date'))+op('date_year_encoded','divide',0.0876)+floor('date_year_encoded')
-    b+=sv('next_year',var('date_year_encoded'))+op('next_year','subtract',5000)
-    b+=sv('date_year_start',var('date_year_encoded'))+op('date_year_start','multiply',0.0876)
-    b+=sv('date_day_of_year',var('next_date'))+op('date_day_of_year','subtract',var('date_year_start'))+op('date_day_of_year','divide',0.00024)+floor('date_day_of_year')
+    date+=sv('date_year_encoded',var('next_date'))+op('date_year_encoded','divide',0.0876)+floor('date_year_encoded')
+    date+=sv('next_year',var('date_year_encoded'))+op('next_year','subtract',5000)
+    date+=sv('date_year_start',var('date_year_encoded'))+op('date_year_start','multiply',0.0876)
+    date+=sv('date_day_of_year',var('next_date'))+op('date_day_of_year','subtract',var('date_year_start'))+op('date_day_of_year','divide',0.00024)+floor('date_day_of_year')
     for month,day_start in enumerate([0,31,59,90,120,151,181,212,243,273,304,334],1):
-        b+=iff(ck('date_day_of_year','>=',day_start),sv('next_month',month)+sv('next_day',var('date_day_of_year'))+op('next_day','subtract',day_start)+op('next_day','add',1))
+        date+=iff(ck('date_day_of_year','>=',day_start),sv('next_month',month)+sv('next_day',var('date_day_of_year'))+op('next_day','subtract',day_start)+op('next_day','add',1))
+    b+=iff(ck('elections_enabled','=',1)+' '+ck('election_days','>=',0),date,
+           ''.join('clear_variable = '+var(key)+'\n' for key in ('next_date','next_year','next_month','next_day')))
     b+='force_update_dynamic_modifier = yes\n'+op('dirty','add',1)
     s+=effect('refresh','apdc_nc_refresh_roles = yes\n'+b+iff('has_country_flag = apdc_parl_candidate_panel_open','apdc_parl_refresh_candidates = yes\n'))
     # All actions clear only the current agenda; elections never call cleanup.
@@ -186,7 +194,9 @@ def generate():
     for tag,c in opening.items():
         body=sv('regime',reg_ids[c['political_system']])+sv('interval_months',c['elections']['interval_months'] or 24)+sv('elections_enabled',int(c['elections']['enabled']))
         for g in law_groups:
-            if g['id']<5:oid=next(o['id'] for o in g['options'] if o['name']==c['reforms'][g['key']])
+            if g['id']<5:
+                if g['key'] not in c['reforms']:continue
+                oid=next(o['id'] for o in g['options'] if o['name']==c['reforms'][g['key']])
             elif g['id']==5:oid=eco_names.index(c['economic_system_name'])+1
             else:oid=reg_ids[c['political_system']]
             body+=P+'enact_'+g['key']+'_'+str(oid)+' = yes\n'
@@ -196,7 +206,7 @@ def generate():
     init=iff('NOT = { has_country_flag = '+P+'initialized }','set_country_flag = '+P+'initializing\n'+sv('agenda',0)+sv('stage',0)+sv('progress',0)+sv('term',0)+sv('free_prime',0)+sv('free_deputy',0)+sv('dirty',1)+sv('regime',4)+sv('interval_months',24)+sv('elections_enabled',1)+defaults+
         'set_country_flag = '+P+'initialized\nadd_dynamic_modifier = { modifier = '+P+'party_bonuses }\napdc_parl_initialize_ui_arrays = yes\napdc_parl_migrate_role_records = yes\napdc_parl_allocate_seats = yes\n'+''.join(iff('has_country_flag = APDC_governing_coalition_'+p,sv('winner_'+p,1)) for p in PARTIES)+'apdc_parl_refresh = yes\n'+iff('NOT = { has_global_flag = apdc_parl_bootstrapping }','hold_election = THIS\n')+'clr_country_flag = '+P+'initializing\n')
     s+=effect('initialize',init)
-    daily='apdc_parl_initialize = yes\napdc_parl_refresh_special_catalogue = yes\napdc_parl_refresh = yes\napdc_parl_validate_agenda = yes\n'
+    daily='apdc_parl_initialize = yes\napdc_parl_repair_opening_calendar = yes\napdc_parl_refresh_special_catalogue = yes\napdc_parl_refresh = yes\napdc_parl_validate_agenda = yes\n'
     advance=op('bill_work','add',var('support_speed'))+clamp('bill_work',0,var('bill_base_days'))+'apdc_parl_refresh = yes\napdc_parl_validate_agenda = yes\napdc_parl_refresh = yes\n'
     daily+=iff(ck('agenda','>',0)+' '+ck('base_days','>',0)+' '+ck('support_speed','>',0),advance)
     s+=effect('daily',daily)
@@ -218,7 +228,10 @@ def generate():
     path='common/scripted_effects/apdc_parliament_backend.txt'
     text=read(path).replace('force_update_dynamic_modifier = yes\n'+op('dirty','add',1),op('dirty','add',1))
     text=text.replace(sv('ordinary_speed','modifier@'+P+'review_speed_factor'),scales_body+'force_update_dynamic_modifier = yes\n'+sv('ordinary_speed','modifier@'+P+'review_speed_factor'))
-    write(path,text)
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from daily_simulation import parliament_backend
+    write(path,parliament_backend(text))
     on='on_startup = { effect = { set_global_flag = apdc_parl_bootstrapping every_country = { apdc_parl_initialize = yes apdc_parl_refresh_special_catalogue = yes } clr_global_flag = apdc_parl_bootstrapping set_global_flag = apdc_parl_bootstrapped } }\n'
     on+='on_daily = { effect = { if = { limit = { NOT = { has_global_flag = apdc_parl_daily_lock } } set_global_flag = { flag = apdc_parl_daily_lock value = 1 days = 1 } every_country = { apdc_parl_daily = yes } } } }\n'
     on+='on_new_term_election = { effect = { if = { limit = { has_country_flag = apdc_parl_initialized NOT = { has_country_flag = apdc_parl_initializing } } apdc_parl_run_election = yes } } }\n'

@@ -1,9 +1,10 @@
 state = {
 	id = 1123
 	name = "SVALBARD"
-	manpower = 800
-	state_category = tiny_island
+	manpower = 17
+	state_category = large_island
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = NOR
 		controller = NOR
 		add_core_of = NOR
@@ -12,11 +13,17 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
 			16826 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 22.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		16823
 		16825

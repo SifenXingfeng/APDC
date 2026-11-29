@@ -8,11 +8,12 @@ state = {
 		13945
 		13950
 	}
-	manpower = 136584
+	manpower = 2074513
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = city
 	local_supplies = 1
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = COG
 		controller = COG
 		add_core_of = COG
@@ -29,13 +30,27 @@ state = {
 			1
 		}
 		buildings = {
-			infrastructure = 2
+			industrial_infrastructure = 1
+			industrial_complex = 3
+			APDC_eco_private_civ = 3
+			arms_factory = 2
+			APDC_eco_private_mil = 2
+			dockyard = 1
+			APDC_agricultural_park = 4
+			fuel_silo = 1
+			radar_station = 1
+			anti_air_building = 2
+			infrastructure = 3
 			5139 = {
-				naval_base = 1
+				naval_base = 3
 			}
 			8244 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

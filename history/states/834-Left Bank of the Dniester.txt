@@ -1,0 +1,30 @@
+state={
+	id=834
+	name="STATE_834"
+	provinces={
+		741 754 14390 
+	}
+	manpower=1582448
+	buildings_max_level_factor=1
+	state_category=city
+	local_supplies=6
+	history = {
+		owner = SOV
+		controller = SOV
+		add_core_of = SOV
+		add_extra_state_shared_building_slots = 28
+		set_state_flag = state_renamings
+		set_state_flag = GDP_category_rural
+		victory_points = { 741 1 }
+		victory_points = { 14390 1 }
+		buildings = {
+			industrial_infrastructure = 1
+			arms_factory = 2
+			industrial_complex = 2
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+	}
+}

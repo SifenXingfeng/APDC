@@ -1,13 +1,14 @@
 state = {
 	id = 672
 	name = "STATE_672"
-	manpower = 2834381
-	state_category = rural
+	manpower = 10829998
+	state_category = metropolis
 	resources = {
 		rubber = 54
 		oil = 15
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -84,14 +85,24 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 3
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 1
 			12165 = {
 				naval_base = 1
 			}
 		}
 		set_state_flag = GDP_regions_south_sumatra
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1274
 		1313

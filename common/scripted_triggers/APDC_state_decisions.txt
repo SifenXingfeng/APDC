@@ -1,0 +1,34 @@
+APDC_sd_1_allowed = {
+always = yes
+
+}
+
+APDC_sd_1_visible = {
+always = yes
+NOT = { check_variable = { APDC_sd_status^1 = 4 } }
+}
+
+APDC_sd_1_requirements = {
+is_owned_by = ROOT is_controlled_by = ROOT hidden_trigger = { ROOT = { APDC_country_is_active = yes } }
+infrastructure > 0
+        custom_trigger_tooltip = {
+            tooltip = APDC_DEVELOPMENT_BELOW_SLOT_LIMIT
+            APDC_state_below_development_cap = yes
+        }
+always = yes
+}
+
+APDC_sd_1_can_take = {
+is_owned_by = ROOT is_controlled_by = ROOT hidden_trigger = { ROOT = { APDC_country_is_active = yes } }
+APDC_sd_1_allowed = yes
+APDC_sd_1_visible = yes
+APDC_sd_1_requirements = yes
+check_variable = { APDC_sd_status^1 = 0 }
+
+ROOT = { check_variable = { var = num_of_civilian_factories_available_for_projects value = 5.0 compare = greater_than_or_equals } }
+}
+
+APDC_sd_entry_available = {
+is_owned_by = ROOT is_controlled_by = ROOT hidden_trigger = { ROOT = { APDC_country_is_active = yes } }
+OR = { AND = { APDC_sd_1_allowed = yes APDC_sd_1_visible = yes NOT = { check_variable = { APDC_sd_status^1 = 3 } } }  }
+}

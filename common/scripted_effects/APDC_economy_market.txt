@@ -10,6 +10,8 @@ clear_array = global.APDC_eco_market_tariff_order
 clear_array = global.APDC_eco_market_sorted_group
 clear_array = global.APDC_eco_market_sorted_buyers
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 clear_array = APDC_eco_market_partners_0
 clear_array = APDC_eco_market_edges_0
 set_variable = { APDC_eco_market_remaining_import_0 = APDC_eco_import_target_m }
@@ -166,6 +168,8 @@ APDC_eco_validate_world_trade = yes
 }
 APDC_eco_validate_market_0 = {
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 set_variable = { APDC_eco_market_import_scale_0 = 1 }
 set_variable = { APDC_eco_market_export_scale_0 = 1 }
 
@@ -225,6 +229,8 @@ var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports
 }
 }
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 set_variable = { APDC_eco_imports_m = APDC_eco_market_imports_0 }
 set_variable = { APDC_eco_exports_m = APDC_eco_market_exports_0 }
 
@@ -267,6 +273,8 @@ clear_array = global.APDC_eco_market_tariff_order
 clear_array = global.APDC_eco_market_sorted_group
 clear_array = global.APDC_eco_market_sorted_buyers
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 clear_array = APDC_eco_market_partners_1
 clear_array = APDC_eco_market_edges_1
 set_variable = { APDC_eco_market_remaining_import_1 = APDC_eco_import_target_m }
@@ -423,6 +431,8 @@ APDC_eco_validate_world_trade = yes
 }
 APDC_eco_validate_market_1 = {
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 set_variable = { APDC_eco_market_import_scale_1 = 1 }
 set_variable = { APDC_eco_market_export_scale_1 = 1 }
 
@@ -482,6 +492,8 @@ var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports
 }
 }
 every_country = {
+limit = { APDC_country_is_active = yes }
+
 set_variable = { APDC_eco_imports_m = APDC_eco_market_imports_1 }
 set_variable = { APDC_eco_exports_m = APDC_eco_market_exports_1 }
 
@@ -522,6 +534,7 @@ clamp_temp_variable = { var = APDC_eco_math_19 min = 0 }
 multiply_temp_variable = { APDC_eco_math_19 = APDC_eco_distribution }
 set_variable = { APDC_eco_supply_m = APDC_eco_math_19 }
 APDC_eco_calculate_gap = yes
+APDC_eco_apply_plunder = yes
 
 }
 APDC_eco_validate_world_trade = {

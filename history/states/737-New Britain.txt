@@ -2,6 +2,7 @@ state = {
 	id = 737
 	name = "STATE_737"
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = PNG
 		controller = PNG
 		add_core_of = PNG
@@ -27,7 +28,11 @@ state = {
 		strategic_state_location = {
 			favorable_approach = 10206
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1286
 		1301
@@ -46,8 +51,8 @@ state = {
 		10206
 		12222
 	}
-	manpower = 165000
+	manpower = 691567
 	buildings_max_level_factor = 1
-	state_category = large_island
+	state_category = rural
 	local_supplies = 0.0
 }

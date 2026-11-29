@@ -12,7 +12,7 @@ set_war_support = 0.1
 recruit_character = CUB_alejandro_hernandez
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = communism
 	last_election = "2058.1.10"
 	election_frequency = 48
 	elections_allowed = yes
@@ -20,23 +20,44 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 100
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = CUB_alejandro_hernandez ideology = bolivarianism }
+
 APDC_set_economic_system_decentralized_planning = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 60 socialism = 25 social_democracy = 0 conservatism = 0 liberalism = 10 authoritarianism = 5 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
 APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_socialism = token:CUB_alejandro_hernandez }
+APDC_set_economic_system_decentralized_planning = yes
+promote_character = { character = CUB_alejandro_hernandez ideology = marxism_leninism }
+set_variable = { APDC_document_party_leader_communism = token:CUB_alejandro_hernandez }
+recruit_character = CUB_APDC_2060_adc5c71d9dd9
+promote_character = { character = CUB_APDC_2060_adc5c71d9dd9 ideology = reform_socialism }
+set_variable = { APDC_document_party_leader_socialism = token:CUB_APDC_2060_adc5c71d9dd9 }
+recruit_character = CUB_APDC_2060_310b3dde1cd5
+promote_character = { character = CUB_APDC_2060_310b3dde1cd5 ideology = south_american_rossartrism }
+set_variable = { APDC_document_party_leader_liberalism = token:CUB_APDC_2060_310b3dde1cd5 }
+recruit_character = CUB_APDC_2060_8806d5529cc0
+promote_character = { character = CUB_APDC_2060_8806d5529cc0 ideology = broad_rossartrism }
+set_variable = { APDC_document_party_leader_authoritarianism = token:CUB_APDC_2060_8806d5529cc0 }
+promote_character = { character = CUB_alejandro_hernandez ideology = marxism_leninism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

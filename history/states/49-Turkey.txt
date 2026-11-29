@@ -18,11 +18,12 @@ state = {
 		11747
 		11784
 	}
-	manpower = 685625
+	manpower = 3615288
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = megalopolis
 	local_supplies = 7
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -47,10 +48,21 @@ state = {
 			10
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 3
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			arms_factory = 2
-			industrial_complex = 2
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

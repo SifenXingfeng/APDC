@@ -1,0 +1,91 @@
+buildings = {
+    APDC_specialization_requires_grid = {
+        base_cost = 1
+        icon_frame = 30
+        show_on_map = 0
+        value = 0
+        always_shown = no
+        hide_if_missing_tech = yes
+        level_cap = { state_max = 1 group_by = APDC_specialized_buildings }
+    }
+    APDC_basic_education_school = {
+        base_cost = 7200
+        icon_frame = 45
+        show_on_map = 10
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 10 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_education = 0.01 }
+    }
+    APDC_officer_school = {
+        base_cost = 10800
+        icon_frame = 46
+        show_on_map = 5
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 5 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_defense = 0.01 }
+    }
+    APDC_social_sciences_school = {
+        base_cost = 10800
+        icon_frame = 47
+        show_on_map = 5
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 5 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_society = 0.01 }
+    }
+    APDC_research_center = {
+        base_cost = 10800
+        icon_frame = 48
+        show_on_map = 5
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 5 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_science = 0.01 }
+    }
+    APDC_medical_center = {
+        base_cost = 7200
+        icon_frame = 49
+        show_on_map = 10
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 10 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_medical = 0.01 }
+    }
+    APDC_office_park = {
+        base_cost = 7200
+        icon_frame = 50
+        show_on_map = 10
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 10 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_finance = 100 }
+    }
+    APDC_agricultural_park = {
+        base_cost = 7200
+        icon_frame = 51
+        show_on_map = 10
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 10 shares_slots = yes }
+        state_modifiers = { APDC_building_weekly_food = 0.01 }
+    }
+    APDC_administrative_hub = {
+        base_cost = 7200
+        icon_frame = 55
+        show_on_map = 10
+        value = 1
+        show_modifier = yes
+        infrastructure_construction_effect = yes
+        level_cap = { state_max = 10 shares_slots = yes }
+        state_modifiers = { APDC_building_daily_political_power = 0.02 }
+    }
+}

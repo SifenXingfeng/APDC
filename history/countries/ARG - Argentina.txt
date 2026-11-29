@@ -8,27 +8,46 @@ capital = 278 # Capital Federal
 set_convoys = 120
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = conservatism
 	last_election = "2058.11.8"
 	election_frequency = 72
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 25
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 25
-	authoritarianism = 0
-	dictatorship = 30
-	fascism = 20
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_state_guided = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 2 socialism = 2 social_democracy = 8 conservatism = 51 liberalism = 13 authoritarianism = 20 dictatorship = 0 fascism = 4 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+recruit_character = ARG_APDC_2060_385248d90f22
+promote_character = { character = ARG_APDC_2060_385248d90f22 ideology = liberal_corporatism }
+set_variable = { APDC_document_party_leader_conservatism = token:ARG_APDC_2060_385248d90f22 }
+promote_character = { character = ARG_APDC_2060_385248d90f22 ideology = corporate_council }
+set_variable = { APDC_document_party_leader_authoritarianism = token:ARG_APDC_2060_385248d90f22 }
+recruit_character = ARG_APDC_2060_e09ec8fb237e
+promote_character = { character = ARG_APDC_2060_e09ec8fb237e ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:ARG_APDC_2060_e09ec8fb237e }
+promote_character = { character = ARG_APDC_2060_385248d90f22 ideology = liberal_corporatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

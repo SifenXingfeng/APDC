@@ -1,9 +1,10 @@
 state = {
 	id = 638
 	name = "STATE_638"
-	state_category = small_island
-	manpower = 75153
+	state_category = large_city
+	manpower = 166960
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = USA
 		controller = USA
 		add_core_of = GUM
@@ -23,7 +24,11 @@ state = {
 		strategic_state_location = {
 			favorable_approach = 12140
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		12140
 	}

@@ -1,9 +1,10 @@
 state = {
 	id = 1072
 	name = "STATE_1072"
-	manpower = 43214
-	state_category = tiny_island
+	manpower = 785638
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = USA
 		controller = USA
 		add_core_of = SAM
@@ -17,7 +18,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13080
 	}

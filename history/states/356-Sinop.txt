@@ -1,9 +1,10 @@
 state = {
 	id = 356
 	name = "STATE_356"
-	manpower = 860589
-	state_category = rural
+	manpower = 1496197
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -25,7 +26,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		979
 		3967

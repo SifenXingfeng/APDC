@@ -17,11 +17,12 @@ state = {
 		18172
 		18188
 	}
-	manpower = 740688
+	manpower = 1308933
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = YUG
 		controller = YUG
 		add_core_of = YUG
@@ -43,7 +44,11 @@ state = {
 		}
 		buildings = {
 			infrastructure = 1
-			industrial_complex = 1
+			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

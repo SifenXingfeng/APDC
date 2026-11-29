@@ -9,15 +9,16 @@ state = {
 		18773
 		18781
 	}
-	manpower = 316527
+	manpower = 2015088
 	resources = {
 		chromium = 1
 		steel = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = PER
 		controller = PER
 		add_core_of = KUR
@@ -43,7 +44,13 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

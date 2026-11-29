@@ -8,11 +8,12 @@ state = {
 		15442
 		19368
 	}
-	manpower = 342533
+	manpower = 3618138
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = COG
 		controller = COG
 		add_core_of = CMR
@@ -34,9 +35,28 @@ state = {
 			1
 		}
 		buildings = {
-			infrastructure = 2
-			industrial_complex = 1
+			APDC_special_economic_zone = 1
+			energy_infrastructure = 1
+			dockyard = 1
+			APDC_medical_center = 9
+			APDC_administrative_hub = 1
+			radar_station = 1
+			anti_air_building = 2
+			5036 = {
+				naval_base = 3
+				bunker = 2
+			}
+			APDC_basic_education_school = 9
+			APDC_office_park = 2
+			APDC_officer_school = 4
+			APDC_research_center = 2
+			APDC_social_sciences_school = 3
+			infrastructure = 3
 			air_base = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

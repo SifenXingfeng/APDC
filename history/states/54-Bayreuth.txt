@@ -21,11 +21,12 @@ state = {
 		15827
 		15829
 	}
-	manpower = 2446939
+	manpower = 3301244
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -54,8 +55,12 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 4
-			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -7,6 +7,9 @@
 # The five tab effects only copy the selected container-owned tab list.
 
 APDC_load_cooperation_law_tab_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	clear_array = APDC_cooperation_visible_law_groups
 	for_each_loop = {
@@ -19,10 +22,15 @@ add_to_array = { array = APDC_cooperation_visible_law_groups value = var:v }
 
 	}
 
+
+}
 }
 
 
 APDC_load_cooperation_law_tab_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	clear_array = APDC_cooperation_visible_law_groups
 	for_each_loop = {
@@ -35,10 +43,15 @@ add_to_array = { array = APDC_cooperation_visible_law_groups value = var:v }
 
 	}
 
+
+}
 }
 
 
 APDC_load_cooperation_law_tab_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	clear_array = APDC_cooperation_visible_law_groups
 	for_each_loop = {
@@ -51,10 +64,15 @@ add_to_array = { array = APDC_cooperation_visible_law_groups value = var:v }
 
 	}
 
+
+}
 }
 
 
 APDC_load_cooperation_law_tab_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	clear_array = APDC_cooperation_visible_law_groups
 	for_each_loop = {
@@ -67,10 +85,15 @@ add_to_array = { array = APDC_cooperation_visible_law_groups value = var:v }
 
 	}
 
+
+}
 }
 
 
 APDC_load_cooperation_law_tab_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	clear_array = APDC_cooperation_visible_law_groups
 	for_each_loop = {
@@ -83,6 +106,8 @@ add_to_array = { array = APDC_cooperation_visible_law_groups value = var:v }
 
 	}
 
+
+}
 }
 
 
@@ -155,6 +180,9 @@ clear_array = apdc_nr_visibles
 # Run on the organization anchor. This is the only schema-writing path used by
 # both the default placeholder package and future organization-specific laws.
 APDC_register_cooperation_law_group_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			has_country_flag = APDC_cooperation_organization_container
@@ -215,11 +243,16 @@ APDC_register_cooperation_law_group_container = {
 		if = { limit = { check_variable = { APDC_cooperation_new_law_group_option_count > 2 } } set_variable = { APDC_cooperation_container_law_option_3_available^APDC_cooperation_new_law_group_id = 1 } }
 		if = { limit = { check_variable = { APDC_cooperation_new_law_group_option_count > 3 } } set_variable = { APDC_cooperation_container_law_option_4_available^APDC_cooperation_new_law_group_id = 1 } }
 	}
+
+}
 }
 
 # Required temporary fields: APDC_cooperation_law_availability_group,
 # APDC_cooperation_law_availability_option and APDC_cooperation_law_availability_value.
 APDC_set_cooperation_law_option_availability_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = {
@@ -252,24 +285,39 @@ if = {
 limit = { check_variable = { APDC_cooperation_law_availability_option = 4 } check_variable = { apdc_nr_natives^APDC_cooperation_law_availability_group = 1 } }
 set_variable = { apdc_nr_override_4^APDC_cooperation_law_availability_group = APDC_cooperation_law_availability_value }
 }
+
+}
 }
 
 
 # Mid-game authoring wrappers. Use these on the target organization anchor so
 # an added group or availability change immediately reaches every member UI.
 APDC_add_cooperation_law_group_to_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_initialize_cooperation_legislation_container = yes
 	APDC_register_cooperation_law_group_container = yes
 	APDC_sync_cooperation_organization_all_member_views = yes
+
+}
 }
 
 APDC_change_cooperation_law_option_availability_in_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_initialize_cooperation_legislation_container = yes
 	APDC_set_cooperation_law_option_availability_container = yes
 	APDC_sync_cooperation_organization_all_member_views = yes
+
+}
 }
 
 APDC_initialize_cooperation_legislation_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_country_flag = APDC_cooperation_legislation_container_initialized_v8 } }
@@ -313,12 +361,17 @@ clr_country_flag = apdc_nr_initializing
 		set_country_flag = APDC_cooperation_legislation_container_initialized_v8
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 
 # Migrates an in-progress ballot or recess from the former generic daily hook.
 # It is safe to call both at startup and when the panel is opened.
 APDC_repair_cooperation_timer_daily_rate_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			NOT = { has_country_flag = APDC_cooperation_timer_daily_rate_container_fixed }
@@ -334,9 +387,14 @@ APDC_repair_cooperation_timer_daily_rate_container = {
 		}
 		set_country_flag = APDC_cooperation_timer_daily_rate_container_fixed
 	}
+
+}
 }
 
 APDC_start_next_cooperation_law_vote_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			check_variable = { APDC_cooperation_container_vote_state = 0 }
@@ -366,11 +424,16 @@ APDC_start_next_cooperation_law_vote_container = {
 		set_variable = { APDC_cooperation_container_vote_days_remaining = 30 }
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 # APDC_cooperation_law_group_id is supplied by the dynamic law-group entry;
 # APDC_cooperation_submitted_option is set by the clicked option button.
 APDC_submit_cooperation_law_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_nr_refresh_rules = yes
 
 	if = {
@@ -428,10 +491,15 @@ check_variable = { apdc_nr_visibles^APDC_cooperation_submitted_group = 1 }
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
 
+
+}
 }
 
 
 APDC_cast_cooperation_vote_support_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			check_variable = { APDC_cooperation_container_vote_state = 1 }
@@ -442,9 +510,14 @@ APDC_cast_cooperation_vote_support_container = {
 		add_to_array = { array = APDC_cooperation_container_vote_supporters value = var:APDC_cooperation_container_vote_actor }
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 APDC_cast_cooperation_vote_abstain_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			check_variable = { APDC_cooperation_container_vote_state = 1 }
@@ -455,9 +528,14 @@ APDC_cast_cooperation_vote_abstain_container = {
 		add_to_array = { array = APDC_cooperation_container_vote_abstainers value = var:APDC_cooperation_container_vote_actor }
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 APDC_cast_cooperation_vote_veto_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = {
 			check_variable = { APDC_cooperation_container_vote_state = 1 }
@@ -468,9 +546,14 @@ APDC_cast_cooperation_vote_veto_container = {
 		add_to_array = { array = APDC_cooperation_container_vote_vetoers value = var:APDC_cooperation_container_vote_actor }
 		APDC_sync_cooperation_organization_all_member_views = yes
 	}
+
+}
 }
 
 APDC_resolve_cooperation_law_vote_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_nr_ensure = yes
 set_variable = { apdc_nr_transaction_id = APDC_cooperation_container_active_law_group }
 set_variable = { apdc_nr_old_option = APDC_cooperation_container_law_selected_options^APDC_cooperation_container_active_law_group }
@@ -526,10 +609,15 @@ ID = "[?apdc_nr_transaction_id|0..]"
 	set_variable = { APDC_cooperation_container_vote_state = 2 }
 	set_variable = { APDC_cooperation_container_vote_days_remaining = 30 }
 	APDC_sync_cooperation_organization_all_member_views = yes
+
+}
 }
 
 
 APDC_cooperation_legislation_daily_tick_container = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { has_country_flag = APDC_cooperation_legislation_container_initialized_v8 }
 		if = {
@@ -555,11 +643,16 @@ APDC_cooperation_legislation_daily_tick_container = {
 		}
 		APDC_sync_cooperation_organization_all_member_scalar_views = yes
 	}
+
+}
 }
 
 # Public member-country wrappers. They route every mutation into the scoped
 # container and then refresh the member-facing GUI mirrors.
 APDC_initialize_cooperation_legislation = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -567,9 +660,14 @@ APDC_initialize_cooperation_legislation = {
 			APDC_sync_cooperation_organization_all_member_views = yes
 		}
 	}
+
+}
 }
 
 APDC_repair_cooperation_timer_daily_rate = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -577,9 +675,14 @@ APDC_repair_cooperation_timer_daily_rate = {
 			APDC_sync_cooperation_organization_all_member_views = yes
 		}
 	}
+
+}
 }
 
 APDC_submit_cooperation_law = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		set_variable = { APDC_cooperation_submission_group_bridge = APDC_cooperation_law_group_id }
@@ -594,9 +697,14 @@ APDC_submit_cooperation_law = {
 		clear_variable = APDC_cooperation_submission_group_bridge
 		clear_variable = APDC_cooperation_submission_option_bridge
 	}
+
+}
 }
 
 APDC_cast_cooperation_vote_support = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -605,9 +713,14 @@ APDC_cast_cooperation_vote_support = {
 			clear_variable = APDC_cooperation_container_vote_actor
 		}
 	}
+
+}
 }
 
 APDC_cast_cooperation_vote_abstain = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -616,9 +729,14 @@ APDC_cast_cooperation_vote_abstain = {
 			clear_variable = APDC_cooperation_container_vote_actor
 		}
 	}
+
+}
 }
 
 APDC_cast_cooperation_vote_veto = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { APDC_has_cooperation_organization = yes }
 		var:APDC_cooperation_organization_container = {
@@ -627,11 +745,16 @@ APDC_cast_cooperation_vote_veto = {
 			clear_variable = APDC_cooperation_container_vote_actor
 		}
 	}
+
+}
 }
 
 # Run once per day from a single on-action country. Every registered container
 # advances its own independent ballot timer and queue.
 APDC_cooperation_legislation_daily_tick = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	for_each_scope_loop = {
 		array = global.APDC_cooperation_organization_containers
 		if = {
@@ -639,4 +762,6 @@ APDC_cooperation_legislation_daily_tick = {
 			APDC_cooperation_legislation_daily_tick_container = yes
 		}
 	}
+
+}
 }

@@ -14,15 +14,20 @@ state = {
 		13167
 	}
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = USA
 		controller = USA
 		add_core_of = USA
 		buildings = {
 			infrastructure = 1
 		}
-	}
-	manpower = 65605
-	state_category = pastoral
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 20.83 }
+        # APDC_POLLUTION_END
+}
+	manpower = 3130
+	state_category = wasteland
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
 }

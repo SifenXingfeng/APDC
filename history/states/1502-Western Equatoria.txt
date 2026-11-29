@@ -7,11 +7,12 @@ state = {
 		14008
 		14033
 	}
-	manpower = 110000
+	manpower = 356874
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SSD
 		controller = SSD
 		add_core_of = SSD
@@ -22,5 +23,9 @@ state = {
 			13999
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

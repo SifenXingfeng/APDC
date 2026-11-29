@@ -11,11 +11,12 @@ state = {
 		11515
 		15611
 	}
-	manpower = 1338647
+	manpower = 92381
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_city
 	local_supplies = 7
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = POL
 		controller = POL
 		add_core_of = POL
@@ -44,6 +45,8 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_office_park = 1
+			APDC_purification_tower = 3
 			infrastructure = 3
 			11232 = {
 				bunker = 1
@@ -52,6 +55,11 @@ state = {
 				bunker = 1
 			}
 			air_base = 2
-		}
+				APDC_isolation_wall = 4
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

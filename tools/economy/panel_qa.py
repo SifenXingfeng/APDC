@@ -90,20 +90,25 @@ log = "APDC_PANEL_INITIAL public=[?APDC_eco_public_civ] available=[?APDC_eco_pub
     body += click('purchase_close') + assertion('purchase_close', 'NOT = { has_variable = APDC_eco_purchase_open }')
     body += click('trade_toggle') + assertion('trade_expand_frame_2', 'has_variable = APDC_eco_trade_open check_variable = { APDC_eco_trade_toggle_frame = 2 }')
     body += click('trade_toggle') + assertion('trade_collapse_frame_1', 'NOT = { has_variable = APDC_eco_trade_open } check_variable = { APDC_eco_trade_toggle_frame = 1 }')
-    body += click('tax_law') + assertion('law_group_opens', 'check_variable = { APDC_eco_selected_group = 1 }')
+    body += click('tax_law_3') + assertion('law_group_opens', 'check_variable = { APDC_eco_selected_group = 1 }')
     body += 'set_variable = { APDC_eco_cash_m = 1 } set_temp_variable = { APDC_eco_law_level = 3 }\n'
     body += assertion('current_row_highlight', enabled['APDC_eco_law_current_visible'])
-    body += assertion('current_icon_coloured', enabled['APDC_eco_law_icon_click_enabled'])
-    body += click('law_icon') + assertion('current_icon_no_charge_or_close','has_idea = APDC_eco_tax_3 check_variable = { APDC_eco_selected_group = 1 }')
+    body += assertion('current_icon_coloured', enabled['APDC_eco_law_icon_tax_3_visible'])
+    body += click('law_button_tax_3') + assertion('current_row_no_charge_or_close','has_idea = APDC_eco_tax_3 check_variable = { APDC_eco_selected_group = 1 }')
     body += 'set_temp_variable = { APDC_eco_law_level = 2 } set_temp_variable = { QA_remove_pp = political_power } multiply_temp_variable = { QA_remove_pp = -1 } add_political_power = QA_remove_pp add_political_power = 149\n'
-    body += assertion('insufficient_pp_disables_row','NOT = { '+enabled['APDC_eco_law_button_click_enabled']+' }')
-    body += assertion('insufficient_pp_disables_icon','NOT = { '+enabled['APDC_eco_law_icon_click_enabled']+' }')
-    body += click('law_icon') + assertion('disabled_law_click_cannot_apply','has_idea = APDC_eco_tax_3 check_variable = { APDC_eco_selected_group = 1 }')
-    body += 'set_variable = { APDC_eco_cash_m = 1 } add_political_power = 1000 set_temp_variable = { APDC_eco_law_level = 2 }\n'
-    body += assertion('affordable_law_enabled', enabled['APDC_eco_law_icon_click_enabled'])
-    body += click('law_button') + assertion('selected_law_closes_sidebar', 'has_idea = APDC_eco_tax_2 NOT = { has_variable = APDC_eco_selected_group }')
-    body += click('tax_law') + click('law_close') + assertion('manual_close_sidebar', 'NOT = { has_variable = APDC_eco_selected_group }')
-    body += click('back') + assertion('panel_back_closes_children', 'NOT = { has_variable = APDC_eco_panel_open } NOT = { has_variable = APDC_eco_selected_group } NOT = { has_variable = APDC_eco_purchase_open } NOT = { has_variable = APDC_eco_trade_open }')
+    body += assertion('insufficient_pp_disables_row','NOT = { '+enabled['APDC_eco_law_button_tax_2_click_enabled']+' }')
+    body += assertion('insufficient_pp_keeps_icon_coloured', enabled['APDC_eco_law_icon_tax_2_visible'])
+    body += click('law_button_tax_2') + assertion('insufficient_pp_cannot_apply','has_idea = APDC_eco_tax_3 check_variable = { APDC_eco_selected_group = 1 }')
+    body += 'set_variable = { APDC_eco_cash_m = -1 } add_political_power = 1000\n'
+    body += assertion('negative_treasury_uses_grey_icon', enabled['APDC_eco_law_icon_tax_2_disabled_visible'])
+    body += 'set_variable = { APDC_eco_cash_m = 1 } set_temp_variable = { APDC_eco_law_level = 2 }\n'
+    body += assertion('affordable_law_enabled', enabled['APDC_eco_law_button_tax_2_click_enabled'])
+    body += click('law_button_tax_2') + assertion('selected_law_closes_sidebar', 'has_idea = APDC_eco_tax_2 NOT = { has_variable = APDC_eco_selected_group }')
+    body += click('tax_law_2') + click('law_close') + assertion('manual_close_sidebar', 'NOT = { has_variable = APDC_eco_selected_group }')
+    body += f'set_temp_variable = {{ APDC_eco_equipment_id = {idx} }}\n' + click('eq_buy')
+    body += click('back') + assertion('panel_back_leaves_purchase_open', 'NOT = { has_variable = APDC_eco_panel_open } NOT = { has_variable = APDC_eco_selected_group } has_variable = APDC_eco_purchase_open NOT = { has_variable = APDC_eco_trade_open }')
+    body += click('qty_max') + assertion('detached_purchase_quantity_updates', 'check_variable = { APDC_eco_purchase_quantity = 5 }')
+    body += click('purchase_close') + assertion('detached_purchase_closes_itself', 'NOT = { has_variable = APDC_eco_purchase_open }')
     # Exercise all three GUI instances in the actual renderer after callbacks.
     body += f'set_variable = {{ APDC_eco_purchase_id = {idx} }} set_variable = {{ APDC_eco_purchase_quantity = 1 }} set_variable = {{ APDC_eco_panel_open = 1 }} set_variable = {{ APDC_eco_purchase_open = 1 }} set_variable = {{ APDC_eco_selected_group = 1 }} set_variable = {{ APDC_eco_trade_open = 1 }} APDC_eco_prepare_purchase = yes APDC_eco_sync_ui = yes\n'
     body += assertion('distribution_speed_display', 'NOT = { check_variable = { APDC_eco_ui_distribution_speed > 0 } } NOT = { check_variable = { APDC_eco_ui_distribution_speed < -0.2 } }')

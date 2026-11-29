@@ -8,18 +8,43 @@ capital = 726 # Western Samoa
 set_convoys = 20
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 50
-	fascism = 6
-	communism = 6
-	dictatorship = 38
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 15 conservatism = 70 liberalism = 15 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_traditional_agriculture = yes
+recruit_character = SAM_APDC_2060_2dba96352679
+promote_character = { character = SAM_APDC_2060_2dba96352679 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:SAM_APDC_2060_2dba96352679 }
+recruit_character = SAM_APDC_2060_200c0229e10e
+promote_character = { character = SAM_APDC_2060_200c0229e10e ideology = christian_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SAM_APDC_2060_200c0229e10e }
+recruit_character = SAM_APDC_2060_8b9dd3c14365
+promote_character = { character = SAM_APDC_2060_8b9dd3c14365 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:SAM_APDC_2060_8b9dd3c14365 }
+promote_character = { character = SAM_APDC_2060_200c0229e10e ideology = christian_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

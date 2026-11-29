@@ -10,11 +10,12 @@ state = {
 		9777
 		16252
 	}
-	manpower = 414975
+	manpower = 1834013
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -25,5 +26,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -30,11 +30,11 @@ def prepare(output=None):
     sample('NEGATIVE_COST', 'set_variable = { APDC_eco_construction_cost_m = -2.5 }', [cost])
     sample('SMALL_MONEY', 'set_variable = { APDC_eco_head_tax_m = 0.005 }', [income])
     sample('TINY_MONEY', 'set_variable = { APDC_eco_head_tax_m = 0.00025 }', [income])
-    sample('FOOD_PENALTY', 'set_variable = { APDC_eco_food_penalty = -0.05 }', [shortage])
+    sample('FOOD_PENALTY', 'set_variable = { APDC_eco_population_m = 50 } set_variable = { APDC_eco_food_penalty = -0.05 }', [shortage])
     sample('ZERO_GOODS', 'set_variable = { APDC_eco_public_civ = 0 } set_variable = { APDC_eco_domestic_m = 0 }', ['APDCEconomySourceDomesticPublic', 'APDCEconomySourceDomesticPrivate'])
-    sample('STOPPED', 'set_variable = { APDC_eco_civ_velocity = 0 } set_variable = { APDC_eco_mil_velocity = 0 }', ['APDCEconomyCivBuildTooltip', 'APDCEconomyMilBuildTooltip'])
-    sample('GROWTH', 'set_variable = { APDC_eco_civ_velocity = 1 }', ['APDCEconomyCivBuildTooltip'])
-    sample('CLOSURE', 'set_variable = { APDC_eco_civ_velocity = -2.5 }', ['APDCEconomyCivBuildTooltip'])
+    sample('STOPPED', 'set_variable = { APDC_eco_civ_velocity = 0 } set_variable = { APDC_eco_mil_velocity = 0 } set_variable = { APDC_eco_civ_capacity = 0 } set_variable = { APDC_eco_civ_capacity_target = 0 } set_variable = { APDC_eco_civ_capacity_before_plunder = 0 } set_variable = { APDC_eco_mil_capacity = 0 } set_variable = { APDC_eco_mil_capacity_target = 0 }', ['APDCEconomyCivBuildTooltip', 'APDCEconomyMilBuildTooltip'])
+    sample('GROWTH', 'set_variable = { APDC_eco_civ_velocity = 1 } set_variable = { APDC_eco_civ_capacity = 10 } set_variable = { APDC_eco_civ_capacity_target = 20 } set_variable = { APDC_eco_civ_capacity_before_plunder = 20 }', ['APDCEconomyCivBuildTooltip'])
+    sample('CLOSURE', 'set_variable = { APDC_eco_civ_velocity = -2.5 } set_variable = { APDC_eco_civ_capacity = -2.5 } set_variable = { APDC_eco_civ_capacity_target = -2.5 } set_variable = { APDC_eco_civ_capacity_before_plunder = -2.5 }', ['APDCEconomyCivBuildTooltip'])
     sample('ZERO_POLITICAL', 'set_variable = { APDC_eco_ui_planned_distribution = 0 }', ['APDCEconomySourceDistributionPoliticalPower'], sync=False)
     sample('POLITICAL_BONUS', 'set_variable = { APDC_eco_ui_planned_distribution = 0.15 }', ['APDCEconomySourceDistributionPoliticalPower'], sync=False)
     extra += 'QA_click_back = yes\nlog = "APDC_DIRECT COMPLETE"\n'
@@ -56,11 +56,11 @@ def verify(output=None):
         'NEGATIVE_COST': lambda s: '§G+2.50§!M' in s,
         'SMALL_MONEY': lambda s: '§G+5.00§!K' in s,
         'TINY_MONEY': lambda s: '§G+250.00§!£APDC_ruble_texticon£' in s,
-        'FOOD_PENALTY': lambda s: '§R-0.05§!' in s and '×' not in s,
+        'FOOD_PENALTY': lambda s: '每周人口温饱水平（§Y50.00M§!）：§R-0.50§!' in s and '×' not in s,
         'ZERO_GOODS': lambda s: s == '|||',
-        'STOPPED': lambda s: '：' not in s and '0.00' not in s,
-        'GROWTH': lambda s: '基础产能：§Y+2.50§!' in s and '§G+38.00%§!' in s and '§R-30.00%§!' in s,
-        'CLOSURE': lambda s: '产能过剩倒闭：§R-2.50§!' in s and s.count('：') == 1,
+        'STOPPED': lambda s: s.count('当前总产能：§Y0.00§!') == 2 and '目标总产能' not in s and '基础建设' not in s,
+        'GROWTH': lambda s: '当前总产能：§Y10.00§!' in s and '目标总产能：§Y20.00§!' in s and '基础产能：§Y+2.50§!' in s and '§G+38.00%§!' in s and '§R-30.00%§!' in s,
+        'CLOSURE': lambda s: '当前总产能：§Y-2.50§!' in s and '产能过剩倒闭：§R-2.50§!' in s and '目标总产能' not in s,
         'ZERO_POLITICAL': lambda s: s == '||',
         'POLITICAL_BONUS': lambda s: '§G+15.00%§!' in s}
     failures = [name for name, predicate in expected.items() if name not in cases or not predicate(cases[name])]

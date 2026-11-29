@@ -4,18 +4,19 @@ state = {
 	provinces = {
 		10444
 	}
-	manpower = 200800
+	manpower = 149
 	resources = {
 		coal = 1
 		steel = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ZZZ
 		controller = ZZZ
-		add_core_of = EZO
+		add_core_of = OJP
 		add_core_of = JAP
 		add_core_of = ZZZ
 		victory_points = {
@@ -25,5 +26,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

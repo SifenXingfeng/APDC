@@ -72,17 +72,7 @@ set_politics = {
 	elections_allowed = no
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 100
-	fundamentalism = 0
-}
+
 
 1939.1.1 = {
 	set_politics = {
@@ -91,25 +81,36 @@ set_popularities = {
 		election_frequency = 48
 		elections_allowed = no
 	}
-	set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 100
-	fundamentalism = 0
-}
+	
 }
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = ATU_APDC_doc_dab0b10e11a8
-promote_character = { character = ATU_APDC_doc_dab0b10e11a8 ideology = classical_socialism }
+
 APDC_set_economic_system_dependent_economy = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = fascism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 100 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_fascism_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+promote_character = { character = ATU_APDC_doc_dab0b10e11a8 ideology = classical_socialism }
 set_variable = { APDC_document_party_leader_fascism = token:ATU_APDC_doc_dab0b10e11a8 }
+promote_character = { character = ATU_APDC_doc_dab0b10e11a8 ideology = classical_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

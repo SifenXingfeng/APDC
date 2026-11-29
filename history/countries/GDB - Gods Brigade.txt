@@ -6,26 +6,42 @@ set_oob = "APDC_empty"
 capital = 479
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = fascism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 100
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = fascism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 100 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_fascism_to_governing_coalition = yes
+APDC_set_economic_system_bandit_economy = yes
+recruit_character = GDB_APDC_2060_ddf572074e5c
+promote_character = { character = GDB_APDC_2060_ddf572074e5c ideology = military_political_fascism }
+set_variable = { APDC_document_party_leader_fascism = token:GDB_APDC_2060_ddf572074e5c }
+recruit_character = GDB_APDC_2060_5a2e1b649bca
+promote_character = { character = GDB_APDC_2060_5a2e1b649bca ideology = esoteric_theocracy }
+set_variable = { APDC_document_party_leader_fundamentalism = token:GDB_APDC_2060_5a2e1b649bca }
+promote_character = { character = GDB_APDC_2060_ddf572074e5c ideology = military_political_fascism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

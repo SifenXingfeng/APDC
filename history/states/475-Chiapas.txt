@@ -1,9 +1,10 @@
 state = {
 	id = 475
 	name = "STATE_475"
-	manpower = 805874
-	state_category = rural
+	manpower = 9856742
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MEX
 		controller = MEX
 		add_core_of = MEX
@@ -32,9 +33,18 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1900
 		2021

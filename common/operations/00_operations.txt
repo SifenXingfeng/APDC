@@ -23,6 +23,8 @@ operation_rescue_operative = { ### 0 1/35
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		
 	}
 
@@ -135,6 +137,8 @@ operation_rescue_general= { ### 0 1/35
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		
 	}
 
@@ -227,6 +231,8 @@ operation_infiltrate_civilian = { ### 1 1/35
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		#NOT = {
 			#has_operation_token = {
 			#	tag = FROM
@@ -365,6 +371,8 @@ operation_fake_intel = { ### 2 1/40
 	scale_cost_independent_of_target = yes
 	
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		ROOT = {
 			# check if we have at most x2.5 amount units we will generate
 			set_temp_variable = { num_max_fake_intel_unit = num_armies }
@@ -480,7 +488,9 @@ operation_fake_intel = { ### 2 1/40
 	}
 }
 
-operation_capture_cipher = { ### 3 1/55
+operation_capture_cipher = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 3 1/55
 	icon = GFX_operations_capture_ciphers
 	map_icon = GFX_operations_capture_ciphers_map
 	name = operation_capture_cipher
@@ -659,6 +669,8 @@ operation_infiltrate_armed_forces_army = { ### 4 1/55
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		#NOT = {
 		#	has_operation_token = {
 		#		tag = FROM
@@ -813,6 +825,8 @@ operation_infiltrate_armed_forces_navy = { ### 5 1/55
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		#NOT = {
 		#	has_operation_token = {
 		#		tag = FROM
@@ -966,6 +980,8 @@ operation_infiltrate_armed_forces_airforce = { ### 6 1/55
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		#NOT = {
 		#	has_operation_token = {
 		#		tag = FROM
@@ -1128,6 +1144,8 @@ operation_coup_government = { ### 7 1/70
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		
 		FROM = {
 			has_civil_war = no
@@ -1269,7 +1287,9 @@ operation_coup_government = { ### 7 1/70
 			}
 
 			# create different civil wars depending on ROOT ideology
-			start_civil_war = {
+			# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 				capital = coup_civil_war_capital
 				size = civil_war_size
 				ideology = var:coup_operation_party@ROOT
@@ -1277,6 +1297,7 @@ operation_coup_government = { ### 7 1/70
 				navy_ratio = civil_war_navy_fraction
 				air_ratio = civil_war_airforce_fraction
 			}
+}
 
 			# Clear State
 			clear_variable = coup_operation_party@ROOT
@@ -1313,9 +1334,12 @@ operation_coup_government = { ### 7 1/70
 				set_temp_variable = { civil_war_party = PREV.ROOT.current_party_ideology_group }
 			}
 
-			start_civil_war = {
+			# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes }
+start_civil_war = {
 				ideology = var:civil_war_party
 			}
+}
 		}
 	}
 
@@ -1348,7 +1372,9 @@ operation_coup_government = { ### 7 1/70
 	phases = { lar_fra_launch_coup = { base = 100 } }
 }
 
-operation_boost_resistance = { ### 8 2/40
+operation_boost_resistance = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 8 2/40
 	icon = GFX_operations_boost_resistance
 	map_icon = GFX_operations_boost_resistance_map
 	name = operation_boost_resistance
@@ -1553,6 +1579,8 @@ operation_make_resistance_contacts = { ### 9 2/40
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		#NOT = {
 		#	has_operation_token = {
 		#		tag = FROM
@@ -1719,6 +1747,8 @@ operation_collaboration_government = { ### 10 2/55
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		has_collaboration = {
 			target = FROM
 			value < 1.0
@@ -1830,6 +1860,8 @@ operation_coordinated_strike = { ### 11 2/70
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		NOT = {
 			has_war_with = FROM
 		}
@@ -1849,7 +1881,10 @@ operation_coordinated_strike = { ### 11 2/70
 	experience = 2
 	outcome_execute = { # SCOPE_OPERATION
 		ROOT = {
-			declare_war_on = { target = FROM type = annex_everything }
+			# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes FROM = { APDC_country_is_active = yes } }
+declare_war_on = { target = FROM type = annex_everything }
+}
 		}
 		
 		execute_operation_coordinated_strike = {
@@ -1901,6 +1936,8 @@ operation_coordinated_strike = { ### 11 2/70
 				NOT = {
 					FROM = {
 						any_neighbor_country = {
+APDC_country_is_active = yes
+
 							tag = ROOT #no land connection between FROM and ROOT
 						}
 					}
@@ -1911,7 +1948,9 @@ operation_coordinated_strike = { ### 11 2/70
 	}
 }
 
-operation_steal_tech_civilian = { ### 12 3/35
+operation_steal_tech_civilian = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 12 3/35
 	icon = GFX_operations_steal_blueprints
 	map_icon = GFX_operations_steal_blueprints_map
 	name = operation_steal_tech_civilian
@@ -2086,7 +2125,9 @@ operation_steal_tech_civilian = { ### 12 3/35
 	}
 }
 
-operation_targeted_sabotage_industry = { ### 13 3/35
+operation_targeted_sabotage_industry = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 13 3/35
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
 	name = operation_targeted_sabotage_industry
@@ -2220,7 +2261,9 @@ operation_targeted_sabotage_industry = { ### 13 3/35
 	}
 }
 
-operation_targeted_sabotage_infrastructure = { ### 14 3/35
+operation_targeted_sabotage_infrastructure = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 14 3/35
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
 	name = operation_targeted_sabotage_infrastructure
@@ -2351,7 +2394,9 @@ operation_targeted_sabotage_infrastructure = { ### 14 3/35
 	}
 }
 
-operation_targeted_sabotage_resources = { ### 15 3/35
+operation_targeted_sabotage_resources = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 15 3/35
 	icon = GFX_operations_targeted_sabotage
 	map_icon = GFX_operations_targeted_sabotage_map
 	name = operation_targeted_sabotage_resources
@@ -2481,7 +2526,9 @@ operation_targeted_sabotage_resources = { ### 15 3/35
 	}
 }
 
-operation_steal_tech_army = { ### 16 3/55
+operation_steal_tech_army = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 16 3/55
 	icon = GFX_operations_steal_blueprints
 	map_icon = GFX_operations_steal_blueprints_map
 	name = operation_steal_tech_army
@@ -2760,7 +2807,9 @@ operation_steal_tech_army = { ### 16 3/55
 	}
 }
 
-operation_steal_tech_navy = { ### 17 3/55
+operation_steal_tech_navy = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 17 3/55
 	icon = GFX_operations_steal_blueprints
 	map_icon = GFX_operations_steal_blueprints_map
 	name = operation_steal_tech_navy
@@ -2996,7 +3045,9 @@ operation_steal_tech_navy = { ### 17 3/55
 	}
 }
 
-operation_steal_tech_airforce = { ### 18 3/55
+operation_steal_tech_airforce = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 18 3/55
 	icon = GFX_operations_steal_blueprints
 	map_icon = GFX_operations_steal_blueprints_map
 	name = operation_steal_tech_airforce

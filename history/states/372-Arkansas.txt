@@ -1,12 +1,13 @@
 state = {
 	id = 372
 	name = "STATE_372"
-	manpower = 1854481
+	manpower = 543173
 	state_category = town
 	resources = {
 		aluminium = 14
 	}
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -15,10 +16,17 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 4
+			APDC_eco_private_civ = 1
+			arms_factory = 2
 			infrastructure = 2
-			industrial_complex = 2
+			industrial_complex = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1503
 		1646

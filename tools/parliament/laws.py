@@ -1,6 +1,8 @@
 """Six shared law groups, native/custom effects and special-bill registration."""
 import re
 from common import *
+sys.path.append(str(ROOT / 'tools'))
+from economy_progress import WEEKLY_MODIFIERS, scale_political_rate_text, scale_rate
 
 NATIVE={
  '建设速度':'production_speed_buildings_factor','建造速度':'production_speed_buildings_factor',
@@ -16,7 +18,7 @@ CUSTOM={
  '军工生产维护费':'APDC_eco_mil_maintenance_factor','船坞生产维护费':'APDC_eco_nav_maintenance_factor',
  '生活消费品人口系数':'APDC_eco_population_factor','消费品系数':'APDC_eco_population_factor',
  '私营民工扩张速度':'APDC_eco_private_civ_expansion_factor','私营军工扩张速度':'APDC_eco_private_mil_expansion_factor',
- '私营企业收购价格':'APDC_eco_private_acquisition_factor','私营军工装备购买费用':'APDC_eco_private_equipment_purchase_factor',
+ '私营企业收购价格':'APDC_eco_private_acquisition_factor', '私营工厂市场价格':'APDC_eco_private_acquisition_factor','私营军工装备购买费用':'APDC_eco_private_equipment_purchase_factor',
  '每周社会发展等级增长':'APDC_eco_society_weekly','每周科研发展等级增长':'APDC_eco_science_weekly',
  '人形科技科研速度':P+'doll_research_factor','遗迹专项计划速度':P+'relic_project_factor',
  '每月人力':P+'monthly_manpower_factor','每周人力':P+'weekly_manpower_factor'
@@ -35,6 +37,7 @@ def modifiers(option, manpower_mode):
         else:field=NATIVE.get(key,CUSTOM.get(key))
         if field is None:raise ValueError('Unmapped law effect: '+line)
         numeric=float(value.rstrip('%'))/(100 if value.endswith('%') else 1)
+        if field in WEEKLY_MODIFIERS: numeric=scale_rate(numeric)
         result[field]=result.get(field,0)+numeric
     return result
 
@@ -61,9 +64,9 @@ def generate(loc):
                 elif '：' in line:
                     name,value=line.split('：',1)
                     if re.fullmatch(r'[+\-]?\d+(?:\.\d+)?%?',value):
-                        bad=any(v in name for v in ['维护费','购买费用','收购价格','消费品人口系数','消费品系数'])
+                        bad=any(v in name for v in ['维护费','购买费用','收购价格','市场价格','消费品人口系数','消费品系数'])
                         n=float(value.rstrip('%'));color='Y' if n==0 else 'G' if (n<0)==bad else 'R'
-                        colored.append(name+'：§'+color+value+'§!')
+                        colored.append(scale_political_rate_text(name+'：§'+color+value+'§!'))
                     else:colored.append(line)
                 else:colored.append(line)
             loc[key+'_desc']='\n'.join(colored)

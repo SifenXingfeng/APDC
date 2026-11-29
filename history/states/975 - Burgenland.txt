@@ -1,19 +1,25 @@
 state = {
 	id = 975
 	name = "STATE_975"
-	manpower = 298000
+	manpower = 865169
 	resources = {
 	}
-	state_category = rural
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = AUS
 		controller = AUS
 		add_core_of = AUS
 		buildings = {
+			APDC_eco_private_civ = 2
 			infrastructure = 1
-			industrial_complex = 1
+			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3700
 		11630

@@ -1,25 +1,29 @@
-state = {
-	id = 847
-	name = "STATE_847"
-	manpower = 178429
-	state_category = pastoral
-	resources = {
+state={
+	id=847
+	name="STATE_847"
+	provinces={
+		636 3612 9587 
 	}
+	manpower=432493
+	buildings_max_level_factor=1
+	state_category=large_town
+	local_supplies=0
 	history = {
 		owner = SWI
 		controller = SWI
 		add_core_of = SWI
+		add_extra_state_shared_building_slots = 23
+		set_state_flag = state_renamings
+		set_state_flag = GDP_category_town
 		buildings = {
+			APDC_eco_private_civ = 2
 			infrastructure = 1
 			industrial_complex = 1
 		}
-		set_state_flag = state_renamings
-		set_state_flag = GDP_category_town
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		636
-		3612
-		9587
+	resources = {
 	}
-	local_supplies = 0.0
 }

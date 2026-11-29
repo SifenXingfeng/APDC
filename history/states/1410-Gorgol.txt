@@ -17,11 +17,12 @@ state = {
 		18049
 		18050
 	}
-	manpower = 121154
+	manpower = 1238710
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = MRT
 		controller = MRT
 		add_core_of = MRT
@@ -38,7 +39,14 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			arms_factory = 1
+			industrial_complex = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

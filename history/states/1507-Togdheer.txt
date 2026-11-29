@@ -8,16 +8,18 @@ state = {
 		14086
 		14102
 	}
-	manpower = 114900
+	manpower = 1150555
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = enclave
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SML
 		controller = SML
 		add_core_of = SML
 		add_core_of = SOM
 		buildings = {
+			APDC_officer_school = 1
 			infrastructure = 2
 			10833 = {
 				naval_base = 1
@@ -31,5 +33,9 @@ state = {
 			10833
 			3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,0 +1,1151 @@
+{
+  "source": {
+    "source_save": "nanmei.hoi4",
+    "source_date": "2060.1.1.12",
+    "source_save_sha256": "3896818e3a0cbbbcfe040d965be75ada059b2c0ce3b5b7594237d30f9a1d3755",
+    "dynamic_to_formal": {
+      "D10": "SPE",
+      "D11": "PTG",
+      "D12": "AGM",
+      "D13": "CMT",
+      "D14": "VFR"
+    },
+    "territorial_authority": "tools/map_maintenance/baseline/initial_territories.json",
+    "detailed_plan": "docs/map-maintenance/20261127-nanmei-americas/opening-plan.json"
+  },
+  "new_countries": {
+    "SPE": {
+      "source": "D10",
+      "name": "南秘鲁共和国",
+      "capital_state": 492,
+      "capital_province": 2210,
+      "city": "阿雷基帕",
+      "score": 10,
+      "rgb": [
+        204,
+        166,
+        108
+      ],
+      "overlord": "BOL",
+      "autonomy": "autonomy_integrated_puppet",
+      "flag_placeholder": "PRU",
+      "opening_ideology": "liberalism",
+      "owned": [
+        492,
+        947,
+        1671,
+        1672,
+        1673,
+        1674,
+        1675
+      ],
+      "cores": [
+        492,
+        947,
+        1671,
+        1672,
+        1673,
+        1674,
+        1675
+      ]
+    },
+    "PTG": {
+      "source": "D11",
+      "name": "巴塔哥尼亚联盟",
+      "capital_state": 954,
+      "capital_province": 15015,
+      "city": "里奥加耶戈斯",
+      "score": 2,
+      "rgb": [
+        121,
+        48,
+        59
+      ],
+      "overlord": null,
+      "autonomy": null,
+      "flag_placeholder": "ARG",
+      "opening_ideology": "conservatism",
+      "owned": [
+        512,
+        953,
+        954,
+        955
+      ],
+      "cores": [
+        512,
+        953,
+        954,
+        955
+      ]
+    },
+    "AGM": {
+      "source": "D12",
+      "name": "美属圭亚那军管区",
+      "capital_state": 309,
+      "capital_province": 17376,
+      "city": "帕拉马里博",
+      "score": 5,
+      "rgb": [
+        66,
+        152,
+        240
+      ],
+      "overlord": "USA",
+      "autonomy": "autonomy_dominion",
+      "flag_placeholder": "GYA",
+      "opening_ideology": "authoritarianism",
+      "owned": [
+        309,
+        687,
+        1696
+      ],
+      "cores": []
+    },
+    "CMT": {
+      "source": "D13",
+      "name": "中美联邦托管领",
+      "capital_state": 316,
+      "capital_province": 13087,
+      "city": "圣荷西",
+      "score": 20,
+      "rgb": [
+        66,
+        152,
+        240
+      ],
+      "overlord": "USA",
+      "autonomy": "autonomy_dominion",
+      "flag_placeholder": "HON",
+      "opening_ideology": "authoritarianism",
+      "owned": [
+        304,
+        312,
+        316,
+        685,
+        1697
+      ],
+      "cores": []
+    },
+    "VFR": {
+      "source": "D14",
+      "name": "委内瑞拉联邦共和国",
+      "capital_state": 307,
+      "capital_province": 17382,
+      "city": "加拉加斯",
+      "score": 20,
+      "rgb": [
+        171,
+        190,
+        152
+      ],
+      "overlord": null,
+      "autonomy": null,
+      "flag_placeholder": "VEN",
+      "opening_ideology": "liberalism",
+      "owned": [
+        307,
+        489,
+        1693,
+        1694,
+        1695
+      ],
+      "cores": [
+        307,
+        488,
+        489,
+        1691,
+        1692,
+        1693,
+        1694,
+        1695
+      ]
+    }
+  },
+  "capital_relocations": {
+    "VEN": {
+      "state": 488,
+      "province": 10879,
+      "city": "圭亚那城",
+      "score": 5
+    }
+  },
+  "renames": {
+    "PRU": "北秘鲁共和国",
+    "VEN": "玻利瓦尔游击军"
+  },
+  "state_changes": {
+    "301": {
+      "name": "301-paraguay.txt",
+      "before": {
+        "owner": "PAR",
+        "controller": "PAR",
+        "cores": [
+          "PAR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "PAR"
+        ],
+        "claims": [],
+        "demilitarized": true
+      }
+    },
+    "304": {
+      "name": "304-Lower Panama.txt",
+      "before": {
+        "owner": "PAN",
+        "controller": "PAN",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "CMT",
+        "controller": "CMT",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "307": {
+      "name": "307-Venezuela.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VFR",
+        "controller": "VFR",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "309": {
+      "name": "309-Dutch SA.txt",
+      "before": {
+        "owner": "SUR",
+        "controller": "SUR",
+        "cores": [
+          "SUR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "AGM",
+        "controller": "AGM",
+        "cores": [
+          "SUR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "311": {
+      "name": "311-BritMex.txt",
+      "before": {
+        "owner": "BLZ",
+        "controller": "BLZ",
+        "cores": [
+          "BLZ"
+        ],
+        "claims": [
+          "GUA"
+        ],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "MEX",
+        "controller": "MEX",
+        "cores": [
+          "BLZ"
+        ],
+        "claims": [],
+        "demilitarized": true
+      }
+    },
+    "312": {
+      "name": "312-Honduras.txt",
+      "before": {
+        "owner": "HON",
+        "controller": "HON",
+        "cores": [
+          "HON"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "CMT",
+        "controller": "CMT",
+        "cores": [
+          "HON"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "313": {
+      "name": "313-Guatemala.txt",
+      "before": {
+        "owner": "GUA",
+        "controller": "GUA",
+        "cores": [
+          "GUA"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "MEX",
+        "controller": "MEX",
+        "cores": [
+          "GUA"
+        ],
+        "claims": [],
+        "demilitarized": true
+      }
+    },
+    "316": {
+      "name": "316-Costa Rica.txt",
+      "before": {
+        "owner": "COS",
+        "controller": "COS",
+        "cores": [
+          "COS"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "CMT",
+        "controller": "CMT",
+        "cores": [
+          "COS"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "488": {
+      "name": "488-Bolivar.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "489": {
+      "name": "489-Monagas.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VFR",
+        "controller": "VFR",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "490": {
+      "name": "490-Pastaza.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "ECU",
+        "controller": "ECU",
+        "cores": [
+          "ECU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "492": {
+      "name": "492-Piura.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "512": {
+      "name": "512-Patagonia.txt",
+      "before": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "PTG",
+        "controller": "PTG",
+        "cores": [
+          "ARG",
+          "PTG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "685": {
+      "name": "685-Panama Canal.txt",
+      "before": {
+        "owner": "PAN",
+        "controller": "PAN",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "CMT",
+        "controller": "CMT",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "687": {
+      "name": "687-Mabaruma.txt",
+      "before": {
+        "owner": "GYA",
+        "controller": "GYA",
+        "cores": [
+          "GYA"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "AGM",
+        "controller": "AGM",
+        "cores": [
+          "GYA"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "688": {
+      "name": "688-Chaco Boreal.txt",
+      "before": {
+        "owner": "PAR",
+        "controller": "PAR",
+        "cores": [
+          "BOL",
+          "PAR"
+        ],
+        "claims": [
+          "BOL"
+        ],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "BOL",
+        "controller": "BOL",
+        "cores": [
+          "BOL",
+          "PAR"
+        ],
+        "claims": [
+          "BOL"
+        ],
+        "demilitarized": false
+      }
+    },
+    "947": {
+      "name": "947 - Tacna.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "953": {
+      "name": "953 - Tierra del Fuego.txt",
+      "before": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG"
+        ],
+        "claims": [
+          "CHL"
+        ],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "PTG",
+        "controller": "PTG",
+        "cores": [
+          "ARG",
+          "PTG"
+        ],
+        "claims": [
+          "CHL"
+        ],
+        "demilitarized": false
+      }
+    },
+    "954": {
+      "name": "954 - Santa Cruz.txt",
+      "before": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "PTG",
+        "controller": "PTG",
+        "cores": [
+          "ARG",
+          "PTG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "955": {
+      "name": "955 - Chubut.txt",
+      "before": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "PTG",
+        "controller": "PTG",
+        "cores": [
+          "ARG",
+          "PTG"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "957": {
+      "name": "957 - Formosa.txt",
+      "before": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG"
+        ],
+        "claims": [
+          "BOL",
+          "PAR"
+        ],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "ARG",
+        "controller": "ARG",
+        "cores": [
+          "ARG",
+          "PAR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1670": {
+      "name": "1670-North Loreto.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "ECU",
+        "controller": "ECU",
+        "cores": [
+          "ECU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1671": {
+      "name": "1671-Puno.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1672": {
+      "name": "1672-Madre de Dios.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1673": {
+      "name": "1673-Cusco.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1674": {
+      "name": "1674-Ica.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1675": {
+      "name": "1675-Ayacucho.txt",
+      "before": {
+        "owner": "PRU",
+        "controller": "PRU",
+        "cores": [
+          "PRU"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "SPE",
+        "controller": "SPE",
+        "cores": [
+          "SPE"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1691": {
+      "name": "1691-South Bolívar.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1692": {
+      "name": "1692-Delta Amacuro.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1693": {
+      "name": "1693-Anzoátegui.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VFR",
+        "controller": "VFR",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1694": {
+      "name": "1694-Apure.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VFR",
+        "controller": "VFR",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1695": {
+      "name": "1695-Falcón.txt",
+      "before": {
+        "owner": "VEN",
+        "controller": "VEN",
+        "cores": [
+          "VEN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "VFR",
+        "controller": "VFR",
+        "cores": [
+          "VEN",
+          "VFR"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1696": {
+      "name": "1696-Georgetown.txt",
+      "before": {
+        "owner": "GYA",
+        "controller": "GYA",
+        "cores": [
+          "GYA"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "AGM",
+        "controller": "AGM",
+        "cores": [
+          "GYA"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    },
+    "1697": {
+      "name": "1697-Upper Panama.txt",
+      "before": {
+        "owner": "PAN",
+        "controller": "PAN",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      },
+      "after": {
+        "owner": "CMT",
+        "controller": "CMT",
+        "cores": [
+          "PAN"
+        ],
+        "claims": [],
+        "demilitarized": false
+      }
+    }
+  },
+  "demilitarized": [
+    301,
+    311,
+    313
+  ],
+  "sources_with_no_owned_states": [
+    "BLZ",
+    "COS",
+    "GUA",
+    "GYA",
+    "HON",
+    "PAN",
+    "PAR",
+    "SUR"
+  ],
+  "files": [
+    "common/countries/APDC_americas_AGM.txt",
+    "common/countries/APDC_americas_CMT.txt",
+    "common/countries/APDC_americas_PTG.txt",
+    "common/countries/APDC_americas_SPE.txt",
+    "common/countries/APDC_americas_VFR.txt",
+    "common/countries/Venezula.txt",
+    "common/countries/colors.txt",
+    "common/country_tags/06_apdc_americas.txt",
+    "common/names/APDC_americas.txt",
+    "gfx/flags/AGM.tga",
+    "gfx/flags/AGM_authoritarianism.tga",
+    "gfx/flags/AGM_communism.tga",
+    "gfx/flags/AGM_conservatism.tga",
+    "gfx/flags/AGM_dictatorship.tga",
+    "gfx/flags/AGM_fascism.tga",
+    "gfx/flags/AGM_fundamentalism.tga",
+    "gfx/flags/AGM_liberalism.tga",
+    "gfx/flags/AGM_social_democracy.tga",
+    "gfx/flags/AGM_socialism.tga",
+    "gfx/flags/CMT.tga",
+    "gfx/flags/CMT_authoritarianism.tga",
+    "gfx/flags/CMT_communism.tga",
+    "gfx/flags/CMT_conservatism.tga",
+    "gfx/flags/CMT_dictatorship.tga",
+    "gfx/flags/CMT_fascism.tga",
+    "gfx/flags/CMT_fundamentalism.tga",
+    "gfx/flags/CMT_liberalism.tga",
+    "gfx/flags/CMT_social_democracy.tga",
+    "gfx/flags/CMT_socialism.tga",
+    "gfx/flags/PTG.tga",
+    "gfx/flags/PTG_authoritarianism.tga",
+    "gfx/flags/PTG_communism.tga",
+    "gfx/flags/PTG_conservatism.tga",
+    "gfx/flags/PTG_dictatorship.tga",
+    "gfx/flags/PTG_fascism.tga",
+    "gfx/flags/PTG_fundamentalism.tga",
+    "gfx/flags/PTG_liberalism.tga",
+    "gfx/flags/PTG_social_democracy.tga",
+    "gfx/flags/PTG_socialism.tga",
+    "gfx/flags/SPE.tga",
+    "gfx/flags/SPE_authoritarianism.tga",
+    "gfx/flags/SPE_communism.tga",
+    "gfx/flags/SPE_conservatism.tga",
+    "gfx/flags/SPE_dictatorship.tga",
+    "gfx/flags/SPE_fascism.tga",
+    "gfx/flags/SPE_fundamentalism.tga",
+    "gfx/flags/SPE_liberalism.tga",
+    "gfx/flags/SPE_social_democracy.tga",
+    "gfx/flags/SPE_socialism.tga",
+    "gfx/flags/VFR.tga",
+    "gfx/flags/VFR_authoritarianism.tga",
+    "gfx/flags/VFR_communism.tga",
+    "gfx/flags/VFR_conservatism.tga",
+    "gfx/flags/VFR_dictatorship.tga",
+    "gfx/flags/VFR_fascism.tga",
+    "gfx/flags/VFR_fundamentalism.tga",
+    "gfx/flags/VFR_liberalism.tga",
+    "gfx/flags/VFR_social_democracy.tga",
+    "gfx/flags/VFR_socialism.tga",
+    "gfx/flags/medium/AGM.tga",
+    "gfx/flags/medium/AGM_authoritarianism.tga",
+    "gfx/flags/medium/AGM_communism.tga",
+    "gfx/flags/medium/AGM_conservatism.tga",
+    "gfx/flags/medium/AGM_dictatorship.tga",
+    "gfx/flags/medium/AGM_fascism.tga",
+    "gfx/flags/medium/AGM_fundamentalism.tga",
+    "gfx/flags/medium/AGM_liberalism.tga",
+    "gfx/flags/medium/AGM_social_democracy.tga",
+    "gfx/flags/medium/AGM_socialism.tga",
+    "gfx/flags/medium/CMT.tga",
+    "gfx/flags/medium/CMT_authoritarianism.tga",
+    "gfx/flags/medium/CMT_communism.tga",
+    "gfx/flags/medium/CMT_conservatism.tga",
+    "gfx/flags/medium/CMT_dictatorship.tga",
+    "gfx/flags/medium/CMT_fascism.tga",
+    "gfx/flags/medium/CMT_fundamentalism.tga",
+    "gfx/flags/medium/CMT_liberalism.tga",
+    "gfx/flags/medium/CMT_social_democracy.tga",
+    "gfx/flags/medium/CMT_socialism.tga",
+    "gfx/flags/medium/PTG.tga",
+    "gfx/flags/medium/PTG_authoritarianism.tga",
+    "gfx/flags/medium/PTG_communism.tga",
+    "gfx/flags/medium/PTG_conservatism.tga",
+    "gfx/flags/medium/PTG_dictatorship.tga",
+    "gfx/flags/medium/PTG_fascism.tga",
+    "gfx/flags/medium/PTG_fundamentalism.tga",
+    "gfx/flags/medium/PTG_liberalism.tga",
+    "gfx/flags/medium/PTG_social_democracy.tga",
+    "gfx/flags/medium/PTG_socialism.tga",
+    "gfx/flags/medium/SPE.tga",
+    "gfx/flags/medium/SPE_authoritarianism.tga",
+    "gfx/flags/medium/SPE_communism.tga",
+    "gfx/flags/medium/SPE_conservatism.tga",
+    "gfx/flags/medium/SPE_dictatorship.tga",
+    "gfx/flags/medium/SPE_fascism.tga",
+    "gfx/flags/medium/SPE_fundamentalism.tga",
+    "gfx/flags/medium/SPE_liberalism.tga",
+    "gfx/flags/medium/SPE_social_democracy.tga",
+    "gfx/flags/medium/SPE_socialism.tga",
+    "gfx/flags/medium/VFR.tga",
+    "gfx/flags/medium/VFR_authoritarianism.tga",
+    "gfx/flags/medium/VFR_communism.tga",
+    "gfx/flags/medium/VFR_conservatism.tga",
+    "gfx/flags/medium/VFR_dictatorship.tga",
+    "gfx/flags/medium/VFR_fascism.tga",
+    "gfx/flags/medium/VFR_fundamentalism.tga",
+    "gfx/flags/medium/VFR_liberalism.tga",
+    "gfx/flags/medium/VFR_social_democracy.tga",
+    "gfx/flags/medium/VFR_socialism.tga",
+    "gfx/flags/small/AGM.tga",
+    "gfx/flags/small/AGM_authoritarianism.tga",
+    "gfx/flags/small/AGM_communism.tga",
+    "gfx/flags/small/AGM_conservatism.tga",
+    "gfx/flags/small/AGM_dictatorship.tga",
+    "gfx/flags/small/AGM_fascism.tga",
+    "gfx/flags/small/AGM_fundamentalism.tga",
+    "gfx/flags/small/AGM_liberalism.tga",
+    "gfx/flags/small/AGM_social_democracy.tga",
+    "gfx/flags/small/AGM_socialism.tga",
+    "gfx/flags/small/CMT.tga",
+    "gfx/flags/small/CMT_authoritarianism.tga",
+    "gfx/flags/small/CMT_communism.tga",
+    "gfx/flags/small/CMT_conservatism.tga",
+    "gfx/flags/small/CMT_dictatorship.tga",
+    "gfx/flags/small/CMT_fascism.tga",
+    "gfx/flags/small/CMT_fundamentalism.tga",
+    "gfx/flags/small/CMT_liberalism.tga",
+    "gfx/flags/small/CMT_social_democracy.tga",
+    "gfx/flags/small/CMT_socialism.tga",
+    "gfx/flags/small/PTG.tga",
+    "gfx/flags/small/PTG_authoritarianism.tga",
+    "gfx/flags/small/PTG_communism.tga",
+    "gfx/flags/small/PTG_conservatism.tga",
+    "gfx/flags/small/PTG_dictatorship.tga",
+    "gfx/flags/small/PTG_fascism.tga",
+    "gfx/flags/small/PTG_fundamentalism.tga",
+    "gfx/flags/small/PTG_liberalism.tga",
+    "gfx/flags/small/PTG_social_democracy.tga",
+    "gfx/flags/small/PTG_socialism.tga",
+    "gfx/flags/small/SPE.tga",
+    "gfx/flags/small/SPE_authoritarianism.tga",
+    "gfx/flags/small/SPE_communism.tga",
+    "gfx/flags/small/SPE_conservatism.tga",
+    "gfx/flags/small/SPE_dictatorship.tga",
+    "gfx/flags/small/SPE_fascism.tga",
+    "gfx/flags/small/SPE_fundamentalism.tga",
+    "gfx/flags/small/SPE_liberalism.tga",
+    "gfx/flags/small/SPE_social_democracy.tga",
+    "gfx/flags/small/SPE_socialism.tga",
+    "gfx/flags/small/VFR.tga",
+    "gfx/flags/small/VFR_authoritarianism.tga",
+    "gfx/flags/small/VFR_communism.tga",
+    "gfx/flags/small/VFR_conservatism.tga",
+    "gfx/flags/small/VFR_dictatorship.tga",
+    "gfx/flags/small/VFR_fascism.tga",
+    "gfx/flags/small/VFR_fundamentalism.tga",
+    "gfx/flags/small/VFR_liberalism.tga",
+    "gfx/flags/small/VFR_social_democracy.tga",
+    "gfx/flags/small/VFR_socialism.tga",
+    "history/countries/AGM - American Guiana Military District.txt",
+    "history/countries/BOL - Bolivia.txt",
+    "history/countries/CMT - Central American Federal Mandate.txt",
+    "history/countries/PTG - Patagonian Alliance.txt",
+    "history/countries/SPE - Republic of South Peru.txt",
+    "history/countries/USA - USA.txt",
+    "history/countries/VEN - Venezula.txt",
+    "history/countries/VFR - Federal Republic of Venezuela.txt",
+    "history/states/1670-North Loreto.txt",
+    "history/states/1671-Puno.txt",
+    "history/states/1672-Madre de Dios.txt",
+    "history/states/1673-Cusco.txt",
+    "history/states/1674-Ica.txt",
+    "history/states/1675-Ayacucho.txt",
+    "history/states/1691-South Bolívar.txt",
+    "history/states/1692-Delta Amacuro.txt",
+    "history/states/1693-Anzoátegui.txt",
+    "history/states/1694-Apure.txt",
+    "history/states/1695-Falcón.txt",
+    "history/states/1696-Georgetown.txt",
+    "history/states/1697-Upper Panama.txt",
+    "history/states/301-paraguay.txt",
+    "history/states/304-Lower Panama.txt",
+    "history/states/307-Venezuela.txt",
+    "history/states/309-Dutch SA.txt",
+    "history/states/311-BritMex.txt",
+    "history/states/312-Honduras.txt",
+    "history/states/313-Guatemala.txt",
+    "history/states/316-Costa Rica.txt",
+    "history/states/488-Bolivar.txt",
+    "history/states/489-Monagas.txt",
+    "history/states/490-Pastaza.txt",
+    "history/states/492-Piura.txt",
+    "history/states/512-Patagonia.txt",
+    "history/states/685-Panama Canal.txt",
+    "history/states/687-Mabaruma.txt",
+    "history/states/688-Chaco Boreal.txt",
+    "history/states/947 - Tacna.txt",
+    "history/states/953 - Tierra del Fuego.txt",
+    "history/states/954 - Santa Cruz.txt",
+    "history/states/955 - Chubut.txt",
+    "history/states/957 - Formosa.txt",
+    "localisation/replace/zzzzzzz_APDC_americas_l_braz_por.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_english.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_french.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_german.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_japanese.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_korean.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_polish.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_russian.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_simp_chinese.yml",
+    "localisation/replace/zzzzzzz_APDC_americas_l_spanish.yml",
+    "tools/assets/pollution/initial_states.json",
+    "tools/map_maintenance/baseline/americas_identity_20261127.json",
+    "tools/map_maintenance/baseline/initial_territories.json"
+  ]
+}

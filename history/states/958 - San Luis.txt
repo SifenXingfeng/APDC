@@ -1,9 +1,10 @@
 state = {
 	id = 958
 	name = "STATE_958"
-	manpower = 602403
+	manpower = 1657091
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = ARG
 		controller = ARG
 		add_core_of = ARG
@@ -20,10 +21,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 2
 		}
 		set_state_flag = GDP_regions_la_pampa
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2149
 		10935

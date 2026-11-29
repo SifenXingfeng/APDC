@@ -190,6 +190,8 @@ COG_colonial_maritime_company = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -218,6 +220,8 @@ COG_rawji_group = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -246,6 +250,8 @@ COG_ccci = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -274,6 +280,8 @@ COG_forminiere = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -301,7 +309,9 @@ COG_transports_et_ports = {
 				has_dlc = "Gotterdammerung"
 			}
 
-			available = {	
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+	
 				OR = {
 					always = no
 					always = no
@@ -333,6 +343,8 @@ COG_sabena_civilian_designer = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -373,6 +385,8 @@ COG_explosifs_congo = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				always = no
 			}
 
@@ -400,6 +414,8 @@ COG_explosifs_congo = {
 		}
 
 COG_fn_herstal = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = BEL_fn_herstal_organization
 			
@@ -416,6 +432,8 @@ COG_fn_herstal = {
 		}
 
 fonderie_royale_de_canons_leopoldville = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = BEL_fonderie_royale_de_canons_liege
 			
@@ -432,6 +450,8 @@ fonderie_royale_de_canons_leopoldville = {
 		}
 
 COG_minerva_imperia_motorized = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = BEL_minerva_imperia_motorized_organization
 
@@ -456,6 +476,8 @@ COG_minerva_imperia_motorized = {
 		
 	
 COG_renard = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			picture = BEL_renard_organization
 			
@@ -484,7 +506,9 @@ COG_renard = {
 		
 		
 	
-COG_cockerill_shipyards = { 
+COG_cockerill_shipyards = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+ 
 
 			picture = BEL_cockerill_shipyards_organization
 			

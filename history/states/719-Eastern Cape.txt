@@ -32,11 +32,12 @@ state = {
 		17838
 		17840
 	}
-	manpower = 1981079
+	manpower = 5046053
 	buildings_max_level_factor = 1
 	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SAF
 		controller = SAF
 		add_core_of = SAF
@@ -61,8 +62,14 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_civilian_industrial_complex = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 1
 			infrastructure = 3
-			industrial_complex = 2
+			industrial_complex = 1
 			4696 = {
 				naval_base = 2
 			}
@@ -71,5 +78,9 @@ state = {
 			}
 			air_base = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

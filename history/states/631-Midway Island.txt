@@ -6,11 +6,12 @@ state = {
 		19996
 		20001
 	}
-	manpower = 107398
+	manpower = 2
 	buildings_max_level_factor = 1
-	state_category = tiny_island
+	state_category = large_island
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = USA
 		controller = USA
 		add_core_of = HAW
@@ -20,5 +21,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

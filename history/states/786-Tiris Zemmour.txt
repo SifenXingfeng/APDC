@@ -8,11 +8,12 @@ state = {
 		14365
 		14376
 	}
-	manpower = 38813
+	manpower = 258764
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = pastoral
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = MRT
 		controller = MRT
 		add_core_of = MRT
@@ -23,5 +24,9 @@ state = {
 		buildings = {
 			infrastructure = 0
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -14,11 +14,12 @@ state = {
 		19709
 		19723
 	}
-	manpower = 298571
+	manpower = 2122848
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = large_town
 	local_supplies = 1
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -35,6 +36,9 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_agricultural_park = 4
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 1
 		}
 		set_variable = {
@@ -44,5 +48,9 @@ state = {
 			china_region_ref = 5
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

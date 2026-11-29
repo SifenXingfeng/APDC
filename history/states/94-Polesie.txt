@@ -2,6 +2,7 @@ state = {
 	id = 94
 	name = "STATE_94"
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -14,10 +15,18 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_purification_tower = 2
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 2
 		}
 		set_state_flag = GDP_category_rural
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		535
 		3256
@@ -33,8 +42,8 @@ state = {
 		18218
 		18222
 	}
-	manpower = 1232200
+	manpower = 174180
 	buildings_max_level_factor = 1.000
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0.0
 }

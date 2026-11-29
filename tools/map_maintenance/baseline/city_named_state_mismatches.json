@@ -237,11 +237,79 @@
     }
   ],
   "latest_added_renamed_state_review": {
-    "date": "2026-11-06",
-    "report": "docs/map-maintenance/20261106-taraz/city-review.json",
-    "city_named_states_checked": 2,
+    "date": "2026-11-27",
+    "report": "docs/map-maintenance/20261127-state-boundaries/city-review.json",
+    "city_named_states_checked": 18,
     "mismatches": [],
-    "border_uncertain": [],
+    "border_uncertain": [
+      {
+        "state_name": "莫吉廖夫",
+        "state_id": 1657,
+        "status": "within two pixels",
+        "matches": [
+          {
+            "name": "Mahilyow",
+            "province": 9289,
+            "state": 204,
+            "population": 352896,
+            "geo_id": 625665,
+            "lon": 30.34044,
+            "lat": 53.90876,
+            "coast_snap": 0.0,
+            "near": [
+              204,
+              1657
+            ],
+            "source": "fixed GeoNames and Patterson fit"
+          }
+        ]
+      },
+      {
+        "state_name": "圣马力诺",
+        "state_id": 1660,
+        "status": "within two pixels",
+        "matches": [
+          {
+            "name": "San Marino",
+            "province": 9924,
+            "state": 161,
+            "population": 4500,
+            "geo_id": 3168070,
+            "lon": 12.44639,
+            "lat": 43.93667,
+            "coast_snap": 0.0,
+            "near": [
+              157,
+              161,
+              1660
+            ],
+            "source": "fixed GeoNames and Patterson fit"
+          }
+        ]
+      },
+      {
+        "state_name": "摩纳哥",
+        "state_id": 1661,
+        "status": "within two pixels",
+        "matches": [
+          {
+            "name": "Monaco",
+            "province": 9909,
+            "state": 735,
+            "population": 32965,
+            "geo_id": 2993458,
+            "lon": 7.42145,
+            "lat": 43.73718,
+            "coast_snap": 1.0,
+            "near": [
+              735,
+              1661
+            ],
+            "source": "fixed GeoNames and Patterson fit"
+          }
+        ]
+      }
+    ],
     "unresolved": []
   },
   "latest_city_province_alignment": {

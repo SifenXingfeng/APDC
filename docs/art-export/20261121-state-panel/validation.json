@@ -1,0 +1,62 @@
+{
+  "output": "D:\\Desktop\\APDC 地区面板美术素材",
+  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261121-081721-state-panel-asset-export",
+  "png_count": 10248,
+  "source_png_count": 9311,
+  "split_frame_count": 937,
+  "direct_gfx_count": 45,
+  "direct_static_gfx_count": 44,
+  "dynamic_flag_gfx_count": 1,
+  "direct_texture_count": 49,
+  "direct_reference_complete": true,
+  "rgba_pixel_verification": true,
+  "direct_texture_contact_sheet_verified": true,
+  "categories": {
+    "06_动态国旗": 8351,
+    "01_面板背景按钮与边框": 40,
+    "07_驻军模板动态图标": 657,
+    "02_建筑图标槽位与损坏条": 40,
+    "03_人口资源抵抗与顺从": 20,
+    "05_地区修正与战略地点": 101,
+    "04_地形与天气": 102
+  },
+  "missing_optional_native_sources": [
+    {
+      "sprite": "GFX_unit_jungle_pioneers_support_icon_medium_white",
+      "texture": "gfx/interface/counters/divisions_small/onmap_unit_jungle_pioneers_support_icon_white.dds",
+      "definition": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\interface\\subuniticons.gfx"
+    },
+    {
+      "sprite": "GFX_unit_mountaineers_ski_icon_medium",
+      "texture": "gfx/interface/counters/divisions_large/unit_mountain_ski_icon.dds",
+      "definition": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\interface\\subuniticons.gfx"
+    }
+  ],
+  "unrelated_native_parse_notes": [
+    {
+      "file": "interface/aap_technologies.gfx",
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\dlc\\dlc029_allied_armor_pack\\interface\\aap_technologies.gfx",
+      "error": "Unclosed block"
+    },
+    {
+      "file": "interface/powerbalanceview.gfx",
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\interface\\powerbalanceview.gfx",
+      "error": "Unclosed block"
+    }
+  ],
+  "game_launched": false,
+  "runtime_game_files_modified": false,
+  "developer_tool_changes": {
+    "tools/compile.py": {
+      "before_sha256": "cdb45f6496bcb7e93f70fca3b7b61d5dd3b762c08cf3485d088015f45ed2f1ba",
+      "after_sha256": "76bb81714e7565bf694617270550c0106d2fcc3ba5100a73bc141d33d0679538",
+      "diff": "--- before/tools/compile.py\n+++ after/tools/compile.py\n@@ -7,6 +7,7 @@\n \n ROOT = Path(__file__).resolve().parent.parent\n TARGETS = {\n+    'state-panel-assets': ('export_state_panel_assets.py', 'Export effective state/province panel artwork as lossless PNGs; no game changes'),\n     'strategic-regions': ('strategic_regions.py', 'Audit strategic-region connectivity against current province pixels and whole states'),\n     'cooperation-map-palette': ('cooperation_map_palette.py', 'Check or regenerate country colors for the cooperation map mode'),\n     'head-of-state-ui': ('head_of_state_ui.py', 'Maintain head-of-state portraits/names and remove unrequested subtype panels; default check'),\n"
+    },
+    "tools/README.md": {
+      "before_sha256": "47218aecb020e780a0022cba64d4a7ca164762cbc38bb99bd9a51fcbf4430863",
+      "after_sha256": "9b4679aa5402ba5355df13d041e659eba81534e04e5b1a6eb9a94b94110b61d7",
+      "diff": "--- before/tools/README.md\n+++ after/tools/README.md\n@@ -18,6 +18,8 @@\n ```\n \n 任务名后面的参数原样传给相应实现。议会支持 `--backup <目录>`、`--assets-only`、`--import-data`、`--game-dir <游戏安装目录>`。`economy` 等旧生成任务仍须先核查各自的输入和副作用，统一入口不会自动执行其他系统或启动游戏。\n+\n+地区面板贴图导出：`python -X utf8 tools/compile.py state-panel-assets --output \"D:/Desktop/APDC 地区面板美术素材\"`。按当前启用模组、实际运行日志和有效覆盖关系导出背景、按钮、建筑槽、图标、动态地形／地区修正及国旗；保留原图条并附明确多帧图片的拆分帧，逐张核对原尺寸和 RGBA 像素。`--plan` 只读列出解析结果；`--no-flags` 可省略动态国旗。目标目录须全新或为空；不修改游戏文件，也不启动游戏。\n \n `python -X utf8 tools/compile.py strategic-regions --output <报告目录>` 根据当前地块位图、州列表及战略区域扫描连通性；报告区分同一陆块上的断开部分与天然岛屿。`--apply-plan <已复核计划>` 在输入哈希仍一致时只调整整州的战略区域归属，保存原字节备份；`--audit` 核对覆盖、连通与保护结果；`--prepare-qa <全新目录>` 只准备独立2060德国开局，`--audit-runtime <目录>` 核对实际存档与进程清理。所有入口均不启动游戏。详见 [战略区域飞地修正](../docs/map-maintenance/20261119-strategic-enclaves/README.md)。\n \n"
+    }
+  },
+  "export_manifest_sha256": "7e66e74421216caa4e93210d908758a0601c5e8b6b651c9046b5c7bbcf5bbcc0"
+}

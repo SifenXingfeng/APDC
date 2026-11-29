@@ -1,0 +1,1560 @@
+APDC_spec_resolve_auto = {
+if = {
+limit = {
+APDC_spec_auto_needs_military = yes
+}
+set_temp_variable = { APDC_spec_wanted = 5 }
+}
+else_if = {
+limit = {
+OR = { has_state_category = metropolis has_state_category = megalopolis }
+}
+set_temp_variable = { APDC_spec_wanted = 2 }
+}
+else_if = {
+limit = {
+has_state_category = large_town
+}
+set_temp_variable = { APDC_spec_wanted = 3 }
+}
+else_if = {
+limit = {
+OR = { has_state_category = large_island has_state_category = town }
+}
+if = {
+limit = {
+OR = { check_variable = { building_level@APDC_civilian_industrial_complex > 0 } check_variable = { building_level@APDC_military_industrial_complex > 0 } check_variable = { building_level@APDC_dockyard_industrial_complex > 0 } }
+}
+set_temp_variable = { APDC_spec_wanted = 3 }
+}
+else_if = {
+limit = {
+OR = { check_variable = { building_level@stronghold_network > 0 } check_variable = { building_level@APDC_agricultural_research_center > 0 } check_variable = { building_level@APDC_mining_hub > 0 } }
+}
+set_temp_variable = { APDC_spec_wanted = 4 }
+}
+else = {
+set_temp_variable = { APDC_spec_balance = 0 }
+add_to_temp_variable = { APDC_spec_balance = building_level@industrial_complex }
+add_to_temp_variable = { APDC_spec_balance = building_level@arms_factory }
+add_to_temp_variable = { APDC_spec_balance = building_level@dockyard }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_eco_private_civ }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_eco_private_mil }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@APDC_agricultural_park }
+if = {
+limit = {
+check_variable = { APDC_spec_balance > 0 }
+}
+set_temp_variable = { APDC_spec_wanted = 3 }
+}
+else = {
+set_temp_variable = { APDC_spec_wanted = 4 }
+}
+
+}
+
+}
+else_if = {
+limit = {
+OR = { has_state_category = city has_state_category = large_city }
+}
+if = {
+limit = {
+OR = { check_variable = { building_level@APDC_supercomputer_complex > 0 } check_variable = { building_level@APDC_medical_complex > 0 } check_variable = { building_level@APDC_basic_education_research_center > 0 } check_variable = { building_level@APDC_officer_education_base > 0 } check_variable = { building_level@APDC_academy_of_social_sciences > 0 } check_variable = { building_level@APDC_special_economic_zone > 0 } check_variable = { building_level@APDC_government_building > 0 } }
+}
+set_temp_variable = { APDC_spec_wanted = 2 }
+}
+else_if = {
+limit = {
+OR = { check_variable = { building_level@APDC_civilian_industrial_complex > 0 } check_variable = { building_level@APDC_military_industrial_complex > 0 } check_variable = { building_level@APDC_dockyard_industrial_complex > 0 } }
+}
+set_temp_variable = { APDC_spec_wanted = 3 }
+}
+else = {
+set_temp_variable = { APDC_spec_balance = 0 }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_basic_education_school }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_officer_school }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_social_sciences_school }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_research_center }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_medical_center }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_office_park }
+add_to_temp_variable = { APDC_spec_balance = building_level@APDC_administrative_hub }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@industrial_complex }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@arms_factory }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@dockyard }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@APDC_eco_private_civ }
+subtract_from_temp_variable = { APDC_spec_balance = building_level@APDC_eco_private_mil }
+if = {
+limit = {
+check_variable = { APDC_spec_balance > 0 }
+}
+set_temp_variable = { APDC_spec_wanted = 2 }
+}
+else = {
+set_temp_variable = { APDC_spec_wanted = 3 }
+}
+
+}
+
+}
+else = {
+set_temp_variable = { APDC_spec_wanted = 4 }
+}
+
+}
+
+APDC_spec_publish = {
+if = {
+limit = {
+NOT = { check_variable = { APDC_spec_result = APDC_spec_wanted } }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_capital }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_capital }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_downtown }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_downtown }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_industrial }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_industrial }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_suburb }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_suburb }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_military }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_military }
+}
+if = {
+limit = {
+has_dynamic_modifier = { modifier = APDC_region_spec_contract }
+}
+remove_dynamic_modifier = { modifier = APDC_region_spec_contract }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 1 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_capital }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 2 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_downtown }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 3 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_industrial }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 4 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_suburb }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 5 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_military }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_wanted = 6 }
+}
+add_dynamic_modifier = { modifier = APDC_region_spec_contract }
+}
+force_update_dynamic_modifier = yes
+if = {
+limit = {
+OR = { check_variable = { APDC_spec_result = 6 } check_variable = { APDC_spec_wanted = 6 } }
+}
+APDC_shared_refresh_building_effects = yes
+}
+set_variable = { APDC_spec_result = APDC_spec_wanted }
+}
+
+}
+
+APDC_spec_watch_construction = {
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@APDC_academy_of_social_sciences = APDC_spec_seen_APDC_academy_of_social_sciences } } NOT = { check_variable = { building_level@APDC_administrative_hub = APDC_spec_seen_APDC_administrative_hub } } NOT = { check_variable = { building_level@APDC_agricultural_park = APDC_spec_seen_APDC_agricultural_park } } NOT = { check_variable = { building_level@APDC_agricultural_research_center = APDC_spec_seen_APDC_agricultural_research_center } } NOT = { check_variable = { building_level@APDC_basic_education_research_center = APDC_spec_seen_APDC_basic_education_research_center } } NOT = { check_variable = { building_level@APDC_basic_education_school = APDC_spec_seen_APDC_basic_education_school } } NOT = { check_variable = { building_level@APDC_civilian_industrial_complex = APDC_spec_seen_APDC_civilian_industrial_complex } } NOT = { check_variable = { building_level@APDC_dockyard_industrial_complex = APDC_spec_seen_APDC_dockyard_industrial_complex } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_academy_of_social_sciences = APDC_spec_seen_APDC_academy_of_social_sciences } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_academy_of_social_sciences > APDC_spec_seen_APDC_academy_of_social_sciences }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_academy_of_social_sciences = building_level@APDC_academy_of_social_sciences }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_administrative_hub = APDC_spec_seen_APDC_administrative_hub } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_administrative_hub > APDC_spec_seen_APDC_administrative_hub }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_administrative_hub = building_level@APDC_administrative_hub }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_agricultural_park = APDC_spec_seen_APDC_agricultural_park } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_agricultural_park > APDC_spec_seen_APDC_agricultural_park }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_agricultural_park = building_level@APDC_agricultural_park }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_agricultural_research_center = APDC_spec_seen_APDC_agricultural_research_center } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_agricultural_research_center > APDC_spec_seen_APDC_agricultural_research_center }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_agricultural_research_center = building_level@APDC_agricultural_research_center }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_basic_education_research_center = APDC_spec_seen_APDC_basic_education_research_center } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_basic_education_research_center > APDC_spec_seen_APDC_basic_education_research_center }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_basic_education_research_center = building_level@APDC_basic_education_research_center }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_basic_education_school = APDC_spec_seen_APDC_basic_education_school } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_basic_education_school > APDC_spec_seen_APDC_basic_education_school }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_basic_education_school = building_level@APDC_basic_education_school }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_civilian_industrial_complex = APDC_spec_seen_APDC_civilian_industrial_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_civilian_industrial_complex > APDC_spec_seen_APDC_civilian_industrial_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_civilian_industrial_complex = building_level@APDC_civilian_industrial_complex }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_dockyard_industrial_complex = APDC_spec_seen_APDC_dockyard_industrial_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_dockyard_industrial_complex > APDC_spec_seen_APDC_dockyard_industrial_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_dockyard_industrial_complex = building_level@APDC_dockyard_industrial_complex }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@APDC_eco_private_civ = APDC_spec_seen_APDC_eco_private_civ } } NOT = { check_variable = { building_level@APDC_eco_private_mil = APDC_spec_seen_APDC_eco_private_mil } } NOT = { check_variable = { building_level@APDC_government_building = APDC_spec_seen_APDC_government_building } } NOT = { check_variable = { building_level@APDC_isolation_wall = APDC_spec_seen_APDC_isolation_wall } } NOT = { check_variable = { building_level@APDC_medical_center = APDC_spec_seen_APDC_medical_center } } NOT = { check_variable = { building_level@APDC_medical_complex = APDC_spec_seen_APDC_medical_complex } } NOT = { check_variable = { building_level@APDC_military_industrial_complex = APDC_spec_seen_APDC_military_industrial_complex } } NOT = { check_variable = { building_level@APDC_mining_hub = APDC_spec_seen_APDC_mining_hub } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_eco_private_civ = APDC_spec_seen_APDC_eco_private_civ } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_eco_private_civ > APDC_spec_seen_APDC_eco_private_civ }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_eco_private_civ = building_level@APDC_eco_private_civ }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_eco_private_mil = APDC_spec_seen_APDC_eco_private_mil } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_eco_private_mil > APDC_spec_seen_APDC_eco_private_mil }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_eco_private_mil = building_level@APDC_eco_private_mil }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_government_building = APDC_spec_seen_APDC_government_building } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_government_building > APDC_spec_seen_APDC_government_building }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_government_building = building_level@APDC_government_building }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_isolation_wall = APDC_spec_seen_APDC_isolation_wall } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_isolation_wall > APDC_spec_seen_APDC_isolation_wall }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_isolation_wall = building_level@APDC_isolation_wall }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_medical_center = APDC_spec_seen_APDC_medical_center } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_medical_center > APDC_spec_seen_APDC_medical_center }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_medical_center = building_level@APDC_medical_center }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_medical_complex = APDC_spec_seen_APDC_medical_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_medical_complex > APDC_spec_seen_APDC_medical_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_medical_complex = building_level@APDC_medical_complex }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_military_industrial_complex = APDC_spec_seen_APDC_military_industrial_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_military_industrial_complex > APDC_spec_seen_APDC_military_industrial_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_military_industrial_complex = building_level@APDC_military_industrial_complex }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_mining_hub = APDC_spec_seen_APDC_mining_hub } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_mining_hub > APDC_spec_seen_APDC_mining_hub }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_mining_hub = building_level@APDC_mining_hub }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@APDC_office_park = APDC_spec_seen_APDC_office_park } } NOT = { check_variable = { building_level@APDC_officer_education_base = APDC_spec_seen_APDC_officer_education_base } } NOT = { check_variable = { building_level@APDC_officer_school = APDC_spec_seen_APDC_officer_school } } NOT = { check_variable = { building_level@APDC_purification_tower = APDC_spec_seen_APDC_purification_tower } } NOT = { check_variable = { building_level@APDC_research_center = APDC_spec_seen_APDC_research_center } } NOT = { check_variable = { building_level@APDC_social_sciences_school = APDC_spec_seen_APDC_social_sciences_school } } NOT = { check_variable = { building_level@APDC_special_economic_zone = APDC_spec_seen_APDC_special_economic_zone } } NOT = { check_variable = { building_level@APDC_supercomputer_complex = APDC_spec_seen_APDC_supercomputer_complex } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_office_park = APDC_spec_seen_APDC_office_park } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_office_park > APDC_spec_seen_APDC_office_park }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_office_park = building_level@APDC_office_park }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_officer_education_base = APDC_spec_seen_APDC_officer_education_base } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_officer_education_base > APDC_spec_seen_APDC_officer_education_base }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_officer_education_base = building_level@APDC_officer_education_base }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_officer_school = APDC_spec_seen_APDC_officer_school } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_officer_school > APDC_spec_seen_APDC_officer_school }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_officer_school = building_level@APDC_officer_school }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_purification_tower = APDC_spec_seen_APDC_purification_tower } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_purification_tower > APDC_spec_seen_APDC_purification_tower }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_purification_tower = building_level@APDC_purification_tower }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_research_center = APDC_spec_seen_APDC_research_center } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_research_center > APDC_spec_seen_APDC_research_center }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_research_center = building_level@APDC_research_center }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_social_sciences_school = APDC_spec_seen_APDC_social_sciences_school } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_social_sciences_school > APDC_spec_seen_APDC_social_sciences_school }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_social_sciences_school = building_level@APDC_social_sciences_school }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_special_economic_zone = APDC_spec_seen_APDC_special_economic_zone } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_special_economic_zone > APDC_spec_seen_APDC_special_economic_zone }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_special_economic_zone = building_level@APDC_special_economic_zone }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@APDC_supercomputer_complex = APDC_spec_seen_APDC_supercomputer_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@APDC_supercomputer_complex > APDC_spec_seen_APDC_supercomputer_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_APDC_supercomputer_complex = building_level@APDC_supercomputer_complex }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@air_base = APDC_spec_seen_air_base } } NOT = { check_variable = { building_level@air_facility = APDC_spec_seen_air_facility } } NOT = { check_variable = { building_level@anti_air_building = APDC_spec_seen_anti_air_building } } NOT = { check_variable = { building_level@arms_factory = APDC_spec_seen_arms_factory } } NOT = { check_variable = { building_level@bunker = APDC_spec_seen_bunker } } NOT = { check_variable = { building_level@canal_kiel = APDC_spec_seen_canal_kiel } } NOT = { check_variable = { building_level@canal_panama = APDC_spec_seen_canal_panama } } NOT = { check_variable = { building_level@cataract_dam_mountain = APDC_spec_seen_cataract_dam_mountain } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@air_base = APDC_spec_seen_air_base } }
+}
+if = {
+limit = {
+check_variable = { building_level@air_base > APDC_spec_seen_air_base }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_air_base = building_level@air_base }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@air_facility = APDC_spec_seen_air_facility } }
+}
+if = {
+limit = {
+check_variable = { building_level@air_facility > APDC_spec_seen_air_facility }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_air_facility = building_level@air_facility }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@anti_air_building = APDC_spec_seen_anti_air_building } }
+}
+if = {
+limit = {
+check_variable = { building_level@anti_air_building > APDC_spec_seen_anti_air_building }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_anti_air_building = building_level@anti_air_building }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@arms_factory = APDC_spec_seen_arms_factory } }
+}
+if = {
+limit = {
+check_variable = { building_level@arms_factory > APDC_spec_seen_arms_factory }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_arms_factory = building_level@arms_factory }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@bunker = APDC_spec_seen_bunker } }
+}
+if = {
+limit = {
+check_variable = { building_level@bunker > APDC_spec_seen_bunker }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_bunker = building_level@bunker }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@canal_kiel = APDC_spec_seen_canal_kiel } }
+}
+if = {
+limit = {
+check_variable = { building_level@canal_kiel > APDC_spec_seen_canal_kiel }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_canal_kiel = building_level@canal_kiel }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@canal_panama = APDC_spec_seen_canal_panama } }
+}
+if = {
+limit = {
+check_variable = { building_level@canal_panama > APDC_spec_seen_canal_panama }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_canal_panama = building_level@canal_panama }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@cataract_dam_mountain = APDC_spec_seen_cataract_dam_mountain } }
+}
+if = {
+limit = {
+check_variable = { building_level@cataract_dam_mountain > APDC_spec_seen_cataract_dam_mountain }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_cataract_dam_mountain = building_level@cataract_dam_mountain }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@coastal_bunker = APDC_spec_seen_coastal_bunker } } NOT = { check_variable = { building_level@commercial_nuclear_reactor = APDC_spec_seen_commercial_nuclear_reactor } } NOT = { check_variable = { building_level@dam = APDC_spec_seen_dam } } NOT = { check_variable = { building_level@dam_mountain = APDC_spec_seen_dam_mountain } } NOT = { check_variable = { building_level@dockyard = APDC_spec_seen_dockyard } } NOT = { check_variable = { building_level@energy_infrastructure = APDC_spec_seen_energy_infrastructure } } NOT = { check_variable = { building_level@fuel_silo = APDC_spec_seen_fuel_silo } } NOT = { check_variable = { building_level@industrial_complex = APDC_spec_seen_industrial_complex } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@coastal_bunker = APDC_spec_seen_coastal_bunker } }
+}
+if = {
+limit = {
+check_variable = { building_level@coastal_bunker > APDC_spec_seen_coastal_bunker }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_coastal_bunker = building_level@coastal_bunker }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@commercial_nuclear_reactor = APDC_spec_seen_commercial_nuclear_reactor } }
+}
+if = {
+limit = {
+check_variable = { building_level@commercial_nuclear_reactor > APDC_spec_seen_commercial_nuclear_reactor }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_commercial_nuclear_reactor = building_level@commercial_nuclear_reactor }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@dam = APDC_spec_seen_dam } }
+}
+if = {
+limit = {
+check_variable = { building_level@dam > APDC_spec_seen_dam }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_dam = building_level@dam }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@dam_mountain = APDC_spec_seen_dam_mountain } }
+}
+if = {
+limit = {
+check_variable = { building_level@dam_mountain > APDC_spec_seen_dam_mountain }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_dam_mountain = building_level@dam_mountain }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@dockyard = APDC_spec_seen_dockyard } }
+}
+if = {
+limit = {
+check_variable = { building_level@dockyard > APDC_spec_seen_dockyard }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_dockyard = building_level@dockyard }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@energy_infrastructure = APDC_spec_seen_energy_infrastructure } }
+}
+if = {
+limit = {
+check_variable = { building_level@energy_infrastructure > APDC_spec_seen_energy_infrastructure }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_energy_infrastructure = building_level@energy_infrastructure }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@fuel_silo = APDC_spec_seen_fuel_silo } }
+}
+if = {
+limit = {
+check_variable = { building_level@fuel_silo > APDC_spec_seen_fuel_silo }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_fuel_silo = building_level@fuel_silo }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@industrial_complex = APDC_spec_seen_industrial_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@industrial_complex > APDC_spec_seen_industrial_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_industrial_complex = building_level@industrial_complex }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@industrial_infrastructure = APDC_spec_seen_industrial_infrastructure } } NOT = { check_variable = { building_level@infrastructure = APDC_spec_seen_infrastructure } } NOT = { check_variable = { building_level@land_facility = APDC_spec_seen_land_facility } } NOT = { check_variable = { building_level@landmark_berlin_reichstag = APDC_spec_seen_landmark_berlin_reichstag } } NOT = { check_variable = { building_level@landmark_berlin_volkshalle = APDC_spec_seen_landmark_berlin_volkshalle } } NOT = { check_variable = { building_level@landmark_big_ben = APDC_spec_seen_landmark_big_ben } } NOT = { check_variable = { building_level@landmark_bojnice_castle = APDC_spec_seen_landmark_bojnice_castle } } NOT = { check_variable = { building_level@landmark_colosseum = APDC_spec_seen_landmark_colosseum } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@industrial_infrastructure = APDC_spec_seen_industrial_infrastructure } }
+}
+if = {
+limit = {
+check_variable = { building_level@industrial_infrastructure > APDC_spec_seen_industrial_infrastructure }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_industrial_infrastructure = building_level@industrial_infrastructure }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@infrastructure = APDC_spec_seen_infrastructure } }
+}
+if = {
+limit = {
+check_variable = { building_level@infrastructure > APDC_spec_seen_infrastructure }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_infrastructure = building_level@infrastructure }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@land_facility = APDC_spec_seen_land_facility } }
+}
+if = {
+limit = {
+check_variable = { building_level@land_facility > APDC_spec_seen_land_facility }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_land_facility = building_level@land_facility }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_berlin_reichstag = APDC_spec_seen_landmark_berlin_reichstag } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_berlin_reichstag > APDC_spec_seen_landmark_berlin_reichstag }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_berlin_reichstag = building_level@landmark_berlin_reichstag }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_berlin_volkshalle = APDC_spec_seen_landmark_berlin_volkshalle } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_berlin_volkshalle > APDC_spec_seen_landmark_berlin_volkshalle }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_berlin_volkshalle = building_level@landmark_berlin_volkshalle }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_big_ben = APDC_spec_seen_landmark_big_ben } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_big_ben > APDC_spec_seen_landmark_big_ben }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_big_ben = building_level@landmark_big_ben }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_bojnice_castle = APDC_spec_seen_landmark_bojnice_castle } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_bojnice_castle > APDC_spec_seen_landmark_bojnice_castle }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_bojnice_castle = building_level@landmark_bojnice_castle }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_colosseum = APDC_spec_seen_landmark_colosseum } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_colosseum > APDC_spec_seen_landmark_colosseum }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_colosseum = building_level@landmark_colosseum }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@landmark_cristo_redentor = APDC_spec_seen_landmark_cristo_redentor } } NOT = { check_variable = { building_level@landmark_eiffel_tower = APDC_spec_seen_landmark_eiffel_tower } } NOT = { check_variable = { building_level@landmark_forbidden_city = APDC_spec_seen_landmark_forbidden_city } } NOT = { check_variable = { building_level@landmark_great_wall_section = APDC_spec_seen_landmark_great_wall_section } } NOT = { check_variable = { building_level@landmark_hagia_sophia = APDC_spec_seen_landmark_hagia_sophia } } NOT = { check_variable = { building_level@landmark_hakko_ichiu = APDC_spec_seen_landmark_hakko_ichiu } } NOT = { check_variable = { building_level@landmark_hofburg_palace = APDC_spec_seen_landmark_hofburg_palace } } NOT = { check_variable = { building_level@landmark_kremlin = APDC_spec_seen_landmark_kremlin } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_cristo_redentor = APDC_spec_seen_landmark_cristo_redentor } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_cristo_redentor > APDC_spec_seen_landmark_cristo_redentor }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_cristo_redentor = building_level@landmark_cristo_redentor }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_eiffel_tower = APDC_spec_seen_landmark_eiffel_tower } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_eiffel_tower > APDC_spec_seen_landmark_eiffel_tower }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_eiffel_tower = building_level@landmark_eiffel_tower }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_forbidden_city = APDC_spec_seen_landmark_forbidden_city } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_forbidden_city > APDC_spec_seen_landmark_forbidden_city }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_forbidden_city = building_level@landmark_forbidden_city }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_great_wall_section = APDC_spec_seen_landmark_great_wall_section } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_great_wall_section > APDC_spec_seen_landmark_great_wall_section }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_great_wall_section = building_level@landmark_great_wall_section }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_hagia_sophia = APDC_spec_seen_landmark_hagia_sophia } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_hagia_sophia > APDC_spec_seen_landmark_hagia_sophia }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_hagia_sophia = building_level@landmark_hagia_sophia }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_hakko_ichiu = APDC_spec_seen_landmark_hakko_ichiu } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_hakko_ichiu > APDC_spec_seen_landmark_hakko_ichiu }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_hakko_ichiu = building_level@landmark_hakko_ichiu }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_hofburg_palace = APDC_spec_seen_landmark_hofburg_palace } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_hofburg_palace > APDC_spec_seen_landmark_hofburg_palace }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_hofburg_palace = building_level@landmark_hofburg_palace }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_kremlin = APDC_spec_seen_landmark_kremlin } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_kremlin > APDC_spec_seen_landmark_kremlin }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_kremlin = building_level@landmark_kremlin }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace = APDC_spec_seen_landmark_nanjing_presidential_palace } } NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace_gen = APDC_spec_seen_landmark_nanjing_presidential_palace_gen } } NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace_prc = APDC_spec_seen_landmark_nanjing_presidential_palace_prc } } NOT = { check_variable = { building_level@landmark_national_diet = APDC_spec_seen_landmark_national_diet } } NOT = { check_variable = { building_level@landmark_prague_castle = APDC_spec_seen_landmark_prague_castle } } NOT = { check_variable = { building_level@landmark_sadabad_complex = APDC_spec_seen_landmark_sadabad_complex } } NOT = { check_variable = { building_level@landmark_statue_of_liberty = APDC_spec_seen_landmark_statue_of_liberty } } NOT = { check_variable = { building_level@landmark_taj_mahal = APDC_spec_seen_landmark_taj_mahal } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace = APDC_spec_seen_landmark_nanjing_presidential_palace } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_nanjing_presidential_palace > APDC_spec_seen_landmark_nanjing_presidential_palace }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_nanjing_presidential_palace = building_level@landmark_nanjing_presidential_palace }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace_gen = APDC_spec_seen_landmark_nanjing_presidential_palace_gen } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_nanjing_presidential_palace_gen > APDC_spec_seen_landmark_nanjing_presidential_palace_gen }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_nanjing_presidential_palace_gen = building_level@landmark_nanjing_presidential_palace_gen }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_nanjing_presidential_palace_prc = APDC_spec_seen_landmark_nanjing_presidential_palace_prc } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_nanjing_presidential_palace_prc > APDC_spec_seen_landmark_nanjing_presidential_palace_prc }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_nanjing_presidential_palace_prc = building_level@landmark_nanjing_presidential_palace_prc }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_national_diet = APDC_spec_seen_landmark_national_diet } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_national_diet > APDC_spec_seen_landmark_national_diet }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_national_diet = building_level@landmark_national_diet }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_prague_castle = APDC_spec_seen_landmark_prague_castle } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_prague_castle > APDC_spec_seen_landmark_prague_castle }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_prague_castle = building_level@landmark_prague_castle }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_sadabad_complex = APDC_spec_seen_landmark_sadabad_complex } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_sadabad_complex > APDC_spec_seen_landmark_sadabad_complex }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_sadabad_complex = building_level@landmark_sadabad_complex }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_statue_of_liberty = APDC_spec_seen_landmark_statue_of_liberty } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_statue_of_liberty > APDC_spec_seen_landmark_statue_of_liberty }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_statue_of_liberty = building_level@landmark_statue_of_liberty }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_taj_mahal = APDC_spec_seen_landmark_taj_mahal } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_taj_mahal > APDC_spec_seen_landmark_taj_mahal }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_taj_mahal = building_level@landmark_taj_mahal }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@landmark_tokyo_imperial_palace = APDC_spec_seen_landmark_tokyo_imperial_palace } } NOT = { check_variable = { building_level@naval_base = APDC_spec_seen_naval_base } } NOT = { check_variable = { building_level@naval_facility = APDC_spec_seen_naval_facility } } NOT = { check_variable = { building_level@naval_headquarters = APDC_spec_seen_naval_headquarters } } NOT = { check_variable = { building_level@naval_supply_hub = APDC_spec_seen_naval_supply_hub } } NOT = { check_variable = { building_level@nuclear_facility = APDC_spec_seen_nuclear_facility } } NOT = { check_variable = { building_level@nuclear_reactor = APDC_spec_seen_nuclear_reactor } } NOT = { check_variable = { building_level@radar_station = APDC_spec_seen_radar_station } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@landmark_tokyo_imperial_palace = APDC_spec_seen_landmark_tokyo_imperial_palace } }
+}
+if = {
+limit = {
+check_variable = { building_level@landmark_tokyo_imperial_palace > APDC_spec_seen_landmark_tokyo_imperial_palace }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_landmark_tokyo_imperial_palace = building_level@landmark_tokyo_imperial_palace }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@naval_base = APDC_spec_seen_naval_base } }
+}
+if = {
+limit = {
+check_variable = { building_level@naval_base > APDC_spec_seen_naval_base }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_naval_base = building_level@naval_base }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@naval_facility = APDC_spec_seen_naval_facility } }
+}
+if = {
+limit = {
+check_variable = { building_level@naval_facility > APDC_spec_seen_naval_facility }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_naval_facility = building_level@naval_facility }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@naval_headquarters = APDC_spec_seen_naval_headquarters } }
+}
+if = {
+limit = {
+check_variable = { building_level@naval_headquarters > APDC_spec_seen_naval_headquarters }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_naval_headquarters = building_level@naval_headquarters }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@naval_supply_hub = APDC_spec_seen_naval_supply_hub } }
+}
+if = {
+limit = {
+check_variable = { building_level@naval_supply_hub > APDC_spec_seen_naval_supply_hub }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_naval_supply_hub = building_level@naval_supply_hub }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@nuclear_facility = APDC_spec_seen_nuclear_facility } }
+}
+if = {
+limit = {
+check_variable = { building_level@nuclear_facility > APDC_spec_seen_nuclear_facility }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_nuclear_facility = building_level@nuclear_facility }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@nuclear_reactor = APDC_spec_seen_nuclear_reactor } }
+}
+if = {
+limit = {
+check_variable = { building_level@nuclear_reactor > APDC_spec_seen_nuclear_reactor }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_nuclear_reactor = building_level@nuclear_reactor }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@radar_station = APDC_spec_seen_radar_station } }
+}
+if = {
+limit = {
+check_variable = { building_level@radar_station > APDC_spec_seen_radar_station }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_radar_station = building_level@radar_station }
+}
+
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { building_level@rail_way = APDC_spec_seen_rail_way } } NOT = { check_variable = { building_level@rocket_site = APDC_spec_seen_rocket_site } } NOT = { check_variable = { building_level@stronghold_network = APDC_spec_seen_stronghold_network } } NOT = { check_variable = { building_level@supply_node = APDC_spec_seen_supply_node } } NOT = { check_variable = { building_level@synthetic_refinery = APDC_spec_seen_synthetic_refinery } } }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@rail_way = APDC_spec_seen_rail_way } }
+}
+if = {
+limit = {
+check_variable = { building_level@rail_way > APDC_spec_seen_rail_way }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_rail_way = building_level@rail_way }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@rocket_site = APDC_spec_seen_rocket_site } }
+}
+if = {
+limit = {
+check_variable = { building_level@rocket_site > APDC_spec_seen_rocket_site }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_rocket_site = building_level@rocket_site }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@stronghold_network = APDC_spec_seen_stronghold_network } }
+}
+if = {
+limit = {
+check_variable = { building_level@stronghold_network > APDC_spec_seen_stronghold_network }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_stronghold_network = building_level@stronghold_network }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@supply_node = APDC_spec_seen_supply_node } }
+}
+if = {
+limit = {
+check_variable = { building_level@supply_node > APDC_spec_seen_supply_node }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_supply_node = building_level@supply_node }
+}
+if = {
+limit = {
+NOT = { check_variable = { building_level@synthetic_refinery = APDC_spec_seen_synthetic_refinery } }
+}
+if = {
+limit = {
+check_variable = { building_level@synthetic_refinery > APDC_spec_seen_synthetic_refinery }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+set_variable = { APDC_spec_seen_synthetic_refinery = building_level@synthetic_refinery }
+}
+
+}
+
+}
+
+APDC_spec_refresh_auto = {
+set_temp_variable = { APDC_spec_category = 0 }
+if = {
+limit = {
+has_state_category = wasteland
+}
+set_temp_variable = { APDC_spec_category = 1 }
+}
+else_if = {
+limit = {
+has_state_category = enclave
+}
+set_temp_variable = { APDC_spec_category = 2 }
+}
+else_if = {
+limit = {
+has_state_category = tiny_island
+}
+set_temp_variable = { APDC_spec_category = 3 }
+}
+else_if = {
+limit = {
+has_state_category = pastoral
+}
+set_temp_variable = { APDC_spec_category = 4 }
+}
+else_if = {
+limit = {
+has_state_category = small_island
+}
+set_temp_variable = { APDC_spec_category = 5 }
+}
+else_if = {
+limit = {
+has_state_category = rural
+}
+set_temp_variable = { APDC_spec_category = 6 }
+}
+else_if = {
+limit = {
+has_state_category = large_island
+}
+set_temp_variable = { APDC_spec_category = 7 }
+}
+else_if = {
+limit = {
+has_state_category = town
+}
+set_temp_variable = { APDC_spec_category = 8 }
+}
+else_if = {
+limit = {
+has_state_category = large_town
+}
+set_temp_variable = { APDC_spec_category = 9 }
+}
+else_if = {
+limit = {
+has_state_category = city
+}
+set_temp_variable = { APDC_spec_category = 10 }
+}
+else_if = {
+limit = {
+has_state_category = large_city
+}
+set_temp_variable = { APDC_spec_category = 11 }
+}
+else_if = {
+limit = {
+has_state_category = metropolis
+}
+set_temp_variable = { APDC_spec_category = 12 }
+}
+else_if = {
+limit = {
+has_state_category = megalopolis
+}
+set_temp_variable = { APDC_spec_category = 13 }
+}
+set_temp_variable = { APDC_spec_core = 0 }
+if = {
+limit = {
+is_core_of = OWNER
+}
+set_temp_variable = { APDC_spec_core = 1 }
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_category = APDC_spec_last_category } } NOT = { check_variable = { APDC_spec_core = APDC_spec_last_core } } NOT = { has_variable = APDC_spec_result } AND = { check_variable = { APDC_spec_core = 0 } APDC_spec_auto_military_changed = yes } }
+}
+set_temp_variable = { APDC_spec_dirty = 1 }
+set_variable = { APDC_spec_last_category = APDC_spec_category }
+set_variable = { APDC_spec_last_core = APDC_spec_core }
+}
+if = {
+limit = {
+OR = { has_state_category = large_island has_state_category = town has_state_category = city has_state_category = large_city } NOT = { APDC_spec_auto_needs_military = yes }
+}
+APDC_spec_watch_construction = yes
+}
+APDC_spec_publish_dirty_auto = yes
+}
+
+APDC_spec_publish_dirty_auto = {
+if = {
+limit = {
+check_variable = { APDC_spec_dirty = 1 }
+}
+APDC_spec_resolve_auto = yes
+APDC_spec_publish = yes
+}
+
+}
+
+APDC_spec_refresh = {
+if = {
+limit = {
+is_owned_by = ZZZ
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_mode = 7 } } NOT = { check_variable = { APDC_spec_result = 7 } } }
+}
+set_variable = { APDC_spec_mode = 7 }
+set_temp_variable = { APDC_spec_wanted = 7 }
+APDC_spec_publish = yes
+}
+
+}
+else_if = {
+limit = {
+APDC_spec_is_capital = yes
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_mode = 1 } } NOT = { check_variable = { APDC_spec_result = 1 } } }
+}
+set_variable = { APDC_spec_mode = 1 }
+set_temp_variable = { APDC_spec_wanted = 1 }
+APDC_spec_publish = yes
+}
+
+}
+else_if = {
+limit = {
+check_variable = { APDC_spec_mode = 6 }
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_mode = 6 } } NOT = { check_variable = { APDC_spec_result = 6 } } }
+}
+set_variable = { APDC_spec_mode = 6 }
+set_temp_variable = { APDC_spec_wanted = 6 }
+APDC_spec_publish = yes
+}
+
+}
+else = {
+set_temp_variable = { APDC_spec_dirty = 0 }
+if = {
+limit = {
+OR = { NOT = { has_variable = APDC_spec_mode } AND = { NOT = { check_variable = { APDC_spec_mode = 0 } } APDC_spec_manual_valid = no } }
+}
+set_variable = { APDC_spec_mode = 0 }
+set_temp_variable = { APDC_spec_dirty = 1 }
+}
+if = {
+limit = {
+check_variable = { APDC_spec_mode = 0 }
+}
+APDC_spec_refresh_auto = yes
+}
+else = {
+set_temp_variable = { APDC_spec_wanted = APDC_spec_mode }
+APDC_spec_publish = yes
+}
+
+}
+
+}
+
+APDC_spec_poll_state = {
+if = {
+limit = {
+is_owned_by = ZZZ
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_mode = 7 } } NOT = { check_variable = { APDC_spec_result = 7 } } }
+}
+set_variable = { APDC_spec_mode = 7 }
+set_temp_variable = { APDC_spec_wanted = 7 }
+APDC_spec_publish = yes
+}
+
+}
+else_if = {
+limit = {
+OR = { NOT = { has_variable = APDC_spec_mode } NOT = { has_variable = APDC_spec_result } check_variable = { APDC_spec_mode = 7 } }
+}
+APDC_spec_refresh = yes
+}
+else_if = {
+limit = {
+check_variable = { APDC_spec_mode = 0 }
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_state_category_id = APDC_spec_last_category } } AND = { check_variable = { APDC_spec_last_core = 1 } NOT = { is_core_of = OWNER } } AND = { check_variable = { APDC_spec_last_core = 0 } is_core_of = OWNER } AND = { check_variable = { APDC_spec_last_core = 0 } APDC_spec_auto_military_changed = yes } }
+}
+APDC_spec_refresh = yes
+}
+else_if = {
+limit = {
+OR = { check_variable = { APDC_state_category_id = 7 } check_variable = { APDC_state_category_id = 8 } check_variable = { APDC_state_category_id = 10 } check_variable = { APDC_state_category_id = 11 } } NOT = { check_variable = { APDC_spec_result = 5 } }
+}
+set_temp_variable = { APDC_spec_dirty = 0 }
+APDC_spec_watch_construction = yes
+APDC_spec_publish_dirty_auto = yes
+}
+
+}
+else_if = {
+limit = {
+check_variable = { APDC_spec_mode = 1 }
+}
+if = {
+limit = {
+OR = { APDC_spec_is_capital = no NOT = { check_variable = { APDC_spec_mode = APDC_spec_result } } }
+}
+APDC_spec_refresh = yes
+}
+
+}
+else_if = {
+limit = {
+check_variable = { APDC_spec_mode = 6 }
+}
+if = {
+limit = {
+OR = { NOT = { check_variable = { APDC_spec_mode = 6 } } NOT = { check_variable = { APDC_spec_result = 6 } } }
+}
+set_variable = { APDC_spec_mode = 6 }
+set_temp_variable = { APDC_spec_wanted = 6 }
+APDC_spec_publish = yes
+}
+
+}
+else_if = {
+limit = {
+OR = { APDC_spec_manual_valid = no NOT = { check_variable = { APDC_spec_mode = APDC_spec_result } } }
+}
+APDC_spec_refresh = yes
+}
+
+}
+
+APDC_spec_poll_capital = {
+capital_scope = {
+if = {
+limit = {
+NOT = { check_variable = { APDC_spec_mode = 1 } } APDC_spec_is_capital = yes NOT = { is_owned_by = ZZZ }
+}
+APDC_spec_refresh = yes
+}
+
+}
+
+}
+
+APDC_spec_set_private_contract = {
+if = {
+limit = {
+NOT = { is_owned_by = ZZZ } APDC_spec_is_capital = no
+}
+set_variable = { APDC_spec_mode = 6 }
+set_temp_variable = { APDC_spec_wanted = 6 }
+APDC_spec_publish = yes
+}
+
+}
+
+APDC_spec_release_private_contract = {
+if = {
+limit = {
+check_variable = { APDC_spec_mode = 6 }
+}
+clear_variable = APDC_spec_mode
+APDC_spec_refresh = yes
+}
+
+}
+
+APDC_spec_toggle_drawer = {
+if = {
+limit = {
+APDC_spec_owned = yes
+}
+APDC_spec_refresh = yes
+if = {
+limit = {
+has_variable = APDC_spec_open
+}
+clear_variable = APDC_spec_open
+}
+else = {
+clear_variable = APDC_sd_open
+clear_variable = APDC_upgrade_open
+set_variable = { APDC_spec_open = 1 }
+}
+
+}
+
+}
+
+APDC_spec_choose_auto = {
+if = {
+limit = {
+APDC_spec_can_choose_auto = yes
+}
+clear_variable = APDC_spec_mode
+APDC_spec_refresh = yes
+}
+
+}
+
+APDC_spec_choose_downtown = {
+if = {
+limit = {
+APDC_spec_can_choose_downtown = yes
+}
+ROOT = { add_political_power = -50 }
+set_variable = { APDC_spec_mode = 2 }
+set_temp_variable = { APDC_spec_wanted = 2 }
+APDC_spec_publish = yes
+}
+
+}
+
+APDC_spec_choose_industrial = {
+if = {
+limit = {
+APDC_spec_can_choose_industrial = yes
+}
+ROOT = { add_political_power = -50 }
+set_variable = { APDC_spec_mode = 3 }
+set_temp_variable = { APDC_spec_wanted = 3 }
+APDC_spec_publish = yes
+}
+
+}
+
+APDC_spec_choose_suburb = {
+if = {
+limit = {
+APDC_spec_can_choose_suburb = yes
+}
+ROOT = { add_political_power = -50 }
+set_variable = { APDC_spec_mode = 4 }
+set_temp_variable = { APDC_spec_wanted = 4 }
+APDC_spec_publish = yes
+}
+
+}
+
+APDC_spec_choose_military = {
+if = {
+limit = {
+APDC_spec_can_choose_military = yes
+}
+ROOT = { add_political_power = -50 }
+set_variable = { APDC_spec_mode = 5 }
+set_temp_variable = { APDC_spec_wanted = 5 }
+APDC_spec_publish = yes
+}
+
+}

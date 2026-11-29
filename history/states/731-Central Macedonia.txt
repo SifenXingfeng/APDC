@@ -2,6 +2,7 @@ state = {
 	id = 731
 	name = "STATE_731"
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = GRE
 		controller = GRE
 		add_core_of = GRE
@@ -11,14 +12,23 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 3
 			air_base = 2
 			11818 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		895
 		936
@@ -33,8 +43,8 @@ state = {
 		16190
 		18195
 	}
-	manpower = 1155700
+	manpower = 593805
 	buildings_max_level_factor = 1.000
-	state_category = town
+	state_category = large_city
 	local_supplies = 0.0
 }

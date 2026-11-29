@@ -1,9 +1,10 @@
 state = {
 	id = 529
 	name = "STATE_529"
-	manpower = 4431000
-	state_category = large_city
+	manpower = 398
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -56,7 +57,11 @@ state = {
 				dam = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1092
 		4197

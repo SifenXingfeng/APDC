@@ -16,11 +16,12 @@ state = {
 		17911
 		17912
 	}
-	manpower = 314384
+	manpower = 4124793
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SOM
 		controller = SOM
 		add_core_of = SOM
@@ -59,5 +60,9 @@ state = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

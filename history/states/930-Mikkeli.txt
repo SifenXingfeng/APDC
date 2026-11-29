@@ -1,9 +1,10 @@
 state = {
 	id = 930
 	name = "STATE_930"
-	manpower = 204200
-	state_category = rural
+	manpower = 19
+	state_category = pastoral
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = SOV
@@ -11,7 +12,11 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		37
 		139

@@ -11,10 +11,11 @@ state = {
 		14383
 		19411
 	}
-	manpower = 550000
+	manpower = 2431351
 	buildings_max_level_factor = 1.000
-	state_category = wasteland
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -27,6 +28,9 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 4
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 1
 			2028 = {
 				landmark_great_wall_section = {
@@ -37,6 +41,10 @@ state = {
 				}
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	local_supplies = 0.0
 }

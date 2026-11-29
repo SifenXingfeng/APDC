@@ -51,11 +51,12 @@ state = {
 		19903
 		19907
 	}
-	manpower = 31006037
+	manpower = 5546
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_city
 	local_supplies = 4
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = PRC
@@ -251,5 +252,9 @@ state = {
 			}
 			air_base = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

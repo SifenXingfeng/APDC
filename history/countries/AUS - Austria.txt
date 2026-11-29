@@ -9,25 +9,44 @@ set_research_slots = 3
 set_stability = 0.50
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = conservatism
 	elections_allowed = no
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 100
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_mixed_market = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 15 conservatism = 80 liberalism = 5 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = AUS_APDC_2060_3295f424b4ec
+promote_character = { character = AUS_APDC_2060_3295f424b4ec ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:AUS_APDC_2060_3295f424b4ec }
+recruit_character = AUS_APDC_2060_e4dc841a6ff2
+promote_character = { character = AUS_APDC_2060_e4dc841a6ff2 ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:AUS_APDC_2060_e4dc841a6ff2 }
+recruit_character = AUS_APDC_2060_3375e6d63378
+promote_character = { character = AUS_APDC_2060_3375e6d63378 ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:AUS_APDC_2060_3375e6d63378 }
+promote_character = { character = AUS_APDC_2060_e4dc841a6ff2 ideology = establishment_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

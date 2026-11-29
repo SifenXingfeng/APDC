@@ -8,11 +8,12 @@ state = {
 		18727
 		18742
 	}
-	manpower = 118701
+	manpower = 481377
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = PER
 		controller = PER
 		add_core_of = PER
@@ -21,8 +22,13 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_agricultural_park = 3
 			infrastructure = 1
 		}
 		set_state_flag = GDP_category_city
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

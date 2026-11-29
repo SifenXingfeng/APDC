@@ -136,7 +136,7 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "leader_name"
-				position = { x = 245 y = 43 }
+				position = { x = -10000 y = -10000 }
 				font = "hoi_16mbs"
 				text = "Rudolf Kittler"
 				maxWidth = 173
@@ -144,6 +144,10 @@ guiTypes = {
 				format = left
 				fixedsize = yes
 			}
+containerWindowType = { name = "APDC_head_of_state_diplomacy_name_hook" position = { x = 245 y = 43 } size = { width = 173 height = 36 } clipping = no }
+
+
+
 
 			containerWindowType = {
 				name = "opinion_info"
@@ -281,6 +285,12 @@ guiTypes = {
 					spriteType = "GFX_leader_unknown"
 					scale = 0.74
 				}
+containerWindowType = { name = "APDC_head_of_state_diplomacy_hook" position = { x = 20 y = 10 } size = { width = 156 height = 210 } clipping = no }
+
+
+
+
+
 
 				iconType = {
 					name = "diplo_leader_frame"

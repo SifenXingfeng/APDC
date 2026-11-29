@@ -1,69 +1,38 @@
-state = {
-	id = 511
-	name = "STATE_511"
-	manpower = 1090274
-	state_category = rural
+state={
+	id=511
+	name="STATE_511"
+	provinces={
+		2215 5152 5219 8192 8215 10964 10992 11021 12970 14895 14918 14921 14922 14928 14932 14934 14936 14938 14939 14944 14945 14949 14950 14953 14955 15005 15035 15037 15040 15046 15058 15064 15074 15092 15097 
+	}
+	manpower=3725216
+	buildings_max_level_factor=1
+	state_category=town
+	local_supplies=0
 	history = {
 		owner = ARG
 		controller = ARG
 		add_core_of = ARG
-		victory_points = {
-			10964
-			1
-		}
-		victory_points = {
-			10992
-			10
-		}
-		victory_points = {
-			12970
-			2
-		}
-		victory_points = {
-			14945
-			2
-		}
+		add_extra_state_shared_building_slots = 18
+		set_state_flag = GDP_regions_mendoza
+		set_state_flag = GDP_category_town
+		victory_points = { 10964 1 }
+		victory_points = { 10992 10 }
+		victory_points = { 12970 2 }
+		victory_points = { 14945 2 }
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 1
+			industrial_complex = 3
 			5152 = {
 				dam = 1
 			}
 		}
-		set_state_flag = GDP_regions_mendoza
-		set_state_flag = GDP_category_town
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		2215
-		5152
-		5219
-		8215
-		10964
-		10992
-		11021
-		12970
-		14895
-		14918
-		14932
-		14934
-		14936
-		14938
-		14939
-		14944
-		14945
-		14949
-		14950
-		14953
-		14955
-		15035
-		15037
-		15040
-		15046
-		15058
-		15074
-		15092
-		15097
-	}
-	local_supplies = 0.0
+	resources = { oil = 1 }
 }

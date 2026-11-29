@@ -8,27 +8,49 @@ capital = 274 # Accra
 set_convoys = 15
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
 }
 
-set_popularities = {
-	communism = 5
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 25
-	authoritarianism = 0
-	dictatorship = 50
-	fascism = 20
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 10 socialism = 5 social_democracy = 50 conservatism = 0 liberalism = 35 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = GHA_APDC_2060_6e316d33397a
+promote_character = { character = GHA_APDC_2060_6e316d33397a ideology = pan_africanism }
+set_variable = { APDC_document_party_leader_communism = token:GHA_APDC_2060_6e316d33397a }
+recruit_character = GHA_APDC_2060_7ab714e15a7d
+promote_character = { character = GHA_APDC_2060_7ab714e15a7d ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:GHA_APDC_2060_7ab714e15a7d }
+recruit_character = GHA_APDC_2060_7920d9b0e948
+promote_character = { character = GHA_APDC_2060_7920d9b0e948 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:GHA_APDC_2060_7920d9b0e948 }
+recruit_character = GHA_APDC_2060_da985e1f95d9
+promote_character = { character = GHA_APDC_2060_da985e1f95d9 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:GHA_APDC_2060_da985e1f95d9 }
+promote_character = { character = GHA_APDC_2060_7920d9b0e948 ideology = reformism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

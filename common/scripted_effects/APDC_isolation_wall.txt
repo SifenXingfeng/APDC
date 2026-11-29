@@ -1,0 +1,48 @@
+# State scope. Only incoming diffusion is mitigated, not other weekly sources.
+APDC_wall_prepare_receiver = {
+ set_variable = { APDC_wall_pass_factor = building_level@APDC_isolation_wall }
+ multiply_variable = { APDC_wall_pass_factor = -0.1 }
+ add_to_variable = { APDC_wall_pass_factor = 1 }
+ clamp_variable = { var = APDC_wall_pass_factor min = 0 max = 1 }
+}
+APDC_wall_unlock = {
+ every_country = { limit = { APDC_country_is_active = yes NOT = { has_tech = APDC_isolation_wall_unlock } }
+  set_technology = { APDC_isolation_wall_unlock = 1 popup = no }
+ }
+}
+APDC_wall_initialize = {
+ if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_wall_ready_v1 } }
+  APDC_wall_unlock = yes
+  set_global_flag = APDC_wall_ready_v1
+  APDC_wall_models_refresh_all = yes
+  if = { limit = { NOT = { has_global_flag = APDC_pollution_caps_ready_v1 } }
+   every_state = { APDC_pollution_preview = yes }
+  }
+  add_to_variable = { global.APDC_pollution_revision = 1 }
+ }
+}
+APDC_wall_daily = {
+ APDC_wall_unlock = yes
+ if = { limit = { has_global_flag = APDC_pollution_ready_v1 }
+  APDC_wall_initialize = yes
+  # Old saves retain cached wall edges. Re-evaluate once with frontier rules
+  # before reasserting display entities; no pollution/economy tick is replayed.
+  if = { limit = { OR = { NOT = { has_global_flag = APDC_wall_frontier_ready_v1 } NOT = { has_global_flag = APDC_wall_facing_ready_v2 } NOT = { has_global_flag = APDC_wall_incremental_ready_v1 } NOT = { has_global_flag = APDC_wall_lake_frontier_ready_v1 } NOT = { has_global_flag = APDC_wall_province_modifiers_ready_v1 } } }
+   APDC_wall_models_refresh_all = yes
+  }
+  set_temp_variable = { APDC_wall_changed = 0 }
+  every_state = {
+   if = { limit = { OR = { NOT = { has_state_flag = APDC_wall_live_preview_v1 } NOT = { check_variable = { APDC_wall_preview_level = building_level@APDC_isolation_wall } } } }
+    APDC_pollution_preview = yes
+    set_variable = { global.APDC_wall_dirty = 1 }
+   }
+  }
+  if = { limit = { check_variable = { global.APDC_wall_dirty > 0 } }
+   APDC_wall_models_refresh_changed = yes
+   set_variable = { global.APDC_wall_dirty = 0 }
+   add_to_variable = { global.APDC_pollution_revision = 1 }
+  }
+  # Display entities are not saved by the engine; cached native commands restore them.
+  APDC_wall_models_reassert = yes
+ }
+}

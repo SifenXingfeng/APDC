@@ -4,7 +4,7 @@ state = {
 	provinces = {
 		3960
 	}
-	manpower = 118872
+	manpower = 560635
 	resources = {
 		aluminium = 1
 		oil = 4
@@ -13,6 +13,7 @@ state = {
 	local_supplies = 0
 	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -21,7 +22,19 @@ state = {
 			20
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 4
+			APDC_medical_center = 4
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_purification_tower = 3
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 }

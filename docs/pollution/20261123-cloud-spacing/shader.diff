@@ -1,0 +1,39 @@
+--- before/pdxmesh.shader
++++ after/pdxmesh.shader
+@@ -1026,15 +1026,31 @@
+   uv = lerp(halfTexel, 1.0 - halfTexel, uv);
+   return tex2D(DiffuseMap, (tile + uv) / float2(16.0, 18.0));
+  }
++ float4 sampleCloudPlacement(float2 cell, float2 tileUV) {
++  float phase = frac(sin(dot(cell, float2(127.1, 311.7))) * 43758.5453);
++  float frame = frac(vGlobalTime / 12.0 + phase) * 288.0;
++  float base = floor(frame);
++  float2 uv = tileUV - cell * 0.5;
++  return lerp(sampleCloud(base, uv), sampleCloud(fmod(base + 1.0, 288.0), uv), frac(frame));
++ }
++ float4 addCloudPlacement(float4 accumulated, float4 cloud) {
++  // Accumulate premultiplied color without altering each cloud's opacity.
++  accumulated.rgb += cloud.rgb * cloud.a * (1.0 - accumulated.a);
++  accumulated.a += cloud.a * (1.0 - accumulated.a);
++  return accumulated;
++ }
+  float4 main(const VS_OUTPUT_APDC_CLOUD In) : PDX_COLOR {
+   float mask = tex2D(SpecularMap, In.vUV0).a;
+   clip(mask - 0.001);
++  // Keep each cloud 90x60; halve placement pitch to 45x30 so wisps overlap.
+   float2 tileUV = In.vWorld.xz / float2(90.0, 60.0);
+-  float2 cell = floor(tileUV);
+-  float phase = frac(sin(dot(cell, float2(127.1, 311.7))) * 43758.5453);
+-  float frame = frac(vGlobalTime / 12.0 + phase) * 288.0;
+-  float base = floor(frame);
+-  float4 cloud = lerp(sampleCloud(base, frac(tileUV)), sampleCloud(fmod(base + 1.0, 288.0), frac(tileUV)), frac(frame));
++  float2 cell = floor(tileUV * 2.0);
++  float4 cloud = float4(0.0, 0.0, 0.0, 0.0);
++  cloud = addCloudPlacement(cloud, sampleCloudPlacement(cell, tileUV));
++  cloud = addCloudPlacement(cloud, sampleCloudPlacement(cell - float2(1.0, 0.0), tileUV));
++  cloud = addCloudPlacement(cloud, sampleCloudPlacement(cell - float2(0.0, 1.0), tileUV));
++  cloud = addCloudPlacement(cloud, sampleCloudPlacement(cell - float2(1.0, 1.0), tileUV));
++  cloud.rgb /= max(cloud.a, 0.00001);
+   cloud.a *= mask * In.vOpacity;
+   clip(cloud.a - 0.0005);
+   cloud.rgb = max(cloud.rgb, 0.0);

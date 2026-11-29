@@ -9,11 +9,12 @@ state = {
 		16839
 		19512
 	}
-	manpower = 2597110
+	manpower = 539
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = town
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = KOR
@@ -41,5 +42,9 @@ state = {
 			}
 			dockyard = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

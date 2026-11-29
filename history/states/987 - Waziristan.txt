@@ -19,11 +19,12 @@ state = {
 		18868
 		18884
 	}
-	manpower = 2820418
+	manpower = 21550852
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PAK
 		controller = PAK
 		add_core_of = PAK
@@ -68,9 +69,16 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 		}
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

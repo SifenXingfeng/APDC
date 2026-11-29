@@ -11,11 +11,12 @@ state = {
 		11989
 		12007
 	}
-	manpower = 2064402
+	manpower = 152
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -34,5 +35,9 @@ state = {
 			industrial_complex = 2
 			fuel_silo = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,0 +1,38 @@
+state={
+	id=1679
+	name="STATE_1679"
+	provinces={
+		2156 8199 15460 15461 15462 15463 15468 
+	}
+	manpower=2570917
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = PRU
+		controller = PRU
+		add_core_of = PRU
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 2156 3 }
+		victory_points = { 15460 2 }
+		victory_points = { 15461 1 }
+		victory_points = { 15463 5 }
+		victory_points = { 15468 3 }
+		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
+			infrastructure = 2
+			2156 = {
+				naval_base = 1
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	resources = { coal = 1 oil = 3 }
+	state_category = city
+}

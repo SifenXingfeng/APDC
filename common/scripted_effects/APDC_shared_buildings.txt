@@ -1,0 +1,356 @@
+APDC_update_specialization_grid_gate = {
+    if = { limit = { check_variable = { building_level@APDC_specialization_requires_grid > 0 } }
+        if = { limit = { OR = { APDC_state_has_specialization_grid = yes has_state_flag = APDC_pollution_black } }
+            set_building_level = { type = APDC_specialization_requires_grid level = 0 }
+        }
+    }
+    else_if = { limit = { APDC_state_has_specialization_grid = no NOT = { has_state_flag = APDC_pollution_black } }
+        set_building_level = { type = APDC_specialization_requires_grid level = 1 }
+    }
+}
+APDC_shared_refresh_building_effects = {
+    # State scope. A zero factor cancels only the affected building bonuses.
+    set_temp_variable = { APDC_shared_factory_delta = modifier@local_factories }
+    clamp_temp_variable = { var = APDC_shared_factory_delta min = -1 }
+    set_temp_variable = { APDC_shared_effects_changed = 0 }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_supercomputer_complex > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_supercomputer_complex }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_supercomputer_complex } }
+            NOT = { check_variable = { APDC_shared_efficiency_supercomputer_complex_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_supercomputer_complex_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_supercomputer_complex_effect_1 = APDC_shared_efficiency_supercomputer_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_supercomputer_complex_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_supercomputer_complex_effect_2 = APDC_shared_efficiency_supercomputer_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_supercomputer_complex_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_supercomputer_complex } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_supercomputer_complex } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_supercomputer_complex } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_supercomputer_complex }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_medical_complex > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_medical_complex }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_medical_complex } }
+            NOT = { check_variable = { APDC_shared_efficiency_medical_complex_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_medical_complex_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_medical_complex_effect_1 = APDC_shared_efficiency_medical_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_medical_complex_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_medical_complex_effect_2 = APDC_shared_efficiency_medical_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_medical_complex_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_medical_complex } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_medical_complex } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_medical_complex } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_medical_complex }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_civilian_industrial_complex > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_civilian_industrial_complex }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_civilian_industrial_complex } }
+            NOT = { check_variable = { APDC_shared_efficiency_civilian_industrial_complex_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_civilian_industrial_complex_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_1 = APDC_shared_efficiency_civilian_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_1 = -0.25 }
+            set_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_2 = APDC_shared_efficiency_civilian_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_2 = 0.15 }
+            set_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_3 = APDC_shared_efficiency_civilian_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_civilian_industrial_complex_effect_3 = 0.25 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_civilian_industrial_complex } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_civilian_industrial_complex } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_civilian_industrial_complex } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_civilian_industrial_complex }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_military_industrial_complex > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_military_industrial_complex }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_military_industrial_complex } }
+            NOT = { check_variable = { APDC_shared_efficiency_military_industrial_complex_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_military_industrial_complex_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_military_industrial_complex_effect_1 = APDC_shared_efficiency_military_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_military_industrial_complex_effect_1 = -0.25 }
+            set_variable = { APDC_shared_efficiency_military_industrial_complex_effect_2 = APDC_shared_efficiency_military_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_military_industrial_complex_effect_2 = 0.15 }
+            set_variable = { APDC_shared_efficiency_military_industrial_complex_effect_3 = APDC_shared_efficiency_military_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_military_industrial_complex_effect_3 = 0.25 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_military_industrial_complex } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_military_industrial_complex } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_military_industrial_complex } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_military_industrial_complex }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_dockyard_industrial_complex > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_dockyard_industrial_complex }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_dockyard_industrial_complex } }
+            NOT = { check_variable = { APDC_shared_efficiency_dockyard_industrial_complex_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_dockyard_industrial_complex_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_1 = APDC_shared_efficiency_dockyard_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_1 = -0.25 }
+            set_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_2 = APDC_shared_efficiency_dockyard_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_2 = 0.15 }
+            set_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_3 = APDC_shared_efficiency_dockyard_industrial_complex_levels }
+            multiply_variable = { APDC_shared_efficiency_dockyard_industrial_complex_effect_3 = 0.25 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_dockyard_industrial_complex } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_dockyard_industrial_complex } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_dockyard_industrial_complex } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_dockyard_industrial_complex }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_basic_education_research_center > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_basic_education_research_center }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_basic_education_research_center } }
+            NOT = { check_variable = { APDC_shared_efficiency_basic_education_research_center_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_basic_education_research_center_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_basic_education_research_center_effect_1 = APDC_shared_efficiency_basic_education_research_center_levels }
+            multiply_variable = { APDC_shared_efficiency_basic_education_research_center_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_basic_education_research_center_effect_2 = APDC_shared_efficiency_basic_education_research_center_levels }
+            multiply_variable = { APDC_shared_efficiency_basic_education_research_center_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_basic_education_research_center } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_basic_education_research_center } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_basic_education_research_center } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_basic_education_research_center }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_officer_education_base > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_officer_education_base }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_officer_education_base } }
+            NOT = { check_variable = { APDC_shared_efficiency_officer_education_base_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_officer_education_base_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_officer_education_base_effect_1 = APDC_shared_efficiency_officer_education_base_levels }
+            multiply_variable = { APDC_shared_efficiency_officer_education_base_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_officer_education_base_effect_2 = APDC_shared_efficiency_officer_education_base_levels }
+            multiply_variable = { APDC_shared_efficiency_officer_education_base_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_officer_education_base } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_officer_education_base } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_officer_education_base } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_officer_education_base }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_academy_of_social_sciences > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_academy_of_social_sciences }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_academy_of_social_sciences } }
+            NOT = { check_variable = { APDC_shared_efficiency_academy_of_social_sciences_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_academy_of_social_sciences_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_academy_of_social_sciences_effect_1 = APDC_shared_efficiency_academy_of_social_sciences_levels }
+            multiply_variable = { APDC_shared_efficiency_academy_of_social_sciences_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_academy_of_social_sciences_effect_2 = APDC_shared_efficiency_academy_of_social_sciences_levels }
+            multiply_variable = { APDC_shared_efficiency_academy_of_social_sciences_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_academy_of_social_sciences } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_academy_of_social_sciences } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_academy_of_social_sciences } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_academy_of_social_sciences }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_special_economic_zone > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_special_economic_zone }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_special_economic_zone } }
+            NOT = { check_variable = { APDC_shared_efficiency_special_economic_zone_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_special_economic_zone_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_special_economic_zone_effect_1 = APDC_shared_efficiency_special_economic_zone_levels }
+            multiply_variable = { APDC_shared_efficiency_special_economic_zone_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_special_economic_zone_effect_2 = APDC_shared_efficiency_special_economic_zone_levels }
+            multiply_variable = { APDC_shared_efficiency_special_economic_zone_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_special_economic_zone } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_special_economic_zone } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_special_economic_zone } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_special_economic_zone }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_agricultural_research_center > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_agricultural_research_center }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_agricultural_research_center } }
+            NOT = { check_variable = { APDC_shared_efficiency_agricultural_research_center_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_agricultural_research_center_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_agricultural_research_center_effect_1 = APDC_shared_efficiency_agricultural_research_center_levels }
+            multiply_variable = { APDC_shared_efficiency_agricultural_research_center_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_agricultural_research_center_effect_2 = APDC_shared_efficiency_agricultural_research_center_levels }
+            multiply_variable = { APDC_shared_efficiency_agricultural_research_center_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_agricultural_research_center } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_agricultural_research_center } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_agricultural_research_center } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_agricultural_research_center }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_mining_hub > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_mining_hub }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_mining_hub } }
+            NOT = { check_variable = { APDC_shared_efficiency_mining_hub_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_mining_hub_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_mining_hub_effect_1 = APDC_shared_efficiency_mining_hub_levels }
+            multiply_variable = { APDC_shared_efficiency_mining_hub_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_mining_hub_effect_2 = APDC_shared_efficiency_mining_hub_levels }
+            multiply_variable = { APDC_shared_efficiency_mining_hub_effect_2 = 0.25 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_mining_hub } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_mining_hub } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_mining_hub } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_mining_hub }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_shared_factory_delta = 0 } } check_variable = { non_damaged_building_level@APDC_government_building > 0 } }
+        set_temp_variable = { APDC_shared_next_levels = non_damaged_building_level@APDC_government_building }
+        multiply_temp_variable = { APDC_shared_next_levels = APDC_shared_factory_delta }
+        if = { limit = { OR = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_government_building } }
+            NOT = { check_variable = { APDC_shared_efficiency_government_building_levels = APDC_shared_next_levels } }
+        } }
+            set_variable = { APDC_shared_efficiency_government_building_levels = APDC_shared_next_levels }
+            set_variable = { APDC_shared_efficiency_government_building_effect_1 = APDC_shared_efficiency_government_building_levels }
+            multiply_variable = { APDC_shared_efficiency_government_building_effect_1 = 0.25 }
+            set_variable = { APDC_shared_efficiency_government_building_effect_2 = APDC_shared_efficiency_government_building_levels }
+            multiply_variable = { APDC_shared_efficiency_government_building_effect_2 = 0.15 }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_government_building } } } add_dynamic_modifier = { modifier = APDC_shared_efficiency_government_building } }
+            set_temp_variable = { APDC_shared_effects_changed = 1 }
+        }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = APDC_shared_efficiency_government_building } }
+        remove_dynamic_modifier = { modifier = APDC_shared_efficiency_government_building }
+        set_temp_variable = { APDC_shared_effects_changed = 1 }
+    }
+    if = { limit = { check_variable = { APDC_shared_effects_changed = 1 } } force_update_dynamic_modifier = yes }
+}
+APDC_eco_collect_shared_building_output = {
+    set_variable = { APDC_eco_education_building_gain = 0 }
+    set_variable = { APDC_eco_defense_building_gain = 0 }
+    set_variable = { APDC_eco_society_building_gain = 0 }
+    set_variable = { APDC_eco_science_building_gain = 0 }
+    set_variable = { APDC_eco_medical_building_gain = 0 }
+    set_variable = { APDC_eco_finance_building_gain = 0 }
+    set_variable = { APDC_eco_food_building_gain = 0 }
+    every_controlled_state = {
+        APDC_shared_refresh_building_effects = yes
+        set_temp_variable = { APDC_shared_output_efficiency = modifier@local_factories }
+        add_to_temp_variable = { APDC_shared_output_efficiency = 1 }
+        clamp_temp_variable = { var = APDC_shared_output_efficiency min = 0 }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_basic_education_school > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_basic_education_school }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_education_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_education_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_officer_school > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_officer_school }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_defense_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_defense_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_social_sciences_school > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_social_sciences_school }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_society_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_society_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_research_center > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_research_center }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_science_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_science_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_medical_center > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_medical_center }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_medical_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_medical_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_office_park > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_office_park }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_finance_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_finance_building_gain = APDC_building_output }
+        }
+        if = { limit = { check_variable = { non_damaged_building_level@APDC_agricultural_park > 0 } }
+            set_temp_variable = { APDC_building_output = non_damaged_building_level@APDC_agricultural_park }
+            multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }
+            set_temp_variable = { APDC_building_multiplier = modifier@APDC_building_output_food_factor }
+            add_to_temp_variable = { APDC_building_multiplier = 1 }
+            multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }
+            add_to_variable = { PREV.APDC_eco_food_building_gain = APDC_building_output }
+        }
+    }
+    set_variable = { APDC_eco_finance_building_gain_k = APDC_eco_finance_building_gain }
+    multiply_variable = { APDC_eco_finance_building_gain_k = 100 }
+    multiply_variable = { APDC_eco_education_building_gain = 0.01 }
+    multiply_variable = { APDC_eco_defense_building_gain = 0.01 }
+    multiply_variable = { APDC_eco_society_building_gain = 0.01 }
+    multiply_variable = { APDC_eco_science_building_gain = 0.01 }
+    multiply_variable = { APDC_eco_medical_building_gain = 0.01 }
+    multiply_variable = { APDC_eco_finance_building_gain = 0.1 }
+    multiply_variable = { APDC_eco_food_building_gain = 0.01 }
+}
+APDC_collect_administrative_output = {
+    if = { limit = { check_variable = { non_damaged_building_level@APDC_administrative_hub > 0 } }
+        set_temp_variable = { APDC_admin_output = modifier@local_factories }
+        add_to_temp_variable = { APDC_admin_output = 1 }
+        clamp_temp_variable = { var = APDC_admin_output min = 0 }
+        set_temp_variable = { APDC_admin_bonus = modifier@APDC_building_output_political_power_factor }
+        add_to_temp_variable = { APDC_admin_bonus = 1 }
+        multiply_temp_variable = { APDC_admin_output = APDC_admin_bonus }
+        multiply_temp_variable = { APDC_admin_output = non_damaged_building_level@APDC_administrative_hub }
+        multiply_temp_variable = { APDC_admin_output = 0.02 }
+        controller = { add_to_variable = { APDC_admin_pp_next = APDC_admin_output } }
+    }
+}
+APDC_update_administrative_output = {
+    if = { limit = { NOT = { check_variable = { APDC_admin_pp = APDC_admin_pp_next } } }
+        set_variable = { APDC_admin_pp = APDC_admin_pp_next }
+        if = { limit = { check_variable = { APDC_admin_pp > 0 } }
+            if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_administrative_political_power } } }
+                add_dynamic_modifier = { modifier = APDC_administrative_political_power }
+            }
+        }
+        else = { remove_dynamic_modifier = { modifier = APDC_administrative_political_power } }
+        force_update_dynamic_modifier = yes
+    }
+}

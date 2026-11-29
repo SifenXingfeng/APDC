@@ -1,12 +1,13 @@
 state = {
 	id = 318
 	name = "STATE_318"
-	manpower = 2380000
-	state_category = town
+	manpower = 8910092
+	state_category = megalopolis
 	resources = {
 		chromium = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = HAI
 		controller = HAI
 		add_core_of = HAI
@@ -56,15 +57,21 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_officer_school = 1
 			infrastructure = 2
 			arms_factory = 1
-			industrial_complex = 2
+			industrial_complex = 1
 			air_base = 1
 			4641 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1594
 		1635

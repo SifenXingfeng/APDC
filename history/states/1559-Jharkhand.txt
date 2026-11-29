@@ -4,10 +4,11 @@ state={
 	provinces={
 		1637 7593 10358 10471 12035 12307 12452 16104 16105 16106 16107 18834 18840 
 	}
-	manpower=11886713
+	manpower=27658095
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = IPL
 		controller = IPL
 		add_core_of = IPL
@@ -31,9 +32,18 @@ state={
 		victory_points = { 18834 1 }
 		victory_points = { 18840 15 }
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { coal = 5 }
-	state_category = rural
+	state_category = megalopolis
 }

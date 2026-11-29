@@ -1,18 +1,23 @@
 state = {
 	id = 1075
 	name = "STATE_1075"
-	state_category = wasteland
-	manpower = 12000
+	state_category = pastoral
+	manpower = 488569
 	impassable = yes
 	force_link_ownership_to = 873
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = AST
 		controller = AST
 		add_core_of = AST
 		buildings = {
 			infrastructure = 0
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2205
 		5206

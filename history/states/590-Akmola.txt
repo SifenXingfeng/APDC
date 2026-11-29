@@ -4,19 +4,29 @@ state={
 	provinces={
 		1223 1276 1418 1662 1680 4238 4281 4309 4333 7298 7326 10211 10239 10633 12285 
 	}
-	manpower=612833
+	manpower=1732058
 	buildings_max_level_factor=1
-	state_category=pastoral
+	state_category=city
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		victory_points = { 1418 2 }
 		victory_points = { 4333 15 }
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
 }

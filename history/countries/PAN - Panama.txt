@@ -3,34 +3,50 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 304 # Panama
+capital = 685 # Panama City
 
 set_convoys = 10
 
 set_war_support = 0.1
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = social_democracy
 	last_election = "2058.6.5"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 100
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 60 conservatism = 40 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = PAN_APDC_2060_3efd214de866
+promote_character = { character = PAN_APDC_2060_3efd214de866 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:PAN_APDC_2060_3efd214de866 }
+recruit_character = PAN_APDC_2060_8c61d45bdda3
+promote_character = { character = PAN_APDC_2060_8c61d45bdda3 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:PAN_APDC_2060_8c61d45bdda3 }
+promote_character = { character = PAN_APDC_2060_3efd214de866 ideology = reformism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

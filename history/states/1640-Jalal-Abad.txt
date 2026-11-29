@@ -4,19 +4,26 @@ state={
 	provinces={
 		1483 3374 7706 10408 10660 14297 14321 17558 18645 18664 18698 
 	}
-	manpower=403333
+	manpower=1330394
 	buildings_max_level_factor=1
-	state_category=wasteland
+	state_category=large_town
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		set_state_flag = state_renamings
 		victory_points = { 1483 2 }
 		buildings = {
+			energy_infrastructure = 1
+			industrial_complex = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
 }

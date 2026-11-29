@@ -19,11 +19,12 @@ state = {
 		11517
 		15841
 	}
-	manpower = 2583076
+	manpower = 341482
 	buildings_max_level_factor = 1
 	state_category = large_city
 	local_supplies = 10
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = POL
 		controller = POL
 		add_core_of = POL
@@ -40,9 +41,13 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 3
-			industrial_complex = 1
 			air_base = 6
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
+}
 }

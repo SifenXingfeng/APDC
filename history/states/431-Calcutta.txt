@@ -5,11 +5,12 @@ state={
 	provinces={
 		1159 1444 1609 4062 4204 4245 4644 7124 7220 10077 10389 14234 16114 16116 16118 18850 18890 18947 18962 18977 18980 18982 18986 
 	}
-	manpower=19692463
+	manpower=76668944
 	buildings_max_level_factor=1
-	state_category=city
+	state_category=megalopolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = BAN
 		controller = BAN
 		add_core_of = BAN
@@ -43,13 +44,24 @@ state={
 		victory_points = { 18982 3 }
 		victory_points = { 18986 2 }
 		buildings = {
+			APDC_agricultural_park = 4
+			APDC_basic_education_school = 4
+			APDC_eco_private_civ = 2
+			APDC_medical_center = 5
+			APDC_office_park = 1
+			APDC_officer_school = 3
+			APDC_research_center = 5
+			APDC_social_sciences_school = 5
 			infrastructure = 3
 			air_base = 2
-			dockyard = 1
-			industrial_complex = 1
+			industrial_complex = 6
 			1159 = {
 				naval_base = 6
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

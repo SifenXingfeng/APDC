@@ -18,14 +18,15 @@ state = {
 		17843
 		18379
 	}
-	manpower = 71633
+	manpower = 210457
 	resources = {
 		chromium = 28
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = BOT
 		controller = BOT
 		add_core_of = BOT
@@ -38,7 +39,13 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

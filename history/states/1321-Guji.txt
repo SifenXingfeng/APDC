@@ -8,11 +8,12 @@ state = {
 		14064
 		17898
 	}
-	manpower = 380000
+	manpower = 7701570
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ETH
 		controller = ETH
 		add_core_of = ETH
@@ -32,5 +33,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

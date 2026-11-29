@@ -50,7 +50,6 @@ APDC_create_fifth_international_cooperation_organization_from_template = {
 	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SOV }
 	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SYR }
 	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TUR }
-	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = VEN }
 	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = YEM }
 	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = YUG }
 	
@@ -111,4 +110,34 @@ APDC_create_international_rossartrism_cooperation_organization_from_template = {
 	AMZ = {
 		APDC_set_cooperation_organization_chair = yes
 	}
+}
+
+# Definition 8. Anchor and opening chair: USA.
+APDC_create_alliance_of_the_americas_cooperation_organization_from_template = {
+	set_variable = { APDC_cooperation_organization_definition_id = 8 }
+	set_variable = { APDC_cooperation_organization_name_id = 8 }
+	set_variable = { APDC_cooperation_organization_icon_id = 8 }
+	APDC_create_cooperation_organization = yes
+
+	clear_array = APDC_cooperation_organization_template_opening_members
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = USA }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = MEX }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = DOM }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = HAI }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = VCT }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = CMT }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = COL }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = VFR }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = AGM }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ECU }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = PRU }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SPE }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BOL }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = AMZ }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BRA }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = URG }
+	add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ARG }
+	APDC_apply_cooperation_organization_template_opening_members = yes
+
+	USA = { APDC_set_cooperation_organization_chair = yes }
 }

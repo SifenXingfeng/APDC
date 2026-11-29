@@ -12,30 +12,41 @@ set_research_slots = 0
 load_focus_tree = ZZZ_national_focus #If you touch this the bookmark gets fucked
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = authoritarianism
 	elections_allowed = no
 
 }
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 100
-	fascism = 0
-	fundamentalism = 0
-}
+
 country_lock_all_division_template = yes
 set_political_power = 1999
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = ZZZ_APDC_doc_37e3cbeaf737
-promote_character = { character = ZZZ_APDC_doc_37e3cbeaf737 ideology = corporate_council }
+
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 100 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+promote_character = { character = ZZZ_APDC_doc_37e3cbeaf737 ideology = corporate_council }
 set_variable = { APDC_document_party_leader_authoritarianism = token:ZZZ_APDC_doc_37e3cbeaf737 }
+promote_character = { character = ZZZ_APDC_doc_37e3cbeaf737 ideology = corporate_council }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {
@@ -83,3 +94,6 @@ limit = { has_government = fundamentalism }
 set_politics = { ruling_party = fundamentalism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
 
 }
+
+# Passive map placeholder; territorial script effects remain available.
+APDC_isolation_initialize = yes

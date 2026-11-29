@@ -1,12 +1,13 @@
 state = {
 	id = 925
 	name = "STATE_925"
-	manpower = 142100
-	state_category = pastoral
+	manpower = 6101
+	state_category = rural
 	resources = {
 		tungsten = 5
 	}
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = NOR
 		controller = NOR
 		add_core_of = NOR
@@ -16,7 +17,11 @@ state = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		22
 		64

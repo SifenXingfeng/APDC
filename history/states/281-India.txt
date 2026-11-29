@@ -1,9 +1,10 @@
 state = {
 	id = 281
 	name = "STATE_281"
-	manpower = 79300
-	state_category = enclave
+	manpower = 400076
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = MLD
 		controller = MLD
 		add_core_of = MLD
@@ -16,13 +17,21 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			4967 = {
 				naval_base = 1
 			}
 		}
 		set_state_flag = GDP_regions_karnataka
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4967
 	}

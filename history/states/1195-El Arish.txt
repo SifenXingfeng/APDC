@@ -6,11 +6,12 @@ state = {
 		9947
 		11979
 	}
-	manpower = 4189
+	manpower = 891059
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = ISR
 		controller = ISR
 		add_core_of = EGY
@@ -20,7 +21,13 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -7,6 +7,7 @@ state = {
 		oil = 4.000
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ALB
 		controller = ALB
 		add_core_of = ALB
@@ -28,9 +29,13 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 1
 			air_base = 3
 			11767 = {
 				naval_base = 4
@@ -41,7 +46,11 @@ state = {
 		}
 		set_state_flag = GDP_regions_albania
 		set_state_flag = GDP_category_rural
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3448
 		3884
@@ -53,8 +62,8 @@ state = {
 		14446
 		16195
 	}
-	manpower = 493867
+	manpower = 990000
 	buildings_max_level_factor = 1.000
-	state_category = town
+	state_category = large_city
 	local_supplies = 5.000
 }

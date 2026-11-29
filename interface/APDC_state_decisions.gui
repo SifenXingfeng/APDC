@@ -1,0 +1,295 @@
+guiTypes = {
+containerWindowType = { name = "APDC_sd_entry_window" position = { x = 5 y = 5 } size = { width = 616 height = 889 } clipping = no
+ buttonType = { name = "APDC_sd_entry" position = { x = 539 y = 31 } spriteType = "GFX_APDC_sd_entry" pdx_tooltip = "APDC_SD_ENTRY_TOOLTIP" clicksound = click_default }
+}
+containerWindowType = { name = "APDC_sd_drawer_window" position = { x = 51 y = 25 } show_position = { x = 625 y = 25 } size = { width = 570 height = 614 } show_animation_type = decelerated hide_animation_type = accelerated animation_time = 300 clipping = no
+ background = { name = "Background" quadTextureSprite = "GFX_APDC_sd_background" }
+ containerWindowType = { name = "APDC_sd_fixed_header" position = { x = 10 y = 10 } size = { width = 512 height = 40 } clipping = yes
+  instantTextboxType = { name = "APDC_sd_header_title" position = { x = 0 y = 9 } font = "hoi_20b" text = "APDC_SD_PANEL_TITLE" maxWidth = 512 maxHeight = 24 format = center alwaystransparent = yes }
+ }
+ containerWindowType = { name = "APDC_sd_scroll" position = { x = 10 y = 51 } size = { width = 546 height = 551 } clipping = yes verticalScrollbar = "right_vertical_slider" autohide_scrollbars = yes smooth_scrolling = yes scroll_wheel_factor = 41 margin = { top = 0 right = 22 bottom = 0 }
+  gridBoxType = { name = "APDC_sd_list" position = { x = 0 y = 0 } size = { width = 524 height = 100% } slotsize = { width = 524 height = 41 } max_slots_horizontal = 1 format = "UPPER_LEFT" }
+ }
+}
+containerWindowType = {
+		name = "APDC_sd_1_row"
+		position = { x=0 y=0 }
+		size = { width=100% height=41 }
+		clipping = no
+
+		iconType = {
+			name = "APDC_sd_1_bg_1"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_READY"  frame = 1 }
+iconType = {
+			name = "APDC_sd_1_bg_2"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_READY"  frame = 2 }
+iconType = {
+			name = "APDC_sd_1_bg_3"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_READY"  frame = 3 }
+
+
+		
+
+		
+
+		iconType = {
+			name = "APDC_sd_1_icon"
+			position = {x=30 y=19}
+			spriteType = "GFX_decision_generic_construction"
+			centerposition = yes
+		 pdx_tooltip = "APDC_sd_1_READY" }
+
+		instantTextboxType = {
+			name = "APDC_sd_1_name_text"
+			position = { x = 63 y = 2 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_SD_DEVELOPMENT"
+			maxWidth = 330
+			maxHeight = 32
+			format = left
+			vertical_alignment = center
+		 pdx_tooltip = "APDC_sd_1_READY" }
+
+		
+		
+
+		instantTextboxType = {
+			name = "APDC_sd_1_cost_and_timer_text"
+			position = { x = 112 y = 9 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_sd_1_COST_TIMER"
+			maxWidth = 320
+			maxHeight = 32
+			format = right
+		 pdx_tooltip = "APDC_sd_1_READY" }
+		
+		buttonType = {
+			name = "APDC_sd_1_track_decision_checkbox"
+			position = { x = 437 y = 7 }
+			quadTextureSprite = "GFX_checkbox_small4"
+			clicksound = decisions_ui_button
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_TRACK_HINT" }
+
+		buttonType = {
+			name = "APDC_sd_1_btn_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_READY" }
+buttonType = {
+			name = "APDC_sd_1_disabled_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 1
+		 pdx_tooltip = "APDC_sd_1_READY" }
+	buttonType = { name = "APDC_sd_1_requirements" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_cancel_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_complete_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_timeout_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+}
+containerWindowType = {
+		name = "APDC_sd_1_active_row"
+		position = { x=0 y=0 }
+		size = { width = 512 height=41 }
+		clipping = yes
+
+		iconType = {
+			name = "APDC_sd_1_bg_1"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 1 }
+iconType = {
+			name = "APDC_sd_1_bg_2"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 2 }
+iconType = {
+			name = "APDC_sd_1_bg_3"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 3 }
+
+
+		
+
+		
+
+		iconType = { name = "APDC_sd_1_progress_good_fill" position = { x = 9 y = 28 } spriteType = "GFX_APDC_sd_native_progress_good" alwaystransparent = yes }
+iconType = { name = "APDC_sd_1_progress_good_mask" position = { x = 9 y = 28 } spriteType = "GFX_APDC_sd_native_progress_bg" alwaystransparent = yes }
+iconType = { name = "APDC_sd_1_progress_good_right_edge" position = { x = 511 y = 28 } spriteType = "GFX_APDC_sd_native_progress_right_edge" alwaystransparent = yes }
+iconType = {
+			name = "APDC_sd_1_icon"
+			position = {x=30 y=19}
+			spriteType = "GFX_decision_generic_construction"
+			centerposition = yes
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+
+		instantTextboxType = {
+			name = "APDC_sd_1_name_text"
+			position = { x = 63 y = 2 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_SD_DEVELOPMENT"
+			maxWidth = 330
+			maxHeight = 32
+			format = left
+			vertical_alignment = center
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+
+		
+		
+
+		instantTextboxType = {
+			name = "APDC_sd_1_cost_and_timer_text"
+			position = { x = 112 y = 9 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_sd_1_COST_TIMER"
+			maxWidth = 320
+			maxHeight = 32
+			format = right
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+		
+		buttonType = {
+			name = "APDC_sd_1_track_decision_checkbox"
+			position = { x = 437 y = 7 }
+			quadTextureSprite = "GFX_checkbox_small4"
+			clicksound = decisions_ui_button
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_TRACK_HINT" }
+
+		buttonType = {
+			name = "APDC_sd_1_btn_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+buttonType = {
+			name = "APDC_sd_1_disabled_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 1
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+	iconType = { name = "APDC_sd_1_running_clock" position = { x = 465 y = 6 } spriteType = "GFX_decision_select_icon_strip" frame = 4 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+buttonType = { name = "APDC_sd_1_requirements" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_cancel_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_complete_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_timeout_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+}
+containerWindowType = {
+		name = "APDC_sd_1_mission_row"
+		position = { x=0 y=0 }
+		size = { width = 512 height=41 }
+		clipping = yes
+
+		iconType = {
+			name = "APDC_sd_1_bg_1"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 1 }
+iconType = {
+			name = "APDC_sd_1_bg_2"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 2 }
+iconType = {
+			name = "APDC_sd_1_bg_3"
+			position = {x=0 y=0}
+			spriteType = "GFX_decision_item_bg"
+		 pdx_tooltip = "APDC_sd_1_ACTIVE"  frame = 3 }
+
+
+		
+
+		
+
+		iconType = { name = "APDC_sd_1_progress_bad_fill" position = { x = 9 y = 28 } spriteType = "GFX_APDC_sd_native_progress_bad" alwaystransparent = yes }
+iconType = { name = "APDC_sd_1_progress_bad_mask" position = { x = 9 y = 28 } spriteType = "GFX_APDC_sd_native_progress_bg" alwaystransparent = yes }
+iconType = { name = "APDC_sd_1_progress_bad_right_edge" position = { x = 511 y = 28 } spriteType = "GFX_APDC_sd_native_progress_right_edge" alwaystransparent = yes }
+iconType = {
+			name = "APDC_sd_1_icon"
+			position = {x=30 y=19}
+			spriteType = "GFX_decision_generic_construction"
+			centerposition = yes
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+
+		instantTextboxType = {
+			name = "APDC_sd_1_name_text"
+			position = { x = 63 y = 2 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_SD_DEVELOPMENT"
+			maxWidth = 330
+			maxHeight = 32
+			format = left
+			vertical_alignment = center
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+
+		
+		
+
+		instantTextboxType = {
+			name = "APDC_sd_1_cost_and_timer_text"
+			position = { x = 112 y = 9 }
+			
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "APDC_sd_1_COST_TIMER"
+			maxWidth = 320
+			maxHeight = 32
+			format = right
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+		
+		buttonType = {
+			name = "APDC_sd_1_track_decision_checkbox"
+			position = { x = 437 y = 7 }
+			quadTextureSprite = "GFX_checkbox_small4"
+			clicksound = decisions_ui_button
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_TRACK_HINT" }
+
+		buttonType = {
+			name = "APDC_sd_1_btn_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 2
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+buttonType = {
+			name = "APDC_sd_1_disabled_select"
+			position = {x=465 y=6}
+			spriteType = "GFX_decision_select_icon_strip"
+			clicksound = decisions_ui_checkbox
+			frame = 1
+		 pdx_tooltip = "APDC_sd_1_ACTIVE" }
+	buttonType = { name = "APDC_sd_1_requirements" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_cancel_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_conditions" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_complete_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_remove_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+buttonType = { name = "APDC_sd_1_timeout_info" position = { x = -9000 y = -9000 } spriteType = "GFX_decision_select_icon_strip" }
+}
+
+}

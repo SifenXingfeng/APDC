@@ -2,6 +2,7 @@ state = {
 	id = 812
 	name = "STATE_812"
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = ZZZ
@@ -19,7 +20,11 @@ state = {
 			}
 		}
 		set_state_flag = GDP_regions_estonia
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		83
 		496
@@ -31,7 +36,7 @@ state = {
 		14609
 		14610
 	}
-	manpower = 275220
+	manpower = 50
 	buildings_max_level_factor = 1.000
-	state_category = city
+	state_category = town
 }

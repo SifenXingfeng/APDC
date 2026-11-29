@@ -1,9 +1,10 @@
 state = {
 	id = 223
 	name = "STATE_223"
-	manpower = 1635549
-	state_category = town
+	manpower = 2275197
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -16,12 +17,24 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 3
+			APDC_officer_school = 3
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			APDC_supercomputer_complex = 1
 			infrastructure = 3
-			arms_factory = 2
 			air_base = 1
 			synthetic_refinery = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		212
 		261

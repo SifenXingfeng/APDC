@@ -1,0 +1,546 @@
+scripted_gui = {
+APDC_state_category_window = {
+
+context_type = selected_state_context parent_window_token = selected_state_view
+window_name = "APDC_state_category_window" visible = { always = yes }
+ai_enabled = { always = no }
+effects = {
+APDC_state_category_entry_wasteland_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_enclave_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_tiny_island_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_pastoral_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_small_island_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_rural_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_large_island_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_town_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_large_town_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_city_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_large_city_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_metropolis_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+APDC_state_category_entry_megalopolis_click = {
+hidden_effect = { APDC_upgrade_toggle_drawer = yes }
+}
+
+}
+triggers = {
+APDC_state_category_foreign_wasteland_visible = {
+has_state_category = wasteland APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_wasteland_visible = {
+has_state_category = wasteland APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_wasteland_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_enclave_visible = {
+has_state_category = enclave APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_enclave_visible = {
+has_state_category = enclave APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_enclave_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_tiny_island_visible = {
+has_state_category = tiny_island APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_tiny_island_visible = {
+has_state_category = tiny_island APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_tiny_island_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_pastoral_visible = {
+has_state_category = pastoral APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_pastoral_visible = {
+has_state_category = pastoral APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_pastoral_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_small_island_visible = {
+has_state_category = small_island APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_small_island_visible = {
+has_state_category = small_island APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_small_island_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_rural_visible = {
+has_state_category = rural APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_rural_visible = {
+has_state_category = rural APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_rural_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_large_island_visible = {
+has_state_category = large_island APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_large_island_visible = {
+has_state_category = large_island APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_large_island_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_town_visible = {
+has_state_category = town APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_town_visible = {
+has_state_category = town APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_town_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_large_town_visible = {
+has_state_category = large_town APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_large_town_visible = {
+has_state_category = large_town APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_large_town_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_city_visible = {
+has_state_category = city APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_city_visible = {
+has_state_category = city APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_city_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_large_city_visible = {
+has_state_category = large_city APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_large_city_visible = {
+has_state_category = large_city APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_large_city_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_metropolis_visible = {
+has_state_category = metropolis APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_metropolis_visible = {
+has_state_category = metropolis APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_metropolis_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+APDC_state_category_foreign_megalopolis_visible = {
+has_state_category = megalopolis APDC_upgrade_owned = no
+}
+
+APDC_state_category_entry_megalopolis_visible = {
+has_state_category = megalopolis APDC_upgrade_owned = yes
+}
+
+APDC_state_category_entry_megalopolis_click_enabled = {
+APDC_upgrade_owned = yes
+}
+
+}
+
+}
+APDC_upgrade_drawer_window = {
+
+context_type = selected_state_context parent_window_name = "APDC_state_decisions_drawer_hook"
+window_name = "APDC_upgrade_drawer_window"
+visible = { APDC_upgrade_owned = yes has_variable = APDC_upgrade_open NOT = { has_variable = APDC_sd_open } }
+ai_enabled = { always = no }
+effects = {
+APDC_upgrade_node_wasteland_select_click = {
+hidden_effect = { APDC_upgrade_wasteland_start = yes }
+}
+
+APDC_upgrade_node_enclave_select_click = {
+hidden_effect = { APDC_upgrade_enclave_start = yes }
+}
+
+APDC_upgrade_node_tiny_island_select_click = {
+hidden_effect = { APDC_upgrade_tiny_island_start = yes }
+}
+
+APDC_upgrade_node_pastoral_select_click = {
+hidden_effect = { APDC_upgrade_pastoral_start = yes }
+}
+
+APDC_upgrade_node_small_island_select_click = {
+hidden_effect = { APDC_upgrade_small_island_start = yes }
+}
+
+APDC_upgrade_node_rural_select_click = {
+hidden_effect = { APDC_upgrade_rural_start = yes }
+}
+
+APDC_upgrade_node_large_island_select_click = {
+hidden_effect = { APDC_upgrade_large_island_start = yes }
+}
+
+APDC_upgrade_node_town_select_click = {
+hidden_effect = { APDC_upgrade_town_start = yes }
+}
+
+APDC_upgrade_node_large_town_select_click = {
+hidden_effect = { APDC_upgrade_large_town_start = yes }
+}
+
+APDC_upgrade_node_city_select_click = {
+hidden_effect = { APDC_upgrade_city_start = yes }
+}
+
+APDC_upgrade_node_large_city_select_click = {
+hidden_effect = { APDC_upgrade_large_city_start = yes }
+}
+
+APDC_upgrade_node_metropolis_select_click = {
+hidden_effect = { APDC_upgrade_metropolis_start = yes }
+}
+
+APDC_upgrade_node_megalopolis_select_click = {
+hidden_effect = { APDC_upgrade_megalopolis_start = yes }
+}
+
+}
+triggers = {
+APDC_upgrade_node_wasteland_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 1 }
+}
+
+APDC_upgrade_node_wasteland_current_visible = {
+has_state_category = wasteland NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 1 } } }
+}
+
+APDC_upgrade_node_wasteland_select_visible = {
+APDC_upgrade_wasteland_can_start = yes
+}
+
+APDC_upgrade_node_wasteland_select_click_enabled = {
+APDC_upgrade_wasteland_can_start = yes
+}
+
+APDC_upgrade_node_wasteland_disabled_visible = {
+NOT = { has_state_category = wasteland } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 1 } } } NOT = { APDC_upgrade_wasteland_can_start = yes }
+}
+
+APDC_upgrade_node_enclave_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 2 }
+}
+
+APDC_upgrade_node_enclave_current_visible = {
+has_state_category = enclave NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 2 } } }
+}
+
+APDC_upgrade_node_enclave_select_visible = {
+APDC_upgrade_enclave_can_start = yes
+}
+
+APDC_upgrade_node_enclave_select_click_enabled = {
+APDC_upgrade_enclave_can_start = yes
+}
+
+APDC_upgrade_node_enclave_disabled_visible = {
+NOT = { has_state_category = enclave } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 2 } } } NOT = { APDC_upgrade_enclave_can_start = yes }
+}
+
+APDC_upgrade_node_tiny_island_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 3 }
+}
+
+APDC_upgrade_node_tiny_island_current_visible = {
+has_state_category = tiny_island NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 3 } } }
+}
+
+APDC_upgrade_node_tiny_island_select_visible = {
+APDC_upgrade_tiny_island_can_start = yes
+}
+
+APDC_upgrade_node_tiny_island_select_click_enabled = {
+APDC_upgrade_tiny_island_can_start = yes
+}
+
+APDC_upgrade_node_tiny_island_disabled_visible = {
+NOT = { has_state_category = tiny_island } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 3 } } } NOT = { APDC_upgrade_tiny_island_can_start = yes }
+}
+
+APDC_upgrade_node_pastoral_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 4 }
+}
+
+APDC_upgrade_node_pastoral_current_visible = {
+has_state_category = pastoral NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 4 } } }
+}
+
+APDC_upgrade_node_pastoral_select_visible = {
+APDC_upgrade_pastoral_can_start = yes
+}
+
+APDC_upgrade_node_pastoral_select_click_enabled = {
+APDC_upgrade_pastoral_can_start = yes
+}
+
+APDC_upgrade_node_pastoral_disabled_visible = {
+NOT = { has_state_category = pastoral } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 4 } } } NOT = { APDC_upgrade_pastoral_can_start = yes }
+}
+
+APDC_upgrade_node_small_island_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 5 }
+}
+
+APDC_upgrade_node_small_island_current_visible = {
+has_state_category = small_island NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 5 } } }
+}
+
+APDC_upgrade_node_small_island_select_visible = {
+APDC_upgrade_small_island_can_start = yes
+}
+
+APDC_upgrade_node_small_island_select_click_enabled = {
+APDC_upgrade_small_island_can_start = yes
+}
+
+APDC_upgrade_node_small_island_disabled_visible = {
+NOT = { has_state_category = small_island } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 5 } } } NOT = { APDC_upgrade_small_island_can_start = yes }
+}
+
+APDC_upgrade_node_rural_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 6 }
+}
+
+APDC_upgrade_node_rural_current_visible = {
+has_state_category = rural NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 6 } } }
+}
+
+APDC_upgrade_node_rural_select_visible = {
+APDC_upgrade_rural_can_start = yes
+}
+
+APDC_upgrade_node_rural_select_click_enabled = {
+APDC_upgrade_rural_can_start = yes
+}
+
+APDC_upgrade_node_rural_disabled_visible = {
+NOT = { has_state_category = rural } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 6 } } } NOT = { APDC_upgrade_rural_can_start = yes }
+}
+
+APDC_upgrade_node_large_island_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 7 }
+}
+
+APDC_upgrade_node_large_island_current_visible = {
+has_state_category = large_island NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 7 } } }
+}
+
+APDC_upgrade_node_large_island_select_visible = {
+APDC_upgrade_large_island_can_start = yes
+}
+
+APDC_upgrade_node_large_island_select_click_enabled = {
+APDC_upgrade_large_island_can_start = yes
+}
+
+APDC_upgrade_node_large_island_disabled_visible = {
+NOT = { has_state_category = large_island } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 7 } } } NOT = { APDC_upgrade_large_island_can_start = yes }
+}
+
+APDC_upgrade_node_town_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 8 }
+}
+
+APDC_upgrade_node_town_current_visible = {
+has_state_category = town NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 8 } } }
+}
+
+APDC_upgrade_node_town_select_visible = {
+APDC_upgrade_town_can_start = yes
+}
+
+APDC_upgrade_node_town_select_click_enabled = {
+APDC_upgrade_town_can_start = yes
+}
+
+APDC_upgrade_node_town_disabled_visible = {
+NOT = { has_state_category = town } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 8 } } } NOT = { APDC_upgrade_town_can_start = yes }
+}
+
+APDC_upgrade_node_large_town_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 9 }
+}
+
+APDC_upgrade_node_large_town_current_visible = {
+has_state_category = large_town NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 9 } } }
+}
+
+APDC_upgrade_node_large_town_select_visible = {
+APDC_upgrade_large_town_can_start = yes
+}
+
+APDC_upgrade_node_large_town_select_click_enabled = {
+APDC_upgrade_large_town_can_start = yes
+}
+
+APDC_upgrade_node_large_town_disabled_visible = {
+NOT = { has_state_category = large_town } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 9 } } } NOT = { APDC_upgrade_large_town_can_start = yes }
+}
+
+APDC_upgrade_node_city_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 10 }
+}
+
+APDC_upgrade_node_city_current_visible = {
+has_state_category = city NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 10 } } }
+}
+
+APDC_upgrade_node_city_select_visible = {
+APDC_upgrade_city_can_start = yes
+}
+
+APDC_upgrade_node_city_select_click_enabled = {
+APDC_upgrade_city_can_start = yes
+}
+
+APDC_upgrade_node_city_disabled_visible = {
+NOT = { has_state_category = city } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 10 } } } NOT = { APDC_upgrade_city_can_start = yes }
+}
+
+APDC_upgrade_node_large_city_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 11 }
+}
+
+APDC_upgrade_node_large_city_current_visible = {
+has_state_category = large_city NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 11 } } }
+}
+
+APDC_upgrade_node_large_city_select_visible = {
+APDC_upgrade_large_city_can_start = yes
+}
+
+APDC_upgrade_node_large_city_select_click_enabled = {
+APDC_upgrade_large_city_can_start = yes
+}
+
+APDC_upgrade_node_large_city_disabled_visible = {
+NOT = { has_state_category = large_city } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 11 } } } NOT = { APDC_upgrade_large_city_can_start = yes }
+}
+
+APDC_upgrade_node_metropolis_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 12 }
+}
+
+APDC_upgrade_node_metropolis_current_visible = {
+has_state_category = metropolis NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 12 } } }
+}
+
+APDC_upgrade_node_metropolis_select_visible = {
+APDC_upgrade_metropolis_can_start = yes
+}
+
+APDC_upgrade_node_metropolis_select_click_enabled = {
+APDC_upgrade_metropolis_can_start = yes
+}
+
+APDC_upgrade_node_metropolis_disabled_visible = {
+NOT = { has_state_category = metropolis } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 12 } } } NOT = { APDC_upgrade_metropolis_can_start = yes }
+}
+
+APDC_upgrade_node_megalopolis_running_visible = {
+has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 13 }
+}
+
+APDC_upgrade_node_megalopolis_current_visible = {
+has_state_category = megalopolis NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 13 } } }
+}
+
+APDC_upgrade_node_megalopolis_select_visible = {
+APDC_upgrade_megalopolis_can_start = yes
+}
+
+APDC_upgrade_node_megalopolis_select_click_enabled = {
+APDC_upgrade_megalopolis_can_start = yes
+}
+
+APDC_upgrade_node_megalopolis_disabled_visible = {
+NOT = { has_state_category = megalopolis } NOT = { AND = { has_state_flag = APDC_upgrade_active check_variable = { APDC_upgrade_target = 13 } } } NOT = { APDC_upgrade_megalopolis_can_start = yes }
+}
+
+}
+
+}
+
+}

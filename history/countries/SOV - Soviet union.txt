@@ -14,48 +14,22 @@ set_war_support = 0.3
 set_convoys = 50
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = communism
 	last_election = "2059.7.1"
 	election_frequency = 48
 	elections_allowed = no
 }
-set_popularities = {
-	communism = 53
-	socialism = 1
-	social_democracy = 3
-	conservatism = 20
-	liberalism = 0
-	authoritarianism = 18
-	dictatorship = 0
-	fascism = 5
-	fundamentalism = 0
-}
 
+
+POL = { set_variable = { APDC_military_occupation_formed_by = SOV } }
 set_autonomy = {
 	target = POL
-	autonomy_state = autonomy_satellite
-}
-set_autonomy = {
-	target = CZE
-	autonomy_state = autonomy_satellite
-}
-set_autonomy = {
-	target = HUN
-	autonomy_state = autonomy_satellite
-}
-set_autonomy = {
-	target = ROM
-	autonomy_state = autonomy_satellite
-}
-set_autonomy = {
-	target = BUL
-	autonomy_state = autonomy_satellite
+	autonomy_state = autonomy_apdc_military_occupation_zone
 }
 
 #非军事区
 # APDC template and icon.
 set_rule = { can_create_factions = yes }
-create_faction_from_template = faction_template_APDC_warsaw_pact
 
 
 
@@ -73,7 +47,8 @@ create_faction_from_template = faction_template_APDC_warsaw_pact
 
 
 
-APDC_create_fifth_international_cooperation_organization_from_template = yes
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = SOV_APDC_doc_d8d631564492
@@ -82,43 +57,51 @@ recruit_character = SOV_APDC_doc_68553193cb08
 recruit_character = SOV_APDC_doc_b09f9906739c
 recruit_character = SOV_APDC_doc_6fa7e1d95010
 recruit_character = SOV_APDC_doc_ba224811610c
-promote_character = { character = SOV_APDC_doc_d8d631564492 ideology = red_military_government }
-promote_character = { character = SOV_APDC_doc_4a0ae0ad09d7 ideology = christian_socialism }
-promote_character = { character = SOV_APDC_doc_68553193cb08 ideology = frontier_progressivism }
-promote_character = { character = SOV_APDC_doc_b09f9906739c ideology = populist_conservatism }
-promote_character = { character = SOV_APDC_doc_6fa7e1d95010 ideology = corporate_council }
-promote_character = { character = SOV_APDC_doc_ba224811610c ideology = fundamental_fascism }
+
+
+
+
+
+
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_communism = token:SOV_APDC_doc_d8d631564492 }
-set_variable = { APDC_document_party_leader_socialism = token:SOV_APDC_doc_4a0ae0ad09d7 }
-set_variable = { APDC_document_party_leader_social_democracy = token:SOV_APDC_doc_68553193cb08 }
-set_variable = { APDC_document_party_leader_conservatism = token:SOV_APDC_doc_b09f9906739c }
-set_variable = { APDC_document_party_leader_authoritarianism = token:SOV_APDC_doc_6fa7e1d95010 }
-set_variable = { APDC_document_party_leader_fascism = token:SOV_APDC_doc_ba224811610c }
+
+
+
+
+
+
+
 
 # Document-defined opening Warsaw Pact members.
-add_to_faction = ALB
-add_to_faction = ANG
-add_to_faction = BUL
-add_to_faction = CUB
-add_to_faction = CZE
-add_to_faction = EGY
-add_to_faction = ERI
-add_to_faction = ETH
-add_to_faction = GER
-add_to_faction = GRE
-add_to_faction = HUN
-add_to_faction = IRQ
-add_to_faction = KUR
-add_to_faction = MON
-add_to_faction = MZB
-add_to_faction = POL
-add_to_faction = ROM
-add_to_faction = SOM
-add_to_faction = SOV
-add_to_faction = SYR
-add_to_faction = VEN
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 100 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_set_economic_system_market_socialism = yes
+promote_character = { character = SOV_APDC_doc_d8d631564492 ideology = lukashenko_thought }
+set_variable = { APDC_document_party_leader_communism = token:SOV_APDC_doc_d8d631564492 }
+promote_character = { character = SOV_APDC_doc_d8d631564492 ideology = lukashenko_thought }
+recruit_character = SOV_APDC_2060_7cdc1adcb720
+set_temp_variable = { apdc_nc_id = 82635 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 82635 }
+set_variable = { APDC_prime_minister_character = token:SOV_APDC_2060_7cdc1adcb720 }
+recruit_character = SOV_APDC_2060_791482871d14
+set_temp_variable = { apdc_nc_id = 70303 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 70303 }
+set_variable = { APDC_deputy_prime_minister_character = token:SOV_APDC_2060_791482871d14 }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

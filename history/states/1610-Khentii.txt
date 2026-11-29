@@ -4,10 +4,11 @@ state={
 	provinces={
 		5566 5812 7885 12533 16854 16861 
 	}
-	manpower=16618
+	manpower=114341
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = MON
 		controller = MON
 		add_core_of = MON
@@ -21,7 +22,11 @@ state={
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = pastoral
+	state_category = rural
 }

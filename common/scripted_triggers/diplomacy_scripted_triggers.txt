@@ -11,6 +11,8 @@ DIPLOMACY_GUARANTEE_ENABLE_TRIGGER_OVERRIDES_GAME_TRIGGER = {
 }
 
 DIPLOMACY_GUARANTEE_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -56,6 +58,8 @@ DIPLOMACY_GUARANTEE_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_REVOKE_GUARANTEE_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -71,6 +75,8 @@ DIPLOMACY_REVOKE_GUARANTEE_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_MILACC_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -107,6 +113,8 @@ DIPLOMACY_MILACC_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -143,6 +151,8 @@ DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_DOCKING_RIGHTS_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -179,6 +189,8 @@ DIPLOMACY_DOCKING_RIGHTS_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -215,6 +227,8 @@ DIPLOMACY_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -272,6 +286,8 @@ DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -329,6 +345,8 @@ DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -377,6 +395,8 @@ DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -482,6 +502,8 @@ DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_BOOST_PARTY_POPULARITY_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -530,6 +552,8 @@ DIPLOMACY_BOOST_PARTY_POPULARITY_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_STAGE_COUP_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -566,6 +590,8 @@ DIPLOMACY_STAGE_COUP_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -581,6 +607,8 @@ DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_ASSUME_FACTION_LEADERSHIP_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -596,6 +624,8 @@ DIPLOMACY_ASSUME_FACTION_LEADERSHIP_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_KICK_FROM_FACTION_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 	if = {
 		limit = {
 			has_game_rule = {
@@ -611,6 +641,8 @@ DIPLOMACY_KICK_FROM_FACTION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_RELEASE_NATION_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
     if = {
         limit = { has_game_rule = { rule = allow_release_nations option = PEACE_ONLY } }
         custom_trigger_tooltip = {
@@ -628,6 +660,8 @@ DIPLOMACY_RELEASE_NATION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
     if = {
         limit = { has_game_rule = { rule = allow_volunteers option = SAME_IDEOLOGY } }
         custom_trigger_tooltip = {
@@ -645,6 +679,8 @@ DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_JOIN_ALLY_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 if = { 
 		limit = {
 			FROM = { NOT = { has_war_with_non_exiled_country = yes } }
@@ -657,6 +693,8 @@ if = {
 }
 
 DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = {
+hidden_trigger = { APDC_isolation_diplomacy_allowed = yes }
+
 if = { 
 		limit = {
 			NOT = { has_war_with_non_exiled_country = yes } 

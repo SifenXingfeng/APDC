@@ -5,11 +5,12 @@ state = {
 		177
 		9377
 	}
-	manpower = 296193
+	manpower = 417224
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = city
 	local_supplies = 3
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = FRA
 		controller = FRA
 		add_core_of = GDL
@@ -31,5 +32,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

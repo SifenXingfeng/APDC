@@ -10,18 +10,20 @@ state = {
 		19693
 		19747
 	}
-	manpower = 122733
+	manpower = 1669170
 	resources = {
 		oil = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 12
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
 		buildings = {
+			APDC_agricultural_park = 10
 			infrastructure = 1
 		}
 		set_variable = {
@@ -30,5 +32,9 @@ state = {
 		set_variable = {
 			china_region_ref = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

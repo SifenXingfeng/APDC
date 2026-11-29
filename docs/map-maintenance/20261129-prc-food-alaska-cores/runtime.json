@@ -1,0 +1,426 @@
+{
+  "passed": true,
+  "checks": {
+    "matched_normal_2060_GER_run_until_first_monthly_save": true,
+    "china_same_opening_food": true,
+    "china_four_settlements": true,
+    "china_food_rises_slightly_both_cumulatively_and_in_the_latest_week": true,
+    "china_retains_normal_decentralized_distribution_and_opening_laws": true,
+    "china_has_construction_capacity_and_positive_weekly_budget": true,
+    "china_private_factory_stock_unchanged": true,
+    "usa_added_exactly_missing_alaska_cores_and_preserved_existing_core_list": true,
+    "als_retained_all_cores_and_control": true,
+    "other_tested_countries_opening_laws_match": true
+  },
+  "opening_food": 51,
+  "political_baseline_states_checked": 1701,
+  "before": {
+    "date": "2060.2.1.1",
+    "player": "GER",
+    "sha256": "049488b645d6a384101013e0f605c55bb3a41ddc7ff0409dc2036fb43008cacc",
+    "china": {
+      "laws": [
+        "APDC_eco_food_spending_3",
+        "APDC_eco_distribution_1",
+        "APDC_economic_system_decentralized_planning_idea"
+      ],
+      "cash_m": 11048.0,
+      "construction_civ": 52.0,
+      "demand_m": 596.19911,
+      "distribution": 0.6,
+      "domestic_m": 523.81857,
+      "extra_input": 0.0,
+      "extra_output": 0.0,
+      "food": 45.21622,
+      "food_building_gain": 3.54946,
+      "food_change": -1.45288,
+      "goods_per_civ_m": 5.44,
+      "living_food_shortage": -2.70926,
+      "living_population_base": 2.86634,
+      "population_m": 573.26838,
+      "private_civ": 17.29018,
+      "private_civ_raw": 19.0,
+      "public_available": 134.0,
+      "public_civ": 79.0,
+      "shortage": 0.47284,
+      "supply_m": 314.29114,
+      "week_ticks": 4.0,
+      "weekly_balance_m": 1303.32526
+    },
+    "controls": {
+      "GER": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_mixed_market_idea"
+        ],
+        "cash_m": 998.0,
+        "construction_civ": 0.0,
+        "demand_m": 45.97882,
+        "distribution": 0.8,
+        "domestic_m": 95.40482,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 54.08326,
+        "food_building_gain": 0.17528,
+        "food_change": 0.0053,
+        "goods_per_civ_m": 4.852,
+        "living_food_shortage": 0.0,
+        "living_population_base": 0.21247,
+        "population_m": 42.49429,
+        "private_civ": 19.66299,
+        "private_civ_raw": 34.0,
+        "public_available": 23.0,
+        "public_civ": 0.0,
+        "shortage": 0.0,
+        "supply_m": 64.18594,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 117.12435
+      },
+      "USA": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_state_guided_idea"
+        ],
+        "cash_m": 3044.0,
+        "construction_civ": 102.0,
+        "demand_m": 265.04815,
+        "distribution": 0.6,
+        "domestic_m": 193.38743,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 53.43364,
+        "food_building_gain": 1.85402,
+        "food_change": 0.10254,
+        "goods_per_civ_m": 4.7784,
+        "living_food_shortage": -1.02291,
+        "living_population_base": 0.91071,
+        "population_m": 182.14365,
+        "private_civ": 40.47117,
+        "private_civ_raw": 48.0,
+        "public_available": 98.0,
+        "public_civ": 0.0,
+        "shortage": 0.56222,
+        "supply_m": 116.03245,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 278.75548
+      },
+      "SOV": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_market_socialism_idea"
+        ],
+        "cash_m": 3578.0,
+        "construction_civ": 171.0,
+        "demand_m": 233.49847,
+        "distribution": 0.6,
+        "domestic_m": 193.16308,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 58.91618,
+        "food_building_gain": 1.72186,
+        "food_change": 0.22854,
+        "goods_per_civ_m": 4.5,
+        "living_food_shortage": -1.06878,
+        "living_population_base": 1.06135,
+        "population_m": 212.27134,
+        "private_civ": 34.92513,
+        "private_civ_raw": 36.0,
+        "public_available": 172.0,
+        "public_civ": 8.0,
+        "shortage": 0.50364,
+        "supply_m": 115.89784,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 335.74807
+      }
+    },
+    "alaska": {
+      "463": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "650": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1151": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1152": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1153": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1154": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1155": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1156": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": false,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1440": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      }
+    }
+  },
+  "after": {
+    "date": "2060.2.1.1",
+    "player": "GER",
+    "sha256": "6261203037fa8d14887ffa4a8599a8153232575b384fc2d91b44b23ecdf30b6f",
+    "china": {
+      "laws": [
+        "APDC_eco_food_spending_3",
+        "APDC_eco_distribution_3",
+        "APDC_economic_system_decentralized_planning_idea"
+      ],
+      "cash_m": 10582.0,
+      "construction_civ": 36.0,
+      "demand_m": 596.19911,
+      "distribution": 0.884,
+      "domestic_m": 589.09857,
+      "extra_input": 0.0,
+      "extra_output": 0.0,
+      "food": 53.38873,
+      "food_building_gain": 3.54946,
+      "food_change": 0.55528,
+      "goods_per_civ_m": 5.44,
+      "living_food_shortage": -0.7011,
+      "living_population_base": 2.86634,
+      "population_m": 573.26838,
+      "private_civ": 17.29018,
+      "private_civ_raw": 19.0,
+      "public_available": 130.0,
+      "public_civ": 91.0,
+      "shortage": 0.12652,
+      "supply_m": 520.76313,
+      "week_ticks": 4.0,
+      "weekly_balance_m": 1186.7847
+    },
+    "controls": {
+      "GER": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_mixed_market_idea"
+        ],
+        "cash_m": 1000.0,
+        "construction_civ": 0.0,
+        "demand_m": 45.97882,
+        "distribution": 0.8,
+        "domestic_m": 95.88386,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 54.08326,
+        "food_building_gain": 0.17528,
+        "food_change": 0.0053,
+        "goods_per_civ_m": 4.852,
+        "living_food_shortage": 0.0,
+        "living_population_base": 0.21247,
+        "population_m": 42.49429,
+        "private_civ": 19.76172,
+        "private_civ_raw": 34.0,
+        "public_available": 25.0,
+        "public_civ": 0.0,
+        "shortage": 0.0,
+        "supply_m": 64.41586,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 117.47868
+      },
+      "USA": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_state_guided_idea"
+        ],
+        "cash_m": 3044.0,
+        "construction_civ": 101.0,
+        "demand_m": 265.04815,
+        "distribution": 0.6,
+        "domestic_m": 193.38743,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 53.43364,
+        "food_building_gain": 1.85402,
+        "food_change": 0.10254,
+        "goods_per_civ_m": 4.7784,
+        "living_food_shortage": -1.02291,
+        "living_population_base": 0.91071,
+        "population_m": 182.14365,
+        "private_civ": 40.47117,
+        "private_civ_raw": 48.0,
+        "public_available": 99.0,
+        "public_civ": 0.0,
+        "shortage": 0.56222,
+        "supply_m": 116.03245,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 278.85548
+      },
+      "SOV": {
+        "laws": [
+          "APDC_eco_food_spending_3",
+          "APDC_eco_distribution_1",
+          "APDC_economic_system_market_socialism_idea"
+        ],
+        "cash_m": 3580.0,
+        "construction_civ": 173.0,
+        "demand_m": 233.49847,
+        "distribution": 0.6,
+        "domestic_m": 193.16308,
+        "extra_input": 0.0,
+        "extra_output": 0.0,
+        "food": 58.91618,
+        "food_building_gain": 1.72186,
+        "food_change": 0.22854,
+        "goods_per_civ_m": 4.5,
+        "living_food_shortage": -1.06878,
+        "living_population_base": 1.06135,
+        "population_m": 212.27134,
+        "private_civ": 34.92513,
+        "private_civ_raw": 36.0,
+        "public_available": 163.0,
+        "public_civ": 8.0,
+        "shortage": 0.50364,
+        "supply_m": 115.89784,
+        "week_ticks": 4.0,
+        "weekly_balance_m": 335.52807
+      }
+    },
+    "alaska": {
+      "463": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "650": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1151": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1152": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1153": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1154": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1155": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1156": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      },
+      "1440": {
+        "owner": "ALS",
+        "controller": "ALS",
+        "is_usa_core": true,
+        "is_als_core": true,
+        "is_usa_claim": false
+      }
+    }
+  },
+  "offline_calibration": {
+    "trial_distribution_capacity_input": "4",
+    "trial_distribution": "0.884",
+    "trial_food_points_from_agriculture": "3.54946",
+    "trial_food_points_from_population": "-2.86634",
+    "trial_food_points_from_supply_shortage": "-0.7011",
+    "food_points_from_full_food_spending": "0.57326",
+    "high_to_full_food_spending_weekly_progress_delta": "-0.57327",
+    "predicted_last_week_food_change": "0.55528",
+    "estimated_first_month_food_using_trial_month_end_population": "53.388730",
+    "estimated_weekly_food_spending_saved_million_rubles": "690.3328500"
+  },
+  "test_process": {
+    "preexisting_steam_running": true,
+    "pid": 25416,
+    "profile": "E:/APDC_PRCFoodAlaska_20261129/confirmqa",
+    "input_desktop_switched": false,
+    "job_kill_on_close": true,
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe",
+    "desktop": "APDC_PerformanceQA_20261129_002343",
+    "command": "\"D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV\\hoi4.exe\" -userdir=E:/APDC_PRCFoodAlaska_20261129/confirmqa -start_tag=GER -start_speed=3 -gamelog",
+    "started": "2026-11-29T00:23:43.0587223+08:00",
+    "debug_mode": false
+  },
+  "test_cleanup": {
+    "remaining_helpers": [],
+    "still_running": false,
+    "pid": 25416,
+    "closed_helpers": [],
+    "steam_app_running": true,
+    "stopped": "2026-11-29T00:28:08.3029191+08:00"
+  },
+  "player_files_unchanged": true
+}

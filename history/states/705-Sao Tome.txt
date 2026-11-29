@@ -1,9 +1,10 @@
 state = {
 	id = 705
 	name = "STATE_705"
-	manpower = 24725
-	state_category = tiny_island
+	manpower = 2035341
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SPR
 		controller = SPR
 		victory_points = {
@@ -16,7 +17,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13015
 		19988

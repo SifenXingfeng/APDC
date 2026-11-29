@@ -4,15 +4,19 @@ state = {
 	provinces = {
 		15920
 	}
-	manpower = 33896
+	manpower = 1316655
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = MAD
 		controller = MAD
 		add_core_of = MAD
 		buildings = {
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			industrial_complex = 1
 			infrastructure = 1
 		}
 		victory_points = {
@@ -20,5 +24,9 @@ state = {
 			2
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

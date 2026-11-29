@@ -4,19 +4,24 @@ state={
 	provinces={
 		1704 1771 1841 4813 7778 10648 10716 10720 12696 14199 18004 
 	}
-	manpower=1033833
+	manpower=228000
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		victory_points = { 10648 1 }
 		buildings = {
+			APDC_agricultural_park = 4
 			infrastructure = 3
-			arms_factory = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = city
+	state_category = rural
 }

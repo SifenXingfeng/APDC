@@ -1,137 +1,39 @@
-state = {
-	id = 303
-	name = "STATE_303"
-	manpower = 3563249
-	resources = {
-		oil = 14
-		coal = 4
+state={
+	id=303
+	name="STATE_303"
+	resources={ oil = 1 }
+	provinces={
+		12983 12997 15480 15484 
 	}
-	state_category = large_city
+	manpower=6330403
+	buildings_max_level_factor=1
+	state_category=megalopolis
+	local_supplies=0
 	history = {
 		owner = PRU
 		controller = PRU
 		add_core_of = PRU
-		victory_points = {
-			2156
-			3
-		}
-		victory_points = {
-			5190
-			3
-		}
-		victory_points = {
-			10970
-			2
-		}
-		victory_points = {
-			12983
-			2
-		}
-		victory_points = {
-			12997
-			50
-		}
-		victory_points = {
-			15460
-			2
-		}
-		victory_points = {
-			15461
-			1
-		}
-		victory_points = {
-			15463
-			5
-		}
-		victory_points = {
-			15467
-			5
-		}
-		victory_points = {
-			15468
-			3
-		}
-		victory_points = {
-			15474
-			1
-		}
-		victory_points = {
-			15476
-			2
-		}
-		victory_points = {
-			15479
-			1
-		}
-		victory_points = {
-			15480
-			1
-		}
-		victory_points = {
-			15481
-			1
-		}
-		victory_points = {
-			15505
-			3
-		}
-		victory_points = {
-			17452
-			2
-		}
+		add_extra_state_shared_building_slots = 43
+		victory_points = { 12983 2 }
+		victory_points = { 12997 50 }
+		victory_points = { 15480 1 }
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 6
 			air_base = 3
 			12997 = {
 				naval_base = 5
 			}
-			2156 = {
-				naval_base = 1
-			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		2156
-		2162
-		5190
-		8199
-		10970
-		12969
-		12983
-		12997
-		15460
-		15461
-		15462
-		15463
-		15466
-		15467
-		15468
-		15469
-		15471
-		15472
-		15473
-		15474
-		15475
-		15476
-		15478
-		15479
-		15480
-		15481
-		15484
-		15486
-		15503
-		15505
-		15572
-		15574
-		15575
-		15576
-		17448
-		17449
-		17452
-		17455
-		17480
-	}
-	local_supplies = 0.0
 }

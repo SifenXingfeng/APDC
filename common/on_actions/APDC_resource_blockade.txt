@@ -1,0 +1,25 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = {
+limit = { APDC_country_is_active = yes }
+
+                if = {
+                    limit = { NOT = { has_global_flag = APDC_resource_blockade_startup_lock } }
+                    set_global_flag = APDC_resource_blockade_startup_lock
+                    APDC_resource_blockade_poll_world = yes
+                }
+            }
+            clr_global_flag = APDC_resource_blockade_startup_lock
+        }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = { NOT = { has_global_flag = APDC_resource_blockade_daily_lock } }
+                set_global_flag = { flag = APDC_resource_blockade_daily_lock days = 1 }
+                APDC_resource_blockade_poll_world = yes
+            }
+        }
+    }
+}

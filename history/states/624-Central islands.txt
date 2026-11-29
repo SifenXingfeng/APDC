@@ -1,12 +1,13 @@
 state = {
 	id = 624
 	name = "STATE_624"
-	manpower = 1117695
+	manpower = 9749028
 	resources = {
 		steel = 7
 	}
-	state_category = town
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -44,9 +45,12 @@ state = {
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1372
 		4228

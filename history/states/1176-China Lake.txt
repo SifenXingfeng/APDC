@@ -1,5 +1,5 @@
 state = {
-	impassable = yes
+	
 	id = 1176
 	name = "STATE_1176"
 	resources = {
@@ -9,11 +9,12 @@ state = {
 		941
 		9911
 	}
-	manpower = 186139
+	manpower = 0
 	buildings_max_level_factor = 1
-	state_category = metropolis
+	state_category = wasteland
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 0
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = USA
@@ -22,8 +23,11 @@ state = {
 			9911
 			5
 		}
-		buildings = {
-			infrastructure = 3
-		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 100.00 }
+        set_state_flag = APDC_pollution_black
+        set_demilitarized_zone = yes
+        # APDC_POLLUTION_END
+}
 }

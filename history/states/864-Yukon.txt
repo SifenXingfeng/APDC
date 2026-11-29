@@ -17,15 +17,20 @@ state = {
 		17237
 		17240
 	}
-	manpower = 3701
+	manpower = 4301
 	buildings_max_level_factor = 1
 	state_category = wasteland
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = USA
 		controller = USA
 		add_core_of = USA
 		buildings = {
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 27.50 }
+        # APDC_POLLUTION_END
+}
 }

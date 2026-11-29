@@ -1,0 +1,12 @@
+apdc_candidate_79003_setup = {
+set_temp_variable = { apdc_nc_name = token:MCO_APDC_2060_afdb11aa03f4 }
+set_temp_variable = { apdc_nc_portrait = token:GFX_leader_unknown }
+set_temp_variable = { apdc_nc_character = token:MCO_APDC_2060_afdb11aa03f4 }
+set_temp_variable = { apdc_nc_party = 5 }
+set_temp_variable = { apdc_nc_member_only = 0 }
+if = { limit = { original_tag = MCO has_character = MCO_APDC_2060_afdb11aa03f4 } set_temp_variable = { apdc_nc_visible = 1 } }
+}
+apdc_candidate_79003_on_appoint_member = { }
+apdc_candidate_79003_on_remove_member = { }
+apdc_candidate_79003_on_appoint_chief = { }
+apdc_candidate_79003_on_remove_chief = { }

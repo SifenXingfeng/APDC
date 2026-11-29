@@ -1,12 +1,13 @@
 state = {
 	id = 409
 	name = "STATE_409"
-	manpower = 295605
+	manpower = 437762
 	resources = {
 		chromium = 9
 	}
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -15,14 +16,20 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 4
+			APDC_agricultural_research_center = 1
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 4
 			9604 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		725
 		739

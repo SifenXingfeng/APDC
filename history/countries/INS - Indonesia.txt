@@ -9,24 +9,47 @@ set_research_slots = 2
 
 set_convoys = 25
 
-set_popularities = {
-	communism = 20
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 50
-	authoritarianism = 0
-	dictatorship = 20
-	fascism = 10
-	fundamentalism = 0
-}
+
 
 # 原红区开局非军事区
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-set_politics = { ruling_party = dictatorship elections_allowed = no }
+set_politics = { ruling_party = conservatism elections_allowed = no }
 APDC_set_economic_system_state_guided = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 25 conservatism = 40 liberalism = 20 authoritarianism = 15 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = INS_APDC_2060_e66c07dd133d
+promote_character = { character = INS_APDC_2060_e66c07dd133d ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:INS_APDC_2060_e66c07dd133d }
+recruit_character = INS_APDC_2060_d169b19b063e
+promote_character = { character = INS_APDC_2060_d169b19b063e ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:INS_APDC_2060_d169b19b063e }
+recruit_character = INS_APDC_2060_40a694d8abd7
+promote_character = { character = INS_APDC_2060_40a694d8abd7 ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:INS_APDC_2060_40a694d8abd7 }
+recruit_character = INS_APDC_2060_39242d2becd7
+promote_character = { character = INS_APDC_2060_39242d2becd7 ideology = non_dominant_system }
+set_variable = { APDC_document_party_leader_authoritarianism = token:INS_APDC_2060_39242d2becd7 }
+promote_character = { character = INS_APDC_2060_d169b19b063e ideology = establishment_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -23,11 +23,12 @@ state = {
 		11185
 		11209
 	}
-	manpower = 887576
+	manpower = 3
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = rural
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = NOR
@@ -43,5 +44,9 @@ state = {
 			}
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 72.50 }
+        # APDC_POLLUTION_END
+}
 }

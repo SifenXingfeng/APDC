@@ -1,0 +1,227 @@
+add_namespace = QA_tower
+country_event = { id = QA_tower.1 hidden = yes is_triggered_only = yes immediate = {
+log = "QA_TOWER BEGIN"
+if = { limit = { NOT = { any_state = { check_variable = { building_level@APDC_purification_tower > 0 } } } } log = "QA_TOWER PASS no_opening_towers" } else = { log = "QA_TOWER FAIL no_opening_towers" }
+set_variable = { global.QA_tower_weeks_before = global.APDC_sea_pollution_weeks }
+65 = {
+set_variable = { QA_tower_original_level = building_level@APDC_purification_tower }
+set_variable = { QA_tower_original_wall = building_level@APDC_isolation_wall }
+set_variable = { QA_tower_original_pollution = APDC_pollution }
+set_variable = { QA_tower_original_reconstruction = APDC_reconstruction }
+set_building_level = { type = APDC_purification_tower level = 0 }
+set_building_level = { type = APDC_isolation_wall level = 0 }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_repair_base = APDC_reconstruction_repair }
+set_variable = { QA_tower_wall_base_0 = APDC_wall_weekly_0 }
+set_variable = { QA_tower_wall_base_1 = APDC_wall_weekly_1 }
+set_variable = { QA_tower_wall_base_2 = APDC_wall_weekly_2 }
+set_variable = { QA_tower_wall_base_3 = APDC_wall_weekly_3 }
+set_variable = { QA_tower_wall_base_4 = APDC_wall_weekly_4 }
+set_variable = { QA_tower_wall_base_5 = APDC_wall_weekly_5 }
+set_variable = { QA_tower_wall_base_6 = APDC_wall_weekly_6 }
+set_variable = { QA_tower_wall_base_7 = APDC_wall_weekly_7 }
+set_variable = { QA_tower_wall_base_8 = APDC_wall_weekly_8 }
+set_variable = { QA_tower_wall_base_9 = APDC_wall_weekly_9 }
+set_variable = { QA_tower_wall_base_10 = APDC_wall_weekly_10 }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 0 } } log = "QA_TOWER PASS construction_level_0" } else = { log = "QA_TOWER FAIL construction_level_0" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 1.0 }
+if = { limit = { check_variable = { APDC_tower_repair_0 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_0" } else = { log = "QA_TOWER FAIL immediate_repair_cache_0" }
+log = "QA_TOWER LIVE0 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_0" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_0 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_0" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_0" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -0.0 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_0" } else = { log = "QA_TOWER FAIL actual_pollution_rate_0" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_0" } else = { log = "QA_TOWER FAIL actual_repair_rate_0" }
+add_building_construction = { type = APDC_purification_tower level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 1 } } log = "QA_TOWER PASS construction_level_1" } else = { log = "QA_TOWER FAIL construction_level_1" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 1.2 }
+if = { limit = { check_variable = { APDC_tower_repair_1 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_1" } else = { log = "QA_TOWER FAIL immediate_repair_cache_1" }
+log = "QA_TOWER LIVE1 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_1" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_1 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_1" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_1" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -0.5 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_1" } else = { log = "QA_TOWER FAIL actual_pollution_rate_1" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_1" } else = { log = "QA_TOWER FAIL actual_repair_rate_1" }
+add_building_construction = { type = APDC_purification_tower level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 2 } } log = "QA_TOWER PASS construction_level_2" } else = { log = "QA_TOWER FAIL construction_level_2" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 1.4 }
+if = { limit = { check_variable = { APDC_tower_repair_2 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_2" } else = { log = "QA_TOWER FAIL immediate_repair_cache_2" }
+log = "QA_TOWER LIVE2 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_2" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_2 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_2" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_2" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -1.0 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_2" } else = { log = "QA_TOWER FAIL actual_pollution_rate_2" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_2" } else = { log = "QA_TOWER FAIL actual_repair_rate_2" }
+add_building_construction = { type = APDC_purification_tower level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 3 } } log = "QA_TOWER PASS construction_level_3" } else = { log = "QA_TOWER FAIL construction_level_3" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 1.6 }
+if = { limit = { check_variable = { APDC_tower_repair_3 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_3" } else = { log = "QA_TOWER FAIL immediate_repair_cache_3" }
+log = "QA_TOWER LIVE3 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_3" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_3 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_3" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_3" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -1.5 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_3" } else = { log = "QA_TOWER FAIL actual_pollution_rate_3" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_3" } else = { log = "QA_TOWER FAIL actual_repair_rate_3" }
+add_building_construction = { type = APDC_purification_tower level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 4 } } log = "QA_TOWER PASS construction_level_4" } else = { log = "QA_TOWER FAIL construction_level_4" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 1.8 }
+if = { limit = { check_variable = { APDC_tower_repair_4 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_4" } else = { log = "QA_TOWER FAIL immediate_repair_cache_4" }
+log = "QA_TOWER LIVE4 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_4" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_4 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_4" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_4" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -2.0 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_4" } else = { log = "QA_TOWER FAIL actual_pollution_rate_4" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_4" } else = { log = "QA_TOWER FAIL actual_repair_rate_4" }
+add_building_construction = { type = APDC_purification_tower level = 1 instant_build = yes }
+if = { limit = { check_variable = { building_level@APDC_purification_tower = 5 } } log = "QA_TOWER PASS construction_level_5" } else = { log = "QA_TOWER FAIL construction_level_5" }
+set_variable = { QA_tower_expected_repair = QA_tower_repair_base } multiply_variable = { QA_tower_expected_repair = 2.0 }
+if = { limit = { check_variable = { APDC_tower_repair_5 = QA_tower_expected_repair } } log = "QA_TOWER PASS immediate_repair_cache_5" } else = { log = "QA_TOWER FAIL immediate_repair_cache_5" }
+log = "QA_TOWER LIVE5 pollution=[APDCTowerPollutionWeekly] repairs=[APDCTowerPopulationRepair] [QATowerRepairTooltip] [QATowerPollutionTooltip]"
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_0_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_0_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_0_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_1 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_1_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_1_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_1_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_2 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_2_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_2_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_2_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_3 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_3_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_3_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_3_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_4 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_4_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_4_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_4_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_5 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_5_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_5_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_5_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_6 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_6_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_6_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_6_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_7 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_7_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_7_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_7_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_8 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_8_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_8_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_8_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_9 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_9_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_9_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_9_tower_5" }
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_10 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_tower_weekly_10_5 = QA_tower_expected_pollution } } log = "QA_TOWER PASS immediate_wall_10_tower_5" } else = { log = "QA_TOWER FAIL immediate_wall_10_tower_5" }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+set_variable = { QA_tower_expected_pollution = QA_tower_wall_base_0 } add_to_variable = { QA_tower_expected_pollution = -2.5 }
+if = { limit = { check_variable = { APDC_pollution_weekly = QA_tower_expected_pollution } } log = "QA_TOWER PASS actual_pollution_rate_5" } else = { log = "QA_TOWER FAIL actual_pollution_rate_5" }
+if = { limit = { check_variable = { APDC_reconstruction_repair = QA_tower_expected_repair } } log = "QA_TOWER PASS actual_repair_rate_5" } else = { log = "QA_TOWER FAIL actual_repair_rate_5" }
+set_building_level = { type = APDC_isolation_wall level = 10 }
+set_variable = { APDC_pollution = 0.1 } APDC_pollution_preview = yes
+if = { limit = { check_variable = { APDC_pollution_weekly = -2.5 } } log = "QA_TOWER PASS wall_does_not_reduce_purification" } else = { log = "QA_TOWER FAIL wall_does_not_reduce_purification" }
+add_to_variable = { APDC_pollution = APDC_pollution_weekly } APDC_pollution_apply_state = yes
+if = { limit = { check_variable = { APDC_pollution = 0 } } log = "QA_TOWER PASS pollution_floor_zero" } else = { log = "QA_TOWER FAIL pollution_floor_zero" }
+set_building_level = { type = APDC_purification_tower level = 0 }
+APDC_pollution_preview = yes APDC_reconstruction_preview = yes
+if = { limit = { check_variable = { APDC_tower_repair_bonus = 0 } check_variable = { APDC_reconstruction_repair = APDC_tower_repair_base } } log = "QA_TOWER PASS demolition_removes_repair_bonus" } else = { log = "QA_TOWER FAIL demolition_removes_repair_bonus" }
+set_variable = { APDC_pollution = QA_tower_original_pollution }
+set_variable = { APDC_reconstruction = QA_tower_original_reconstruction }
+set_building_level = { type = APDC_isolation_wall level = 0 }
+set_building_level = { type = APDC_isolation_wall level = QA_tower_original_wall }
+APDC_pollution_apply_state = yes APDC_pollution_preview = yes APDC_reconstruction_refresh = yes
+}
+if = { limit = { check_variable = { global.APDC_sea_pollution_weeks = global.QA_tower_weeks_before } } log = "QA_TOWER PASS no_extra_weekly_tick" } else = { log = "QA_TOWER FAIL no_extra_weekly_tick" }
+log = "QA_TOWER DONE"
+} }

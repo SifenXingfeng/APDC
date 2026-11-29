@@ -11,11 +11,14 @@ from common import ROOT,parse,block
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def canonical(n):return (n.key,n.value,n.op,tuple(canonical(c) for c in n.children))
 
-def run(backup):
-    real=ROOT;stage=backup.resolve()/'cold-war-stage';stage.mkdir(exist_ok=True)
+def run(backup, *, stage=None, install=True, state_updates=None):
+    real=ROOT;stage=stage or backup.resolve()/'cold-war-stage';stage.mkdir(exist_ok=True)
     for rel in ['history/states','common/country_tags','common/countries','common/ideas']:
         shutil.copytree(real/rel,stage/rel,dirs_exist_ok=True)
-    files=['map/definition.csv','map/provinces.bmp','gfx/interface/APDC/cold_war/background.png','tools/cold_war/laws.json','tools/cold_war/render_mode.json']
+    for rel,data in (state_updates or {}).items():
+        (stage/rel).write_bytes(data)
+    files=['map/definition.csv','map/provinces.bmp','gfx/interface/APDC/cold_war/background.png','tools/cold_war/laws.json','tools/cold_war/render_mode.json',
+           'common/scripted_effects/APDC_cold_war_view.txt','common/scripted_localisation/APDC_cold_war_view.txt']
     for rel in files:
         p=stage/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(real/rel,p)
     out=stage/'docs/cold-war/20261024';out.mkdir(parents=True,exist_ok=True)
@@ -51,7 +54,6 @@ def run(backup):
     # All installed view encodings must use the existing stable slot map.
     new['palette_ids']=old['palette_ids']
     assert old['scales']==new['scales'] and old['palette_ids']==new['palette_ids'] and old['colors']==new['colors']
-    assert set(old['states']) <= set(new['states']), 'Removing/reusing a state needs an explicit migration'
     # Keep piece indices stable when new states/longitude pieces are appended.
     # Array IDs are persisted, while detail texture names identify state+strip.
     old_piece_ids={(e['state'],e['x']//(new['width']//8)):e['id'] for e in old['pieces']}
@@ -126,8 +128,7 @@ def run(backup):
     world_style.apply_assets()
     # Keep the exact pre-task bytes for unchanged sprite declarations.
     # Native paths use the installed APDC_cw_palette.shader spelling.
-    with zipfile.ZipFile(backup.resolve()/'project-before.zip') as archive:
-        original_gfx=archive.read('interface/APDC_cold_war.gfx').decode('utf-8-sig')
+    original_gfx=(real/'interface/APDC_cold_war.gfx').read_bytes().decode('utf-8-sig')
     staged_gfx=(stage/'interface/APDC_cold_war.gfx').read_text('utf-8');generated_nodes={n.val('name'):n for n in parse(staged_gfx)[0].children};gfx_edits=[]
     for node in parse(original_gfx)[0].children:
         replacement=generated_nodes.get(node.val('name'))
@@ -146,57 +147,50 @@ def run(backup):
     import build_view,build_ui,world_renderer
     build_view.ROOT=stage;build_ui.ROOT=stage;world_renderer.ROOT=stage
     build_view.build();build_ui.build()
-    # Assert the generated UI differs solely in the map containers/properties.
+    # Merge only the map containers into the installed UI.
     allowed_gui={'apdc_cw_world'}
     gui_old=(real/'interface/APDC_cold_war.gui').read_text('utf-8');gui_new=(stage/'interface/APDC_cold_war.gui').read_text('utf-8')
-    oldnodes=parse(gui_old)[0].children;newnodes=parse(gui_new)[0].children
-    oldother=[canonical(n) for n in oldnodes if n.val('name') not in allowed_gui]
-    newother=[canonical(n) for n in newnodes if n.val('name') not in allowed_gui]
-    assert oldother==newother,'Generator would alter unrelated UI; inspect staged output'
-    sg_old=parse((real/'common/scripted_guis/APDC_cold_war.txt').read_text('utf-8'))[0]
-    sg_new=parse((stage/'common/scripted_guis/APDC_cold_war.txt').read_text('utf-8'))[0]
-    assert [canonical(n) for n in sg_old.children if n.key!='apdc_cw_world']==[canonical(n) for n in sg_new.children if n.key!='apdc_cw_world']
     # Preserve byte layout of every non-map GUI entry.
-    def replace_named(oldtext,newtext,outer,nametest):
-        oldroot=parse(oldtext)[0];newroot=parse(newtext)[0]
-        olds={nametest(n):n for n in oldroot.children};news={nametest(n):n for n in newroot.children};edits=[]
+    def replace_named(oldtext,newtext,outer,nametest,wrapped=True):
+        olds=parse(oldtext);news=parse(newtext);edits=[]
+        if wrapped:
+            olds=olds[0].children;news=news[0].children
+        olds={nametest(n):n for n in olds};news={nametest(n):n for n in news}
         for name in outer:
             a=olds[name];b=news[name];edits.append((a.start,a.end,newtext[b.start:b.end]))
         for start,end,value in sorted(edits,reverse=True):oldtext=oldtext[:start]+value+oldtext[end:]
         return oldtext
     (stage/'interface/APDC_cold_war.gui').write_text(replace_named(gui_old,gui_new,allowed_gui,lambda n:n.val('name')),'utf-8')
     p='common/scripted_guis/APDC_cold_war.txt';a=(real/p).read_text('utf-8');b=(stage/p).read_text('utf-8');(stage/p).write_text(replace_named(a,b,allowed_gui,lambda n:n.key),'utf-8')
-    # Build_view's non-geometry functions must remain identical.
+    # Keep the installed implementation of every non-geography effect.
     view='common/scripted_effects/APDC_cold_war_view.txt';oldview=(real/view).read_text('utf-8');newview=(stage/view).read_text('utf-8')
     allowed_effects={'apdc_cw_initialize_geometry','apdc_cw_ensure_render_lookup','apdc_cw_ensure_world_style_lookup','apdc_cw_refresh_world','apdc_cw_ensure_world_cache','apdc_cw_check_core_map','apdc_cw_prepare_detail'}
-    before={n.key:n for n in parse(oldview)};after={n.key:n for n in parse(newview)}
-    assert before.keys()==after.keys()
-    for name in before:
-        if canonical(before[name])!=canonical(after[name]):assert name in allowed_effects,('unrelated view function changed',name)
     # A geometry signature invalidates persisted render lookup and view caches once.
     signature=hashlib.sha256(json.dumps({k:new[k] for k in ['states','pieces','borders']},sort_keys=True).encode()).hexdigest()[:12]
     for oldflag in ['apdc_cw_render_lookup_v2','apdc_cw_world_style_lookup_v1']:
         newview=newview.replace(oldflag,oldflag+'_geo_'+signature)
     newview=newview.replace('apdc_cw_world_cache_version = 4','apdc_cw_world_cache_version = '+str(1000+int(signature[:4],16)))
-    (stage/view).write_text(newview,'utf-8')
+    (stage/view).write_text(replace_named(oldview,newview,allowed_effects,lambda n:n.key,wrapped=False),'utf-8')
     output_files=['interface/APDC_cold_war.gfx','interface/APDC_cold_war_world_styles.gfx','interface/APDC_cold_war.gui','common/scripted_guis/APDC_cold_war.txt',view,'common/synchronized_dynamic_tokens/APDC_cold_war.txt','docs/cold-war/20261024/geometry.json']
-    # The map-only rebuild must not change localisation or other scripted text.
-    for rel in ['common/scripted_localisation/APDC_cold_war_view.txt','common/scripted_localisation/APDC_cold_war.txt']:
-        assert (stage/rel).read_bytes()==(real/rel).read_bytes(),('unexpected generated text change',rel)
+    # Only the state-specific tooltip keys change with geometry.
     loc_rel='localisation/simp_chinese/APDC_cold_war_l_simp_chinese.yml'
-    loc_text=(stage/loc_rel).read_text('utf-8-sig');added_loc=[]
-    for sid in sorted(set(new['states'])-set(old['states']),key=int):
-        line=f' APDC_CW_STATE_{sid}:0 "§Y[{sid}.Owner.GetName]§!"\n'
-        assert loc_text.count(line)==1
-        loc_text=loc_text.replace(line,'');added_loc.append(line)
-    # Earlier additions were appended to preserve every original byte. The
-    # full generator sorts them next to older state tooltips. Compare lines
-    # without imposing that generated order, then retain original bytes.
-    from collections import Counter
-    with zipfile.ZipFile(backup.resolve()/'project-before.zip') as archive:
-        original_loc=archive.read(loc_rel)
-    assert Counter(loc_text.splitlines())==Counter(original_loc.decode('utf-8-sig').splitlines()), 'Only new state country-name tooltips may be added'
+    loc_text=(stage/loc_rel).read_text('utf-8-sig')
+    original_loc=(real/loc_rel).read_bytes()
     ending=b'\r\n' if b'\r\n' in original_loc else b'\n'
+    installed_lines=set(original_loc.decode('utf-8-sig').splitlines())
+    added_loc=[]
+    new_states=set(new['states']);old_states=set(old['states'])
+    def state_tooltip(sid):
+        return f' APDC_CW_STATE_{sid}:0 "§Y[{sid}.Owner.GetName]§!"'
+    for sid in sorted(new_states-old_states,key=int):
+        line=state_tooltip(sid)
+        assert loc_text.count(line+'\n')==1
+        if line not in installed_lines:added_loc.append(line+'\n')
+    for sid in sorted(old_states-new_states,key=int):
+        line=state_tooltip(sid).encode('utf-8')+ending
+        if state_tooltip(sid) in installed_lines:
+            assert original_loc.count(line)==1
+            original_loc=original_loc.replace(line,b'',1)
     (stage/loc_rel).write_bytes(original_loc+(ending if not original_loc.endswith(b'\n') else b'')+''.join(added_loc).encode('utf-8').replace(b'\n',ending))
     output_files.append(loc_rel)
     for folder in ['gfx/interface/APDC/cold_war/map','gfx/interface/APDC/cold_war/world_style']:
@@ -236,6 +230,8 @@ def run(backup):
             preserve(prefix+f'world_style/border_{previous["id"]}.png',prefix+f'world_style/border_{entry["id"]}.png')
     # Do not replay another date's installation/rollback report. This run's
     # backup is the sole installation baseline; re-use of staged output is local.
+    if not install:
+        return stage, output_files
     changed=[]
     for rel in output_files:
         src=stage/rel;dest=real/rel

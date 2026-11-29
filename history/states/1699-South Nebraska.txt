@@ -1,0 +1,31 @@
+state={
+	id=1699
+	name="STATE_1699"
+	provinces={
+		3708 4830 10606 10676 12586 
+	}
+	manpower=169424
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = USA
+		controller = USA
+		add_core_of = USA
+		add_extra_state_shared_building_slots = 18
+		victory_points = { 10676 3 }
+		victory_points = { 12586 3 }
+		buildings = {
+			APDC_agricultural_park = 4
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			APDC_purification_tower = 2
+			arms_factory = 2
+			industrial_complex = 3
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
+	}
+	state_category = town
+}

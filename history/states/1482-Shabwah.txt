@@ -8,11 +8,12 @@ state = {
 		18573
 		18583
 	}
-	manpower = 272251
+	manpower = 2207977
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = YEM
 		controller = YEM
 		add_core_of = YEM
@@ -32,5 +33,9 @@ state = {
 			1
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

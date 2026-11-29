@@ -1,0 +1,399 @@
+{
+  "model_count": 25,
+  "family_counts": {
+    "分散低层住宅": 3,
+    "紧凑低层窄街": 4,
+    "沿街围合中层": 4,
+    "开放式住宅组团": 4,
+    "密集高层商住": 4,
+    "商务核心": 3,
+    "工业仓储园": 3
+  },
+  "tile_pitch": 2.0,
+  "climate_samples": [
+    "temperate",
+    "cold",
+    "dry",
+    "monsoon",
+    "humid"
+  ],
+  "day_frame": 1,
+  "night_frame": 2,
+  "models": [
+    {
+      "id": "detached",
+      "name": "独栋带院落",
+      "family": "分散低层住宅",
+      "region": "temperate",
+      "mesh_objects": 21,
+      "triangles": 1068,
+      "emissive_faces": 44,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.4845,
+        1.92
+      ],
+      "geometry_sha256": "6f3702062e32369b5eb49123566b78973eba1fa506905ea9d234d956a014f6a0"
+    },
+    {
+      "id": "duplex",
+      "name": "低层双拼",
+      "family": "分散低层住宅",
+      "region": "cold",
+      "mesh_objects": 21,
+      "triangles": 1148,
+      "emissive_faces": 58,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.5265,
+        1.92
+      ],
+      "geometry_sha256": "91503e6ac97007edf7ca3df24183b57bcbaf4290316cacb5acc325c11bb94b0d"
+    },
+    {
+      "id": "cluster",
+      "name": "小簇住宅",
+      "family": "分散低层住宅",
+      "region": "humid",
+      "mesh_objects": 31,
+      "triangles": 1588,
+      "emissive_faces": 59,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.51,
+        1.92
+      ],
+      "geometry_sha256": "61e5f1bb675cfbde38a7306e631168cc20deb283544775a3dc079494816ac7ad"
+    },
+    {
+      "id": "terraces",
+      "name": "连续排屋",
+      "family": "紧凑低层窄街",
+      "region": "temperate",
+      "mesh_objects": 21,
+      "triangles": 1916,
+      "emissive_faces": 94,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.563,
+        1.92
+      ],
+      "geometry_sha256": "bc2f140b36db81a50753960914cf559a63d80a0679818ea06d58e483f55d216a"
+    },
+    {
+      "id": "courtyard_houses",
+      "name": "围院民居",
+      "family": "紧凑低层窄街",
+      "region": "dry",
+      "mesh_objects": 21,
+      "triangles": 1892,
+      "emissive_faces": 55,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.461,
+        1.92
+      ],
+      "geometry_sha256": "ed1008d2c931573cc265d96b7917ba98c9aa8909a1b185208936e120046e8563"
+    },
+    {
+      "id": "shop_lane",
+      "name": "窄巷商住",
+      "family": "紧凑低层窄街",
+      "region": "monsoon",
+      "mesh_objects": 31,
+      "triangles": 1684,
+      "emissive_faces": 106,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.643,
+        1.92
+      ],
+      "geometry_sha256": "3432e0900feea5b361ac470011d3f9c5706bd5a74b7ad4c4f847872a8402e615"
+    },
+    {
+      "id": "incremental",
+      "name": "错落自建街坊",
+      "family": "紧凑低层窄街",
+      "region": "humid",
+      "mesh_objects": 46,
+      "triangles": 1928,
+      "emissive_faces": 77,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.612,
+        1.92
+      ],
+      "geometry_sha256": "99f7cb00a3c80bf3e64b510b64aa22110d7113868c17754d3c4812aeeab8364b"
+    },
+    {
+      "id": "perimeter",
+      "name": "完整围合",
+      "family": "沿街围合中层",
+      "region": "temperate",
+      "mesh_objects": 21,
+      "triangles": 2228,
+      "emissive_faces": 159,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.8885,
+        1.92
+      ],
+      "geometry_sha256": "2a66b8582e0b7cb730d6bab1c9e8e629ce807f594bc273eb7af23655b5045f1d"
+    },
+    {
+      "id": "open_court",
+      "name": "半开口院落",
+      "family": "沿街围合中层",
+      "region": "cold",
+      "mesh_objects": 21,
+      "triangles": 2040,
+      "emissive_faces": 126,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.0624,
+        1.92
+      ],
+      "geometry_sha256": "cac1f8cd5bba121b4dd90a86f270b48f0928bb32dc3fe45ca3b519c67047b59e"
+    },
+    {
+      "id": "corner",
+      "name": "转角街坊",
+      "family": "沿街围合中层",
+      "region": "dry",
+      "mesh_objects": 21,
+      "triangles": 2396,
+      "emissive_faces": 146,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.951,
+        1.92
+      ],
+      "geometry_sha256": "3af3305e85f02c00ade1a1329bee8839b7a27ff01da14914f2238e6fd07266e5"
+    },
+    {
+      "id": "high_street",
+      "name": "沿主街商住街坊",
+      "family": "沿街围合中层",
+      "region": "monsoon",
+      "mesh_objects": 26,
+      "triangles": 2128,
+      "emissive_faces": 125,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.02,
+        1.92
+      ],
+      "geometry_sha256": "0e2994619efa72cc1683b1b2253635e97cb1bdca16ff0c24807a504ac73b6464"
+    },
+    {
+      "id": "parallel_slabs",
+      "name": "平行板楼",
+      "family": "开放式住宅组团",
+      "region": "cold",
+      "mesh_objects": 16,
+      "triangles": 3424,
+      "emissive_faces": 157,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.901,
+        1.92
+      ],
+      "geometry_sha256": "40e33e2ef64f188b3692ca04b8beada372dcdec1e9639b4ac520f36753142106"
+    },
+    {
+      "id": "staggered_slabs",
+      "name": "错列板楼",
+      "family": "开放式住宅组团",
+      "region": "humid",
+      "mesh_objects": 16,
+      "triangles": 3012,
+      "emissive_faces": 130,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.071,
+        1.92
+      ],
+      "geometry_sha256": "a341812c3a64f6c2533966e2db279c63345988356617f7c10521e61e85bd7f1c"
+    },
+    {
+      "id": "point_blocks",
+      "name": "独立点塔",
+      "family": "开放式住宅组团",
+      "region": "monsoon",
+      "mesh_objects": 21,
+      "triangles": 3128,
+      "emissive_faces": 174,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.341,
+        1.92
+      ],
+      "geometry_sha256": "9ea366189ed77be72b63247d7a545960274993087e9f0ab82aaabd17817177a2"
+    },
+    {
+      "id": "slabs_and_towers",
+      "name": "板楼与点塔混合",
+      "family": "开放式住宅组团",
+      "region": "dry",
+      "mesh_objects": 21,
+      "triangles": 3568,
+      "emissive_faces": 139,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.361,
+        1.92
+      ],
+      "geometry_sha256": "60ee2b2534ffc10137d8c5f01f1df038c39008df768617d7747371f07ceeac44"
+    },
+    {
+      "id": "twin_podium",
+      "name": "双塔共用裙楼",
+      "family": "密集高层商住",
+      "region": "monsoon",
+      "mesh_objects": 13,
+      "triangles": 2084,
+      "emissive_faces": 137,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.711,
+        1.92
+      ],
+      "geometry_sha256": "18d109dd06290aecc01cf7247934f36098c001d5aca746df6c9231e069604401"
+    },
+    {
+      "id": "three_court",
+      "name": "三塔围合",
+      "family": "密集高层商住",
+      "region": "humid",
+      "mesh_objects": 16,
+      "triangles": 3012,
+      "emissive_faces": 162,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.741,
+        1.92
+      ],
+      "geometry_sha256": "223f3ac13b67608640d249105f099582c24d508d71961ba37997ccc98b042716"
+    },
+    {
+      "id": "mixed_high_street",
+      "name": "沿街商住塔楼",
+      "family": "密集高层商住",
+      "region": "dry",
+      "mesh_objects": 21,
+      "triangles": 3512,
+      "emissive_faces": 213,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.721,
+        1.92
+      ],
+      "geometry_sha256": "394e61ff04f008d1a64b667c2d7e51c77be68328b86534838f100aedf875f633"
+    },
+    {
+      "id": "mixed_heights",
+      "name": "高低楼混合街区",
+      "family": "密集高层商住",
+      "region": "temperate",
+      "mesh_objects": 16,
+      "triangles": 2832,
+      "emissive_faces": 165,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.771,
+        1.92
+      ],
+      "geometry_sha256": "2d98afb39114d5ca3aea83cc9cb1d31231ef6db59dcba896760b6a8478f12db1"
+    },
+    {
+      "id": "tower_plaza",
+      "name": "独塔与广场",
+      "family": "商务核心",
+      "region": "temperate",
+      "mesh_objects": 10,
+      "triangles": 2808,
+      "emissive_faces": 147,
+      "native_dimensions_x_y_z": [
+        1.92,
+        2.04,
+        1.92
+      ],
+      "geometry_sha256": "8a0c8c699dddb0ac335d76cc84a7c808104061d51fc6984abae50187257719b9"
+    },
+    {
+      "id": "twin_offices",
+      "name": "双塔街角",
+      "family": "商务核心",
+      "region": "dry",
+      "mesh_objects": 16,
+      "triangles": 3764,
+      "emissive_faces": 171,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.98,
+        1.92
+      ],
+      "geometry_sha256": "504b9c5d6f7b854756283f977c39a9380dadc13a1f9b85dc9c4edb5c83bebd39"
+    },
+    {
+      "id": "office_cluster",
+      "name": "紧凑办公楼群",
+      "family": "商务核心",
+      "region": "monsoon",
+      "mesh_objects": 21,
+      "triangles": 5316,
+      "emissive_faces": 225,
+      "native_dimensions_x_y_z": [
+        1.92,
+        1.98,
+        1.92
+      ],
+      "geometry_sha256": "fa1a19cee6ed1fa29c44879ee25e5763434d48f60cd62154daf07d0c9845a1e1"
+    },
+    {
+      "id": "works",
+      "name": "厂房组团",
+      "family": "工业仓储园",
+      "region": "cold",
+      "mesh_objects": 13,
+      "triangles": 854,
+      "emissive_faces": 28,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.487,
+        1.92
+      ],
+      "geometry_sha256": "b0ed199a4983de8b2f44467d14a4cfce44f766450198fd1de272f68ebd6e8d0d"
+    },
+    {
+      "id": "logistics",
+      "name": "物流仓储",
+      "family": "工业仓储园",
+      "region": "dry",
+      "mesh_objects": 16,
+      "triangles": 972,
+      "emissive_faces": 24,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.481,
+        1.92
+      ],
+      "geometry_sha256": "a14215a8c6d4f507fa232a579c063c57daa97ae34d48ccc85062f374c637d2ab"
+    },
+    {
+      "id": "works_and_warehouses",
+      "name": "厂库混合园区",
+      "family": "工业仓储园",
+      "region": "humid",
+      "mesh_objects": 15,
+      "triangles": 966,
+      "emissive_faces": 35,
+      "native_dimensions_x_y_z": [
+        1.92,
+        0.607,
+        1.92
+      ],
+      "geometry_sha256": "359d7afe1a3fa1eededd16a3945b0ac7fa7b265e8ec9b09f8b2c020d77d44b9b"
+    }
+  ]
+}

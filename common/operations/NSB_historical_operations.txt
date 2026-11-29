@@ -10,7 +10,9 @@ raid_trotskys_villa = { ### 1/50
 	allowed = {
 		original_tag = SOV
 	}
-	available = { 
+	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+ 
 		network_strength = {
 			target = MEX
 			state = 277
@@ -119,6 +121,8 @@ murder_trotsky = { ### 1/50
 		original_tag = SOV
 	}
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 
 	}
 	visible = {
@@ -211,6 +215,8 @@ nuclear_espionage = { ### 1/50
 		original_tag = SOV
 	}
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		FROM = {
 			has_tech = atomic_research
 			NOT = { has_war_with = ROOT }

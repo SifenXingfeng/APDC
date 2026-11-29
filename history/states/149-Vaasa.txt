@@ -1,9 +1,10 @@
 state = {
 	id = 149
 	name = "STATE_149"
-	manpower = 594860
-	state_category = town
+	manpower = 4
+	state_category = pastoral
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = SOV
@@ -19,7 +20,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 72.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		63
 		66

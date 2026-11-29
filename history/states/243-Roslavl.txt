@@ -1,27 +1,26 @@
-state = {
-	id = 243
-	name = "STATE_243"
-	manpower = 576210
-	state_category = rural
+state={
+	id=243
+	name="STATE_243"
+	provinces={
+		223 236 371 398 3210 3278 3297 6305 9351 11298 11336 11383 
+	}
+	manpower=1350078
+	buildings_max_level_factor=1
+	state_category=large_town
+	local_supplies=0
 	history = {
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
+		add_extra_state_shared_building_slots = 23
 		buildings = {
+			energy_infrastructure = 1
+			industrial_complex = 2
 			infrastructure = 3
 			air_base = 2
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		223
-		236
-		3210
-		3278
-		3297
-		6243
-		9253
-		9351
-		11336
-	}
-	local_supplies = 0.0
 }

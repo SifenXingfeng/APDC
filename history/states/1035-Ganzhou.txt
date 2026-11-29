@@ -23,11 +23,12 @@ state = {
 		19607
 		19803
 	}
-	manpower = 7910200
+	manpower = 915363
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -108,8 +109,16 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 5
+			APDC_purification_tower = 3
 			infrastructure = 1
-			industrial_complex = 2
-		}
+				APDC_isolation_wall = 5
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

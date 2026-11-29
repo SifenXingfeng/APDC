@@ -1,13 +1,14 @@
 state = {
 	id = 528
 	name = "STATE_528"
-	manpower = 6046000
-	state_category = city
+	manpower = 656
+	state_category = megalopolis
 	resources = {
 		chromium = 32
 		coal = 15
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -62,7 +63,11 @@ state = {
 				naval_base = 6
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1025
 		1158

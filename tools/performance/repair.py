@@ -58,7 +58,6 @@ def files(folder):
 def own_repairs():
  edit('interface/GFCC_area_gui.gfx',lambda t:t.replace('}c','}'),'Remove accidental token after the sprite definition')
  edit('interface/APDC_super_event.gui',lambda t:re.sub(r'(?i)(orientation\s*=\s*)"?UPPER_LEFT"?',r'\1upper_left',t),'Use the supported orientation spelling')
- edit('common/scripted_localisation/GFCC_area_text.txt',lambda t:re.sub(r'\b(GFCC_area_Pollution_B1)\s*=\s*0',r'NOT = { \1 > 0 }',t),'Building level triggers require a greater-than comparison')
  edit('common/scripted_guis/00_GFCC_area_gui.txt',lambda t:re.sub(r'\bupdate_gui\s*=\s*yes',r'add_to_variable = { global.refresh_gui = 1 }',t),'Replace the missing refresh helper with its dirty-variable update')
  edit('common/decisions/GFCC_area.txt',lambda t:t.replace('allowed = {\n\t\t\tis_debug = yes','visible = {\n\t\t\tis_debug = yes'),'Debug state is a runtime visibility predicate, not an allowed predicate')
  # APDC's low-countries actions already define the identical fifteen-day

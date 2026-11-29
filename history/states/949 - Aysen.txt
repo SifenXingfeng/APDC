@@ -1,8 +1,8 @@
 state = {
 	id = 949
 	name = "STATE_949"
-	manpower = 34347
-	state_category = pastoral
+	manpower = 724307
+	state_category = rural
 	resources = {
 		aluminium = 1
 	}
@@ -10,6 +10,7 @@ state = {
 		oil = 1
 	}
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = CHL
 		controller = CHL
 		add_core_of = CHL
@@ -18,10 +19,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_aysen
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2161
 		5159

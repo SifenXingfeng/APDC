@@ -11,20 +11,29 @@ state = {
 		14072
 		18523
 	}
-	manpower = 396237
+	manpower = 1041330
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = SSD
 		controller = SSD
 		add_core_of = SSD
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
 		victory_points = {
 			14021
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

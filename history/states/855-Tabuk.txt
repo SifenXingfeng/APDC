@@ -13,11 +13,16 @@ state = {
 		13471
 		18584
 	}
-	manpower = 364351
+	manpower = 1429470
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = town
 	local_supplies = 0
 	history = {
+		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
+		}
+		add_extra_state_shared_building_slots = 18
 		owner = SAU
 		controller = SAU
 		add_core_of = SAU
@@ -30,5 +35,9 @@ state = {
 			2
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

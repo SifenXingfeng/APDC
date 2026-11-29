@@ -8,18 +8,60 @@ capital = 1575 # Telangana
 set_research_slots = 3
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = conservatism
 	last_election = "2058.2.11"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 30
-	communism = 5
-	dictatorship = 60
-	fascism = 5
-}
+
+
+
+
+
+# The documented Deccan pact includes several main ideologies.
+set_rule = { can_join_opposite_factions = yes }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 5 socialism = 10 social_democracy = 20 conservatism = 55 liberalism = 10 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = HYD_APDC_2060_d3db5041b1eb
+promote_character = { character = HYD_APDC_2060_d3db5041b1eb ideology = orthodox_communism }
+set_variable = { APDC_document_party_leader_communism = token:HYD_APDC_2060_d3db5041b1eb }
+recruit_character = HYD_APDC_2060_13e8e445197b
+promote_character = { character = HYD_APDC_2060_13e8e445197b ideology = reform_socialism }
+set_variable = { APDC_document_party_leader_socialism = token:HYD_APDC_2060_13e8e445197b }
+recruit_character = HYD_APDC_2060_d9574d2d6fcf
+promote_character = { character = HYD_APDC_2060_d9574d2d6fcf ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:HYD_APDC_2060_d9574d2d6fcf }
+recruit_character = HYD_APDC_2060_a6e66943ce27
+promote_character = { character = HYD_APDC_2060_a6e66943ce27 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:HYD_APDC_2060_a6e66943ce27 }
+recruit_character = HYD_APDC_2060_e32d003c6c5f
+promote_character = { character = HYD_APDC_2060_e32d003c6c5f ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:HYD_APDC_2060_e32d003c6c5f }
+promote_character = { character = HYD_APDC_2060_a6e66943ce27 ideology = populist_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
+
+# APDC Deccan AI BEGIN
+add_ai_strategy = { type = alliance id = WIS value = 200 }
+add_ai_strategy = { type = befriend id = WIS value = 200 }
+# APDC Deccan AI END
 
 # APDC parliament election calendar schema 1
 if = {

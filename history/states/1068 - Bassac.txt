@@ -1,9 +1,10 @@
 state = {
 	id = 1068
 	name = "STATE_1068"
-	manpower = 284000
-	state_category = pastoral
+	manpower = 1999469
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = LAO
 		controller = LAO
 		add_core_of = LAO
@@ -12,9 +13,14 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1374
 		1563

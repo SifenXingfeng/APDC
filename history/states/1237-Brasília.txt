@@ -4,20 +4,35 @@ state = {
 	provinces = {
 		14786
 	}
-	manpower = 151109
+	manpower = 9832305
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
 		victory_points = {
 			14786
-			15
+			40
 		}
 		buildings = {
+			APDC_administrative_hub = 4
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_basic_education_school = 3
+			APDC_medical_center = 3
+			APDC_office_park = 3
+			APDC_officer_school = 4
+			APDC_research_center = 4
+			APDC_social_sciences_school = 3
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

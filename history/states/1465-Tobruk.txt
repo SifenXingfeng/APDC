@@ -11,11 +11,12 @@ state = {
 		11951
 		13078
 	}
-	manpower = 21912
+	manpower = 54656
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = wasteland
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = LBA
 		controller = LBA
 		add_core_of = LBA
@@ -30,5 +31,9 @@ state = {
 			1130
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -3,8 +3,9 @@ state = {
 	name = "STATE_1071"
 	resources = {
 	}
-	state_category = small_island
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = VAN
 		controller = VAN
 		add_core_of = VAN
@@ -13,6 +14,8 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
 			infrastructure = 2
 			12120 = {
 				naval_base = 1
@@ -21,13 +24,17 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1237
 		4247
 		12120
 	}
-	manpower = 21876
+	manpower = 238241
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.0
 }

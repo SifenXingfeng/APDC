@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		5107
 	}
-	manpower = 408000
+	manpower = 8570925
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = town
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
@@ -17,10 +18,22 @@ state = {
 			15
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
 			5107 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

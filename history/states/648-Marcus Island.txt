@@ -1,20 +1,32 @@
 state = {
 	id = 648
 	name = "STATE_648"
-	state_category = tiny_island
-	manpower = 42
+	state_category = large_island
+	manpower = 0
 	history = {
+		add_extra_state_shared_building_slots = 17
 		owner = JAP
 		controller = JAP
 		add_core_of = JAP
 		buildings = {
+			energy_infrastructure = 1
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 2
+			APDC_office_park = 2
+			APDC_special_economic_zone = 1
+			dockyard = 1
+			industrial_complex = 2
 			infrastructure = 2
 			air_base = 1
 			13026 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13026
 	}

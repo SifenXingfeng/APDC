@@ -8,15 +8,16 @@ state = {
 		13828
 		17861
 	}
-	manpower = 115008
+	manpower = 2610799
 	resources = {
 		chromium = 3
 		tungsten = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ZAM
 		controller = ZAM
 		add_core_of = ZAM
@@ -29,7 +30,12 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

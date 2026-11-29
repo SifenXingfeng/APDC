@@ -1,0 +1,38 @@
+state={
+	id=1690
+	name="STATE_1690"
+	provinces={
+		2085 2278 2286 2453 2670 2744 8056 15330 15512 17332 17333 17359 
+	}
+	manpower=3073991
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = COL
+		controller = COL
+		add_core_of = COL
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 2085 2 }
+		victory_points = { 2670 15 }
+		victory_points = { 8056 5 }
+		victory_points = { 15330 1 }
+		victory_points = { 17332 3 }
+		victory_points = { 17333 3 }
+		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 2
+			infrastructure = 2
+			2670 = {
+				naval_base = 1
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	resources = { coal = 1 oil = 3 }
+	state_category = city
+}

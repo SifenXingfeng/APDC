@@ -1,14 +1,15 @@
 state = {
 	id = 347
 	name = "STATE_347"
-	manpower = 807660
+	manpower = 2232202
 	resources = {
 		chromium = 19
 		steel = 9
 		coal = 5
 	}
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -45,10 +46,19 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 1
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		890
 		904

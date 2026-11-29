@@ -1,9 +1,10 @@
 state = {
 	id = 625
 	name = "STATE_625"
-	manpower = 1213592
-	state_category = town
+	manpower = 7082100
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -20,9 +21,18 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 2
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1224
 		1311

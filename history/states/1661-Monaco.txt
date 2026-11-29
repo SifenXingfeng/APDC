@@ -1,0 +1,31 @@
+state={
+	id=1661
+	name="STATE_1661"
+	provinces={
+		14476 
+	}
+	manpower=28778
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = MCO
+		controller = MCO
+		add_core_of = ITA
+		add_extra_state_shared_building_slots = 33
+		add_core_of = MCO
+		victory_points = { 14476 1 }
+		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
+			infrastructure = 4
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { aluminium = 1 steel = 1 }
+	state_category = large_city
+}

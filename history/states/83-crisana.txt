@@ -1,9 +1,10 @@
 state = {
 	id = 83
 	name = "STATE_83"
-	manpower = 632900
-	state_category = town
+	manpower = 81573
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ROM
 		controller = ROM
 		add_core_of = ROM
@@ -14,10 +15,14 @@ state = {
 		buildings = {
 			infrastructure = 3
 			arms_factory = 1
-			industrial_complex = 1
+			industrial_complex = 2
 		}
 		set_state_flag = GDP_category_city
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 16.67 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		696
 		6682

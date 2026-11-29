@@ -1,5 +1,5 @@
 state = {
-	impassable = yes
+	
 	id = 926
 	name = "STATE_926"
 	provinces = {
@@ -13,11 +13,12 @@ state = {
 		18425
 		18433
 	}
-	manpower = 499382
+	manpower = 0
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = wasteland
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 0
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = SOV
@@ -26,15 +27,11 @@ state = {
 			3083
 			2
 		}
-		buildings = {
-			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 1
-			3083 = {
-				naval_base = 3
-				coastal_bunker = 1
-			}
-			air_base = 2
-		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 100.00 }
+        set_state_flag = APDC_pollution_black
+        set_demilitarized_zone = yes
+        # APDC_POLLUTION_END
+}
 }

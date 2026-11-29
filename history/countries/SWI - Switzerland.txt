@@ -3,32 +3,55 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 845 #伯尔尼
+capital = 1701 #伯尔尼
 
 set_stability = 0.85
 set_research_slots = 3
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.10.27"
 	election_frequency = 48
 	elections_allowed = yes
 }
-set_popularities = {
-	communism = 2
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 96
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 2
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 35 conservatism = 45 liberalism = 20 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
 APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = SWI_APDC_2060_d2796c33e332
+promote_character = { character = SWI_APDC_2060_d2796c33e332 ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:SWI_APDC_2060_d2796c33e332 }
+recruit_character = SWI_APDC_2060_09715244f618
+promote_character = { character = SWI_APDC_2060_09715244f618 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:SWI_APDC_2060_09715244f618 }
+recruit_character = SWI_APDC_2060_67cea87c1229
+promote_character = { character = SWI_APDC_2060_67cea87c1229 ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:SWI_APDC_2060_67cea87c1229 }
+promote_character = { character = SWI_APDC_2060_09715244f618 ideology = populist_conservatism }
+set_temp_variable = { apdc_nc_id = 65978 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 65978 }
+set_variable = { APDC_prime_minister_character = token:SWI_APDC_2060_09715244f618 }
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

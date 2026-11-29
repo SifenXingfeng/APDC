@@ -5,11 +5,12 @@ state = {
 		657
 		18214
 	}
-	manpower = 122500
+	manpower = 83206
 	buildings_max_level_factor = 1
 	local_supplies = 0
 	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ROM
 		controller = ROM
 		add_core_of = ROM
@@ -19,10 +20,18 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			arms_factory = 2
+			dockyard = 1
+			industrial_complex = 2
 			infrastructure = 2
 			657 = {
 				naval_base = 8
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 16.07 }
+        # APDC_POLLUTION_END
+}
 }

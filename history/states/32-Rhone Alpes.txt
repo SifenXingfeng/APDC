@@ -1,13 +1,14 @@
 state = {
 	id = 32
 	name = "STATE_32"
-	manpower = 1007500
-	state_category = town
+	manpower = 1969758
+	state_category = large_city
 	resources = {
 		steel = 16
 		aluminium = 30
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = FRA
 		controller = FRA
 		add_core_of = FRA
@@ -16,9 +17,16 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		762
 		764

@@ -6,11 +6,12 @@ state = {
 		19983
 		19985
 	}
-	manpower = 18
+	manpower = 1
 	buildings_max_level_factor = 1
 	state_category = tiny_island
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = KIR
 		controller = KIR
 		add_core_of = KIR
@@ -23,5 +24,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

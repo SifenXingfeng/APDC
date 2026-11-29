@@ -1,13 +1,14 @@
 state = {
 	id = 360
 	name = "STATE_360"
-	manpower = 9631346
+	manpower = 6634666
 	state_category = megalopolis
 	resources = {
 		steel = 44
 		coal = 160
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -52,15 +53,26 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			energy_infrastructure = 1
+			APDC_basic_education_school = 4
+			APDC_medical_center = 4
+			APDC_office_park = 3
+			APDC_officer_education_base = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 4
-			industrial_complex = 5
-			dockyard = 7
 			air_base = 2
 			6845 = {
 				naval_base = 8
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		702
 		822

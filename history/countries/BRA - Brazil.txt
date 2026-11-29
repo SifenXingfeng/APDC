@@ -3,7 +3,7 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 500 # Rio de Janerio
+capital = 1237 # Brasília
 
 set_convoys = 40
 
@@ -28,45 +28,70 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 1
-	socialism = 4
-	social_democracy = 8
-	conservatism = 31
-	liberalism = 31
-	authoritarianism = 5
-	dictatorship = 15
-	fascism = 1
-	fundamentalism = 4
-}
 
 
 
 
 
-set_variable = { APDC_prime_minister_character = token:BRA_anton_araujo }
-set_variable = { APDC_deputy_prime_minister_character = token:BRA_mora_cardoso }
+
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = BRA_duncan_general ideology = military_political_communism }
-promote_character = { character = BRA_carlos_ronaldo ideology = popular_front }
-promote_character = { character = BRA_paulo_passat ideology = middle_way }
-promote_character = { character = BRA_elgar_delano ideology = anarcho_capitalism }
-promote_character = { character = BRA_free_officers ideology = non_dominant_system }
-promote_character = { character = BRA_emergency_military_committee ideology = military_junta }
-promote_character = { character = BRA_cid_general ideology = military_political_fascism }
-promote_character = { character = BRA_jean_ortiz ideology = esoteric_despotism }
+
+
+
+
+
+
+
+
 APDC_set_economic_system_mixed_market = yes
-APDC_add_conservatism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 1 socialism = 4 social_democracy = 8 conservatism = 31 liberalism = 31 authoritarianism = 1 dictatorship = 19 fascism = 1 fundamentalism = 4 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+promote_character = { character = BRA_duncan_general ideology = military_political_communism }
 set_variable = { APDC_document_party_leader_communism = token:BRA_duncan_general }
+promote_character = { character = BRA_carlos_ronaldo ideology = popular_front }
 set_variable = { APDC_document_party_leader_socialism = token:BRA_carlos_ronaldo }
+promote_character = { character = BRA_marina_sena ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:BRA_marina_sena }
+promote_character = { character = BRA_paulo_passat ideology = middle_way }
 set_variable = { APDC_document_party_leader_conservatism = token:BRA_paulo_passat }
+promote_character = { character = BRA_elgar_delano ideology = anarcho_capitalism }
 set_variable = { APDC_document_party_leader_liberalism = token:BRA_elgar_delano }
+promote_character = { character = BRA_free_officers ideology = non_dominant_system }
 set_variable = { APDC_document_party_leader_authoritarianism = token:BRA_free_officers }
+promote_character = { character = BRA_emergency_military_committee ideology = military_junta }
 set_variable = { APDC_document_party_leader_dictatorship = token:BRA_emergency_military_committee }
+promote_character = { character = BRA_cid_general ideology = military_political_fascism }
 set_variable = { APDC_document_party_leader_fascism = token:BRA_cid_general }
+promote_character = { character = BRA_jean_ortiz ideology = esoteric_despotism }
 set_variable = { APDC_document_party_leader_fundamentalism = token:BRA_jean_ortiz }
+recruit_character = BRA_APDC_2060_878235b26912
+promote_character = { character = BRA_APDC_2060_878235b26912 ideology = middle_way }
+set_temp_variable = { apdc_nc_id = 23239 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 23239 }
+set_variable = { APDC_prime_minister_character = token:BRA_anton_araujo }
+set_temp_variable = { apdc_nc_id = 64087 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 64087 }
+set_variable = { APDC_deputy_prime_minister_character = token:BRA_mora_cardoso }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

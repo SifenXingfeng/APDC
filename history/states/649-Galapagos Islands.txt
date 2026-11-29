@@ -1,19 +1,28 @@
 state = {
 	id = 649
 	name = "STATE_649"
-	state_category = small_island
-	manpower = 11532
+	state_category = large_island
+	manpower = 3179144
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = ECU
 		controller = ECU
 		add_core_of = ECU
 		buildings = {
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 2
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 1
 			5023 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		5023
 	}

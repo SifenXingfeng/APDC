@@ -5,8 +5,9 @@ state = {
 		steel = 20
 		aluminium = 11
 	}
-	state_category = large_city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ITA
 		controller = ITA
 		add_core_of = ITA
@@ -47,10 +48,8 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_purification_tower = 1
 			infrastructure = 3
-			arms_factory = 2
-			industrial_complex = 4
-			dockyard = 1
 			air_base = 3
 			11584 = {
 				naval_base = 6
@@ -60,7 +59,11 @@ state = {
 			}
 		}
 		set_state_flag = GDP_regions_veneto
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		603
 		628
@@ -81,7 +84,7 @@ state = {
 		18000
 		18001
 	}
-	manpower = 3963151
+	manpower = 3415849
 	buildings_max_level_factor = 1.000
 	local_supplies = 5.0
 }

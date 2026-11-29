@@ -1,9 +1,10 @@
 state = {
 	id = 167
 	name = "STATE_167"
-	manpower = 1979294
-	state_category = large_town
+	manpower = 1990019
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SPR
 		controller = SPR
 		add_core_of = SPR
@@ -28,8 +29,16 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_research_center = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 3
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			dockyard = 1
 			air_base = 3
 			6906 = {
 				naval_base = 3
@@ -39,7 +48,11 @@ state = {
 			}
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		962
 		3799

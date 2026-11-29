@@ -1,45 +1,44 @@
-state = {
-	id = 2
-	name = "STATE_2"
-	manpower = 2781971
-	state_category = city
+state={
+	id=2
+	name="STATE_2"
+	provinces={
+		923 3885 6862 9750 9794 9904 11751 11846 11882 13413 14652 14653 14654 14655 
+	}
+	manpower=3462450
+	buildings_max_level_factor=1
+	state_category=metropolis
+	local_supplies=0
 	history = {
 		owner = ITA
 		controller = ITA
 		add_core_of = ITA
-		victory_points = {
-			3885
-			1
-		}
-		victory_points = {
-			9904
-			1
-		}
-		victory_points = {
-			11751
-			1
-		}
-		victory_points = {
-			11846
-			1
-		}
-		victory_points = {
-			13413
-			2
-		}
-		victory_points = {
-			14478
-			20
-		}
-		victory_points = {
-			14652
-			1
-		}
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 3885 1 }
+		victory_points = { 9904 20 }
+		victory_points = { 11751 1 }
+		victory_points = { 11846 1 }
+		victory_points = { 13413 2 }
+		victory_points = { 14652 1 }
 		buildings = {
+			APDC_administrative_hub = 4
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 4
 			air_base = 8
-			arms_factory = 1
-			industrial_complex = 4
+			9904 = {
+				landmark_colosseum = {
+					level = 1
+					allowed = {
+						has_dlc = "Gotterdammerung"
+					}
+				}
+			}
 			11751 = {
 				naval_base = 5
 			}
@@ -49,32 +48,9 @@ state = {
 			13413 = {
 				naval_base = 1
 			}
-			9904 = {
-				landmark_colosseum = {
-					level = 1
-					allowed = {
-						has_dlc = "Gotterdammerung"
-					}
-				}
-			}
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		923
-		3885
-		6862
-		9750
-		9794
-		9904
-		11751
-		11846
-		11882
-		13413
-		14652
-		14653
-		14654
-		14655
-		14478
-	}
-	local_supplies = 0.0
 }

@@ -1,9 +1,10 @@
 state = {
 	id = 996
 	name = "STATE_996"
-	state_category = rural
-	manpower = 1662669
+	state_category = large_city
+	manpower = 3792616
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = BRM
 		controller = BRM
 		add_core_of = BRM
@@ -32,10 +33,14 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		7254
 		7382

@@ -11,6 +11,7 @@ sys.dont_write_bytecode=True
 from PIL import Image
 from common import ROOT,GAME,parse
 from cw import patches
+from pie_assets import PIE_GROUP, PIE_SIZE, PIE_WIDTH, palette_atlas
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def canon(n):return(n.key,n.value,n.op,tuple(canon(x) for x in n.children))
@@ -50,15 +51,16 @@ def run(backup,plan_path,report_path):
  swatches=Image.new('RGBA',(16*count,16))
  for i,tag in enumerate(tags):swatches.paste(tuple(new['colors'][tag])+(255,),(16*i,0,16*(i+1),16))
  swatches.save(target/'swatches.png')
- source_art=ROOT/'gfx/interface/APDC/cold_war';template=Image.open(source_art/'pie_0.png').convert('RGBA').crop((0,0,256,256)).getchannel('A');atlas_files=[];unchanged_frames=0
- for group in range(math.ceil(count/32)):
-  start=group*32;subset=tags[start:start+32];oldimg=Image.open(source_art/f'pie_{group}.png').convert('RGBA');atlas=Image.new('RGBA',(len(subset)*256,256));atlas.paste(oldimg,(0,0))
+ source_art=ROOT/'gfx/interface/APDC/cold_war';template=Image.open(source_art/'pie_0.png').convert('RGBA').crop((0,0,PIE_WIDTH,PIE_SIZE)).getchannel('A');atlas_files=[];unchanged_frames=0
+ for group in range(math.ceil(count/PIE_GROUP)):
+  start=group*PIE_GROUP;subset=tags[start:start+PIE_GROUP];oldimg=Image.open(source_art/f'pie_{group}.png').convert('RGBA');atlas=Image.new('RGBA',(len(subset)*PIE_WIDTH,PIE_SIZE));atlas.paste(oldimg,(0,0))
   touched=atlas.size!=oldimg.size
   for j,tag in enumerate(subset):
    if tag not in old['palette_ids'] or new['colors'][tag]!=old['colors'][tag]:
-    tile=Image.new('RGBA',(256,256),tuple(new['colors'][tag])+(255,));tile.putalpha(template);atlas.paste(tile,(j*256,0));touched=True
+    tile=palette_atlas([new['colors'][tag]],template);atlas.paste(tile,(j*PIE_WIDTH,0));touched=True
    else:
-    assert atlas.crop((j*256,0,(j+1)*256,256)).tobytes()==oldimg.crop((j*256,0,(j+1)*256,256)).tobytes();unchanged_frames+=1
+    box=(j*PIE_WIDTH,0,(j+1)*PIE_WIDTH,PIE_SIZE)
+    assert atlas.crop(box).tobytes()==oldimg.crop(box).tobytes();unchanged_frames+=1
   if touched:atlas.save(target/f'pie_{group}.png');atlas_files.append(f'gfx/interface/APDC/cold_war/pie_{group}.png')
  gfx_rel='interface/APDC_cold_war.gfx';text=(ROOT/gfx_rel).read_text('utf-8');nodes=parse(text)[0].children;edits=[]
  for n in nodes:

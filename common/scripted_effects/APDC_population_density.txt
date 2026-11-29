@@ -1,0 +1,178 @@
+# State scoped. Population is read in thousands for the full native range.
+APDC_population_density_sync_slots = {
+    APDC_population_density_read_slots = yes
+    set_variable = { APDC_density_slots = APDC_density_new_slots }
+    APDC_population_density_sync_capacity = yes
+}
+
+APDC_population_density_sync_capacity = {
+    set_temp_variable = { APDC_density_new_cap_k = { value = APDC_density_slots multiply = 300 } }
+    set_temp_variable = { APDC_density_capacity_multiplier = 1 }
+    add_to_temp_variable = { APDC_density_capacity_multiplier = modifier@APDC_local_population_cap_factor }
+    if = { limit = { check_variable = { APDC_density_capacity_multiplier < 0 } }
+        set_temp_variable = { APDC_density_capacity_multiplier = 0 }
+    }
+    multiply_temp_variable = { APDC_density_new_cap_k = APDC_density_capacity_multiplier }
+    if = { limit = {
+        OR = {
+            NOT = { has_variable = APDC_density_cap_k }
+            NOT = { check_variable = { APDC_density_cap_k = APDC_density_new_cap_k } }
+        }
+    }
+        set_variable = { APDC_density_cap_k = APDC_density_new_cap_k }
+        set_variable = { APDC_density_cap_m = { value = APDC_density_cap_k multiply = 0.001 } }
+    }
+}
+
+APDC_population_density_update_meter = {
+    set_temp_variable = { APDC_density_ineligible = 0 }
+    if = { limit = {
+        OR = {
+            has_state_flag = APDC_pollution_black
+            check_variable = { APDC_pollution_status > 3 }
+        }
+    }
+        set_temp_variable = { APDC_density_ineligible = 1 }
+    }
+    if = { limit = {
+        OR = {
+            NOT = { has_variable = APDC_density_modifier_tier }
+            NOT = { check_variable = { APDC_density_last_population_k = state_population_k } }
+            NOT = { check_variable = { APDC_density_last_cap_k = APDC_density_cap_k } }
+            NOT = { check_variable = { APDC_density_last_ineligible = APDC_density_ineligible } }
+        }
+    }
+        # Old saves tracked the applied modifier in the displayed tier.
+        if = { limit = { NOT = { has_variable = APDC_density_modifier_tier } }
+            set_variable = { APDC_density_modifier_tier = APDC_density_tier }
+            clear_variable = APDC_density_last_slots
+        }
+        set_variable = { APDC_density_last_population_k = state_population_k }
+        set_variable = { APDC_density_last_cap_k = APDC_density_cap_k }
+        set_variable = { APDC_density_last_ineligible = APDC_density_ineligible }
+        set_variable = { APDC_density_percent = 0 }
+        if = { limit = { check_variable = { APDC_density_cap_k > 0 } }
+            set_temp_variable = { APDC_density_percent_unit_k = { value = APDC_density_cap_k multiply = 0.01 } }
+            set_variable = { APDC_density_percent = state_population_k }
+            divide_variable = { APDC_density_percent = APDC_density_percent_unit_k }
+        }
+        else_if = { limit = { state_population > 0 }
+            # With no capacity, any existing population fills the last segment.
+            set_variable = { APDC_density_percent = 100 }
+        }
+        set_temp_variable = { APDC_density_segment = { value = APDC_density_percent multiply = 0.1 } }
+        clamp_temp_variable = { var = APDC_density_segment min = 0 max = 9 }
+        set_temp_variable = { APDC_density_unrounded_segment = APDC_density_segment }
+        round_temp_variable = APDC_density_segment
+        if = { limit = { check_variable = { APDC_density_segment > APDC_density_unrounded_segment } }
+            subtract_from_temp_variable = { APDC_density_segment = 1 }
+        }
+        set_temp_variable = { APDC_density_segment_min_k = { value = APDC_density_cap_k multiply = 0.1 } }
+        multiply_temp_variable = { APDC_density_segment_min_k = APDC_density_segment }
+        if = { limit = { check_variable = { state_population_k < APDC_density_segment_min_k } }
+            subtract_from_temp_variable = { APDC_density_segment = 1 }
+        }
+        set_variable = { APDC_density_needle_x = { value = APDC_density_segment multiply = 8 add = 41 } }
+
+        set_temp_variable = { APDC_density_new_tier = 3 }
+        if = { limit = { check_variable = { APDC_density_segment = 0 } }
+            set_temp_variable = { APDC_density_new_tier = 1 }
+        }
+        else_if = { limit = { check_variable = { APDC_density_segment < 3 } }
+            set_temp_variable = { APDC_density_new_tier = 2 }
+        }
+        else_if = { limit = { check_variable = { APDC_density_segment = 9 } }
+            set_temp_variable = { APDC_density_new_tier = 5 }
+        }
+        else_if = { limit = { check_variable = { APDC_density_segment > 6 } }
+            set_temp_variable = { APDC_density_new_tier = 4 }
+        }
+        set_variable = { APDC_density_tier = APDC_density_new_tier }
+        if = { limit = { check_variable = { APDC_density_ineligible = 1 } }
+            set_temp_variable = { APDC_density_new_tier = 3 }
+        }
+        if = { limit = { NOT = { check_variable = { APDC_density_modifier_tier = APDC_density_new_tier } } }
+            if = { limit = { check_variable = { APDC_density_modifier_tier = 1 } }
+                remove_dynamic_modifier = { modifier = APDC_density_sparse }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 2 } }
+                remove_dynamic_modifier = { modifier = APDC_density_tight }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 4 } }
+                remove_dynamic_modifier = { modifier = APDC_density_expanded }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 5 } }
+                remove_dynamic_modifier = { modifier = APDC_density_crowded }
+            }
+            set_variable = { APDC_density_modifier_tier = APDC_density_new_tier }
+            if = { limit = { check_variable = { APDC_density_modifier_tier = 1 } }
+                add_dynamic_modifier = { modifier = APDC_density_sparse }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 2 } }
+                add_dynamic_modifier = { modifier = APDC_density_tight }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 4 } }
+                add_dynamic_modifier = { modifier = APDC_density_expanded }
+            }
+            else_if = { limit = { check_variable = { APDC_density_modifier_tier = 5 } }
+                add_dynamic_modifier = { modifier = APDC_density_crowded }
+            }
+            force_update_dynamic_modifier = yes
+        }
+    }
+}
+
+APDC_population_density_refresh = {
+    APDC_population_density_sync_slots = yes
+    APDC_population_density_update_meter = yes
+}
+
+APDC_population_density_startup = {
+    force_update_dynamic_modifier = yes
+    APDC_population_density_sync_slots = yes
+    if = { limit = {
+        NOT = { has_variable = APDC_density_last_population_k }
+        check_variable = { state_population_k > APDC_density_cap_k }
+    }
+        # The new-game history load includes one native growth tick at 1/800,
+        # before on_startup. Invert p + floor(p/800) to recover that tick
+        # without subtracting from the pre-growth population.
+        set_temp_variable = { APDC_density_opening_growth = state_population_k }
+        divide_temp_variable = { APDC_density_opening_growth = 0.801 }
+        set_temp_variable = { APDC_density_opening_exact = APDC_density_opening_growth }
+        round_temp_variable = APDC_density_opening_growth
+        if = { limit = { check_variable = { APDC_density_opening_growth > APDC_density_opening_exact } }
+            subtract_from_temp_variable = { APDC_density_opening_growth = 1 }
+        }
+        multiply_temp_variable = { APDC_density_opening_growth = -1 }
+        set_variable = { APDC_population_delta = APDC_density_cap_k }
+        subtract_from_variable = { APDC_population_delta = state_population_k }
+        multiply_variable = { APDC_population_delta = 1000 }
+        if = { limit = { check_variable = { APDC_population_delta < APDC_density_opening_growth } }
+            set_variable = { APDC_population_delta = APDC_density_opening_growth }
+        }
+        APDC_population_apply_native_delta = yes
+    }
+    APDC_population_density_update_meter = yes
+}
+
+# Keep existing over-cap populations. A later loss lowers the grandfathered
+# ceiling. The native monthly change is observed in the existing daily pass.
+APDC_population_density_daily = {
+    APDC_population_density_sync_slots = yes
+    if = { limit = {
+        has_variable = APDC_density_last_population_k
+        check_variable = { state_population_k > APDC_density_cap_k }
+        check_variable = { state_population_k > APDC_density_last_population_k }
+    }
+        set_temp_variable = { APDC_density_ceiling_k = APDC_density_cap_k }
+        if = { limit = { check_variable = { APDC_density_last_population_k > APDC_density_ceiling_k } }
+            set_temp_variable = { APDC_density_ceiling_k = APDC_density_last_population_k }
+        }
+        set_variable = { APDC_population_delta = APDC_density_ceiling_k }
+        subtract_from_variable = { APDC_population_delta = state_population_k }
+        multiply_variable = { APDC_population_delta = 1000 }
+        APDC_population_apply_native_delta = yes
+    }
+    APDC_population_density_update_meter = yes
+}

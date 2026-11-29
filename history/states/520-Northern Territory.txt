@@ -5,17 +5,23 @@ state = {
 		tungsten = 8
 	}
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = AST
 		controller = AST
 		add_core_of = AST
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 2
 			air_base = 1
 			7669 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1217
 		1410
@@ -44,7 +50,7 @@ state = {
 		12499
 		19935
 	}
-	manpower = 5000
+	manpower = 367077
 	buildings_max_level_factor = 1.000
 	state_category = pastoral
 	local_supplies = 0.0

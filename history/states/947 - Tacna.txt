@@ -4,11 +4,12 @@ state = {
 	resources = {
 		tungsten = 2
 	}
-	state_category = rural
+	state_category = large_town
 	history = {
-		owner = PRU
-		controller = PRU
-		add_core_of = PRU
+		add_extra_state_shared_building_slots = 23
+		owner = SPE
+		controller = SPE
+		add_core_of = SPE
 		victory_points = {
 			13086
 			3
@@ -19,16 +20,19 @@ state = {
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13086
 		13287
 		15506
 		15507
 	}
-	manpower = 130000
+	manpower = 734979
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.0
 }

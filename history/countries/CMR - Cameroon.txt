@@ -3,23 +3,49 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 1351 # Jaunde
+capital = 1351 # Douala
 
 set_convoys = 20
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = conservatism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
 }
 
-set_popularities = {
-	liberalism = 25
-	fascism = 20
-	communism = 5
-	dictatorship = 50
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 5 socialism = 0 social_democracy = 10 conservatism = 70 liberalism = 15 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = CMR_APDC_2060_2c2d256af48e
+promote_character = { character = CMR_APDC_2060_2c2d256af48e ideology = pan_africanism }
+set_variable = { APDC_document_party_leader_communism = token:CMR_APDC_2060_2c2d256af48e }
+recruit_character = CMR_APDC_2060_0801038ff3a1
+promote_character = { character = CMR_APDC_2060_0801038ff3a1 ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:CMR_APDC_2060_0801038ff3a1 }
+recruit_character = CMR_APDC_2060_51164d81026b
+promote_character = { character = CMR_APDC_2060_51164d81026b ideology = strongman_developmentalism }
+set_variable = { APDC_document_party_leader_conservatism = token:CMR_APDC_2060_51164d81026b }
+recruit_character = CMR_APDC_2060_11e7e1fce2a9
+promote_character = { character = CMR_APDC_2060_11e7e1fce2a9 ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:CMR_APDC_2060_11e7e1fce2a9 }
+promote_character = { character = CMR_APDC_2060_51164d81026b ideology = strongman_developmentalism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

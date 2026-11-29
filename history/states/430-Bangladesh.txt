@@ -2,6 +2,7 @@ state = {
 	id = 430
 	name = "STATE_430"
 	history = {
+		add_extra_state_shared_building_slots = 44
 		owner = BAN
 		controller = BAN
 		add_core_of = BAN
@@ -170,14 +171,31 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_basic_education_school = 2
+			APDC_eco_private_civ = 3
+			APDC_eco_private_mil = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
+			arms_factory = 7
+			dockyard = 1
 			infrastructure = 3
-			industrial_complex = 2
+			industrial_complex = 12
 			11968 = {
 				naval_base = 3
 			}
 		}
 		set_state_flag = GDP_regions_bengal
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2843
 		4162
@@ -221,8 +239,8 @@ state = {
 		18981
 		18985
 	}
-	manpower = 31973300
+	manpower = 130056214
 	buildings_max_level_factor = 1.000
-	state_category = town
+	state_category = megalopolis
 	local_supplies = 1.0
 }

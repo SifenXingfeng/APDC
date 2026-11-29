@@ -6,6 +6,7 @@ state = {
 		oil = 29
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -162,9 +163,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
-			arms_factory = 1
 			air_base = 2
 			13403 = {
 				naval_base = 3
@@ -173,7 +180,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1209
 		1413
@@ -219,7 +230,7 @@ state = {
 		19344
 		19361
 	}
-	manpower = 27368215
-	state_category = large_town
+	manpower = 22809120
+	state_category = megalopolis
 	local_supplies = 0.0
 }

@@ -10,11 +10,12 @@ state = {
 		11954
 		12094
 	}
-	manpower = 73802
+	manpower = 1431314
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = LBA
 		controller = LBA
 		add_core_of = LBA
@@ -23,6 +24,12 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			11954 = {
 				naval_base = 1
@@ -33,5 +40,9 @@ state = {
 			12094
 			1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

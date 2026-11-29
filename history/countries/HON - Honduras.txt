@@ -10,27 +10,49 @@ set_convoys = 10
 set_war_support = 0.1
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.10.28"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 100
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 30 social_democracy = 10 conservatism = 40 liberalism = 20 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = HON_APDC_2060_ef12c59913b3
+promote_character = { character = HON_APDC_2060_ef12c59913b3 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:HON_APDC_2060_ef12c59913b3 }
+recruit_character = HON_APDC_2060_645d0e90fa2e
+promote_character = { character = HON_APDC_2060_645d0e90fa2e ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:HON_APDC_2060_645d0e90fa2e }
+recruit_character = HON_APDC_2060_1906cae5c2f6
+promote_character = { character = HON_APDC_2060_1906cae5c2f6 ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:HON_APDC_2060_1906cae5c2f6 }
+recruit_character = HON_APDC_2060_b804b1514eff
+promote_character = { character = HON_APDC_2060_b804b1514eff ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:HON_APDC_2060_b804b1514eff }
+promote_character = { character = HON_APDC_2060_1906cae5c2f6 ideology = establishment_conservatism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

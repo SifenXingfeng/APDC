@@ -1,0 +1,61 @@
+add_namespace = QA_wall
+country_event = { id = QA_wall.9001 hidden = yes is_triggered_only = yes immediate = {
+log = "QA_WALL LIVE_BEGIN"
+if = { limit = { has_global_flag = APDC_pollution_ready_v1 65 = { has_state_flag = APDC_wall_live_preview_v1 } } log = "QA_WALL PASS live_initialized" } else = { log = "QA_WALL FAIL live_initialized" 65 = { log = "QA_WALL VALUES live_initialized pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+set_variable = { global.QA_live_weeks = global.APDC_sea_pollution_weeks }
+set_variable = { global.QA_live_sea = global.APDC_sea_pollution^16 }
+64 = { set_variable = { QA_live_old_pollution = APDC_pollution } set_variable = { QA_live_old_wall = building_level@APDC_isolation_wall } }
+65 = { set_variable = { QA_live_old_pollution = APDC_pollution } set_variable = { QA_live_old_wall = building_level@APDC_isolation_wall } }
+64 = { set_variable = { APDC_pollution = 30 } }
+65 = { clear_array = APDC_pollution_neighbors clear_array = APDC_pollution_sea_neighbors set_variable = { APDC_pollution = 10 } set_building_level = { type = APDC_isolation_wall level = 0 } }
+64 = { add_to_array = { array = 65.APDC_pollution_neighbors value = THIS } }
+65 = { APDC_pollution_preview = yes }
+if = { limit = { 65 = { check_variable = { APDC_pollution_weekly = 0.4 } check_variable = { APDC_wall_weekly_0 = 0.4 } } } log = "QA_WALL PASS base_land_forecast" } else = { log = "QA_WALL FAIL base_land_forecast" 65 = { log = "QA_WALL VALUES base_land_forecast pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL CACHE raw=[?APDC_wall_raw_land_amounts^0] level=[?APDC_wall_raw_land_levels^0] count=[?APDC_wall_source_count_0] w0=[?APDC_wall_weekly_0] w1=[?APDC_wall_weekly_1]" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { building_level@APDC_isolation_wall = 1 } check_variable = { APDC_wall_preview_level = 0 } check_variable = { APDC_wall_weekly_1 = 0.36 } check_variable = { APDC_pollution = 10 } } } log = "QA_WALL PASS completion_no_tick_land" } else = { log = "QA_WALL FAIL completion_no_tick_land" 65 = { log = "QA_WALL VALUES completion_no_tick_land pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_LAND_L1 value=[APDC_wall_weekly_live] source=[APDC_wall_land_source_0]" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 9 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { building_level@APDC_isolation_wall = 10 } check_variable = { APDC_wall_weekly_10 = 0 } check_variable = { APDC_wall_source_count_10 = 0 } } } log = "QA_WALL PASS completion_full_wall_no_tick" } else = { log = "QA_WALL FAIL completion_full_wall_no_tick" 65 = { log = "QA_WALL VALUES completion_full_wall_no_tick pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_FULL_WALL value=[APDC_wall_weekly_live] source=[APDC_wall_land_source_0] tooltip=[APDCWallLiveWeeklyTooltip]" }
+65 = { set_building_level = { type = APDC_isolation_wall level = 0 } }
+65 = { log = "QA_WALL UI_REMOVED_WALL value=[APDC_wall_weekly_live]" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_models_refresh_all = yes
+if = { limit = { 65 = { check_variable = { APDC_wall_cached_level = 1 } check_variable = { APDC_wall_preview_level = 0 } } } log = "QA_WALL PASS model_cache_does_not_swallow_preview" } else = { log = "QA_WALL FAIL model_cache_does_not_swallow_preview" 65 = { log = "QA_WALL VALUES model_cache_does_not_swallow_preview pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+APDC_wall_daily = yes
+if = { limit = { 65 = { check_variable = { APDC_pollution_weekly = 0.36 } check_variable = { APDC_wall_preview_level = 1 } } } log = "QA_WALL PASS daily_sync_uses_independent_cache" } else = { log = "QA_WALL FAIL daily_sync_uses_independent_cache" 65 = { log = "QA_WALL VALUES daily_sync_uses_independent_cache pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { clear_array = APDC_pollution_neighbors add_to_array = { array = APDC_pollution_sea_neighbors value = 16 } set_building_level = { type = APDC_isolation_wall level = 0 } }
+set_variable = { global.APDC_sea_pollution^16 = 12 }
+65 = { APDC_pollution_preview = yes add_building_construction = { type = APDC_isolation_wall level = 5 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { building_level@APDC_isolation_wall = 5 } check_variable = { APDC_wall_weekly_5 = 0.01 } check_variable = { APDC_wall_source_count_5 = 1 } } } log = "QA_WALL PASS sea_threshold_equal_on_completion" } else = { log = "QA_WALL FAIL sea_threshold_equal_on_completion" 65 = { log = "QA_WALL VALUES sea_threshold_equal_on_completion pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_SEA_L5 value=[APDC_wall_weekly_live] source=[APDC_wall_sea_source_0]" add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { building_level@APDC_isolation_wall = 6 } check_variable = { APDC_wall_weekly_6 = 0 } check_variable = { APDC_wall_source_count_6 = 0 } } } log = "QA_WALL PASS sea_threshold_below_on_upgrade" } else = { log = "QA_WALL FAIL sea_threshold_below_on_upgrade" 65 = { log = "QA_WALL VALUES sea_threshold_below_on_upgrade pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_SEA_L6 value=[APDC_wall_weekly_live] source=[APDC_wall_sea_source_0]" }
+64 = { set_variable = { APDC_pollution = 10.5 } add_to_array = { array = 65.APDC_pollution_neighbors value = THIS } }
+65 = { clear_array = APDC_pollution_sea_neighbors set_building_level = { type = APDC_isolation_wall level = 0 } APDC_pollution_preview = yes add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { APDC_wall_weekly_0 = 0.01 } check_variable = { APDC_wall_weekly_1 = 0 } check_variable = { APDC_wall_source_count_1 = 0 } } } log = "QA_WALL PASS land_threshold_drops_immediately" } else = { log = "QA_WALL FAIL land_threshold_drops_immediately" 65 = { log = "QA_WALL VALUES land_threshold_drops_immediately pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_LAND_THRESHOLD value=[APDC_wall_weekly_live] source=[APDC_wall_land_source_0]" }
+64 = { set_variable = { APDC_pollution = 30 } }
+65 = { set_building_level = { type = APDC_isolation_wall level = 0 } APDC_pollution_preview = yes add_to_variable = { APDC_pollution_weekly = -0.5 } APDC_wall_cache_live_previews = yes add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+if = { limit = { 65 = { check_variable = { APDC_wall_weekly_0 = -0.1 } check_variable = { APDC_wall_weekly_1 = -0.14 } check_variable = { APDC_wall_weekly_10 = -0.5 } } } log = "QA_WALL PASS other_weekly_sources_preserved" } else = { log = "QA_WALL FAIL other_weekly_sources_preserved" 65 = { log = "QA_WALL VALUES other_weekly_sources_preserved pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+65 = { log = "QA_WALL UI_NEGATIVE value=[APDC_wall_weekly_live]" }
+if = { limit = { 65 = { check_variable = { APDC_pollution = 10 } } check_variable = { global.APDC_sea_pollution_weeks = global.QA_live_weeks } } log = "QA_WALL PASS forecast_never_advances_pollution" } else = { log = "QA_WALL FAIL forecast_never_advances_pollution" 65 = { log = "QA_WALL VALUES forecast_never_advances_pollution pollution=[?APDC_pollution] weekly=[?APDC_pollution_weekly] factor=[?APDC_wall_pass_factor] lands=[?APDC_pollution_sources^num] seas=[?APDC_pollution_sea_sources^num] a0=[?APDC_pollution_amounts^0] sa0=[?APDC_pollution_sea_amounts^0]" } }
+
+set_variable = { global.APDC_sea_pollution^16 = global.QA_live_sea }
+64 = { set_variable = { APDC_pollution = QA_live_old_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_live_old_wall } }
+65 = { set_variable = { APDC_pollution = QA_live_old_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_live_old_wall } }
+APDC_pollution_install_neighbors = yes APDC_sea_pollution_install_neighbors = yes
+every_state = { APDC_pollution_preview = yes } APDC_sea_pollution_preview_all = yes APDC_wall_models_refresh_all = yes
+log = "QA_WALL LIVE_DONE"
+} }

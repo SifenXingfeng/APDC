@@ -2,7 +2,9 @@ ideas = {
 	naval_academy_spirit = {
 		instilled_aggression_spirit = {
 			ledger = navy
-			available = { has_naval_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_naval_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = instilled_aggression_spirit_tt
 			}
@@ -16,7 +18,9 @@ ideas = {
 		}
 		calculated_restraint_spirit = {
 			ledger = navy
-			available = { has_naval_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_naval_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = calculated_restraint_spirit_tt
 			}
@@ -30,7 +34,9 @@ ideas = {
 		}
 		signals_training_spirit = {
 			ledger = navy
-			available = { has_naval_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_naval_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = signals_training_spirit_tt
 			}
@@ -45,6 +51,8 @@ ideas = {
 		fleet_in_being_academy_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = { 
 				has_naval_academy = yes
 				has_doctrine = new_fleet_in_being
@@ -71,6 +79,8 @@ ideas = {
 		trade_interdiction_academy_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = { 
 				has_naval_academy = yes
 				has_doctrine = new_convoy_raiding
@@ -97,6 +107,8 @@ ideas = {
 		base_strike_academy_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = { 
 				has_naval_academy = yes
 				has_doctrine = new_base_strike
@@ -122,7 +134,9 @@ ideas = {
 		}
 		best_of_the_best_naval_academy_spirit = {
 			ledger = navy
-			available = { has_naval_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_naval_academy = yes }
 			modifier = {
 				navy_leader_start_level = 2
 				navy_intel_to_others = -5.0
@@ -138,7 +152,9 @@ ideas = {
 		}
 		naval_academy_scholarships_spirit = {
 			ledger = navy
-			available = { has_naval_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_naval_academy = yes }
 			modifier = {
 				navy_leader_start_level = 1
 				navy_leader_cost_factor = -0.4
@@ -155,7 +171,9 @@ ideas = {
 		ship_to_shore_navy_spirit = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_base_strike 
 					has_doctrine = naval_gunfire_support
@@ -182,7 +200,9 @@ ideas = {
 		stay_at_your_posts_navy_spirit = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_convoy_raiding 
 					always = no
@@ -212,6 +232,8 @@ ideas = {
 		jeune_ecole_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_convoy_raiding
 					has_doctrine = jeune_ecole
@@ -259,6 +281,8 @@ ideas = {
 		#	}
 		#}
 		flexible_contracts_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = navy
 			modifier = {
 				naval_manufacturer_cost_factor = -0.8
@@ -281,7 +305,9 @@ ideas = {
 		}
 		integrated_designers_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_convoy_raiding }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_convoy_raiding }
 			visible = { has_dlc = "Man the Guns" }
 			research_bonus = {
 				ship_modules_tech = 0.20
@@ -304,7 +330,9 @@ ideas = {
 		}
 		naval_reform_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_base_strike }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_base_strike }
 			modifier = {
 				naval_mastery_gain_factor = 0.1
 			}
@@ -326,7 +354,9 @@ ideas = {
 		}
 		naval_refit_yards_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_fleet_in_being }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_fleet_in_being }
 			modifier = {
 				refit_speed = 0.25
 				repair_speed_factor = 0.15
@@ -354,7 +384,9 @@ ideas = {
 		#}
 		fleet_in_being_navy_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_fleet_in_being }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_fleet_in_being }
 			research_bonus = {
 				bb_tech = 0.20
 				ca_tech = 0.20 
@@ -372,7 +404,9 @@ ideas = {
 		}
 		trade_interdiction_navy_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_convoy_raiding }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_convoy_raiding }
 			research_bonus = {
 				ss_tech = 0.20
 			}
@@ -389,7 +423,9 @@ ideas = {
 		}
 		base_strike_navy_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_base_strike }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_base_strike }
 			research_bonus = {
 				cv_tech = 0.20
 			}
@@ -407,7 +443,9 @@ ideas = {
 		sea_lane_denial_navy_spirit = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_convoy_raiding 
 					has_doctrine = coastal_minelaying
@@ -434,6 +472,8 @@ ideas = {
 			}
 		}
 		fleet_interoperability_navy_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			research_bonus = {
@@ -460,7 +500,9 @@ ideas = {
 	naval_command_spirit = {
 		close_combat_navy_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_convoy_raiding }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_convoy_raiding }
 			modifier ={
 				navy_screen_attack_factor = 0.05
 				naval_torpedo_screen_penetration_factor = 0.05
@@ -484,6 +526,8 @@ ideas = {
 		night_fighting_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = torpedo_primacy
 					has_doctrine = new_base_strike
@@ -512,7 +556,9 @@ ideas = {
 		}
 		surprise_attacks_spirit = { 
 			ledger = navy
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_base_strike
 					has_doctrine = massed_carrier_fleet
@@ -540,7 +586,9 @@ ideas = {
 		}
 		efficient_communications_spirit = {
 			ledger = navy
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_fleet_in_being 
 					has_doctrine = line_of_battle
@@ -574,6 +622,8 @@ ideas = {
 		surface_raiders_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_convoy_raiding
 					has_doctrine = armored_raiders
@@ -603,7 +653,9 @@ ideas = {
 		}
 		decisive_battle_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_fleet_in_being }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_fleet_in_being }
 			modifier = {
 				naval_retreat_chance = -0.1
 				naval_retreat_speed = -0.1
@@ -620,7 +672,9 @@ ideas = {
 		}
 		inclimate_weather_experience_spirit = {
 			ledger = navy
-			available = { has_doctrine = new_convoy_raiding }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_convoy_raiding }
 			modifier = {
 				navy_weather_penalty = -0.4
 			}
@@ -643,6 +697,8 @@ ideas = {
 		brave_commanders_spirit = {
 			ledger = navy
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_fleet_in_being
 					has_doctrine = capital_hunters
@@ -669,6 +725,8 @@ ideas = {
 			}
 		} 
 		bureau_of_ordnance_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = navy
 			visible = { tag = USA }
 			modifier = {
@@ -682,7 +740,9 @@ ideas = {
 		naval_tripwire_navy_spirit = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_convoy_raiding
 					always = no
@@ -708,6 +768,8 @@ ideas = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_fleet_in_being
 					always = no
@@ -734,6 +796,8 @@ ideas = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_base_strike
 					has_doctrine = light_task_forces
@@ -761,6 +825,8 @@ ideas = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_base_strike
 					has_doctrine = battlecruiser_supremacy
@@ -786,6 +852,8 @@ ideas = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_fleet_in_being
 					has_doctrine = battleship_antiair_screen
@@ -814,7 +882,9 @@ ideas = {
 		selective_engagement_navy_spirit = {
 			ledger = navy
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_convoy_raiding
 					has_doctrine = patrol_boats

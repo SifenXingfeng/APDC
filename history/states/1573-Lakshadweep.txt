@@ -4,10 +4,11 @@ state={
 	provinces={
 		18824 
 	}
-	manpower=1900000
+	manpower=0
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = MLD
 		controller = MLD
 		add_core_of = IPL
@@ -18,9 +19,14 @@ state={
 		
 		
 		buildings = {
+			APDC_eco_private_civ = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { rubber = 1 }
-	state_category = rural
+	state_category = small_island
 }

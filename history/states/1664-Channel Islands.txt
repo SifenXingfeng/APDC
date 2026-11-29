@@ -1,0 +1,34 @@
+state={
+	id=1664
+	name="STATE_1664"
+	provinces={
+		14611 
+	}
+	manpower=2102438
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = ENG
+		controller = ENG
+		add_core_of = ENG
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 14611 2 }
+		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 4
+			APDC_eco_private_mil = 3
+			dockyard = 2
+			industrial_complex = 1
+			infrastructure = 4
+			anti_air_building = 1
+			14611 = {
+				naval_base = 1
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+	}
+	state_category = city
+}

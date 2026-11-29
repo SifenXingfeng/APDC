@@ -8,6 +8,20 @@ Includes = {
 	"gf_map_style.fxh"
 }
 
+# APDC_CITY_TERRAIN_UV_BEGIN
+PixelShader = {
+Code [[
+float4 APDCSampleUrbanTerrain(float tileX, float tileY, float2 repeatUV,
+                             float texels, float lod, float3 worldPosition)
+{
+    if (tileX == 2.0f && tileY == 2.0f)
+        repeatUV = (float2(worldPosition.x, -worldPosition.z) + 0.5f) / 16.0f;
+    return sample_terrain(tileX, tileY, repeatUV, texels, lod);
+}
+]]
+}
+# APDC_CITY_TERRAIN_UV_END
+
 PixelShader =
 {
 	Samplers =
@@ -251,26 +265,26 @@ PixelShader =
 			float3 normal = normalize( tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f );
 		#endif
 			float3 vGFHeightNormal = normal; // Preserve large-scale relief, independently of biome normals.
-			float4 diffuse = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod ) ).rgba;
+			float4 diffuse = tex2Dlod( TerrainDiffuse, APDCSampleUrbanTerrain(IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) ).rgba;
 			float vGlossiness = diffuse.a;
 									
 		#ifdef NO_SHADER_TEXTURE_LOD
 			float3 terrain_normal = float3( 0,1,0 );
 		#else	
 			float3 terrain_normal;
-			float4 terrain_normalRaw = tex2Dlod( TerrainNormal, sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod ) );
+			float4 terrain_normalRaw = tex2Dlod( TerrainNormal, APDCSampleUrbanTerrain(IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) );
 		#endif //NO_SHADER_TEXTURE_LOD
 			
 			if ( vAllSame < 1.0f )
 			{
-				float4 ColorRD = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod ) ).rgba;
-				float4 ColorLU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod ) ).rgba;
-				float4 ColorRU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod ) ).rgba;
+				float4 ColorRD = tex2Dlod( TerrainDiffuse, APDCSampleUrbanTerrain(IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) ).rgba;
+				float4 ColorLU = tex2Dlod( TerrainDiffuse, APDCSampleUrbanTerrain(IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) ).rgba;
+				float4 ColorRU = tex2Dlod( TerrainDiffuse, APDCSampleUrbanTerrain(IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) ).rgba;
 		
 		#ifndef NO_SHADER_TEXTURE_LOD	
-				float4 terrain_normalRD = tex2Dlod( TerrainNormal, sample_terrain( IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod ) );
-				float4 terrain_normalLU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod ) );
-				float4 terrain_normalRU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod ) );
+				float4 terrain_normalRD = tex2Dlod( TerrainNormal, APDCSampleUrbanTerrain(IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) );
+				float4 terrain_normalLU = tex2Dlod( TerrainNormal, APDCSampleUrbanTerrain(IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) );
+				float4 terrain_normalRU = tex2Dlod( TerrainNormal, APDCSampleUrbanTerrain(IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod, Input.prepos.xyz) );
 		#endif //NO_SHADER_TEXTURE_LOD
 		
 				float2 vFrac = frac( float2( Input.uv.x * MAP_SIZE_X - 0.5f, Input.uv.y * MAP_SIZE_Y - 0.5f ) );

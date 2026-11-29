@@ -1,9 +1,15 @@
 on_actions = {
 on_startup = {
 effect = {
-every_country = { APDC_eco_initialize_country = yes }
-every_country = { APDC_eco_calculate_country = yes }
-every_country = { limit = { NOT = { has_global_flag = APDC_eco_market_v2_ready } } APDC_eco_market_bootstrap = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ APDC_eco_initialize_country = yes APDC_eco_migrate_development_scale = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ APDC_eco_calculate_country = yes }
+every_country = { limit = {
+APDC_country_is_active = yes
+ NOT = { has_global_flag = APDC_eco_market_v2_ready } } APDC_eco_market_bootstrap = yes }
 
 }
 
@@ -12,11 +18,15 @@ on_daily = {
 effect = {
 if = { limit = { NOT = { has_global_flag = APDC_eco_daily_tick_lock } }
 set_global_flag = { flag = APDC_eco_daily_tick_lock value = 1 days = 1 }
-every_country = { APDC_eco_daily_country = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ APDC_eco_daily_country = yes }
 APDC_eco_market_bootstrap = yes
 APDC_eco_validate_world_trade = yes
 APDC_eco_market_daily = yes
-every_country = { APDC_eco_daily_after_market = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ APDC_eco_daily_after_market = yes }
 add_to_variable = { global.APDC_eco_validation_day = 1 }
 modulo_variable = { global.APDC_eco_validation_day = 7 }
 
@@ -29,7 +39,9 @@ on_weekly = {
 effect = {
 if = { limit = { NOT = { has_global_flag = APDC_eco_weekly_tick_lock } }
 set_global_flag = { flag = APDC_eco_weekly_tick_lock value = 1 days = 7 }
-every_country = { APDC_eco_settle_week = yes }
+every_country = {
+limit = { APDC_country_is_active = yes }
+ APDC_eco_settle_week = yes APDC_eco_step_construction_capacity = yes }
 APDC_eco_clear_world_market = yes
 
 }
@@ -39,8 +51,8 @@ APDC_eco_clear_world_market = yes
 }
 on_state_control_changed = {
 effect = {
-ROOT = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized }
-FROM = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized }
+ROOT = { set_country_flag = APDC_eco_statistics_rebuild clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized set_country_flag = APDC_eco_native_allocation_dirty }
+FROM = { set_country_flag = APDC_eco_statistics_rebuild clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized set_country_flag = APDC_eco_native_allocation_dirty }
 
 }
 

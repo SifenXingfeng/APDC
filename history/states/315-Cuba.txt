@@ -1,13 +1,14 @@
 state = {
 	id = 315
 	name = "STATE_315"
-	manpower = 3607919
+	manpower = 8252339
 	resources = {
 		steel = 3
 		chromium = 90
 	}
-	state_category = town
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = CUB
 		controller = CUB
 		add_core_of = CUB
@@ -56,9 +57,18 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 3
+			arms_factory = 2
+			industrial_complex = 4
 			air_base = 1
 			7622 = {
 				naval_base = 3
@@ -67,7 +77,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1550
 		4476

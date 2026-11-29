@@ -3,7 +3,7 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 6 # Brussels
+capital = 977 # Brussels
 
 set_war_support = 0.15
 set_stability = 0.7
@@ -19,7 +19,7 @@ recruit_character = LLU_james_van_hoeff
 recruit_character = LLU_fairy
 
 set_politics = {
-	ruling_party = authoritarianism
+	ruling_party = socialism
 	last_election = "2059.6.3"
 	election_frequency = 36
 	elections_allowed = yes
@@ -27,17 +27,6 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 7
-	socialism = 3
-	social_democracy = 12
-	conservatism = 3
-	liberalism = 8
-	authoritarianism = 63
-	dictatorship = 2
-	fascism = 1
-	fundamentalism = 1
-}
 
 
 
@@ -46,36 +35,69 @@ set_popularities = {
 
 
 
-set_variable = { APDC_prime_minister_character = token:LLU_tobias_verhagen }
-set_variable = { APDC_deputy_prime_minister_character = token:LLU_oliver_marchand }
+
+
+
 
 recruit_character = LLU_tobias_verhagen
 recruit_character = LLU_oliver_marchand
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = LLU_barend_roland ideology = technocratic_communism }
-promote_character = { character = LLU_dries_langbroek ideology = market_socialism }
-promote_character = { character = LLU_gerrit_gillet ideology = humanitarian_capitalism }
-promote_character = { character = LLU_milan_verhagen ideology = christian_conservatism }
-promote_character = { character = LLU_maeve_dumoulin ideology = progressive_liberalism }
-promote_character = { character = LLU_sophie_vanderbeek ideology = broad_rossartrism }
-promote_character = { character = LLU_toon_overmans ideology = guided_democracy }
-promote_character = { character = LLU_james_van_hoeff ideology = fundamental_fascism }
-promote_character = { character = LLU_fairy ideology = mysticism }
-APDC_set_economic_system_state_guided = yes
-APDC_add_authoritarianism_to_governing_coalition = yes
-APDC_add_liberalism_to_governing_coalition = yes
-APDC_add_conservatism_to_governing_coalition = yes
+
+
+
+
+
+
+
+
+
+APDC_set_economic_system_mixed_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = socialism }
+set_popularities = { communism = 7 socialism = 63 social_democracy = 12 conservatism = 3 liberalism = 8 authoritarianism = 3 dictatorship = 2 fascism = 1 fundamentalism = 1 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_socialism_to_governing_coalition = yes
+APDC_add_communism_to_governing_coalition = yes
 APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+promote_character = { character = LLU_barend_roland ideology = technocratic_communism }
 set_variable = { APDC_document_party_leader_communism = token:LLU_barend_roland }
+promote_character = { character = LLU_dries_langbroek ideology = left_nationalism }
 set_variable = { APDC_document_party_leader_socialism = token:LLU_dries_langbroek }
+promote_character = { character = LLU_gerrit_gillet ideology = humanitarian_capitalism }
 set_variable = { APDC_document_party_leader_social_democracy = token:LLU_gerrit_gillet }
+promote_character = { character = LLU_milan_verhagen ideology = christian_conservatism }
 set_variable = { APDC_document_party_leader_conservatism = token:LLU_milan_verhagen }
+promote_character = { character = LLU_maeve_dumoulin ideology = progressive_liberalism }
 set_variable = { APDC_document_party_leader_liberalism = token:LLU_maeve_dumoulin }
+promote_character = { character = LLU_sophie_vanderbeek ideology = broad_rossartrism }
 set_variable = { APDC_document_party_leader_authoritarianism = token:LLU_sophie_vanderbeek }
+promote_character = { character = LLU_toon_overmans ideology = guided_democracy }
 set_variable = { APDC_document_party_leader_dictatorship = token:LLU_toon_overmans }
+promote_character = { character = LLU_james_van_hoeff ideology = fundamental_fascism }
 set_variable = { APDC_document_party_leader_fascism = token:LLU_james_van_hoeff }
+promote_character = { character = LLU_fairy ideology = mysticism }
 set_variable = { APDC_document_party_leader_fundamentalism = token:LLU_fairy }
+promote_character = { character = LLU_dries_langbroek ideology = left_nationalism }
+set_temp_variable = { apdc_nc_id = 73792 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 73792 }
+set_variable = { APDC_prime_minister_character = token:LLU_tobias_verhagen }
+set_temp_variable = { apdc_nc_id = 47134 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 47134 }
+set_variable = { APDC_deputy_prime_minister_character = token:LLU_oliver_marchand }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

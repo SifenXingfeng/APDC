@@ -28,11 +28,12 @@ state = {
 		17827
 		17828
 	}
-	manpower = 951848
+	manpower = 977446
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = rural
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SAF
 		controller = SAF
 		add_core_of = SAF
@@ -45,9 +46,13 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 3
 			infrastructure = 3
-			industrial_complex = 2
 			air_base = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

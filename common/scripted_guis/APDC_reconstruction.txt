@@ -1,0 +1,24 @@
+scripted_gui = {
+APDC_reconstruction_window = {
+    context_type = selected_state_context window_name = "APDC_reconstruction_window" parent_window_token = selected_state_view visible = { has_variable = APDC_reconstruction }
+    properties = {
+ reconstruction_fill_0 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_0 }
+ reconstruction_fill_1 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_1 }
+ reconstruction_fill_2 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_2 }
+ reconstruction_fill_3 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_3 }
+ reconstruction_fill_4 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_4 }
+ reconstruction_fill_5 = { y = APDC_reconstruction_fill_y frame = APDC_tower_recon_frame_5 }
+ reconstruction_needle = { y = APDC_reconstruction_needle_y frame = APDC_reconstruction_needle_frame }
+ reconstruction_limit = { y = APDC_reconstruction_limit_y }
+}
+triggers = {
+ reconstruction_fill_0_visible = { check_variable = { building_level@APDC_purification_tower = 0 } }
+ reconstruction_fill_1_visible = { check_variable = { building_level@APDC_purification_tower = 1 } }
+ reconstruction_fill_2_visible = { check_variable = { building_level@APDC_purification_tower = 2 } }
+ reconstruction_fill_3_visible = { check_variable = { building_level@APDC_purification_tower = 3 } }
+ reconstruction_fill_4_visible = { check_variable = { building_level@APDC_purification_tower = 4 } }
+ reconstruction_fill_5_visible = { check_variable = { building_level@APDC_purification_tower = 5 } }
+}
+
+}
+}

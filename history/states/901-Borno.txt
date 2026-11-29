@@ -8,11 +8,12 @@ state = {
 		14543
 		17148
 	}
-	manpower = 83120
+	manpower = 11399999
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = NGA
 		controller = NGA
 		add_core_of = NGA
@@ -35,5 +36,9 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

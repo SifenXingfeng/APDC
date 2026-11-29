@@ -25,11 +25,12 @@ state = {
 		17114
 		17323
 	}
-	manpower = 2384436
+	manpower = 10390993
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = MEX
 		controller = MEX
 		add_core_of = MEX
@@ -86,10 +87,21 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			arms_factory = 2
-			industrial_complex = 4
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

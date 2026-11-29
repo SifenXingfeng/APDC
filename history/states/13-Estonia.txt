@@ -5,6 +5,7 @@ state = {
 		steel = 2.000
 	}
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = ZZZ
@@ -15,7 +16,11 @@ state = {
 			air_base = 2
 		}
 		set_state_flag = GDP_regions_estonia
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		308
 		3074
@@ -28,7 +33,7 @@ state = {
 		14607
 	}
 	local_supplies = 6.0
-	manpower = 423070
+	manpower = 8
 	buildings_max_level_factor = 1.000
-	state_category = rural
+	state_category = pastoral
 }

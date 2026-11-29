@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "passed_cases": [
+    "history_zero_retained",
+    "one_person_control",
+    "runtime_subtract_to_zero",
+    "zero_can_be_repopulated",
+    "repopulated_can_return_to_zero",
+    "zero_survives_month_1082",
+    "zero_survives_month_1084",
+    "zero_survives_month_1086"
+  ],
+  "failed_cases": [],
+  "complete": true,
+  "main_state_unchanged": true,
+  "user_files_unchanged": true,
+  "probe_errors": [],
+  "samples": [
+    "[22:27:29][2060.01.01.24]: QA_ZERO BEGIN",
+    "[22:27:29][2060.01.01.24]: QA_ZERO PASS history_zero_retained",
+    "[22:27:29][2060.01.01.24]: QA_ZERO PASS one_person_control",
+    "[22:27:29][2060.01.01.24]: QA_ZERO before_subtract pop=1",
+    "[22:27:29][2060.01.01.24]: QA_ZERO after_subtract pop=0",
+    "[22:27:29][2060.01.01.24]: QA_ZERO manpower_k before=0.044 after=0.045",
+    "[22:27:29][2060.01.01.24]: QA_ZERO PASS runtime_subtract_to_zero",
+    "[22:27:29][2060.01.01.24]: QA_ZERO PASS zero_can_be_repopulated",
+    "[22:27:29][2060.01.01.24]: QA_ZERO PASS repopulated_can_return_to_zero",
+    "[22:29:04][2060.02.03.23]: QA_ZERO PASS zero_survives_month_1082",
+    "[22:29:04][2060.02.03.23]: QA_ZERO PASS zero_survives_month_1084",
+    "[22:29:04][2060.02.03.23]: QA_ZERO PASS zero_survives_month_1086",
+    "[22:29:04][2060.02.03.23]: QA_ZERO COMPLETE"
+  ],
+  "all_1646_main_state_files_unchanged": true,
+  "test_stop": {
+    "closed_helpers": [],
+    "still_running": false,
+    "pid": 41796,
+    "remaining_helpers": [],
+    "steam_app_running": true,
+    "stopped": "2026-11-21T22:31:52.3905862+08:00"
+  },
+  "negative_state_add_manpower_adds_country_manpower": true
+}

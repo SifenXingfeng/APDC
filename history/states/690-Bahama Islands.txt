@@ -1,9 +1,10 @@
 state = {
 	id = 690
 	name = "STATE_690"
-	manpower = 40000
-	state_category = tiny_island
+	manpower = 341368
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BAH
 		controller = BAH
 		add_core_of = BAH
@@ -12,6 +13,10 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			10254 = {
 				naval_base = 1
@@ -23,7 +28,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4647
 		7245

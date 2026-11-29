@@ -12,11 +12,12 @@ state = {
 		14456
 		14471
 	}
-	manpower = 311047
+	manpower = 1610520
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ISR
 		controller = ISR
 		add_core_of = ISR
@@ -33,8 +34,18 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			arms_factory = 1
+			dockyard = 2
+			industrial_complex = 1
 			infrastructure = 3
 			air_base = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

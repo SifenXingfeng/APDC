@@ -1,4 +1,11 @@
 APDC_eco_sync_ui = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+if = { limit = { NOT = { has_country_flag = APDC_eco_development_scale_v4 } }
+APDC_eco_migrate_development_scale = yes
+
+}
 APDC_eco_ensure_equipment = yes
 APDC_eco_render_trade = yes
 if = { limit = { NOT = { check_variable = { APDC_eco_law_levels^num = 5 } } }
@@ -132,67 +139,66 @@ set_variable = { APDC_eco_ui_fill = APDC_eco_math_7 }
 }
 set_variable = { APDC_eco_ui_eqp_6^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
 }
-set_variable = { APDC_eco_food_change = modifier@APDC_eco_food_weekly }
-add_to_variable = { APDC_eco_food_change = APDC_eco_food_penalty }
+APDC_eco_update_living_growth = yes
 set_variable = { APDC_eco_food_tier_1_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 1 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 0 } } }
 set_variable = { APDC_eco_food_tier_1_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 20 } } }
 set_variable = { APDC_eco_food_tier_1_frame = 3 }
 
 }
 set_variable = { APDC_eco_food_tier_2_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 20 } } }
 set_variable = { APDC_eco_food_tier_2_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 40 } } }
 set_variable = { APDC_eco_food_tier_2_frame = 3 }
 
 }
 set_variable = { APDC_eco_food_tier_3_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 40 } } }
 set_variable = { APDC_eco_food_tier_3_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 60 } } }
 set_variable = { APDC_eco_food_tier_3_frame = 3 }
 
 }
 set_variable = { APDC_eco_food_tier_4_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 60 } } }
 set_variable = { APDC_eco_food_tier_4_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 80 } } }
 set_variable = { APDC_eco_food_tier_4_frame = 3 }
 
 }
 set_variable = { APDC_eco_food_tier_5_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 80 } } }
 set_variable = { APDC_eco_food_tier_5_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 6 } } }
-set_variable = { APDC_eco_food_tier_5_frame = 3 }
-
-}
+set_temp_variable = { APDC_eco_stage_math_1 = APDC_eco_food }
+subtract_from_temp_variable = { APDC_eco_stage_math_1 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_1 min = 0 max = 20 }
+set_variable = { APDC_eco_food_segment_0_progress = APDC_eco_stage_math_1 }
 set_variable = { APDC_eco_food_bar_0_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_0_progress = 20 } }
 set_variable = { APDC_eco_food_bar_0_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 1 } } check_variable = { APDC_eco_food < 2 } }
-set_temp_variable = { APDC_eco_math_8 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_8 = 1 }
-multiply_temp_variable = { APDC_eco_math_8 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_8 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_8 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_8 = 1 }
-round_temp_variable = APDC_eco_math_8
-set_variable = { APDC_eco_food_bar_0_0 = APDC_eco_math_8 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 0 } } check_variable = { APDC_eco_food_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_2 = APDC_eco_food_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_2 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_2 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_2 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_2 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_2 = 1 }
+round_temp_variable = APDC_eco_stage_math_2
+set_variable = { APDC_eco_food_bar_0_0 = APDC_eco_stage_math_2 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_0_0 = 40 }
 
@@ -204,19 +210,19 @@ add_to_variable = { APDC_eco_food_bar_0_0 = 80 }
 
 }
 set_variable = { APDC_eco_food_bar_0_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_0_progress = 20 } }
 set_variable = { APDC_eco_food_bar_0_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 1 } } check_variable = { APDC_eco_food < 2 } }
-set_temp_variable = { APDC_eco_math_9 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_9 = 1 }
-multiply_temp_variable = { APDC_eco_math_9 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_9 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_9 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_9 = 1 }
-round_temp_variable = APDC_eco_math_9
-set_variable = { APDC_eco_food_bar_0_1 = APDC_eco_math_9 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 0 } } check_variable = { APDC_eco_food_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_3 = APDC_eco_food_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_3 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_3 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_3 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_3 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_3 = 1 }
+round_temp_variable = APDC_eco_stage_math_3
+set_variable = { APDC_eco_food_bar_0_1 = APDC_eco_stage_math_3 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_0_1 = 40 }
 
@@ -227,20 +233,24 @@ add_to_variable = { APDC_eco_food_bar_0_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_4 = APDC_eco_food }
+subtract_from_temp_variable = { APDC_eco_stage_math_4 = 20 }
+clamp_temp_variable = { var = APDC_eco_stage_math_4 min = 0 max = 20 }
+set_variable = { APDC_eco_food_segment_1_progress = APDC_eco_stage_math_4 }
 set_variable = { APDC_eco_food_bar_1_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_1_progress = 20 } }
 set_variable = { APDC_eco_food_bar_1_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } check_variable = { APDC_eco_food < 3 } }
-set_temp_variable = { APDC_eco_math_10 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_10 = 2 }
-multiply_temp_variable = { APDC_eco_math_10 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_10 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_10 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_10 = 1 }
-round_temp_variable = APDC_eco_math_10
-set_variable = { APDC_eco_food_bar_1_0 = APDC_eco_math_10 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 20 } } check_variable = { APDC_eco_food_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_5 = APDC_eco_food_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_5 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_5 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_5 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_5 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_5 = 1 }
+round_temp_variable = APDC_eco_stage_math_5
+set_variable = { APDC_eco_food_bar_1_0 = APDC_eco_stage_math_5 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_1_0 = 40 }
 
@@ -252,19 +262,19 @@ add_to_variable = { APDC_eco_food_bar_1_0 = 80 }
 
 }
 set_variable = { APDC_eco_food_bar_1_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_1_progress = 20 } }
 set_variable = { APDC_eco_food_bar_1_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 2 } } check_variable = { APDC_eco_food < 3 } }
-set_temp_variable = { APDC_eco_math_11 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_11 = 2 }
-multiply_temp_variable = { APDC_eco_math_11 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_11 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_11 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_11 = 1 }
-round_temp_variable = APDC_eco_math_11
-set_variable = { APDC_eco_food_bar_1_1 = APDC_eco_math_11 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 20 } } check_variable = { APDC_eco_food_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_6 = APDC_eco_food_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_6 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_6 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_6 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_6 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_6 = 1 }
+round_temp_variable = APDC_eco_stage_math_6
+set_variable = { APDC_eco_food_bar_1_1 = APDC_eco_stage_math_6 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_1_1 = 40 }
 
@@ -275,20 +285,24 @@ add_to_variable = { APDC_eco_food_bar_1_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_7 = APDC_eco_food }
+subtract_from_temp_variable = { APDC_eco_stage_math_7 = 40 }
+clamp_temp_variable = { var = APDC_eco_stage_math_7 min = 0 max = 20 }
+set_variable = { APDC_eco_food_segment_2_progress = APDC_eco_stage_math_7 }
 set_variable = { APDC_eco_food_bar_2_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_2_progress = 20 } }
 set_variable = { APDC_eco_food_bar_2_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } check_variable = { APDC_eco_food < 4 } }
-set_temp_variable = { APDC_eco_math_12 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_12 = 3 }
-multiply_temp_variable = { APDC_eco_math_12 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_12 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_12 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_12 = 1 }
-round_temp_variable = APDC_eco_math_12
-set_variable = { APDC_eco_food_bar_2_0 = APDC_eco_math_12 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 40 } } check_variable = { APDC_eco_food_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_8 = APDC_eco_food_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_8 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_8 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_8 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_8 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_8 = 1 }
+round_temp_variable = APDC_eco_stage_math_8
+set_variable = { APDC_eco_food_bar_2_0 = APDC_eco_stage_math_8 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_2_0 = 40 }
 
@@ -300,19 +314,19 @@ add_to_variable = { APDC_eco_food_bar_2_0 = 80 }
 
 }
 set_variable = { APDC_eco_food_bar_2_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_2_progress = 20 } }
 set_variable = { APDC_eco_food_bar_2_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 3 } } check_variable = { APDC_eco_food < 4 } }
-set_temp_variable = { APDC_eco_math_13 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_13 = 3 }
-multiply_temp_variable = { APDC_eco_math_13 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_13 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_13 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_13 = 1 }
-round_temp_variable = APDC_eco_math_13
-set_variable = { APDC_eco_food_bar_2_1 = APDC_eco_math_13 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 40 } } check_variable = { APDC_eco_food_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_9 = APDC_eco_food_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_9 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_9 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_9 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_9 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_9 = 1 }
+round_temp_variable = APDC_eco_stage_math_9
+set_variable = { APDC_eco_food_bar_2_1 = APDC_eco_stage_math_9 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_2_1 = 40 }
 
@@ -323,20 +337,24 @@ add_to_variable = { APDC_eco_food_bar_2_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_10 = APDC_eco_food }
+subtract_from_temp_variable = { APDC_eco_stage_math_10 = 60 }
+clamp_temp_variable = { var = APDC_eco_stage_math_10 min = 0 max = 20 }
+set_variable = { APDC_eco_food_segment_3_progress = APDC_eco_stage_math_10 }
 set_variable = { APDC_eco_food_bar_3_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 5 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_3_progress = 20 } }
 set_variable = { APDC_eco_food_bar_3_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } check_variable = { APDC_eco_food < 5 } }
-set_temp_variable = { APDC_eco_math_14 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_14 = 4 }
-multiply_temp_variable = { APDC_eco_math_14 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_14 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_14 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_14 = 1 }
-round_temp_variable = APDC_eco_math_14
-set_variable = { APDC_eco_food_bar_3_0 = APDC_eco_math_14 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 60 } } check_variable = { APDC_eco_food_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_11 = APDC_eco_food_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_11 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_11 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_11 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_11 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_11 = 1 }
+round_temp_variable = APDC_eco_stage_math_11
+set_variable = { APDC_eco_food_bar_3_0 = APDC_eco_stage_math_11 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_3_0 = 40 }
 
@@ -348,19 +366,19 @@ add_to_variable = { APDC_eco_food_bar_3_0 = 80 }
 
 }
 set_variable = { APDC_eco_food_bar_3_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 5 } } }
+if = { limit = { check_variable = { APDC_eco_food_segment_3_progress = 20 } }
 set_variable = { APDC_eco_food_bar_3_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_food < 4 } } check_variable = { APDC_eco_food < 5 } }
-set_temp_variable = { APDC_eco_math_15 = APDC_eco_food }
-subtract_from_temp_variable = { APDC_eco_math_15 = 4 }
-multiply_temp_variable = { APDC_eco_math_15 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_15 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_15 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_15 = 1 }
-round_temp_variable = APDC_eco_math_15
-set_variable = { APDC_eco_food_bar_3_1 = APDC_eco_math_15 }
+if = { limit = { NOT = { check_variable = { APDC_eco_food < 60 } } check_variable = { APDC_eco_food_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_12 = APDC_eco_food_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_12 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_12 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_12 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_12 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_12 = 1 }
+round_temp_variable = APDC_eco_stage_math_12
+set_variable = { APDC_eco_food_bar_3_1 = APDC_eco_stage_math_12 }
 if = { limit = { check_variable = { APDC_eco_food_change = 0 } }
 add_to_variable = { APDC_eco_food_bar_3_1 = 40 }
 
@@ -371,66 +389,65 @@ add_to_variable = { APDC_eco_food_bar_3_1 = 80 }
 }
 
 }
-set_variable = { APDC_eco_education_change = modifier@APDC_eco_education_weekly }
 set_variable = { APDC_eco_education_tier_1_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 1 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 0 } } }
 set_variable = { APDC_eco_education_tier_1_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 20 } } }
 set_variable = { APDC_eco_education_tier_1_frame = 3 }
 
 }
 set_variable = { APDC_eco_education_tier_2_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 20 } } }
 set_variable = { APDC_eco_education_tier_2_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 40 } } }
 set_variable = { APDC_eco_education_tier_2_frame = 3 }
 
 }
 set_variable = { APDC_eco_education_tier_3_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 40 } } }
 set_variable = { APDC_eco_education_tier_3_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 60 } } }
 set_variable = { APDC_eco_education_tier_3_frame = 3 }
 
 }
 set_variable = { APDC_eco_education_tier_4_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 60 } } }
 set_variable = { APDC_eco_education_tier_4_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 80 } } }
 set_variable = { APDC_eco_education_tier_4_frame = 3 }
 
 }
 set_variable = { APDC_eco_education_tier_5_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 80 } } }
 set_variable = { APDC_eco_education_tier_5_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 6 } } }
-set_variable = { APDC_eco_education_tier_5_frame = 3 }
-
-}
+set_temp_variable = { APDC_eco_stage_math_13 = APDC_eco_education }
+subtract_from_temp_variable = { APDC_eco_stage_math_13 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_13 min = 0 max = 20 }
+set_variable = { APDC_eco_education_segment_0_progress = APDC_eco_stage_math_13 }
 set_variable = { APDC_eco_education_bar_0_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_0_progress = 20 } }
 set_variable = { APDC_eco_education_bar_0_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 1 } } check_variable = { APDC_eco_education < 2 } }
-set_temp_variable = { APDC_eco_math_16 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_16 = 1 }
-multiply_temp_variable = { APDC_eco_math_16 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_16 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_16 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_16 = 1 }
-round_temp_variable = APDC_eco_math_16
-set_variable = { APDC_eco_education_bar_0_0 = APDC_eco_math_16 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 0 } } check_variable = { APDC_eco_education_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_14 = APDC_eco_education_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_14 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_14 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_14 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_14 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_14 = 1 }
+round_temp_variable = APDC_eco_stage_math_14
+set_variable = { APDC_eco_education_bar_0_0 = APDC_eco_stage_math_14 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_0_0 = 40 }
 
@@ -442,19 +459,19 @@ add_to_variable = { APDC_eco_education_bar_0_0 = 80 }
 
 }
 set_variable = { APDC_eco_education_bar_0_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_0_progress = 20 } }
 set_variable = { APDC_eco_education_bar_0_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 1 } } check_variable = { APDC_eco_education < 2 } }
-set_temp_variable = { APDC_eco_math_17 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_17 = 1 }
-multiply_temp_variable = { APDC_eco_math_17 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_17 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_17 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_17 = 1 }
-round_temp_variable = APDC_eco_math_17
-set_variable = { APDC_eco_education_bar_0_1 = APDC_eco_math_17 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 0 } } check_variable = { APDC_eco_education_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_15 = APDC_eco_education_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_15 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_15 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_15 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_15 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_15 = 1 }
+round_temp_variable = APDC_eco_stage_math_15
+set_variable = { APDC_eco_education_bar_0_1 = APDC_eco_stage_math_15 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_0_1 = 40 }
 
@@ -465,20 +482,24 @@ add_to_variable = { APDC_eco_education_bar_0_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_16 = APDC_eco_education }
+subtract_from_temp_variable = { APDC_eco_stage_math_16 = 20 }
+clamp_temp_variable = { var = APDC_eco_stage_math_16 min = 0 max = 20 }
+set_variable = { APDC_eco_education_segment_1_progress = APDC_eco_stage_math_16 }
 set_variable = { APDC_eco_education_bar_1_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_1_progress = 20 } }
 set_variable = { APDC_eco_education_bar_1_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } check_variable = { APDC_eco_education < 3 } }
-set_temp_variable = { APDC_eco_math_18 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_18 = 2 }
-multiply_temp_variable = { APDC_eco_math_18 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_18 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_18 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_18 = 1 }
-round_temp_variable = APDC_eco_math_18
-set_variable = { APDC_eco_education_bar_1_0 = APDC_eco_math_18 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 20 } } check_variable = { APDC_eco_education_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_17 = APDC_eco_education_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_17 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_17 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_17 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_17 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_17 = 1 }
+round_temp_variable = APDC_eco_stage_math_17
+set_variable = { APDC_eco_education_bar_1_0 = APDC_eco_stage_math_17 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_1_0 = 40 }
 
@@ -490,19 +511,19 @@ add_to_variable = { APDC_eco_education_bar_1_0 = 80 }
 
 }
 set_variable = { APDC_eco_education_bar_1_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_1_progress = 20 } }
 set_variable = { APDC_eco_education_bar_1_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 2 } } check_variable = { APDC_eco_education < 3 } }
-set_temp_variable = { APDC_eco_math_19 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_19 = 2 }
-multiply_temp_variable = { APDC_eco_math_19 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_19 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_19 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_19 = 1 }
-round_temp_variable = APDC_eco_math_19
-set_variable = { APDC_eco_education_bar_1_1 = APDC_eco_math_19 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 20 } } check_variable = { APDC_eco_education_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_18 = APDC_eco_education_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_18 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_18 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_18 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_18 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_18 = 1 }
+round_temp_variable = APDC_eco_stage_math_18
+set_variable = { APDC_eco_education_bar_1_1 = APDC_eco_stage_math_18 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_1_1 = 40 }
 
@@ -513,20 +534,24 @@ add_to_variable = { APDC_eco_education_bar_1_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_19 = APDC_eco_education }
+subtract_from_temp_variable = { APDC_eco_stage_math_19 = 40 }
+clamp_temp_variable = { var = APDC_eco_stage_math_19 min = 0 max = 20 }
+set_variable = { APDC_eco_education_segment_2_progress = APDC_eco_stage_math_19 }
 set_variable = { APDC_eco_education_bar_2_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_2_progress = 20 } }
 set_variable = { APDC_eco_education_bar_2_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } check_variable = { APDC_eco_education < 4 } }
-set_temp_variable = { APDC_eco_math_20 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_20 = 3 }
-multiply_temp_variable = { APDC_eco_math_20 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_20 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_20 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_20 = 1 }
-round_temp_variable = APDC_eco_math_20
-set_variable = { APDC_eco_education_bar_2_0 = APDC_eco_math_20 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 40 } } check_variable = { APDC_eco_education_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_20 = APDC_eco_education_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_20 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_20 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_20 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_20 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_20 = 1 }
+round_temp_variable = APDC_eco_stage_math_20
+set_variable = { APDC_eco_education_bar_2_0 = APDC_eco_stage_math_20 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_2_0 = 40 }
 
@@ -538,19 +563,19 @@ add_to_variable = { APDC_eco_education_bar_2_0 = 80 }
 
 }
 set_variable = { APDC_eco_education_bar_2_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_2_progress = 20 } }
 set_variable = { APDC_eco_education_bar_2_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 3 } } check_variable = { APDC_eco_education < 4 } }
-set_temp_variable = { APDC_eco_math_21 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_21 = 3 }
-multiply_temp_variable = { APDC_eco_math_21 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_21 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_21 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_21 = 1 }
-round_temp_variable = APDC_eco_math_21
-set_variable = { APDC_eco_education_bar_2_1 = APDC_eco_math_21 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 40 } } check_variable = { APDC_eco_education_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_21 = APDC_eco_education_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_21 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_21 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_21 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_21 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_21 = 1 }
+round_temp_variable = APDC_eco_stage_math_21
+set_variable = { APDC_eco_education_bar_2_1 = APDC_eco_stage_math_21 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_2_1 = 40 }
 
@@ -561,20 +586,24 @@ add_to_variable = { APDC_eco_education_bar_2_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_22 = APDC_eco_education }
+subtract_from_temp_variable = { APDC_eco_stage_math_22 = 60 }
+clamp_temp_variable = { var = APDC_eco_stage_math_22 min = 0 max = 20 }
+set_variable = { APDC_eco_education_segment_3_progress = APDC_eco_stage_math_22 }
 set_variable = { APDC_eco_education_bar_3_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 5 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_3_progress = 20 } }
 set_variable = { APDC_eco_education_bar_3_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } check_variable = { APDC_eco_education < 5 } }
-set_temp_variable = { APDC_eco_math_22 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_22 = 4 }
-multiply_temp_variable = { APDC_eco_math_22 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_22 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_22 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_22 = 1 }
-round_temp_variable = APDC_eco_math_22
-set_variable = { APDC_eco_education_bar_3_0 = APDC_eco_math_22 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 60 } } check_variable = { APDC_eco_education_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_23 = APDC_eco_education_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_23 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_23 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_23 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_23 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_23 = 1 }
+round_temp_variable = APDC_eco_stage_math_23
+set_variable = { APDC_eco_education_bar_3_0 = APDC_eco_stage_math_23 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_3_0 = 40 }
 
@@ -586,19 +615,19 @@ add_to_variable = { APDC_eco_education_bar_3_0 = 80 }
 
 }
 set_variable = { APDC_eco_education_bar_3_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 5 } } }
+if = { limit = { check_variable = { APDC_eco_education_segment_3_progress = 20 } }
 set_variable = { APDC_eco_education_bar_3_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_education < 4 } } check_variable = { APDC_eco_education < 5 } }
-set_temp_variable = { APDC_eco_math_23 = APDC_eco_education }
-subtract_from_temp_variable = { APDC_eco_math_23 = 4 }
-multiply_temp_variable = { APDC_eco_math_23 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_23 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_23 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_23 = 1 }
-round_temp_variable = APDC_eco_math_23
-set_variable = { APDC_eco_education_bar_3_1 = APDC_eco_math_23 }
+if = { limit = { NOT = { check_variable = { APDC_eco_education < 60 } } check_variable = { APDC_eco_education_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_24 = APDC_eco_education_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_24 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_24 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_24 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_24 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_24 = 1 }
+round_temp_variable = APDC_eco_stage_math_24
+set_variable = { APDC_eco_education_bar_3_1 = APDC_eco_stage_math_24 }
 if = { limit = { check_variable = { APDC_eco_education_change = 0 } }
 add_to_variable = { APDC_eco_education_bar_3_1 = 40 }
 
@@ -609,66 +638,65 @@ add_to_variable = { APDC_eco_education_bar_3_1 = 80 }
 }
 
 }
-set_variable = { APDC_eco_medical_change = modifier@APDC_eco_medical_weekly }
 set_variable = { APDC_eco_medical_tier_1_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 1 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 0 } } }
 set_variable = { APDC_eco_medical_tier_1_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 20 } } }
 set_variable = { APDC_eco_medical_tier_1_frame = 3 }
 
 }
 set_variable = { APDC_eco_medical_tier_2_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 20 } } }
 set_variable = { APDC_eco_medical_tier_2_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 40 } } }
 set_variable = { APDC_eco_medical_tier_2_frame = 3 }
 
 }
 set_variable = { APDC_eco_medical_tier_3_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 40 } } }
 set_variable = { APDC_eco_medical_tier_3_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 60 } } }
 set_variable = { APDC_eco_medical_tier_3_frame = 3 }
 
 }
 set_variable = { APDC_eco_medical_tier_4_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 60 } } }
 set_variable = { APDC_eco_medical_tier_4_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 80 } } }
 set_variable = { APDC_eco_medical_tier_4_frame = 3 }
 
 }
 set_variable = { APDC_eco_medical_tier_5_frame = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 5 } } }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 80 } } }
 set_variable = { APDC_eco_medical_tier_5_frame = 2 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 6 } } }
-set_variable = { APDC_eco_medical_tier_5_frame = 3 }
-
-}
+set_temp_variable = { APDC_eco_stage_math_25 = APDC_eco_medical }
+subtract_from_temp_variable = { APDC_eco_stage_math_25 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_25 min = 0 max = 20 }
+set_variable = { APDC_eco_medical_segment_0_progress = APDC_eco_stage_math_25 }
 set_variable = { APDC_eco_medical_bar_0_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_0_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_0_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 1 } } check_variable = { APDC_eco_medical < 2 } }
-set_temp_variable = { APDC_eco_math_24 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_24 = 1 }
-multiply_temp_variable = { APDC_eco_math_24 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_24 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_24 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_24 = 1 }
-round_temp_variable = APDC_eco_math_24
-set_variable = { APDC_eco_medical_bar_0_0 = APDC_eco_math_24 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 0 } } check_variable = { APDC_eco_medical_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_26 = APDC_eco_medical_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_26 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_26 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_26 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_26 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_26 = 1 }
+round_temp_variable = APDC_eco_stage_math_26
+set_variable = { APDC_eco_medical_bar_0_0 = APDC_eco_stage_math_26 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_0_0 = 40 }
 
@@ -680,19 +708,19 @@ add_to_variable = { APDC_eco_medical_bar_0_0 = 80 }
 
 }
 set_variable = { APDC_eco_medical_bar_0_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_0_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_0_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 1 } } check_variable = { APDC_eco_medical < 2 } }
-set_temp_variable = { APDC_eco_math_25 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_25 = 1 }
-multiply_temp_variable = { APDC_eco_math_25 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_25 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_25 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_25 = 1 }
-round_temp_variable = APDC_eco_math_25
-set_variable = { APDC_eco_medical_bar_0_1 = APDC_eco_math_25 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 0 } } check_variable = { APDC_eco_medical_segment_0_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_27 = APDC_eco_medical_segment_0_progress }
+divide_temp_variable = { APDC_eco_stage_math_27 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_27 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_27 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_27 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_27 = 1 }
+round_temp_variable = APDC_eco_stage_math_27
+set_variable = { APDC_eco_medical_bar_0_1 = APDC_eco_stage_math_27 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_0_1 = 40 }
 
@@ -703,20 +731,24 @@ add_to_variable = { APDC_eco_medical_bar_0_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_28 = APDC_eco_medical }
+subtract_from_temp_variable = { APDC_eco_stage_math_28 = 20 }
+clamp_temp_variable = { var = APDC_eco_stage_math_28 min = 0 max = 20 }
+set_variable = { APDC_eco_medical_segment_1_progress = APDC_eco_stage_math_28 }
 set_variable = { APDC_eco_medical_bar_1_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_1_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_1_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } check_variable = { APDC_eco_medical < 3 } }
-set_temp_variable = { APDC_eco_math_26 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_26 = 2 }
-multiply_temp_variable = { APDC_eco_math_26 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_26 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_26 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_26 = 1 }
-round_temp_variable = APDC_eco_math_26
-set_variable = { APDC_eco_medical_bar_1_0 = APDC_eco_math_26 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 20 } } check_variable = { APDC_eco_medical_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_29 = APDC_eco_medical_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_29 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_29 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_29 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_29 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_29 = 1 }
+round_temp_variable = APDC_eco_stage_math_29
+set_variable = { APDC_eco_medical_bar_1_0 = APDC_eco_stage_math_29 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_1_0 = 40 }
 
@@ -728,19 +760,19 @@ add_to_variable = { APDC_eco_medical_bar_1_0 = 80 }
 
 }
 set_variable = { APDC_eco_medical_bar_1_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_1_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_1_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 2 } } check_variable = { APDC_eco_medical < 3 } }
-set_temp_variable = { APDC_eco_math_27 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_27 = 2 }
-multiply_temp_variable = { APDC_eco_math_27 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_27 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_27 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_27 = 1 }
-round_temp_variable = APDC_eco_math_27
-set_variable = { APDC_eco_medical_bar_1_1 = APDC_eco_math_27 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 20 } } check_variable = { APDC_eco_medical_segment_1_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_30 = APDC_eco_medical_segment_1_progress }
+divide_temp_variable = { APDC_eco_stage_math_30 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_30 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_30 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_30 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_30 = 1 }
+round_temp_variable = APDC_eco_stage_math_30
+set_variable = { APDC_eco_medical_bar_1_1 = APDC_eco_stage_math_30 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_1_1 = 40 }
 
@@ -751,20 +783,24 @@ add_to_variable = { APDC_eco_medical_bar_1_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_31 = APDC_eco_medical }
+subtract_from_temp_variable = { APDC_eco_stage_math_31 = 40 }
+clamp_temp_variable = { var = APDC_eco_stage_math_31 min = 0 max = 20 }
+set_variable = { APDC_eco_medical_segment_2_progress = APDC_eco_stage_math_31 }
 set_variable = { APDC_eco_medical_bar_2_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_2_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_2_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } check_variable = { APDC_eco_medical < 4 } }
-set_temp_variable = { APDC_eco_math_28 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_28 = 3 }
-multiply_temp_variable = { APDC_eco_math_28 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_28 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_28 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_28 = 1 }
-round_temp_variable = APDC_eco_math_28
-set_variable = { APDC_eco_medical_bar_2_0 = APDC_eco_math_28 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 40 } } check_variable = { APDC_eco_medical_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_32 = APDC_eco_medical_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_32 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_32 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_32 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_32 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_32 = 1 }
+round_temp_variable = APDC_eco_stage_math_32
+set_variable = { APDC_eco_medical_bar_2_0 = APDC_eco_stage_math_32 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_2_0 = 40 }
 
@@ -776,19 +812,19 @@ add_to_variable = { APDC_eco_medical_bar_2_0 = 80 }
 
 }
 set_variable = { APDC_eco_medical_bar_2_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_2_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_2_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 3 } } check_variable = { APDC_eco_medical < 4 } }
-set_temp_variable = { APDC_eco_math_29 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_29 = 3 }
-multiply_temp_variable = { APDC_eco_math_29 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_29 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_29 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_29 = 1 }
-round_temp_variable = APDC_eco_math_29
-set_variable = { APDC_eco_medical_bar_2_1 = APDC_eco_math_29 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 40 } } check_variable = { APDC_eco_medical_segment_2_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_33 = APDC_eco_medical_segment_2_progress }
+divide_temp_variable = { APDC_eco_stage_math_33 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_33 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_33 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_33 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_33 = 1 }
+round_temp_variable = APDC_eco_stage_math_33
+set_variable = { APDC_eco_medical_bar_2_1 = APDC_eco_stage_math_33 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_2_1 = 40 }
 
@@ -799,20 +835,24 @@ add_to_variable = { APDC_eco_medical_bar_2_1 = 80 }
 }
 
 }
+set_temp_variable = { APDC_eco_stage_math_34 = APDC_eco_medical }
+subtract_from_temp_variable = { APDC_eco_stage_math_34 = 60 }
+clamp_temp_variable = { var = APDC_eco_stage_math_34 min = 0 max = 20 }
+set_variable = { APDC_eco_medical_segment_3_progress = APDC_eco_stage_math_34 }
 set_variable = { APDC_eco_medical_bar_3_0 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 5 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_3_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_3_0 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } check_variable = { APDC_eco_medical < 5 } }
-set_temp_variable = { APDC_eco_math_30 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_30 = 4 }
-multiply_temp_variable = { APDC_eco_math_30 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_30 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_30 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_30 = 1 }
-round_temp_variable = APDC_eco_math_30
-set_variable = { APDC_eco_medical_bar_3_0 = APDC_eco_math_30 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 60 } } check_variable = { APDC_eco_medical_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_35 = APDC_eco_medical_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_35 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_35 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_35 = 0 }
+clamp_temp_variable = { var = APDC_eco_stage_math_35 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_35 = 1 }
+round_temp_variable = APDC_eco_stage_math_35
+set_variable = { APDC_eco_medical_bar_3_0 = APDC_eco_stage_math_35 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_3_0 = 40 }
 
@@ -824,19 +864,19 @@ add_to_variable = { APDC_eco_medical_bar_3_0 = 80 }
 
 }
 set_variable = { APDC_eco_medical_bar_3_1 = 1 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 5 } } }
+if = { limit = { check_variable = { APDC_eco_medical_segment_3_progress = 20 } }
 set_variable = { APDC_eco_medical_bar_3_1 = 80 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_medical < 4 } } check_variable = { APDC_eco_medical < 5 } }
-set_temp_variable = { APDC_eco_math_31 = APDC_eco_medical }
-subtract_from_temp_variable = { APDC_eco_math_31 = 4 }
-multiply_temp_variable = { APDC_eco_math_31 = 78 }
-subtract_from_temp_variable = { APDC_eco_math_31 = 39 }
-clamp_temp_variable = { var = APDC_eco_math_31 min = 0 max = 39 }
-add_to_temp_variable = { APDC_eco_math_31 = 1 }
-round_temp_variable = APDC_eco_math_31
-set_variable = { APDC_eco_medical_bar_3_1 = APDC_eco_math_31 }
+if = { limit = { NOT = { check_variable = { APDC_eco_medical < 60 } } check_variable = { APDC_eco_medical_segment_3_progress < 20 } }
+set_temp_variable = { APDC_eco_stage_math_36 = APDC_eco_medical_segment_3_progress }
+divide_temp_variable = { APDC_eco_stage_math_36 = 20 }
+multiply_temp_variable = { APDC_eco_stage_math_36 = 78 }
+subtract_from_temp_variable = { APDC_eco_stage_math_36 = 39 }
+clamp_temp_variable = { var = APDC_eco_stage_math_36 min = 0 max = 39 }
+add_to_temp_variable = { APDC_eco_stage_math_36 = 1 }
+round_temp_variable = APDC_eco_stage_math_36
+set_variable = { APDC_eco_medical_bar_3_1 = APDC_eco_stage_math_36 }
 if = { limit = { check_variable = { APDC_eco_medical_change = 0 } }
 add_to_variable = { APDC_eco_medical_bar_3_1 = 40 }
 
@@ -1000,14 +1040,28 @@ round_temp_variable = APDC_eco_math_41
 set_variable = { APDC_eco_civ_days = APDC_eco_math_41 }
 
 }
-set_temp_variable = { APDC_eco_math_42 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_42 = 7200 }
-multiply_temp_variable = { APDC_eco_math_42 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_42 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_42 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_42 = 1 }
-round_temp_variable = APDC_eco_math_42
-set_variable = { APDC_eco_mil_build_0_frame = APDC_eco_math_42 }
+if = { limit = { check_variable = { APDC_eco_civ_velocity < 0 } check_variable = { APDC_eco_private_civ_raw > 0 } }
+set_temp_variable = { APDC_eco_math_42 = APDC_eco_civ_progress }
+clamp_temp_variable = { var = APDC_eco_math_42 min = 0 }
+divide_temp_variable = { APDC_eco_math_42 = APDC_eco_civ_velocity }
+set_variable = { APDC_eco_civ_days = APDC_eco_math_42 }
+set_variable = { APDC_eco_round_original = APDC_eco_civ_days }
+round_variable = APDC_eco_civ_days
+if = { limit = { check_variable = { APDC_eco_civ_days > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_civ_days = 1 } }
+set_temp_variable = { APDC_eco_math_43 = APDC_eco_civ_days }
+multiply_temp_variable = { APDC_eco_math_43 = -1 }
+clamp_temp_variable = { var = APDC_eco_math_43 min = 1 }
+set_variable = { APDC_eco_civ_days = APDC_eco_math_43 }
+
+}
+set_temp_variable = { APDC_eco_math_44 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_44 = 7200 }
+multiply_temp_variable = { APDC_eco_math_44 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_44 = 0 }
+clamp_temp_variable = { var = APDC_eco_math_44 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_44 = 1 }
+round_temp_variable = APDC_eco_math_44
+set_variable = { APDC_eco_mil_build_0_frame = APDC_eco_math_44 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_0_frame = 38 }
 
@@ -1016,14 +1070,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_0_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_43 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_43 = 7200 }
-multiply_temp_variable = { APDC_eco_math_43 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_43 = 37 }
-clamp_temp_variable = { var = APDC_eco_math_43 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_43 = 1 }
-round_temp_variable = APDC_eco_math_43
-set_variable = { APDC_eco_mil_build_1_frame = APDC_eco_math_43 }
+set_temp_variable = { APDC_eco_math_45 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_45 = 7200 }
+multiply_temp_variable = { APDC_eco_math_45 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_45 = 37 }
+clamp_temp_variable = { var = APDC_eco_math_45 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_45 = 1 }
+round_temp_variable = APDC_eco_math_45
+set_variable = { APDC_eco_mil_build_1_frame = APDC_eco_math_45 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_1_frame = 38 }
 
@@ -1032,14 +1086,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_1_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_44 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_44 = 7200 }
-multiply_temp_variable = { APDC_eco_math_44 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_44 = 74 }
-clamp_temp_variable = { var = APDC_eco_math_44 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_44 = 1 }
-round_temp_variable = APDC_eco_math_44
-set_variable = { APDC_eco_mil_build_2_frame = APDC_eco_math_44 }
+set_temp_variable = { APDC_eco_math_46 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_46 = 7200 }
+multiply_temp_variable = { APDC_eco_math_46 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_46 = 74 }
+clamp_temp_variable = { var = APDC_eco_math_46 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_46 = 1 }
+round_temp_variable = APDC_eco_math_46
+set_variable = { APDC_eco_mil_build_2_frame = APDC_eco_math_46 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_2_frame = 38 }
 
@@ -1048,14 +1102,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_2_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_45 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_45 = 7200 }
-multiply_temp_variable = { APDC_eco_math_45 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_45 = 111 }
-clamp_temp_variable = { var = APDC_eco_math_45 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_45 = 1 }
-round_temp_variable = APDC_eco_math_45
-set_variable = { APDC_eco_mil_build_3_frame = APDC_eco_math_45 }
+set_temp_variable = { APDC_eco_math_47 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_47 = 7200 }
+multiply_temp_variable = { APDC_eco_math_47 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_47 = 111 }
+clamp_temp_variable = { var = APDC_eco_math_47 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_47 = 1 }
+round_temp_variable = APDC_eco_math_47
+set_variable = { APDC_eco_mil_build_3_frame = APDC_eco_math_47 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_3_frame = 38 }
 
@@ -1064,14 +1118,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_3_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_46 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_46 = 7200 }
-multiply_temp_variable = { APDC_eco_math_46 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_46 = 148 }
-clamp_temp_variable = { var = APDC_eco_math_46 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_46 = 1 }
-round_temp_variable = APDC_eco_math_46
-set_variable = { APDC_eco_mil_build_4_frame = APDC_eco_math_46 }
+set_temp_variable = { APDC_eco_math_48 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_48 = 7200 }
+multiply_temp_variable = { APDC_eco_math_48 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_48 = 148 }
+clamp_temp_variable = { var = APDC_eco_math_48 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_48 = 1 }
+round_temp_variable = APDC_eco_math_48
+set_variable = { APDC_eco_mil_build_4_frame = APDC_eco_math_48 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_4_frame = 38 }
 
@@ -1080,14 +1134,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_4_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_47 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_47 = 7200 }
-multiply_temp_variable = { APDC_eco_math_47 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_47 = 185 }
-clamp_temp_variable = { var = APDC_eco_math_47 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_47 = 1 }
-round_temp_variable = APDC_eco_math_47
-set_variable = { APDC_eco_mil_build_5_frame = APDC_eco_math_47 }
+set_temp_variable = { APDC_eco_math_49 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_49 = 7200 }
+multiply_temp_variable = { APDC_eco_math_49 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_49 = 185 }
+clamp_temp_variable = { var = APDC_eco_math_49 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_49 = 1 }
+round_temp_variable = APDC_eco_math_49
+set_variable = { APDC_eco_mil_build_5_frame = APDC_eco_math_49 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_5_frame = 38 }
 
@@ -1096,14 +1150,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_5_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_48 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_48 = 7200 }
-multiply_temp_variable = { APDC_eco_math_48 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_48 = 222 }
-clamp_temp_variable = { var = APDC_eco_math_48 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_48 = 1 }
-round_temp_variable = APDC_eco_math_48
-set_variable = { APDC_eco_mil_build_6_frame = APDC_eco_math_48 }
+set_temp_variable = { APDC_eco_math_50 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_50 = 7200 }
+multiply_temp_variable = { APDC_eco_math_50 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_50 = 222 }
+clamp_temp_variable = { var = APDC_eco_math_50 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_50 = 1 }
+round_temp_variable = APDC_eco_math_50
+set_variable = { APDC_eco_mil_build_6_frame = APDC_eco_math_50 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_6_frame = 38 }
 
@@ -1112,14 +1166,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_6_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_49 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_49 = 7200 }
-multiply_temp_variable = { APDC_eco_math_49 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_49 = 259 }
-clamp_temp_variable = { var = APDC_eco_math_49 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_49 = 1 }
-round_temp_variable = APDC_eco_math_49
-set_variable = { APDC_eco_mil_build_7_frame = APDC_eco_math_49 }
+set_temp_variable = { APDC_eco_math_51 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_51 = 7200 }
+multiply_temp_variable = { APDC_eco_math_51 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_51 = 259 }
+clamp_temp_variable = { var = APDC_eco_math_51 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_51 = 1 }
+round_temp_variable = APDC_eco_math_51
+set_variable = { APDC_eco_mil_build_7_frame = APDC_eco_math_51 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_7_frame = 38 }
 
@@ -1128,14 +1182,14 @@ if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
 add_to_variable = { APDC_eco_mil_build_7_frame = 76 }
 
 }
-set_temp_variable = { APDC_eco_math_50 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_50 = 7200 }
-multiply_temp_variable = { APDC_eco_math_50 = 333 }
-subtract_from_temp_variable = { APDC_eco_math_50 = 296 }
-clamp_temp_variable = { var = APDC_eco_math_50 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_50 = 1 }
-round_temp_variable = APDC_eco_math_50
-set_variable = { APDC_eco_mil_build_8_frame = APDC_eco_math_50 }
+set_temp_variable = { APDC_eco_math_52 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_52 = 7200 }
+multiply_temp_variable = { APDC_eco_math_52 = 333 }
+subtract_from_temp_variable = { APDC_eco_math_52 = 296 }
+clamp_temp_variable = { var = APDC_eco_math_52 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_52 = 1 }
+round_temp_variable = APDC_eco_math_52
+set_variable = { APDC_eco_mil_build_8_frame = APDC_eco_math_52 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity = 0 } }
 add_to_variable = { APDC_eco_mil_build_8_frame = 38 }
 
@@ -1146,11 +1200,25 @@ add_to_variable = { APDC_eco_mil_build_8_frame = 76 }
 }
 set_variable = { APDC_eco_mil_days = 0 }
 if = { limit = { check_variable = { APDC_eco_mil_velocity > 0 } }
-set_temp_variable = { APDC_eco_math_51 = 7200 }
-subtract_from_temp_variable = { APDC_eco_math_51 = APDC_eco_mil_progress }
-divide_temp_variable = { APDC_eco_math_51 = APDC_eco_mil_velocity }
-round_temp_variable = APDC_eco_math_51
-set_variable = { APDC_eco_mil_days = APDC_eco_math_51 }
+set_temp_variable = { APDC_eco_math_53 = 7200 }
+subtract_from_temp_variable = { APDC_eco_math_53 = APDC_eco_mil_progress }
+divide_temp_variable = { APDC_eco_math_53 = APDC_eco_mil_velocity }
+round_temp_variable = APDC_eco_math_53
+set_variable = { APDC_eco_mil_days = APDC_eco_math_53 }
+
+}
+if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } check_variable = { APDC_eco_private_mil_raw > 0 } }
+set_temp_variable = { APDC_eco_math_54 = APDC_eco_mil_progress }
+clamp_temp_variable = { var = APDC_eco_math_54 min = 0 }
+divide_temp_variable = { APDC_eco_math_54 = APDC_eco_mil_velocity }
+set_variable = { APDC_eco_mil_days = APDC_eco_math_54 }
+set_variable = { APDC_eco_round_original = APDC_eco_mil_days }
+round_variable = APDC_eco_mil_days
+if = { limit = { check_variable = { APDC_eco_mil_days > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_mil_days = 1 } }
+set_temp_variable = { APDC_eco_math_55 = APDC_eco_mil_days }
+multiply_temp_variable = { APDC_eco_math_55 = -1 }
+clamp_temp_variable = { var = APDC_eco_math_55 min = 1 }
+set_variable = { APDC_eco_mil_days = APDC_eco_math_55 }
 
 }
 set_variable = { APDC_eco_trade_frame = 2 }
@@ -1167,337 +1235,597 @@ if = { limit = { has_variable = APDC_eco_trade_open }
 set_variable = { APDC_eco_trade_toggle_frame = 2 }
 
 }
-set_temp_variable = { APDC_eco_math_52 = APDC_eco_imports_m }
-subtract_from_temp_variable = { APDC_eco_math_52 = APDC_eco_exports_m }
-set_variable = { APDC_eco_trade_net_m = APDC_eco_math_52 }
-set_temp_variable = { APDC_eco_math_53 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_53 = APDC_eco_welfare_cost_m }
-set_variable = { APDC_eco_ui_weekly_welfare_cost_m = APDC_eco_math_53 }
-set_temp_variable = { APDC_eco_math_54 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_54 = APDC_eco_subsidies_m }
-set_variable = { APDC_eco_ui_weekly_subsidies_m = APDC_eco_math_54 }
-set_temp_variable = { APDC_eco_math_55 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_55 = APDC_eco_investment_cost_m }
-set_variable = { APDC_eco_ui_weekly_investment_cost_m = APDC_eco_math_55 }
-set_temp_variable = { APDC_eco_math_56 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_56 = APDC_eco_construction_cost_m }
-set_variable = { APDC_eco_ui_weekly_construction_cost_m = APDC_eco_math_56 }
+set_temp_variable = { APDC_eco_math_56 = APDC_eco_imports_m }
+subtract_from_temp_variable = { APDC_eco_math_56 = APDC_eco_exports_m }
+set_variable = { APDC_eco_trade_net_m = APDC_eco_math_56 }
 set_temp_variable = { APDC_eco_math_57 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_57 = APDC_eco_production_cost_m }
-set_variable = { APDC_eco_ui_weekly_production_cost_m = APDC_eco_math_57 }
+subtract_from_temp_variable = { APDC_eco_math_57 = APDC_eco_welfare_cost_m }
+set_variable = { APDC_eco_ui_weekly_welfare_cost_m = APDC_eco_math_57 }
 set_temp_variable = { APDC_eco_math_58 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_58 = APDC_eco_naval_production_cost_m }
-set_variable = { APDC_eco_ui_weekly_naval_production_cost_m = APDC_eco_math_58 }
+subtract_from_temp_variable = { APDC_eco_math_58 = APDC_eco_subsidies_m }
+set_variable = { APDC_eco_ui_weekly_subsidies_m = APDC_eco_math_58 }
 set_temp_variable = { APDC_eco_math_59 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_59 = APDC_eco_research_cost_m }
-set_variable = { APDC_eco_ui_weekly_research_cost_m = APDC_eco_math_59 }
+subtract_from_temp_variable = { APDC_eco_math_59 = APDC_eco_investment_cost_m }
+set_variable = { APDC_eco_ui_weekly_investment_cost_m = APDC_eco_math_59 }
 set_temp_variable = { APDC_eco_math_60 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_60 = APDC_eco_projects_cost_m }
-set_variable = { APDC_eco_ui_weekly_projects_cost_m = APDC_eco_math_60 }
+subtract_from_temp_variable = { APDC_eco_math_60 = APDC_eco_construction_cost_m }
+set_variable = { APDC_eco_ui_weekly_construction_cost_m = APDC_eco_math_60 }
 set_temp_variable = { APDC_eco_math_61 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_61 = APDC_eco_army_cost_m }
-set_variable = { APDC_eco_ui_weekly_army_cost_m = APDC_eco_math_61 }
+subtract_from_temp_variable = { APDC_eco_math_61 = APDC_eco_production_cost_m }
+set_variable = { APDC_eco_ui_weekly_production_cost_m = APDC_eco_math_61 }
 set_temp_variable = { APDC_eco_math_62 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_62 = APDC_eco_navy_cost_m }
-set_variable = { APDC_eco_ui_weekly_navy_cost_m = APDC_eco_math_62 }
+subtract_from_temp_variable = { APDC_eco_math_62 = APDC_eco_naval_production_cost_m }
+set_variable = { APDC_eco_ui_weekly_naval_production_cost_m = APDC_eco_math_62 }
 set_temp_variable = { APDC_eco_math_63 = 0 }
-subtract_from_temp_variable = { APDC_eco_math_63 = APDC_eco_air_cost_m }
-set_variable = { APDC_eco_ui_weekly_air_cost_m = APDC_eco_math_63 }
+subtract_from_temp_variable = { APDC_eco_math_63 = APDC_eco_research_cost_m }
+set_variable = { APDC_eco_ui_weekly_research_cost_m = APDC_eco_math_63 }
+set_temp_variable = { APDC_eco_math_64 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_64 = APDC_eco_projects_cost_m }
+set_variable = { APDC_eco_ui_weekly_projects_cost_m = APDC_eco_math_64 }
+set_temp_variable = { APDC_eco_math_65 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_65 = APDC_eco_army_cost_m }
+set_variable = { APDC_eco_ui_weekly_army_cost_m = APDC_eco_math_65 }
+set_temp_variable = { APDC_eco_math_66 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_66 = APDC_eco_navy_cost_m }
+set_variable = { APDC_eco_ui_weekly_navy_cost_m = APDC_eco_math_66 }
+set_temp_variable = { APDC_eco_math_67 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_67 = APDC_eco_air_cost_m }
+set_variable = { APDC_eco_ui_weekly_air_cost_m = APDC_eco_math_67 }
 set_variable = { APDC_eco_ui_food_weekly_other = modifier@APDC_eco_food_weekly }
-if = { limit = { has_idea = APDC_eco_tax_1 }
-set_temp_variable = { APDC_eco_math_64 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_64 = 0.02 }
-set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_64 }
-
-}
-if = { limit = { has_idea = APDC_eco_tax_2 }
-set_temp_variable = { APDC_eco_math_65 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_65 = 0.01 }
-set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_65 }
-
-}
-if = { limit = { has_idea = APDC_eco_tax_4 }
-set_temp_variable = { APDC_eco_math_66 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_66 = -0.01 }
-set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_66 }
-
-}
-if = { limit = { has_idea = APDC_eco_tax_5 }
-set_temp_variable = { APDC_eco_math_67 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_67 = -0.02 }
-set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_67 }
-
-}
-if = { limit = { has_idea = APDC_eco_food_spending_1 }
+if = { limit = { has_idea = APDC_eco_education_1 }
 set_temp_variable = { APDC_eco_math_68 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_68 = -0.02 }
+subtract_from_temp_variable = { APDC_eco_math_68 = -0.4 }
 set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_68 }
 
 }
-if = { limit = { has_idea = APDC_eco_food_spending_3 }
+if = { limit = { has_idea = APDC_eco_education_2 }
 set_temp_variable = { APDC_eco_math_69 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_69 = 0.01 }
+subtract_from_temp_variable = { APDC_eco_math_69 = -0.2 }
 set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_69 }
 
 }
-if = { limit = { has_idea = APDC_eco_food_spending_4 }
+if = { limit = { has_idea = APDC_eco_education_4 }
 set_temp_variable = { APDC_eco_math_70 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_70 = 0.02 }
+subtract_from_temp_variable = { APDC_eco_math_70 = 0.1 }
 set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_70 }
 
 }
-if = { limit = { has_idea = APDC_eco_food_spending_5 }
+if = { limit = { has_idea = APDC_eco_education_5 }
 set_temp_variable = { APDC_eco_math_71 = APDC_eco_ui_food_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_71 = 0.04 }
+subtract_from_temp_variable = { APDC_eco_math_71 = 0.2 }
 set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_71 }
 
 }
+if = { limit = { has_idea = APDC_eco_medical_1 }
+set_temp_variable = { APDC_eco_math_72 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_72 = -0.4 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_72 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_2 }
+set_temp_variable = { APDC_eco_math_73 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_73 = -0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_73 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_4 }
+set_temp_variable = { APDC_eco_math_74 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_74 = 0.1 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_74 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_5 }
+set_temp_variable = { APDC_eco_math_75 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_75 = 0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_75 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_1 }
+set_temp_variable = { APDC_eco_math_76 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_76 = 0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_76 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_2 }
+set_temp_variable = { APDC_eco_math_77 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_77 = 0.1 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_77 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_4 }
+set_temp_variable = { APDC_eco_math_78 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_78 = -0.1 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_78 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_5 }
+set_temp_variable = { APDC_eco_math_79 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_79 = -0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_79 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_spending_1 }
+set_temp_variable = { APDC_eco_math_80 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_80 = -0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_80 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_spending_3 }
+set_temp_variable = { APDC_eco_math_81 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_81 = 0.1 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_81 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_spending_4 }
+set_temp_variable = { APDC_eco_math_82 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_82 = 0.2 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_82 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_spending_5 }
+set_temp_variable = { APDC_eco_math_83 = APDC_eco_ui_food_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_83 = 0.4 }
+set_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_math_83 }
+
+}
+multiply_variable = { APDC_eco_ui_food_weekly_other = APDC_eco_living_population_scale }
 set_variable = { APDC_eco_ui_education_weekly_other = modifier@APDC_eco_education_weekly }
+if = { limit = { has_idea = APDC_eco_food_1 }
+set_temp_variable = { APDC_eco_math_84 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_84 = -0.4 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_84 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_2 }
+set_temp_variable = { APDC_eco_math_85 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_85 = -0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_85 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_4 }
+set_temp_variable = { APDC_eco_math_86 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_86 = 0.1 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_86 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_5 }
+set_temp_variable = { APDC_eco_math_87 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_87 = 0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_87 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_1 }
+set_temp_variable = { APDC_eco_math_88 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_88 = -0.4 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_88 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_2 }
+set_temp_variable = { APDC_eco_math_89 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_89 = -0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_89 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_4 }
+set_temp_variable = { APDC_eco_math_90 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_90 = 0.1 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_90 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_5 }
+set_temp_variable = { APDC_eco_math_91 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_91 = 0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_91 }
+
+}
 if = { limit = { has_idea = APDC_eco_education_spending_1 }
-set_temp_variable = { APDC_eco_math_72 = APDC_eco_ui_education_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_72 = -0.02 }
-set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_72 }
+set_temp_variable = { APDC_eco_math_92 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_92 = -0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_92 }
 
 }
 if = { limit = { has_idea = APDC_eco_education_spending_3 }
-set_temp_variable = { APDC_eco_math_73 = APDC_eco_ui_education_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_73 = 0.01 }
-set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_73 }
+set_temp_variable = { APDC_eco_math_93 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_93 = 0.1 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_93 }
 
 }
 if = { limit = { has_idea = APDC_eco_education_spending_4 }
-set_temp_variable = { APDC_eco_math_74 = APDC_eco_ui_education_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_74 = 0.02 }
-set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_74 }
+set_temp_variable = { APDC_eco_math_94 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_94 = 0.2 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_94 }
 
 }
 if = { limit = { has_idea = APDC_eco_education_spending_5 }
-set_temp_variable = { APDC_eco_math_75 = APDC_eco_ui_education_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_75 = 0.04 }
-set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_75 }
+set_temp_variable = { APDC_eco_math_95 = APDC_eco_ui_education_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_95 = 0.4 }
+set_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_math_95 }
 
 }
+multiply_variable = { APDC_eco_ui_education_weekly_other = APDC_eco_living_population_scale }
 set_variable = { APDC_eco_ui_medical_weekly_other = modifier@APDC_eco_medical_weekly }
+if = { limit = { has_idea = APDC_eco_food_1 }
+set_temp_variable = { APDC_eco_math_96 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_96 = -0.4 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_96 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_2 }
+set_temp_variable = { APDC_eco_math_97 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_97 = -0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_97 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_4 }
+set_temp_variable = { APDC_eco_math_98 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_98 = 0.1 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_98 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_5 }
+set_temp_variable = { APDC_eco_math_99 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_99 = 0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_99 }
+
+}
+if = { limit = { has_idea = APDC_eco_education_1 }
+set_temp_variable = { APDC_eco_math_100 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_100 = -0.4 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_100 }
+
+}
+if = { limit = { has_idea = APDC_eco_education_2 }
+set_temp_variable = { APDC_eco_math_101 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_101 = -0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_101 }
+
+}
+if = { limit = { has_idea = APDC_eco_education_4 }
+set_temp_variable = { APDC_eco_math_102 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_102 = 0.1 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_102 }
+
+}
+if = { limit = { has_idea = APDC_eco_education_5 }
+set_temp_variable = { APDC_eco_math_103 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_103 = 0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_103 }
+
+}
 if = { limit = { has_idea = APDC_eco_medical_spending_1 }
-set_temp_variable = { APDC_eco_math_76 = APDC_eco_ui_medical_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_76 = -0.02 }
-set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_76 }
+set_temp_variable = { APDC_eco_math_104 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_104 = -0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_104 }
 
 }
 if = { limit = { has_idea = APDC_eco_medical_spending_3 }
-set_temp_variable = { APDC_eco_math_77 = APDC_eco_ui_medical_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_77 = 0.01 }
-set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_77 }
+set_temp_variable = { APDC_eco_math_105 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_105 = 0.1 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_105 }
 
 }
 if = { limit = { has_idea = APDC_eco_medical_spending_4 }
-set_temp_variable = { APDC_eco_math_78 = APDC_eco_ui_medical_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_78 = 0.02 }
-set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_78 }
+set_temp_variable = { APDC_eco_math_106 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_106 = 0.2 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_106 }
 
 }
 if = { limit = { has_idea = APDC_eco_medical_spending_5 }
-set_temp_variable = { APDC_eco_math_79 = APDC_eco_ui_medical_weekly_other }
-subtract_from_temp_variable = { APDC_eco_math_79 = 0.04 }
-set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_79 }
+set_temp_variable = { APDC_eco_math_107 = APDC_eco_ui_medical_weekly_other }
+subtract_from_temp_variable = { APDC_eco_math_107 = 0.4 }
+set_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_math_107 }
 
 }
-set_temp_variable = { APDC_eco_math_80 = APDC_eco_public_civ }
-multiply_temp_variable = { APDC_eco_math_80 = APDC_eco_goods_per_civ_m }
-set_variable = { APDC_eco_ui_domestic_public_m = APDC_eco_math_80 }
-set_temp_variable = { APDC_eco_math_81 = APDC_eco_domestic_m }
-subtract_from_temp_variable = { APDC_eco_math_81 = APDC_eco_ui_domestic_public_m }
-set_variable = { APDC_eco_ui_domestic_private_m = APDC_eco_math_81 }
-set_temp_variable = { APDC_eco_math_82 = APDC_eco_distribution_capacity_input }
-clamp_temp_variable = { var = APDC_eco_math_82 min = 0 max = 50 }
-multiply_temp_variable = { APDC_eco_math_82 = -0.004 }
-set_variable = { APDC_eco_ui_distribution_speed = APDC_eco_math_82 }
+multiply_variable = { APDC_eco_ui_medical_weekly_other = APDC_eco_living_population_scale }
+set_variable = { APDC_eco_ui_demand_other = modifier@APDC_eco_population_factor }
+if = { limit = { has_idea = APDC_eco_food_1 }
+set_temp_variable = { APDC_eco_math_108 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_108 = 0.3 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_108 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_2 }
+set_temp_variable = { APDC_eco_math_109 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_109 = 0.2 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_109 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_3 }
+set_temp_variable = { APDC_eco_math_110 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_110 = 0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_110 }
+
+}
+if = { limit = { has_idea = APDC_eco_food_5 }
+set_temp_variable = { APDC_eco_math_111 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_111 = -0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_111 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_1 }
+set_temp_variable = { APDC_eco_math_112 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_112 = 0.25 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_112 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_2 }
+set_temp_variable = { APDC_eco_math_113 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_113 = 0.15 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_113 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_3 }
+set_temp_variable = { APDC_eco_math_114 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_114 = 0.05 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_114 }
+
+}
+if = { limit = { has_idea = APDC_eco_medical_5 }
+set_temp_variable = { APDC_eco_math_115 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_115 = -0.05 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_115 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_1 }
+set_temp_variable = { APDC_eco_math_116 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_116 = 0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_116 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_2 }
+set_temp_variable = { APDC_eco_math_117 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_117 = 0.05 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_117 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_4 }
+set_temp_variable = { APDC_eco_math_118 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_118 = -0.05 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_118 }
+
+}
+if = { limit = { has_idea = APDC_eco_tax_5 }
+set_temp_variable = { APDC_eco_math_119 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_119 = -0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_119 }
+
+}
+if = { limit = { has_idea = APDC_eco_consumption_1 }
+set_temp_variable = { APDC_eco_math_120 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_120 = -0.2 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_120 }
+
+}
+if = { limit = { has_idea = APDC_eco_consumption_2 }
+set_temp_variable = { APDC_eco_math_121 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_121 = -0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_121 }
+
+}
+if = { limit = { has_idea = APDC_eco_consumption_4 }
+set_temp_variable = { APDC_eco_math_122 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_122 = 0.1 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_122 }
+
+}
+if = { limit = { has_idea = APDC_eco_consumption_5 }
+set_temp_variable = { APDC_eco_math_123 = APDC_eco_ui_demand_other }
+subtract_from_temp_variable = { APDC_eco_math_123 = 0.2 }
+set_variable = { APDC_eco_ui_demand_other = APDC_eco_math_123 }
+
+}
+set_temp_variable = { APDC_eco_math_124 = APDC_eco_public_civ }
+multiply_temp_variable = { APDC_eco_math_124 = APDC_eco_goods_per_civ_m }
+set_variable = { APDC_eco_ui_domestic_public_m = APDC_eco_math_124 }
+set_temp_variable = { APDC_eco_math_125 = APDC_eco_domestic_m }
+subtract_from_temp_variable = { APDC_eco_math_125 = APDC_eco_ui_domestic_public_m }
+set_variable = { APDC_eco_ui_domestic_private_m = APDC_eco_math_125 }
+set_temp_variable = { APDC_eco_math_126 = APDC_eco_distribution_capacity_input }
+clamp_temp_variable = { var = APDC_eco_math_126 min = 0 max = 50 }
+multiply_temp_variable = { APDC_eco_math_126 = -0.004 }
+set_variable = { APDC_eco_ui_distribution_speed = APDC_eco_math_126 }
 set_variable = { APDC_eco_ui_distribution_bonus = modifier@APDC_eco_distribution_bonus }
-set_temp_variable = { APDC_eco_math_83 = political_power_daily }
-multiply_temp_variable = { APDC_eco_math_83 = 0.15 }
-set_variable = { APDC_eco_ui_planned_distribution = APDC_eco_math_83 }
-set_temp_variable = { APDC_eco_math_84 = APDC_eco_distribution }
-subtract_from_temp_variable = { APDC_eco_math_84 = 0.8 }
-subtract_from_temp_variable = { APDC_eco_math_84 = APDC_eco_ui_distribution_speed }
-subtract_from_temp_variable = { APDC_eco_math_84 = APDC_eco_ui_distribution_bonus }
-set_variable = { APDC_eco_ui_distribution_boundary = APDC_eco_math_84 }
+set_temp_variable = { APDC_eco_math_127 = political_power_daily }
+multiply_temp_variable = { APDC_eco_math_127 = 0.15 }
+set_variable = { APDC_eco_ui_planned_distribution = APDC_eco_math_127 }
+set_temp_variable = { APDC_eco_math_128 = APDC_eco_distribution }
+subtract_from_temp_variable = { APDC_eco_math_128 = 0.8 }
+subtract_from_temp_variable = { APDC_eco_math_128 = APDC_eco_ui_distribution_speed }
+subtract_from_temp_variable = { APDC_eco_math_128 = APDC_eco_ui_distribution_bonus }
+set_variable = { APDC_eco_ui_distribution_boundary = APDC_eco_math_128 }
 if = { limit = { APDC_eco_is_planned = yes }
-set_temp_variable = { APDC_eco_math_85 = APDC_eco_distribution }
-subtract_from_temp_variable = { APDC_eco_math_85 = 0.6 }
-subtract_from_temp_variable = { APDC_eco_math_85 = APDC_eco_ui_planned_distribution }
-set_variable = { APDC_eco_ui_distribution_boundary = APDC_eco_math_85 }
+set_temp_variable = { APDC_eco_math_129 = APDC_eco_distribution }
+subtract_from_temp_variable = { APDC_eco_math_129 = 0.6 }
+subtract_from_temp_variable = { APDC_eco_math_129 = APDC_eco_ui_planned_distribution }
+set_variable = { APDC_eco_ui_distribution_boundary = APDC_eco_math_129 }
 
 }
 set_variable = { APDC_eco_ui_distribution_other = modifier@APDC_eco_distribution_bonus }
 if = { limit = { has_idea = APDC_eco_distribution_2 }
-set_temp_variable = { APDC_eco_math_86 = APDC_eco_ui_distribution_other }
-subtract_from_temp_variable = { APDC_eco_math_86 = 0.05 }
-set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_86 }
+set_temp_variable = { APDC_eco_math_130 = APDC_eco_ui_distribution_other }
+subtract_from_temp_variable = { APDC_eco_math_130 = 0.05 }
+set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_130 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_3 }
-set_temp_variable = { APDC_eco_math_87 = APDC_eco_ui_distribution_other }
-subtract_from_temp_variable = { APDC_eco_math_87 = 0.1 }
-set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_87 }
+set_temp_variable = { APDC_eco_math_131 = APDC_eco_ui_distribution_other }
+subtract_from_temp_variable = { APDC_eco_math_131 = 0.1 }
+set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_131 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_4 }
-set_temp_variable = { APDC_eco_math_88 = APDC_eco_ui_distribution_other }
-subtract_from_temp_variable = { APDC_eco_math_88 = 0.15 }
-set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_88 }
+set_temp_variable = { APDC_eco_math_132 = APDC_eco_ui_distribution_other }
+subtract_from_temp_variable = { APDC_eco_math_132 = 0.15 }
+set_variable = { APDC_eco_ui_distribution_other = APDC_eco_math_132 }
 
 }
-set_temp_variable = { APDC_eco_math_89 = modifier@APDC_eco_civ_expansion_base }
-multiply_temp_variable = { APDC_eco_math_89 = APDC_eco_private_civ }
-multiply_temp_variable = { APDC_eco_math_89 = 0.5 }
-set_variable = { APDC_eco_ui_civ_base_contribution = APDC_eco_math_89 }
+set_temp_variable = { APDC_eco_math_133 = modifier@APDC_eco_civ_expansion_base }
+multiply_temp_variable = { APDC_eco_math_133 = APDC_eco_private_civ }
+multiply_temp_variable = { APDC_eco_math_133 = 0.5 }
+set_variable = { APDC_eco_ui_civ_base_contribution = APDC_eco_math_133 }
 set_variable = { APDC_eco_ui_production_speed_buildings_factor = modifier@production_speed_buildings_factor }
 set_variable = { APDC_eco_ui_production_speed_industrial_complex_factor = modifier@production_speed_industrial_complex_factor }
 set_variable = { APDC_eco_ui_civ_expansion_other = modifier@APDC_eco_private_civ_expansion_factor }
 if = { limit = { has_idea = APDC_eco_tax_1 }
-set_temp_variable = { APDC_eco_math_90 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_90 = 0.2 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_90 }
+set_temp_variable = { APDC_eco_math_134 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_134 = 0.2 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_134 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_2 }
-set_temp_variable = { APDC_eco_math_91 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_91 = 0.1 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_91 }
+set_temp_variable = { APDC_eco_math_135 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_135 = 0.1 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_135 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_4 }
-set_temp_variable = { APDC_eco_math_92 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_92 = -0.1 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_92 }
+set_temp_variable = { APDC_eco_math_136 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_136 = -0.1 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_136 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_5 }
-set_temp_variable = { APDC_eco_math_93 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_93 = -0.2 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_93 }
+set_temp_variable = { APDC_eco_math_137 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_137 = -0.2 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_137 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_1 }
-set_temp_variable = { APDC_eco_math_94 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_94 = 0.5 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_94 }
+set_temp_variable = { APDC_eco_math_138 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_138 = 0.5 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_138 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_2 }
-set_temp_variable = { APDC_eco_math_95 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_95 = 0.2 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_95 }
+set_temp_variable = { APDC_eco_math_139 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_139 = 0.2 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_139 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_3 }
-set_temp_variable = { APDC_eco_math_96 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_96 = 0.1 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_96 }
+set_temp_variable = { APDC_eco_math_140 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_140 = 0.1 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_140 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_1 }
-set_temp_variable = { APDC_eco_math_97 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_97 = -0.2 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_97 }
+set_temp_variable = { APDC_eco_math_141 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_141 = -0.2 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_141 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_2 }
-set_temp_variable = { APDC_eco_math_98 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_98 = -0.1 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_98 }
+set_temp_variable = { APDC_eco_math_142 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_142 = -0.1 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_142 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_4 }
-set_temp_variable = { APDC_eco_math_99 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_99 = 0.1 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_99 }
+set_temp_variable = { APDC_eco_math_143 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_143 = 0.1 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_143 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_5 }
-set_temp_variable = { APDC_eco_math_100 = APDC_eco_ui_civ_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_100 = 0.2 }
-set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_100 }
+set_temp_variable = { APDC_eco_math_144 = APDC_eco_ui_civ_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_144 = 0.2 }
+set_variable = { APDC_eco_ui_civ_expansion_other = APDC_eco_math_144 }
 
 }
-set_temp_variable = { APDC_eco_math_101 = modifier@APDC_eco_mil_expansion_base }
-multiply_temp_variable = { APDC_eco_math_101 = APDC_eco_private_civ }
-multiply_temp_variable = { APDC_eco_math_101 = 0.5 }
-set_variable = { APDC_eco_ui_mil_base_contribution = APDC_eco_math_101 }
+set_temp_variable = { APDC_eco_math_145 = modifier@APDC_eco_mil_expansion_base }
+multiply_temp_variable = { APDC_eco_math_145 = APDC_eco_private_civ }
+multiply_temp_variable = { APDC_eco_math_145 = 0.5 }
+set_variable = { APDC_eco_ui_mil_base_contribution = APDC_eco_math_145 }
 set_variable = { APDC_eco_ui_production_speed_buildings_factor = modifier@production_speed_buildings_factor }
 set_variable = { APDC_eco_ui_production_speed_arms_factory_factor = modifier@production_speed_arms_factory_factor }
 set_variable = { APDC_eco_ui_mil_expansion_other = modifier@APDC_eco_private_mil_expansion_factor }
 if = { limit = { has_idea = APDC_eco_tax_1 }
-set_temp_variable = { APDC_eco_math_102 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_102 = 0.2 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_102 }
+set_temp_variable = { APDC_eco_math_146 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_146 = 0.2 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_146 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_2 }
-set_temp_variable = { APDC_eco_math_103 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_103 = 0.1 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_103 }
+set_temp_variable = { APDC_eco_math_147 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_147 = 0.1 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_147 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_4 }
-set_temp_variable = { APDC_eco_math_104 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_104 = -0.1 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_104 }
+set_temp_variable = { APDC_eco_math_148 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_148 = -0.1 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_148 }
 
 }
 if = { limit = { has_idea = APDC_eco_tax_5 }
-set_temp_variable = { APDC_eco_math_105 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_105 = -0.2 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_105 }
+set_temp_variable = { APDC_eco_math_149 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_149 = -0.2 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_149 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_1 }
-set_temp_variable = { APDC_eco_math_106 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_106 = 0.5 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_106 }
+set_temp_variable = { APDC_eco_math_150 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_150 = 0.5 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_150 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_2 }
-set_temp_variable = { APDC_eco_math_107 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_107 = 0.2 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_107 }
+set_temp_variable = { APDC_eco_math_151 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_151 = 0.2 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_151 }
 
 }
 if = { limit = { has_idea = APDC_eco_distribution_3 }
-set_temp_variable = { APDC_eco_math_108 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_108 = 0.1 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_108 }
+set_temp_variable = { APDC_eco_math_152 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_152 = 0.1 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_152 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_1 }
-set_temp_variable = { APDC_eco_math_109 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_109 = -0.2 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_109 }
+set_temp_variable = { APDC_eco_math_153 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_153 = -0.2 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_153 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_2 }
-set_temp_variable = { APDC_eco_math_110 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_110 = -0.1 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_110 }
+set_temp_variable = { APDC_eco_math_154 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_154 = -0.1 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_154 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_4 }
-set_temp_variable = { APDC_eco_math_111 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_111 = 0.1 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_111 }
+set_temp_variable = { APDC_eco_math_155 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_155 = 0.1 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_155 }
 
 }
 if = { limit = { has_idea = APDC_eco_consumption_5 }
-set_temp_variable = { APDC_eco_math_112 = APDC_eco_ui_mil_expansion_other }
-subtract_from_temp_variable = { APDC_eco_math_112 = 0.2 }
-set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_112 }
+set_temp_variable = { APDC_eco_math_156 = APDC_eco_ui_mil_expansion_other }
+subtract_from_temp_variable = { APDC_eco_math_156 = 0.2 }
+set_variable = { APDC_eco_ui_mil_expansion_other = APDC_eco_math_156 }
+
+}
+if = { limit = { has_variable = APDC_eco_purchase_open }
+APDC_eco_prepare_transaction = yes
+APDC_eco_refresh_purchase_number_ui = yes
 
 }
 APDC_eco_refresh_number_ui = yes
 add_to_variable = { APDC_eco_ui_revision = 1 }
 
+
+}
 }
 APDC_eco_refresh_number_ui = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { APDC_eco_math_158 = APDC_eco_extra_input }
+add_to_temp_variable = { APDC_eco_math_158 = APDC_eco_plunder_input_m }
+set_variable = { APDC_eco_extra_input_display_m = APDC_eco_math_158 }
+set_temp_variable = { APDC_eco_math_159 = APDC_eco_domestic_m }
+add_to_temp_variable = { APDC_eco_math_159 = APDC_eco_plunder_input_m }
+set_variable = { APDC_eco_domestic_display_m = APDC_eco_math_159 }
 set_variable = { APDC_eco_ui_number_0 = APDC_eco_head_tax_m }
 set_variable = { APDC_eco_ui_number_0_unit = 2 }
 while_loop_effect = {
@@ -1561,7 +1889,7 @@ subtract_from_variable = { APDC_eco_ui_number_2_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_2 = 0 } }
 set_variable = { APDC_eco_ui_number_2_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_3 = APDC_eco_ui_weekly_welfare_cost_m }
+set_variable = { APDC_eco_ui_number_3 = APDC_eco_public_civ_profit_m }
 set_variable = { APDC_eco_ui_number_3_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_3 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_3 > -1000000 } } } check_variable = { APDC_eco_ui_number_3_unit < 10 } }
@@ -1582,7 +1910,7 @@ subtract_from_variable = { APDC_eco_ui_number_3_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_3 = 0 } }
 set_variable = { APDC_eco_ui_number_3_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_4 = APDC_eco_ui_weekly_subsidies_m }
+set_variable = { APDC_eco_ui_number_4 = APDC_eco_ui_weekly_welfare_cost_m }
 set_variable = { APDC_eco_ui_number_4_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_4 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_4 > -1000000 } } } check_variable = { APDC_eco_ui_number_4_unit < 10 } }
@@ -1603,7 +1931,7 @@ subtract_from_variable = { APDC_eco_ui_number_4_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_4 = 0 } }
 set_variable = { APDC_eco_ui_number_4_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_5 = APDC_eco_ui_weekly_investment_cost_m }
+set_variable = { APDC_eco_ui_number_5 = APDC_eco_ui_weekly_subsidies_m }
 set_variable = { APDC_eco_ui_number_5_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_5 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_5 > -1000000 } } } check_variable = { APDC_eco_ui_number_5_unit < 10 } }
@@ -1624,7 +1952,7 @@ subtract_from_variable = { APDC_eco_ui_number_5_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_5 = 0 } }
 set_variable = { APDC_eco_ui_number_5_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_6 = APDC_eco_ui_weekly_construction_cost_m }
+set_variable = { APDC_eco_ui_number_6 = APDC_eco_ui_weekly_investment_cost_m }
 set_variable = { APDC_eco_ui_number_6_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_6 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_6 > -1000000 } } } check_variable = { APDC_eco_ui_number_6_unit < 10 } }
@@ -1645,7 +1973,7 @@ subtract_from_variable = { APDC_eco_ui_number_6_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_6 = 0 } }
 set_variable = { APDC_eco_ui_number_6_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_7 = APDC_eco_ui_weekly_production_cost_m }
+set_variable = { APDC_eco_ui_number_7 = APDC_eco_ui_weekly_construction_cost_m }
 set_variable = { APDC_eco_ui_number_7_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_7 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_7 > -1000000 } } } check_variable = { APDC_eco_ui_number_7_unit < 10 } }
@@ -1666,7 +1994,7 @@ subtract_from_variable = { APDC_eco_ui_number_7_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_7 = 0 } }
 set_variable = { APDC_eco_ui_number_7_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_8 = APDC_eco_ui_weekly_naval_production_cost_m }
+set_variable = { APDC_eco_ui_number_8 = APDC_eco_ui_weekly_production_cost_m }
 set_variable = { APDC_eco_ui_number_8_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_8 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_8 > -1000000 } } } check_variable = { APDC_eco_ui_number_8_unit < 10 } }
@@ -1687,7 +2015,7 @@ subtract_from_variable = { APDC_eco_ui_number_8_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_8 = 0 } }
 set_variable = { APDC_eco_ui_number_8_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_9 = APDC_eco_ui_weekly_research_cost_m }
+set_variable = { APDC_eco_ui_number_9 = APDC_eco_ui_weekly_naval_production_cost_m }
 set_variable = { APDC_eco_ui_number_9_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_9 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_9 > -1000000 } } } check_variable = { APDC_eco_ui_number_9_unit < 10 } }
@@ -1708,7 +2036,7 @@ subtract_from_variable = { APDC_eco_ui_number_9_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_9 = 0 } }
 set_variable = { APDC_eco_ui_number_9_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_10 = APDC_eco_ui_weekly_projects_cost_m }
+set_variable = { APDC_eco_ui_number_10 = APDC_eco_ui_weekly_research_cost_m }
 set_variable = { APDC_eco_ui_number_10_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_10 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_10 > -1000000 } } } check_variable = { APDC_eco_ui_number_10_unit < 10 } }
@@ -1729,7 +2057,7 @@ subtract_from_variable = { APDC_eco_ui_number_10_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_10 = 0 } }
 set_variable = { APDC_eco_ui_number_10_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_11 = APDC_eco_ui_weekly_army_cost_m }
+set_variable = { APDC_eco_ui_number_11 = APDC_eco_ui_weekly_projects_cost_m }
 set_variable = { APDC_eco_ui_number_11_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_11 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_11 > -1000000 } } } check_variable = { APDC_eco_ui_number_11_unit < 10 } }
@@ -1750,7 +2078,7 @@ subtract_from_variable = { APDC_eco_ui_number_11_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_11 = 0 } }
 set_variable = { APDC_eco_ui_number_11_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_12 = APDC_eco_ui_weekly_navy_cost_m }
+set_variable = { APDC_eco_ui_number_12 = APDC_eco_ui_weekly_army_cost_m }
 set_variable = { APDC_eco_ui_number_12_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_12 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_12 > -1000000 } } } check_variable = { APDC_eco_ui_number_12_unit < 10 } }
@@ -1771,7 +2099,7 @@ subtract_from_variable = { APDC_eco_ui_number_12_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_12 = 0 } }
 set_variable = { APDC_eco_ui_number_12_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_13 = APDC_eco_ui_weekly_air_cost_m }
+set_variable = { APDC_eco_ui_number_13 = APDC_eco_ui_weekly_navy_cost_m }
 set_variable = { APDC_eco_ui_number_13_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_13 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_13 > -1000000 } } } check_variable = { APDC_eco_ui_number_13_unit < 10 } }
@@ -1792,22 +2120,8 @@ subtract_from_variable = { APDC_eco_ui_number_13_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_13 = 0 } }
 set_variable = { APDC_eco_ui_number_13_unit = 0 }
 }
-if = { limit = { check_variable = { APDC_eco_cash_m < 2 } check_variable = { APDC_eco_cash_m > -2 } }
-set_temp_variable = { APDC_eco_math_113 = APDC_eco_cash_m }
-multiply_temp_variable = { APDC_eco_math_113 = 1000 }
-add_to_temp_variable = { APDC_eco_math_113 = APDC_eco_cash_k }
-set_variable = { APDC_eco_ui_number_14 = APDC_eco_math_113 }
-set_variable = { APDC_eco_ui_number_14_unit = 1 }
-
-}
-else = {
-set_temp_variable = { APDC_eco_math_114 = APDC_eco_cash_k }
-divide_temp_variable = { APDC_eco_math_114 = 1000 }
-add_to_temp_variable = { APDC_eco_math_114 = APDC_eco_cash_m }
-set_variable = { APDC_eco_ui_number_14 = APDC_eco_math_114 }
+set_variable = { APDC_eco_ui_number_14 = APDC_eco_ui_weekly_air_cost_m }
 set_variable = { APDC_eco_ui_number_14_unit = 2 }
-
-}
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_14 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_14 > -1000000 } } } check_variable = { APDC_eco_ui_number_14_unit < 10 } }
 multiply_variable = { APDC_eco_ui_number_14 = 0.00001 }
@@ -1827,7 +2141,7 @@ subtract_from_variable = { APDC_eco_ui_number_14_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_14 = 0 } }
 set_variable = { APDC_eco_ui_number_14_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_15 = APDC_eco_ui_domestic_public_m }
+set_variable = { APDC_eco_ui_number_15 = APDC_eco_population_m }
 set_variable = { APDC_eco_ui_number_15_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_15 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_15 > -1000000 } } } check_variable = { APDC_eco_ui_number_15_unit < 10 } }
@@ -1848,7 +2162,7 @@ subtract_from_variable = { APDC_eco_ui_number_15_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_15 = 0 } }
 set_variable = { APDC_eco_ui_number_15_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_16 = APDC_eco_ui_domestic_private_m }
+set_variable = { APDC_eco_ui_number_16 = APDC_eco_ui_domestic_public_m }
 set_variable = { APDC_eco_ui_number_16_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_16 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_16 > -1000000 } } } check_variable = { APDC_eco_ui_number_16_unit < 10 } }
@@ -1869,22 +2183,8 @@ subtract_from_variable = { APDC_eco_ui_number_16_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_16 = 0 } }
 set_variable = { APDC_eco_ui_number_16_unit = 0 }
 }
-if = { limit = { check_variable = { APDC_eco_purchase_cost_m < 2 } check_variable = { APDC_eco_purchase_cost_m > -2 } }
-set_temp_variable = { APDC_eco_math_115 = APDC_eco_purchase_cost_m }
-multiply_temp_variable = { APDC_eco_math_115 = 1000 }
-add_to_temp_variable = { APDC_eco_math_115 = APDC_eco_purchase_cost_k }
-set_variable = { APDC_eco_ui_number_17 = APDC_eco_math_115 }
-set_variable = { APDC_eco_ui_number_17_unit = 1 }
-
-}
-else = {
-set_temp_variable = { APDC_eco_math_116 = APDC_eco_purchase_cost_k }
-divide_temp_variable = { APDC_eco_math_116 = 1000 }
-add_to_temp_variable = { APDC_eco_math_116 = APDC_eco_purchase_cost_m }
-set_variable = { APDC_eco_ui_number_17 = APDC_eco_math_116 }
+set_variable = { APDC_eco_ui_number_17 = APDC_eco_ui_domestic_private_m }
 set_variable = { APDC_eco_ui_number_17_unit = 2 }
-
-}
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_17 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_17 > -1000000 } } } check_variable = { APDC_eco_ui_number_17_unit < 10 } }
 multiply_variable = { APDC_eco_ui_number_17 = 0.00001 }
@@ -1904,7 +2204,7 @@ subtract_from_variable = { APDC_eco_ui_number_17_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_17 = 0 } }
 set_variable = { APDC_eco_ui_number_17_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_18 = APDC_eco_weekly_balance_m }
+set_variable = { APDC_eco_ui_number_18 = APDC_eco_plunder_input_m }
 set_variable = { APDC_eco_ui_number_18_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_18 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_18 > -1000000 } } } check_variable = { APDC_eco_ui_number_18_unit < 10 } }
@@ -1925,8 +2225,22 @@ subtract_from_variable = { APDC_eco_ui_number_18_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_18 = 0 } }
 set_variable = { APDC_eco_ui_number_18_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_19 = APDC_eco_domestic_m }
+if = { limit = { check_variable = { APDC_eco_cash_m < 2 } check_variable = { APDC_eco_cash_m > -2 } }
+set_temp_variable = { APDC_eco_math_160 = APDC_eco_cash_m }
+multiply_temp_variable = { APDC_eco_math_160 = 1000 }
+add_to_temp_variable = { APDC_eco_math_160 = APDC_eco_cash_k }
+set_variable = { APDC_eco_ui_number_19 = APDC_eco_math_160 }
+set_variable = { APDC_eco_ui_number_19_unit = 1 }
+
+}
+else = {
+set_temp_variable = { APDC_eco_math_161 = APDC_eco_cash_k }
+divide_temp_variable = { APDC_eco_math_161 = 1000 }
+add_to_temp_variable = { APDC_eco_math_161 = APDC_eco_cash_m }
+set_variable = { APDC_eco_ui_number_19 = APDC_eco_math_161 }
 set_variable = { APDC_eco_ui_number_19_unit = 2 }
+
+}
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_19 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_19 > -1000000 } } } check_variable = { APDC_eco_ui_number_19_unit < 10 } }
 multiply_variable = { APDC_eco_ui_number_19 = 0.00001 }
@@ -1946,8 +2260,22 @@ subtract_from_variable = { APDC_eco_ui_number_19_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_19 = 0 } }
 set_variable = { APDC_eco_ui_number_19_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_20 = APDC_eco_supply_m }
+if = { limit = { check_variable = { APDC_eco_purchase_cost_m < 2 } check_variable = { APDC_eco_purchase_cost_m > -2 } }
+set_temp_variable = { APDC_eco_math_162 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_162 = 1000 }
+add_to_temp_variable = { APDC_eco_math_162 = APDC_eco_purchase_cost_k }
+set_variable = { APDC_eco_ui_number_20 = APDC_eco_math_162 }
+set_variable = { APDC_eco_ui_number_20_unit = 1 }
+
+}
+else = {
+set_temp_variable = { APDC_eco_math_163 = APDC_eco_purchase_cost_k }
+divide_temp_variable = { APDC_eco_math_163 = 1000 }
+add_to_temp_variable = { APDC_eco_math_163 = APDC_eco_purchase_cost_m }
+set_variable = { APDC_eco_ui_number_20 = APDC_eco_math_163 }
 set_variable = { APDC_eco_ui_number_20_unit = 2 }
+
+}
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_20 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_20 > -1000000 } } } check_variable = { APDC_eco_ui_number_20_unit < 10 } }
 multiply_variable = { APDC_eco_ui_number_20 = 0.00001 }
@@ -1967,7 +2295,7 @@ subtract_from_variable = { APDC_eco_ui_number_20_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_20 = 0 } }
 set_variable = { APDC_eco_ui_number_20_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_21 = APDC_eco_demand_m }
+set_variable = { APDC_eco_ui_number_21 = APDC_eco_weekly_balance_m }
 set_variable = { APDC_eco_ui_number_21_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_21 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_21 > -1000000 } } } check_variable = { APDC_eco_ui_number_21_unit < 10 } }
@@ -1988,7 +2316,7 @@ subtract_from_variable = { APDC_eco_ui_number_21_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_21 = 0 } }
 set_variable = { APDC_eco_ui_number_21_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_22 = APDC_eco_extra_input }
+set_variable = { APDC_eco_ui_number_22 = APDC_eco_domestic_display_m }
 set_variable = { APDC_eco_ui_number_22_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_22 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_22 > -1000000 } } } check_variable = { APDC_eco_ui_number_22_unit < 10 } }
@@ -2009,7 +2337,7 @@ subtract_from_variable = { APDC_eco_ui_number_22_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_22 = 0 } }
 set_variable = { APDC_eco_ui_number_22_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_23 = APDC_eco_extra_output }
+set_variable = { APDC_eco_ui_number_23 = APDC_eco_supply_m }
 set_variable = { APDC_eco_ui_number_23_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_23 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_23 > -1000000 } } } check_variable = { APDC_eco_ui_number_23_unit < 10 } }
@@ -2030,7 +2358,7 @@ subtract_from_variable = { APDC_eco_ui_number_23_unit = 1 }
 if = { limit = { check_variable = { APDC_eco_ui_number_23 = 0 } }
 set_variable = { APDC_eco_ui_number_23_unit = 0 }
 }
-set_variable = { APDC_eco_ui_number_24 = APDC_eco_trade_net_m }
+set_variable = { APDC_eco_ui_number_24 = APDC_eco_demand_m }
 set_variable = { APDC_eco_ui_number_24_unit = 2 }
 while_loop_effect = {
 limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_24 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_24 > -1000000 } } } check_variable = { APDC_eco_ui_number_24_unit < 10 } }
@@ -2050,6 +2378,69 @@ subtract_from_variable = { APDC_eco_ui_number_24_unit = 1 }
 }
 if = { limit = { check_variable = { APDC_eco_ui_number_24 = 0 } }
 set_variable = { APDC_eco_ui_number_24_unit = 0 }
+}
+set_variable = { APDC_eco_ui_number_25 = APDC_eco_extra_input_display_m }
+set_variable = { APDC_eco_ui_number_25_unit = 2 }
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_25 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_25 > -1000000 } } } check_variable = { APDC_eco_ui_number_25_unit < 10 } }
+multiply_variable = { APDC_eco_ui_number_25 = 0.00001 }
+multiply_variable = { APDC_eco_ui_number_25 = 0.1 }
+add_to_variable = { APDC_eco_ui_number_25_unit = 2 }
+}
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_25 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_25 > -1000 } } } check_variable = { APDC_eco_ui_number_25_unit < 11 } }
+multiply_variable = { APDC_eco_ui_number_25 = 0.001 }
+add_to_variable = { APDC_eco_ui_number_25_unit = 1 }
+}
+while_loop_effect = {
+limit = { check_variable = { APDC_eco_ui_number_25 < 1 } check_variable = { APDC_eco_ui_number_25 > -1 } NOT = { check_variable = { APDC_eco_ui_number_25 = 0 } } check_variable = { APDC_eco_ui_number_25_unit > 0 } }
+multiply_variable = { APDC_eco_ui_number_25 = 1000 }
+subtract_from_variable = { APDC_eco_ui_number_25_unit = 1 }
+}
+if = { limit = { check_variable = { APDC_eco_ui_number_25 = 0 } }
+set_variable = { APDC_eco_ui_number_25_unit = 0 }
+}
+set_variable = { APDC_eco_ui_number_26 = APDC_eco_extra_output }
+set_variable = { APDC_eco_ui_number_26_unit = 2 }
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_26 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_26 > -1000000 } } } check_variable = { APDC_eco_ui_number_26_unit < 10 } }
+multiply_variable = { APDC_eco_ui_number_26 = 0.00001 }
+multiply_variable = { APDC_eco_ui_number_26 = 0.1 }
+add_to_variable = { APDC_eco_ui_number_26_unit = 2 }
+}
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_26 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_26 > -1000 } } } check_variable = { APDC_eco_ui_number_26_unit < 11 } }
+multiply_variable = { APDC_eco_ui_number_26 = 0.001 }
+add_to_variable = { APDC_eco_ui_number_26_unit = 1 }
+}
+while_loop_effect = {
+limit = { check_variable = { APDC_eco_ui_number_26 < 1 } check_variable = { APDC_eco_ui_number_26 > -1 } NOT = { check_variable = { APDC_eco_ui_number_26 = 0 } } check_variable = { APDC_eco_ui_number_26_unit > 0 } }
+multiply_variable = { APDC_eco_ui_number_26 = 1000 }
+subtract_from_variable = { APDC_eco_ui_number_26_unit = 1 }
+}
+if = { limit = { check_variable = { APDC_eco_ui_number_26 = 0 } }
+set_variable = { APDC_eco_ui_number_26_unit = 0 }
+}
+set_variable = { APDC_eco_ui_number_27 = APDC_eco_trade_net_m }
+set_variable = { APDC_eco_ui_number_27_unit = 2 }
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_27 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_27 > -1000000 } } } check_variable = { APDC_eco_ui_number_27_unit < 10 } }
+multiply_variable = { APDC_eco_ui_number_27 = 0.00001 }
+multiply_variable = { APDC_eco_ui_number_27 = 0.1 }
+add_to_variable = { APDC_eco_ui_number_27_unit = 2 }
+}
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_27 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_27 > -1000 } } } check_variable = { APDC_eco_ui_number_27_unit < 11 } }
+multiply_variable = { APDC_eco_ui_number_27 = 0.001 }
+add_to_variable = { APDC_eco_ui_number_27_unit = 1 }
+}
+while_loop_effect = {
+limit = { check_variable = { APDC_eco_ui_number_27 < 1 } check_variable = { APDC_eco_ui_number_27 > -1 } NOT = { check_variable = { APDC_eco_ui_number_27 = 0 } } check_variable = { APDC_eco_ui_number_27_unit > 0 } }
+multiply_variable = { APDC_eco_ui_number_27 = 1000 }
+subtract_from_variable = { APDC_eco_ui_number_27_unit = 1 }
+}
+if = { limit = { check_variable = { APDC_eco_ui_number_27 = 0 } }
+set_variable = { APDC_eco_ui_number_27_unit = 0 }
 }
 clear_array = APDC_eco_ui_trade_values
 clear_array = APDC_eco_ui_trade_units
@@ -2081,42 +2472,70 @@ add_to_array = { array = APDC_eco_ui_trade_units value = APDC_eco_ui_trade_numbe
 
 }
 
+
+}
 }
 APDC_eco_refresh_purchase_number_ui = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = { limit = { check_variable = { APDC_eco_purchase_cost_m < 2 } check_variable = { APDC_eco_purchase_cost_m > -2 } }
-set_temp_variable = { APDC_eco_math_117 = APDC_eco_purchase_cost_m }
-multiply_temp_variable = { APDC_eco_math_117 = 1000 }
-add_to_temp_variable = { APDC_eco_math_117 = APDC_eco_purchase_cost_k }
-set_variable = { APDC_eco_ui_number_17 = APDC_eco_math_117 }
-set_variable = { APDC_eco_ui_number_17_unit = 1 }
+set_temp_variable = { APDC_eco_math_164 = APDC_eco_purchase_cost_m }
+multiply_temp_variable = { APDC_eco_math_164 = 1000 }
+add_to_temp_variable = { APDC_eco_math_164 = APDC_eco_purchase_cost_k }
+set_variable = { APDC_eco_ui_number_20 = APDC_eco_math_164 }
+set_variable = { APDC_eco_ui_number_20_unit = 1 }
 
 }
 else = {
-set_temp_variable = { APDC_eco_math_118 = APDC_eco_purchase_cost_k }
-divide_temp_variable = { APDC_eco_math_118 = 1000 }
-add_to_temp_variable = { APDC_eco_math_118 = APDC_eco_purchase_cost_m }
-set_variable = { APDC_eco_ui_number_17 = APDC_eco_math_118 }
-set_variable = { APDC_eco_ui_number_17_unit = 2 }
+set_temp_variable = { APDC_eco_math_165 = APDC_eco_purchase_cost_k }
+divide_temp_variable = { APDC_eco_math_165 = 1000 }
+add_to_temp_variable = { APDC_eco_math_165 = APDC_eco_purchase_cost_m }
+set_variable = { APDC_eco_ui_number_20 = APDC_eco_math_165 }
+set_variable = { APDC_eco_ui_number_20_unit = 2 }
 
 }
 while_loop_effect = {
-limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_17 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_17 > -1000000 } } } check_variable = { APDC_eco_ui_number_17_unit < 10 } }
-multiply_variable = { APDC_eco_ui_number_17 = 0.00001 }
-multiply_variable = { APDC_eco_ui_number_17 = 0.1 }
-add_to_variable = { APDC_eco_ui_number_17_unit = 2 }
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_20 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_20 > -1000000 } } } check_variable = { APDC_eco_ui_number_20_unit < 10 } }
+multiply_variable = { APDC_eco_ui_number_20 = 0.00001 }
+multiply_variable = { APDC_eco_ui_number_20 = 0.1 }
+add_to_variable = { APDC_eco_ui_number_20_unit = 2 }
 }
 while_loop_effect = {
-limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_17 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_17 > -1000 } } } check_variable = { APDC_eco_ui_number_17_unit < 11 } }
-multiply_variable = { APDC_eco_ui_number_17 = 0.001 }
-add_to_variable = { APDC_eco_ui_number_17_unit = 1 }
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_20 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_20 > -1000 } } } check_variable = { APDC_eco_ui_number_20_unit < 11 } }
+multiply_variable = { APDC_eco_ui_number_20 = 0.001 }
+add_to_variable = { APDC_eco_ui_number_20_unit = 1 }
 }
 while_loop_effect = {
-limit = { check_variable = { APDC_eco_ui_number_17 < 1 } check_variable = { APDC_eco_ui_number_17 > -1 } NOT = { check_variable = { APDC_eco_ui_number_17 = 0 } } check_variable = { APDC_eco_ui_number_17_unit > 0 } }
-multiply_variable = { APDC_eco_ui_number_17 = 1000 }
-subtract_from_variable = { APDC_eco_ui_number_17_unit = 1 }
+limit = { check_variable = { APDC_eco_ui_number_20 < 1 } check_variable = { APDC_eco_ui_number_20 > -1 } NOT = { check_variable = { APDC_eco_ui_number_20 = 0 } } check_variable = { APDC_eco_ui_number_20_unit > 0 } }
+multiply_variable = { APDC_eco_ui_number_20 = 1000 }
+subtract_from_variable = { APDC_eco_ui_number_20_unit = 1 }
 }
-if = { limit = { check_variable = { APDC_eco_ui_number_17 = 0 } }
-set_variable = { APDC_eco_ui_number_17_unit = 0 }
+if = { limit = { check_variable = { APDC_eco_ui_number_20 = 0 } }
+set_variable = { APDC_eco_ui_number_20_unit = 0 }
+}
+set_variable = { APDC_eco_ui_number_28 = APDC_eco_purchase_base_k }
+set_variable = { APDC_eco_ui_number_28_unit = 1 }
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_28 < 1000000 } } NOT = { check_variable = { APDC_eco_ui_number_28 > -1000000 } } } check_variable = { APDC_eco_ui_number_28_unit < 10 } }
+multiply_variable = { APDC_eco_ui_number_28 = 0.00001 }
+multiply_variable = { APDC_eco_ui_number_28 = 0.1 }
+add_to_variable = { APDC_eco_ui_number_28_unit = 2 }
+}
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_ui_number_28 < 1000 } } NOT = { check_variable = { APDC_eco_ui_number_28 > -1000 } } } check_variable = { APDC_eco_ui_number_28_unit < 11 } }
+multiply_variable = { APDC_eco_ui_number_28 = 0.001 }
+add_to_variable = { APDC_eco_ui_number_28_unit = 1 }
+}
+while_loop_effect = {
+limit = { check_variable = { APDC_eco_ui_number_28 < 1 } check_variable = { APDC_eco_ui_number_28 > -1 } NOT = { check_variable = { APDC_eco_ui_number_28 = 0 } } check_variable = { APDC_eco_ui_number_28_unit > 0 } }
+multiply_variable = { APDC_eco_ui_number_28 = 1000 }
+subtract_from_variable = { APDC_eco_ui_number_28_unit = 1 }
+}
+if = { limit = { check_variable = { APDC_eco_ui_number_28 = 0 } }
+set_variable = { APDC_eco_ui_number_28_unit = 0 }
 }
 
+
+}
 }

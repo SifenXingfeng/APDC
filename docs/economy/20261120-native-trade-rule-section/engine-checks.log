@@ -1,0 +1,63 @@
+[18:26:30][2060.01.01.23]: QA_RESOURCE RULE_LABEL |
+[18:26:30][2060.01.01.23]: [18:26:30][2060.01.01.23]: QA_RESOURCE PASS free_trade_no_hidden_carrier
+[18:26:30][2060.01.01.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS baseline_import
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS ordinary_embargo_fixture
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS flag_alone_allows_import
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS restricted_law_denies_import
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS restricted_law_has_market_carrier
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.02.23]: QA_RESOURCE PASS restricted_law_blocks_native_market
+[18:26:33][2060.01.02.23]: [18:26:33][2060.01.03.01]: QA_RESOURCE PASS revoke_hook_blocked
+[18:26:33][2060.01.03.01]: [18:26:33][2060.01.03.01]: QA_RESOURCE PASS revoke_alias_blocked
+[18:26:33][2060.01.03.01]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS all_countries_embargo
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS new_embargo_exists
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS original_embargo_exists
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS new_embargo_no_opinion_penalty
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS original_opinion_penalty_preserved
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS new_origin
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS original_origin
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS native_import_blocked
+[18:26:36][2060.01.03.23]: [18:26:36][2060.01.03.23]: QA_RESOURCE PASS autarky_switch_keeps_native_market_block
+[18:26:36][2060.01.03.23]: [18:26:40][2060.01.04.23]: QA_RESOURCE PASS forced_import_still_blocked
+[18:26:40][2060.01.04.23]: [18:26:40][2060.01.04.23]: QA_RESOURCE PASS switch_between_restricted_laws
+[18:26:40][2060.01.04.23]: [18:26:40][2060.01.04.23]: QA_RESOURCE PASS second_target
+[18:26:40][2060.01.04.23]: [18:26:40][2060.01.04.23]: QA_RESOURCE PASS two_tracked_targets
+[18:26:40][2060.01.04.23]: [18:26:40][2060.01.04.23]: QA_RESOURCE PASS old_save_reconciliation_restores_market_rule
+[18:26:40][2060.01.04.23]: [18:26:40][2060.01.04.24]: QA_RESOURCE BEFORE_FORCED_BREAK CZE -10
+[18:26:40][2060.01.04.24]: [18:26:40][2060.01.04.24]: QA_RESOURCE AFTER_FORCED_BREAK CZE -10
+[18:26:40][2060.01.04.24]: [18:26:40][2060.01.04.24]: QA_RESOURCE BEFORE_FORCED_BREAK HUN -60
+[18:26:40][2060.01.04.24]: [18:26:40][2060.01.04.24]: QA_RESOURCE AFTER_FORCED_BREAK HUN -60
+[18:26:40][2060.01.04.24]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS owned_embargo_repaired
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS retained_embargo_repaired
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS repaired_owned_no_penalty
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS repaired_original_penalty
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS repeated_sync_no_duplicate
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS ending_flag_restores_permission
+[18:26:44][2060.01.05.23]: [18:26:44][2060.01.05.23]: QA_RESOURCE PASS retained_law_keeps_original_market_rule
+[18:26:44][2060.01.05.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS owned_released
+[18:26:48][2060.01.06.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS original_retained_after_release
+[18:26:48][2060.01.06.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS original_penalty_after_release
+[18:26:48][2060.01.06.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS other_target_still_blocked
+[18:26:48][2060.01.06.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS released_origin_cleared
+[18:26:48][2060.01.06.23]: [18:26:48][2060.01.06.23]: QA_RESOURCE PASS remaining_single_target
+[18:26:48][2060.01.06.23]: [18:26:52][2060.01.07.23]: QA_RESOURCE PASS second_cycle_owned_origin
+[18:26:52][2060.01.07.23]: [18:26:52][2060.01.07.23]: QA_RESOURCE PASS second_cycle_original_origin
+[18:26:52][2060.01.07.23]: [18:26:54][2060.01.08.23]: QA_RESOURCE PASS concurrent_release_first
+[18:26:54][2060.01.08.23]: [18:26:54][2060.01.08.23]: QA_RESOURCE PASS concurrent_release_second
+[18:26:54][2060.01.08.23]: [18:26:54][2060.01.08.23]: QA_RESOURCE PASS all_origins_cleared
+[18:26:54][2060.01.08.23]: [18:26:54][2060.01.08.23]: QA_RESOURCE PASS unrelated_embargo_untouched
+[18:26:54][2060.01.08.23]: [18:26:54][2060.01.08.23]: QA_RESOURCE PASS original_still_exists
+[18:26:54][2060.01.08.23]: [18:26:57][2060.01.09.23]: QA_RESOURCE PASS import_restored
+[18:26:57][2060.01.09.23]: [18:26:57][2060.01.09.23]: QA_RESOURCE PASS released_opinion_unchanged
+[18:26:57][2060.01.09.23]: [18:27:01][2060.01.10.23]: QA_RESOURCE PASS third_cycle_blocked
+[18:27:01][2060.01.10.23]: [18:27:01][2060.01.10.23]: QA_RESOURCE PASS law_exit_restores_permission
+[18:27:01][2060.01.10.23]: [18:27:01][2060.01.10.23]: QA_RESOURCE PASS law_exit_removes_market_carrier_immediately
+[18:27:01][2060.01.10.23]: [18:27:01][2060.01.10.23]: QA_RESOURCE PASS law_exit_restores_native_market_permission
+[18:27:01][2060.01.10.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS law_exit_removes_owned
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS law_exit_keeps_original
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS law_exit_keeps_original_penalty
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS final_owned_array_empty
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS final_original_array_empty
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS direct_add_enables_market_carrier
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE PASS direct_remove_clears_market_carrier
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.11.23]: QA_RESOURCE COMPLETE
+[18:27:03][2060.01.11.23]: [18:27:03][2060.01.12.01]: QA_RESOURCE PASS ordinary_embargo_hook_restored

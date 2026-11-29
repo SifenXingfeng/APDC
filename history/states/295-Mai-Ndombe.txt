@@ -9,11 +9,12 @@ state = {
 		14702
 		17977
 	}
-	manpower = 556435
+	manpower = 1679972
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 2
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = COG
 		controller = COG
 		add_core_of = COG
@@ -22,8 +23,16 @@ state = {
 			1
 		}
 		buildings = {
-			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 2
+			APDC_eco_private_civ = 2
+			arms_factory = 1
+			APDC_eco_private_mil = 1
+			APDC_agricultural_park = 4
+			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,43 +1,30 @@
-state = {
-	id = 205
-	name = "STATE_205"
-	manpower = 1121004
-	state_category = town
+state={
+	id=205
+	name="STATE_205"
+	provinces={
+		246 274 352 382 3236 3263 3345 3377 6243 6252 6365 9261 9301 11235 11284 11300 11369 18259 18273 
+	}
+	manpower=1131129
+	buildings_max_level_factor=1
+	state_category=large_city
+	local_supplies=10
 	history = {
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
-		victory_points = {
-			382
-			3
-		}
-		victory_points = {
-			3263
-			2
-		}
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 382 3 }
+		victory_points = { 3263 2 }
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 3
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		246
-		274
-		352
-		382
-		3236
-		3263
-		3345
-		3377
-		6252
-		6365
-		9261
-		9301
-		11235
-		11284
-		11300
-		11369
-		18259
-		18273
-	}
-	local_supplies = 10.0
 }

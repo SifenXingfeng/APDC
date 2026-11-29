@@ -2,6 +2,7 @@ state = {
 	id = 11
 	name = "STATE_11"
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = ZZZ
@@ -15,7 +16,11 @@ state = {
 			industrial_complex = 3
 		}
 		set_state_flag = GDP_regions_lithuania
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		327
 		440
@@ -32,7 +37,7 @@ state = {
 		14583
 	}
 	local_supplies = 10.0
-	manpower = 971940
+	manpower = 42
 	buildings_max_level_factor = 1.000
 	state_category = town
 }

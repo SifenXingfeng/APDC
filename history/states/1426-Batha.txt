@@ -12,11 +12,12 @@ state = {
 		14171
 		14177
 	}
-	manpower = 463647
+	manpower = 2819303
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = CHA
 		controller = CHA
 		add_core_of = CHA
@@ -45,8 +46,16 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 1
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

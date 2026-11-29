@@ -5,11 +5,12 @@ state = {
 		7299
 		18688
 	}
-	manpower = 99760
+	manpower = 427338
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = enclave
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = GAM
 		controller = GAM
 		add_core_of = GAM
@@ -20,5 +21,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

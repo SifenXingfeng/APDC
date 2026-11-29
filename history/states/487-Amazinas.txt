@@ -1,61 +1,30 @@
-state = {
-	id = 487
-	name = "STATE_487"
-	manpower = 334500
-	state_category = pastoral
+state={
+	id=487
+	name="STATE_487"
+	provinces={
+		2160 8157 10924 12902 12916 12973 13134 13174 13195 15341 15344 15345 15355 17499 17529 17531 17532 
+	}
+	manpower=1312170
+	buildings_max_level_factor=1
+	state_category=town
+	local_supplies=0
 	history = {
 		owner = BOL
 		controller = BOL
 		add_core_of = BOL
 		add_claim_by = BOL
-		victory_points = {
-			2160
-			2
-		}
-		victory_points = {
-			8211
-			1
-		}
-		victory_points = {
-			10982
-			2
-		}
-		victory_points = {
-			15341
-			15
-		}
+		add_extra_state_shared_building_slots = 18
+		victory_points = { 2160 2 }
+		victory_points = { 15341 15 }
 		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
 			infrastructure = 1
-			industrial_complex = 1
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		2160
-		8157
-		8211
-		10924
-		10938
-		10982
-		10996
-		12902
-		12916
-		12917
-		12973
-		13134
-		13174
-		13195
-		15341
-		15343
-		15344
-		15355
-		15358
-		17447
-		17497
-		17498
-		17499
-		17529
-		17531
-		17532
-	}
-	local_supplies = 0.0
+	resources = { tungsten = 2 }
 }

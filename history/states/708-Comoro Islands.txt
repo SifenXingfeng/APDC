@@ -1,9 +1,10 @@
 state = {
 	id = 708
 	name = "STATE_708"
-	manpower = 126703
-	state_category = small_island
+	manpower = 1501055
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = MAD
 		controller = MAD
 		add_core_of = MAD
@@ -20,12 +21,17 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 2
 			13072 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13072
 		19998

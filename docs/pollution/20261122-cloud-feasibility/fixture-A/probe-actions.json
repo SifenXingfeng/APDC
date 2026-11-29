@@ -1,0 +1,62 @@
+[
+  {
+    "console": "eval_effect create_entity = { entity = \"QA_cloud_100_entity\" id = 970001 state = 64 x = -65 y = 0 z = 0 scale = 1 min_zoom = 2000 } create_entity = { entity = \"QA_cloud_25_entity\" id = 970002 state = 64 x = 65 y = 0 z = 0 scale = 1 min_zoom = 2000 }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "goto_state 64",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect 64 = { create_entity = { entity = \"building_APDC_medical_center\" id = 970010 state = 64 scale = 10 min_zoom = 2000 } create_entity = { entity = \"lightning_storm_clouds_entity\" id = 970011 state = 64 scale = 2 min_zoom = 2000 } log = \"QA_CLOUD DIAGNOSTIC\" }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect destroy_entity = 970010 destroy_entity = 970011",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect create_entity = { entity = QA_cloud_100_entity id = 970001 state = 64 x = -65 min_zoom = 2000 }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect create_entity = { entity = QA_cloud_25_entity id = 970002 state = 64 x = 65 min_zoom = 2000 }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect set_entity_animation = { id = 970001 animation = idle }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect create_entity = { entity = lightning_storm_clouds_entity id = 970011 state = 64 scale = 1 min_zoom = 2000 }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "reload gfx/entities/QA_cloud.asset",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect create_entity = { entity = QA_cloud_100_entity id = 970001 state = 64 min_zoom = 2000 }",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect destroy_entity = 970011",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  },
+  {
+    "console": "eval_effect destroy_entity = 970001 destroy_entity = 970002",
+    "input_desktop_switched": false,
+    "system_keyboard_injected": false
+  }
+]

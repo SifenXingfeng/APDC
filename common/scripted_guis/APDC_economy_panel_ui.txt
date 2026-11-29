@@ -21,10 +21,15 @@ APDC_eco_food_bar_2_1 = { frame = APDC_eco_food_bar_2_1 }
 APDC_eco_food_bar_3_0 = { frame = APDC_eco_food_bar_3_0 }
 APDC_eco_food_bar_3_1 = { frame = APDC_eco_food_bar_3_1 }
 APDC_eco_food_tier_1_tray = { frame = APDC_eco_food_tier_1_frame }
+APDC_eco_food_tier_1_icon = { frame = APDC_eco_food_tier_1_frame }
 APDC_eco_food_tier_2_tray = { frame = APDC_eco_food_tier_2_frame }
+APDC_eco_food_tier_2_icon = { frame = APDC_eco_food_tier_2_frame }
 APDC_eco_food_tier_3_tray = { frame = APDC_eco_food_tier_3_frame }
+APDC_eco_food_tier_3_icon = { frame = APDC_eco_food_tier_3_frame }
 APDC_eco_food_tier_4_tray = { frame = APDC_eco_food_tier_4_frame }
+APDC_eco_food_tier_4_icon = { frame = APDC_eco_food_tier_4_frame }
 APDC_eco_food_tier_5_tray = { frame = APDC_eco_food_tier_5_frame }
+APDC_eco_food_tier_5_icon = { frame = APDC_eco_food_tier_5_frame }
 APDC_eco_education_bar_0_0 = { frame = APDC_eco_education_bar_0_0 }
 APDC_eco_education_bar_0_1 = { frame = APDC_eco_education_bar_0_1 }
 APDC_eco_education_bar_1_0 = { frame = APDC_eco_education_bar_1_0 }
@@ -34,10 +39,15 @@ APDC_eco_education_bar_2_1 = { frame = APDC_eco_education_bar_2_1 }
 APDC_eco_education_bar_3_0 = { frame = APDC_eco_education_bar_3_0 }
 APDC_eco_education_bar_3_1 = { frame = APDC_eco_education_bar_3_1 }
 APDC_eco_education_tier_1_tray = { frame = APDC_eco_education_tier_1_frame }
+APDC_eco_education_tier_1_icon = { frame = APDC_eco_education_tier_1_frame }
 APDC_eco_education_tier_2_tray = { frame = APDC_eco_education_tier_2_frame }
+APDC_eco_education_tier_2_icon = { frame = APDC_eco_education_tier_2_frame }
 APDC_eco_education_tier_3_tray = { frame = APDC_eco_education_tier_3_frame }
+APDC_eco_education_tier_3_icon = { frame = APDC_eco_education_tier_3_frame }
 APDC_eco_education_tier_4_tray = { frame = APDC_eco_education_tier_4_frame }
+APDC_eco_education_tier_4_icon = { frame = APDC_eco_education_tier_4_frame }
 APDC_eco_education_tier_5_tray = { frame = APDC_eco_education_tier_5_frame }
+APDC_eco_education_tier_5_icon = { frame = APDC_eco_education_tier_5_frame }
 APDC_eco_medical_bar_0_0 = { frame = APDC_eco_medical_bar_0_0 }
 APDC_eco_medical_bar_0_1 = { frame = APDC_eco_medical_bar_0_1 }
 APDC_eco_medical_bar_1_0 = { frame = APDC_eco_medical_bar_1_0 }
@@ -47,12 +57,17 @@ APDC_eco_medical_bar_2_1 = { frame = APDC_eco_medical_bar_2_1 }
 APDC_eco_medical_bar_3_0 = { frame = APDC_eco_medical_bar_3_0 }
 APDC_eco_medical_bar_3_1 = { frame = APDC_eco_medical_bar_3_1 }
 APDC_eco_medical_tier_1_tray = { frame = APDC_eco_medical_tier_1_frame }
+APDC_eco_medical_tier_1_icon = { frame = APDC_eco_medical_tier_1_frame }
 APDC_eco_medical_tier_2_tray = { frame = APDC_eco_medical_tier_2_frame }
+APDC_eco_medical_tier_2_icon = { frame = APDC_eco_medical_tier_2_frame }
 APDC_eco_medical_tier_3_tray = { frame = APDC_eco_medical_tier_3_frame }
+APDC_eco_medical_tier_3_icon = { frame = APDC_eco_medical_tier_3_frame }
 APDC_eco_medical_tier_4_tray = { frame = APDC_eco_medical_tier_4_frame }
+APDC_eco_medical_tier_4_icon = { frame = APDC_eco_medical_tier_4_frame }
 APDC_eco_medical_tier_5_tray = { frame = APDC_eco_medical_tier_5_frame }
+APDC_eco_medical_tier_5_icon = { frame = APDC_eco_medical_tier_5_frame }
 APDC_eco_direction = { frame = APDC_eco_trade_frame }
-APDC_eco_trade_toggle_icon = { frame = APDC_eco_trade_toggle_frame }
+APDC_eco_trade_toggle = { frame = APDC_eco_trade_toggle_frame }
 APDC_eco_civ_build_0 = { frame = APDC_eco_civ_build_0_frame }
 APDC_eco_civ_build_1 = { frame = APDC_eco_civ_build_1_frame }
 APDC_eco_civ_build_2 = { frame = APDC_eco_civ_build_2_frame }
@@ -73,26 +88,135 @@ APDC_eco_mil_build_7 = { frame = APDC_eco_mil_build_7_frame }
 APDC_eco_mil_build_8 = { frame = APDC_eco_mil_build_8_frame }
 }
 triggers = {
+APDC_eco_food_law_1_visible = { has_idea = APDC_eco_food_spending_1 }
+APDC_eco_food_law_2_visible = { has_idea = APDC_eco_food_spending_2 }
+APDC_eco_food_law_3_visible = { has_idea = APDC_eco_food_spending_3 }
+APDC_eco_food_law_4_visible = { has_idea = APDC_eco_food_spending_4 }
+APDC_eco_food_law_5_visible = { has_idea = APDC_eco_food_spending_5 }
+APDC_eco_food_law_visible = { NOT = { OR = { has_idea = APDC_eco_food_spending_1 has_idea = APDC_eco_food_spending_2 has_idea = APDC_eco_food_spending_3 has_idea = APDC_eco_food_spending_4 has_idea = APDC_eco_food_spending_5 } } }
+APDC_eco_education_law_1_visible = { has_idea = APDC_eco_education_spending_1 }
+APDC_eco_education_law_2_visible = { has_idea = APDC_eco_education_spending_2 }
+APDC_eco_education_law_3_visible = { has_idea = APDC_eco_education_spending_3 }
+APDC_eco_education_law_4_visible = { has_idea = APDC_eco_education_spending_4 }
+APDC_eco_education_law_5_visible = { has_idea = APDC_eco_education_spending_5 }
+APDC_eco_education_law_visible = { NOT = { OR = { has_idea = APDC_eco_education_spending_1 has_idea = APDC_eco_education_spending_2 has_idea = APDC_eco_education_spending_3 has_idea = APDC_eco_education_spending_4 has_idea = APDC_eco_education_spending_5 } } }
+APDC_eco_medical_law_1_visible = { has_idea = APDC_eco_medical_spending_1 }
+APDC_eco_medical_law_2_visible = { has_idea = APDC_eco_medical_spending_2 }
+APDC_eco_medical_law_3_visible = { has_idea = APDC_eco_medical_spending_3 }
+APDC_eco_medical_law_4_visible = { has_idea = APDC_eco_medical_spending_4 }
+APDC_eco_medical_law_5_visible = { has_idea = APDC_eco_medical_spending_5 }
+APDC_eco_medical_law_visible = { NOT = { OR = { has_idea = APDC_eco_medical_spending_1 has_idea = APDC_eco_medical_spending_2 has_idea = APDC_eco_medical_spending_3 has_idea = APDC_eco_medical_spending_4 has_idea = APDC_eco_medical_spending_5 } } }
+APDC_eco_tax_law_1_visible = { has_idea = APDC_eco_tax_1 }
+APDC_eco_tax_law_2_visible = { has_idea = APDC_eco_tax_2 }
+APDC_eco_tax_law_3_visible = { has_idea = APDC_eco_tax_3 }
+APDC_eco_tax_law_4_visible = { has_idea = APDC_eco_tax_4 }
+APDC_eco_tax_law_5_visible = { has_idea = APDC_eco_tax_5 }
+APDC_eco_tax_law_visible = { NOT = { OR = { has_idea = APDC_eco_tax_1 has_idea = APDC_eco_tax_2 has_idea = APDC_eco_tax_3 has_idea = APDC_eco_tax_4 has_idea = APDC_eco_tax_5 } } }
+APDC_eco_development_law_1_visible = { has_idea = APDC_eco_development_1 }
+APDC_eco_development_law_2_visible = { has_idea = APDC_eco_development_2 }
+APDC_eco_development_law_3_visible = { has_idea = APDC_eco_development_3 }
+APDC_eco_development_law_4_visible = { has_idea = APDC_eco_development_4 }
+APDC_eco_development_law_5_visible = { has_idea = APDC_eco_development_5 }
+APDC_eco_development_law_visible = { NOT = { OR = { has_idea = APDC_eco_development_1 has_idea = APDC_eco_development_2 has_idea = APDC_eco_development_3 has_idea = APDC_eco_development_4 has_idea = APDC_eco_development_5 } } }
+APDC_eco_research_law_1_visible = { has_idea = APDC_eco_research_1 }
+APDC_eco_research_law_2_visible = { has_idea = APDC_eco_research_2 }
+APDC_eco_research_law_3_visible = { has_idea = APDC_eco_research_3 }
+APDC_eco_research_law_4_visible = { has_idea = APDC_eco_research_4 }
+APDC_eco_research_law_5_visible = { has_idea = APDC_eco_research_5 }
+APDC_eco_research_law_visible = { NOT = { OR = { has_idea = APDC_eco_research_1 has_idea = APDC_eco_research_2 has_idea = APDC_eco_research_3 has_idea = APDC_eco_research_4 has_idea = APDC_eco_research_5 } } }
+APDC_eco_military_law_1_visible = { has_idea = APDC_eco_military_1 }
+APDC_eco_military_law_2_visible = { has_idea = APDC_eco_military_2 }
+APDC_eco_military_law_3_visible = { has_idea = APDC_eco_military_3 }
+APDC_eco_military_law_4_visible = { has_idea = APDC_eco_military_4 }
+APDC_eco_military_law_5_visible = { has_idea = APDC_eco_military_5 }
+APDC_eco_military_law_visible = { NOT = { OR = { has_idea = APDC_eco_military_1 has_idea = APDC_eco_military_2 has_idea = APDC_eco_military_3 has_idea = APDC_eco_military_4 has_idea = APDC_eco_military_5 } } }
+APDC_eco_investment_law_1_visible = { has_idea = APDC_eco_investment_1 }
+APDC_eco_investment_law_2_visible = { has_idea = APDC_eco_investment_2 }
+APDC_eco_investment_law_3_visible = { has_idea = APDC_eco_investment_3 }
+APDC_eco_investment_law_4_visible = { has_idea = APDC_eco_investment_4 }
+APDC_eco_investment_law_5_visible = { has_idea = APDC_eco_investment_5 }
+APDC_eco_investment_law_visible = { NOT = { OR = { has_idea = APDC_eco_investment_1 has_idea = APDC_eco_investment_2 has_idea = APDC_eco_investment_3 has_idea = APDC_eco_investment_4 has_idea = APDC_eco_investment_5 } } }
+APDC_eco_distribution_law_1_visible = { has_idea = APDC_eco_distribution_1 }
+APDC_eco_distribution_law_2_visible = { has_idea = APDC_eco_distribution_2 }
+APDC_eco_distribution_law_3_visible = { has_idea = APDC_eco_distribution_3 }
+APDC_eco_distribution_law_4_visible = { has_idea = APDC_eco_distribution_4 }
+APDC_eco_distribution_law_5_visible = { has_idea = APDC_eco_distribution_5 }
+APDC_eco_distribution_law_visible = { NOT = { OR = { has_idea = APDC_eco_distribution_1 has_idea = APDC_eco_distribution_2 has_idea = APDC_eco_distribution_3 has_idea = APDC_eco_distribution_4 has_idea = APDC_eco_distribution_5 } } }
+APDC_eco_consumption_law_1_visible = { has_idea = APDC_eco_consumption_1 }
+APDC_eco_consumption_law_2_visible = { has_idea = APDC_eco_consumption_2 }
+APDC_eco_consumption_law_3_visible = { has_idea = APDC_eco_consumption_3 }
+APDC_eco_consumption_law_4_visible = { has_idea = APDC_eco_consumption_4 }
+APDC_eco_consumption_law_5_visible = { has_idea = APDC_eco_consumption_5 }
+APDC_eco_consumption_law_visible = { NOT = { OR = { has_idea = APDC_eco_consumption_1 has_idea = APDC_eco_consumption_2 has_idea = APDC_eco_consumption_3 has_idea = APDC_eco_consumption_4 has_idea = APDC_eco_consumption_5 } } }
+APDC_eco_civ_nationalize_click_enabled = { APDC_eco_can_acquire_private = yes }
+APDC_eco_civ_privatize_click_enabled = { APDC_eco_disallows_private = no }
+APDC_eco_mil_nationalize_click_enabled = { APDC_eco_can_acquire_private = yes }
+APDC_eco_mil_privatize_click_enabled = { APDC_eco_disallows_private = no }
+APDC_eco_plunder_locked_visible = { APDC_eco_can_plunder_private = no }
+APDC_eco_plunder_locked_click_enabled = { always = no }
+APDC_eco_plunder_start_visible = { APDC_eco_can_plunder_private = yes NOT = { has_country_flag = APDC_eco_plunder_active } }
+APDC_eco_plunder_stop_visible = { APDC_eco_can_plunder_private = yes has_country_flag = APDC_eco_plunder_active }
 APDC_eco_public_plus_click_enabled = { check_variable = { APDC_eco_public_civ < APDC_eco_public_available } }
 APDC_eco_public_minus_click_enabled = { check_variable = { APDC_eco_public_civ > 0 } }
 APDC_eco_civ_construction_build_visible = { check_variable = { APDC_eco_civ_velocity > 0 } }
-APDC_eco_civ_construction_stop_visible = { check_variable = { APDC_eco_civ_velocity = 0 } }
-APDC_eco_civ_construction_close_visible = { check_variable = { APDC_eco_civ_velocity < 0 } }
+APDC_eco_civ_construction_stop_visible = { NOT = { check_variable = { APDC_eco_civ_velocity > 0 } } NOT = { AND = { check_variable = { APDC_eco_civ_velocity < 0 } check_variable = { APDC_eco_private_civ_raw > 0 } } } }
+APDC_eco_civ_construction_close_visible = { check_variable = { APDC_eco_civ_velocity < 0 } check_variable = { APDC_eco_private_civ_raw > 0 } }
 APDC_eco_mil_construction_build_visible = { check_variable = { APDC_eco_mil_velocity > 0 } }
-APDC_eco_mil_construction_stop_visible = { check_variable = { APDC_eco_mil_velocity = 0 } }
-APDC_eco_mil_construction_close_visible = { check_variable = { APDC_eco_mil_velocity < 0 } }
+APDC_eco_mil_construction_stop_visible = { NOT = { check_variable = { APDC_eco_mil_velocity > 0 } } NOT = { AND = { check_variable = { APDC_eco_mil_velocity < 0 } check_variable = { APDC_eco_private_mil_raw > 0 } } } }
+APDC_eco_mil_construction_close_visible = { check_variable = { APDC_eco_mil_velocity < 0 } check_variable = { APDC_eco_private_mil_raw > 0 } }
 }
 effects = {
-APDC_eco_eq_buy_click = { set_variable = { APDC_eco_purchase_id = APDC_eco_equipment_id }
+APDC_eco_eq_buy_click = { set_variable = { APDC_eco_purchase_mode = 0 }
+set_variable = { APDC_eco_purchase_id = APDC_eco_equipment_id }
 set_variable = { APDC_eco_purchase_quantity = 1 }
 set_variable = { APDC_eco_purchase_open = 1 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes 
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
-APDC_eco_back_click = { clear_variable = APDC_eco_panel_open clear_variable = APDC_eco_selected_group clear_variable = APDC_eco_purchase_open clear_variable = APDC_eco_trade_open 
+APDC_eco_back_click = { clear_variable = APDC_eco_panel_open clear_variable = APDC_eco_selected_group clear_variable = APDC_eco_trade_open
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_food_law_1_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_food_law_2_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_food_law_3_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_food_law_4_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_food_law_5_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_food_law_click = { set_variable = { APDC_eco_selected_group = 2 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_education_law_1_click = { set_variable = { APDC_eco_selected_group = 3 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_education_law_2_click = { set_variable = { APDC_eco_selected_group = 3 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_education_law_3_click = { set_variable = { APDC_eco_selected_group = 3 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_education_law_4_click = { set_variable = { APDC_eco_selected_group = 3 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_education_law_5_click = { set_variable = { APDC_eco_selected_group = 3 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -100,7 +224,47 @@ APDC_eco_education_law_click = { set_variable = { APDC_eco_selected_group = 3 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
+APDC_eco_medical_law_1_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_medical_law_2_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_medical_law_3_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_medical_law_4_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_medical_law_5_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
 APDC_eco_medical_law_click = { set_variable = { APDC_eco_selected_group = 4 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_tax_law_1_click = { set_variable = { APDC_eco_selected_group = 1 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_tax_law_2_click = { set_variable = { APDC_eco_selected_group = 1 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_tax_law_3_click = { set_variable = { APDC_eco_selected_group = 1 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_tax_law_4_click = { set_variable = { APDC_eco_selected_group = 1 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_tax_law_5_click = { set_variable = { APDC_eco_selected_group = 1 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -108,7 +272,47 @@ APDC_eco_tax_law_click = { set_variable = { APDC_eco_selected_group = 1 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
+APDC_eco_development_law_1_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_development_law_2_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_development_law_3_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_development_law_4_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_development_law_5_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
 APDC_eco_development_law_click = { set_variable = { APDC_eco_selected_group = 5 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_research_law_1_click = { set_variable = { APDC_eco_selected_group = 6 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_research_law_2_click = { set_variable = { APDC_eco_selected_group = 6 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_research_law_3_click = { set_variable = { APDC_eco_selected_group = 6 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_research_law_4_click = { set_variable = { APDC_eco_selected_group = 6 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_research_law_5_click = { set_variable = { APDC_eco_selected_group = 6 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -116,7 +320,47 @@ APDC_eco_research_law_click = { set_variable = { APDC_eco_selected_group = 6 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
+APDC_eco_military_law_1_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_military_law_2_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_military_law_3_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_military_law_4_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_military_law_5_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
 APDC_eco_military_law_click = { set_variable = { APDC_eco_selected_group = 7 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_investment_law_1_click = { set_variable = { APDC_eco_selected_group = 8 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_investment_law_2_click = { set_variable = { APDC_eco_selected_group = 8 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_investment_law_3_click = { set_variable = { APDC_eco_selected_group = 8 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_investment_law_4_click = { set_variable = { APDC_eco_selected_group = 8 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_investment_law_5_click = { set_variable = { APDC_eco_selected_group = 8 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -124,12 +368,108 @@ APDC_eco_investment_law_click = { set_variable = { APDC_eco_selected_group = 8 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
+APDC_eco_distribution_law_1_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_distribution_law_2_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_distribution_law_3_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_distribution_law_4_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_distribution_law_5_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
 APDC_eco_distribution_law_click = { set_variable = { APDC_eco_selected_group = 9 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_consumption_law_1_click = { set_variable = { APDC_eco_selected_group = 10 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_consumption_law_2_click = { set_variable = { APDC_eco_selected_group = 10 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_consumption_law_3_click = { set_variable = { APDC_eco_selected_group = 10 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_consumption_law_4_click = { set_variable = { APDC_eco_selected_group = 10 }
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_consumption_law_5_click = { set_variable = { APDC_eco_selected_group = 10 }
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_consumption_law_click = { set_variable = { APDC_eco_selected_group = 10 }
  
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_civ_nationalize_click = { if = { limit = { APDC_eco_can_acquire_private = yes }
+set_variable = { APDC_eco_purchase_mode = 1 }
+set_variable = { APDC_eco_purchase_quantity = 1 }
+set_variable = { APDC_eco_purchase_open = 1 }
+APDC_eco_refresh_current_supply = yes APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
+
+}
+
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_civ_privatize_click = { if = { limit = { APDC_eco_disallows_private = no }
+set_variable = { APDC_eco_purchase_mode = 2 }
+set_variable = { APDC_eco_purchase_quantity = 1 }
+set_variable = { APDC_eco_purchase_open = 1 }
+APDC_eco_refresh_current_supply = yes APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
+
+}
+
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_mil_nationalize_click = { if = { limit = { APDC_eco_can_acquire_private = yes }
+set_variable = { APDC_eco_purchase_mode = 3 }
+set_variable = { APDC_eco_purchase_quantity = 1 }
+set_variable = { APDC_eco_purchase_open = 1 }
+APDC_eco_refresh_current_supply = yes APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
+
+}
+
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_mil_privatize_click = { if = { limit = { APDC_eco_disallows_private = no }
+set_variable = { APDC_eco_purchase_mode = 4 }
+set_variable = { APDC_eco_purchase_quantity = 1 }
+set_variable = { APDC_eco_purchase_open = 1 }
+APDC_eco_refresh_current_supply = yes APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
+
+}
+
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_plunder_start_click = { if = { limit = { APDC_eco_can_plunder_private = yes NOT = { has_country_flag = APDC_eco_plunder_active } }
+set_country_flag = APDC_eco_plunder_active
+APDC_eco_refresh_current_supply = yes APDC_eco_calculate_budget = yes APDC_eco_sync_ui = yes
+
+}
+
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_plunder_stop_click = { if = { limit = { APDC_eco_can_plunder_private = yes has_country_flag = APDC_eco_plunder_active }
+clr_country_flag = APDC_eco_plunder_active
+APDC_eco_refresh_current_supply = yes APDC_eco_calculate_budget = yes APDC_eco_sync_ui = yes
+
+}
+
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_public_plus_click = { add_to_variable = { APDC_eco_public_civ = 1 }
@@ -159,16 +499,261 @@ parent_window_name = "APDC_eco_law_hook"
 window_name = "APDC_eco_law_side"
 visible = { has_variable = APDC_eco_panel_open check_variable = { APDC_eco_selected_group > 0 } }
 triggers = {
+APDC_eco_law_button_tax_1_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_tax_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_1 } }
+APDC_eco_law_icon_tax_1_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_tax_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_1 } } } }
+APDC_eco_law_icon_tax_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_tax_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_1 } } } } }
+APDC_eco_law_icon_tax_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_tax_2_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_tax_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_2 } }
+APDC_eco_law_icon_tax_2_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_tax_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_2 } } } }
+APDC_eco_law_icon_tax_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_tax_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_2 } } } } }
+APDC_eco_law_icon_tax_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_tax_3_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_tax_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_3 } }
+APDC_eco_law_icon_tax_3_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_tax_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_3 } } } }
+APDC_eco_law_icon_tax_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_tax_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_3 } } } } }
+APDC_eco_law_icon_tax_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_tax_4_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_tax_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_4 } }
+APDC_eco_law_icon_tax_4_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_tax_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_4 } } } }
+APDC_eco_law_icon_tax_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_tax_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_4 } } } } }
+APDC_eco_law_icon_tax_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_tax_5_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_tax_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_5 } }
+APDC_eco_law_icon_tax_5_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_tax_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_5 } } } }
+APDC_eco_law_icon_tax_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_tax_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_5 } } } } }
+APDC_eco_law_icon_tax_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_food_spending_1_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_food_spending_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_1 } }
+APDC_eco_law_icon_food_spending_1_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_food_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_1 } } } }
+APDC_eco_law_icon_food_spending_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_food_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_1 } } } } }
+APDC_eco_law_icon_food_spending_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_food_spending_2_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_food_spending_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_2 } }
+APDC_eco_law_icon_food_spending_2_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_food_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_2 } } } }
+APDC_eco_law_icon_food_spending_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_food_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_2 } } } } }
+APDC_eco_law_icon_food_spending_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_food_spending_3_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_food_spending_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_3 } }
+APDC_eco_law_icon_food_spending_3_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_food_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_3 } } } }
+APDC_eco_law_icon_food_spending_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_food_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_3 } } } } }
+APDC_eco_law_icon_food_spending_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_food_spending_4_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_food_spending_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_4 } }
+APDC_eco_law_icon_food_spending_4_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_food_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_4 } } } }
+APDC_eco_law_icon_food_spending_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_food_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_4 } } } } }
+APDC_eco_law_icon_food_spending_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_food_spending_5_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_food_spending_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_5 } }
+APDC_eco_law_icon_food_spending_5_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_food_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_5 } } } }
+APDC_eco_law_icon_food_spending_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_food_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_5 } } } } }
+APDC_eco_law_icon_food_spending_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_education_spending_1_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_education_spending_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_1 } }
+APDC_eco_law_icon_education_spending_1_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_education_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_1 } } } }
+APDC_eco_law_icon_education_spending_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_education_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_1 } } } } }
+APDC_eco_law_icon_education_spending_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_education_spending_2_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_education_spending_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_2 } }
+APDC_eco_law_icon_education_spending_2_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_education_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_2 } } } }
+APDC_eco_law_icon_education_spending_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_education_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_2 } } } } }
+APDC_eco_law_icon_education_spending_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_education_spending_3_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_education_spending_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_3 } }
+APDC_eco_law_icon_education_spending_3_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_education_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_3 } } } }
+APDC_eco_law_icon_education_spending_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_education_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_3 } } } } }
+APDC_eco_law_icon_education_spending_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_education_spending_4_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_education_spending_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_4 } }
+APDC_eco_law_icon_education_spending_4_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_education_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_4 } } } }
+APDC_eco_law_icon_education_spending_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_education_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_4 } } } } }
+APDC_eco_law_icon_education_spending_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_education_spending_5_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_education_spending_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_5 } }
+APDC_eco_law_icon_education_spending_5_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_education_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_5 } } } }
+APDC_eco_law_icon_education_spending_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_education_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_5 } } } } }
+APDC_eco_law_icon_education_spending_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_medical_spending_1_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_medical_spending_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_1 } }
+APDC_eco_law_icon_medical_spending_1_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_medical_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_1 } } } }
+APDC_eco_law_icon_medical_spending_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_medical_spending_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_1 } } } } }
+APDC_eco_law_icon_medical_spending_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_medical_spending_2_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_medical_spending_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_2 } }
+APDC_eco_law_icon_medical_spending_2_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_medical_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_2 } } } }
+APDC_eco_law_icon_medical_spending_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_medical_spending_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_2 } } } } }
+APDC_eco_law_icon_medical_spending_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_medical_spending_3_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_medical_spending_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_3 } }
+APDC_eco_law_icon_medical_spending_3_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_medical_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_3 } } } }
+APDC_eco_law_icon_medical_spending_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_medical_spending_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_3 } } } } }
+APDC_eco_law_icon_medical_spending_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_medical_spending_4_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_medical_spending_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_4 } }
+APDC_eco_law_icon_medical_spending_4_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_medical_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_4 } } } }
+APDC_eco_law_icon_medical_spending_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_medical_spending_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_4 } } } } }
+APDC_eco_law_icon_medical_spending_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_medical_spending_5_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_medical_spending_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_5 } }
+APDC_eco_law_icon_medical_spending_5_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_medical_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_5 } } } }
+APDC_eco_law_icon_medical_spending_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_medical_spending_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_5 } } } } }
+APDC_eco_law_icon_medical_spending_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_development_1_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_development_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_1 } }
+APDC_eco_law_icon_development_1_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_development_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_1 } } } }
+APDC_eco_law_icon_development_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_development_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_1 } } } } }
+APDC_eco_law_icon_development_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_development_2_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_development_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_2 } }
+APDC_eco_law_icon_development_2_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_development_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_2 } } } }
+APDC_eco_law_icon_development_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_development_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_2 } } } } }
+APDC_eco_law_icon_development_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_development_3_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_development_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_3 } }
+APDC_eco_law_icon_development_3_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_development_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_3 } } } }
+APDC_eco_law_icon_development_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_development_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_3 } } } } }
+APDC_eco_law_icon_development_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_development_4_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_development_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_4 } }
+APDC_eco_law_icon_development_4_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_development_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_4 } } } }
+APDC_eco_law_icon_development_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_development_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_4 } } } } }
+APDC_eco_law_icon_development_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_development_5_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_development_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_5 } }
+APDC_eco_law_icon_development_5_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_development_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_5 } } } }
+APDC_eco_law_icon_development_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_development_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_5 } } } } }
+APDC_eco_law_icon_development_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_research_1_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_research_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_1 } }
+APDC_eco_law_icon_research_1_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_research_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_1 } } } }
+APDC_eco_law_icon_research_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_research_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_1 } } } } }
+APDC_eco_law_icon_research_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_research_2_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_research_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_2 } }
+APDC_eco_law_icon_research_2_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_research_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_2 } } } }
+APDC_eco_law_icon_research_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_research_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_2 } } } } }
+APDC_eco_law_icon_research_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_research_3_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_research_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_3 } }
+APDC_eco_law_icon_research_3_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_research_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_3 } } } }
+APDC_eco_law_icon_research_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_research_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_3 } } } } }
+APDC_eco_law_icon_research_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_research_4_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_research_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_4 } }
+APDC_eco_law_icon_research_4_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_research_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_4 } } } }
+APDC_eco_law_icon_research_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_research_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_4 } } } } }
+APDC_eco_law_icon_research_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_research_5_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_research_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_5 } }
+APDC_eco_law_icon_research_5_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_research_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_5 } } } }
+APDC_eco_law_icon_research_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_research_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_5 } } } } }
+APDC_eco_law_icon_research_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_military_1_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_military_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_1 } }
+APDC_eco_law_icon_military_1_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_military_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_1 } } } }
+APDC_eco_law_icon_military_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_military_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_1 } } } } }
+APDC_eco_law_icon_military_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_military_2_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_military_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_2 } }
+APDC_eco_law_icon_military_2_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_military_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_2 } } } }
+APDC_eco_law_icon_military_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_military_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_2 } } } } }
+APDC_eco_law_icon_military_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_military_3_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_military_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_3 } }
+APDC_eco_law_icon_military_3_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_military_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_3 } } } }
+APDC_eco_law_icon_military_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_military_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_3 } } } } }
+APDC_eco_law_icon_military_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_military_4_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_military_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_4 } }
+APDC_eco_law_icon_military_4_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_military_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_4 } } } }
+APDC_eco_law_icon_military_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_military_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_4 } } } } }
+APDC_eco_law_icon_military_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_military_5_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_military_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_5 } }
+APDC_eco_law_icon_military_5_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_military_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_5 } } } }
+APDC_eco_law_icon_military_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_military_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_5 } } } } }
+APDC_eco_law_icon_military_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_investment_1_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_investment_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_1 } }
+APDC_eco_law_icon_investment_1_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_investment_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_1 } } } }
+APDC_eco_law_icon_investment_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_investment_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_1 } } } } }
+APDC_eco_law_icon_investment_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_investment_2_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_investment_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_2 } }
+APDC_eco_law_icon_investment_2_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_investment_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_2 } } } }
+APDC_eco_law_icon_investment_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_investment_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_2 } } } } }
+APDC_eco_law_icon_investment_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_investment_3_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_investment_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_3 } }
+APDC_eco_law_icon_investment_3_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_investment_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_3 } } } }
+APDC_eco_law_icon_investment_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_investment_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_3 } } } } }
+APDC_eco_law_icon_investment_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_investment_4_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_investment_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_4 } }
+APDC_eco_law_icon_investment_4_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_investment_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_4 } } } }
+APDC_eco_law_icon_investment_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_investment_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_4 } } } } }
+APDC_eco_law_icon_investment_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_investment_5_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_investment_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_5 } }
+APDC_eco_law_icon_investment_5_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_investment_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_5 } } } }
+APDC_eco_law_icon_investment_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_investment_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_5 } } } } }
+APDC_eco_law_icon_investment_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_distribution_1_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_distribution_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_1 } }
+APDC_eco_law_icon_distribution_1_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_distribution_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_1 } } } }
+APDC_eco_law_icon_distribution_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_distribution_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_1 } } } } }
+APDC_eco_law_icon_distribution_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_distribution_2_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_distribution_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_2 } }
+APDC_eco_law_icon_distribution_2_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_distribution_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_2 } } } }
+APDC_eco_law_icon_distribution_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_distribution_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_2 } } } } }
+APDC_eco_law_icon_distribution_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_distribution_3_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_distribution_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_3 } }
+APDC_eco_law_icon_distribution_3_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_distribution_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_3 } } } }
+APDC_eco_law_icon_distribution_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_distribution_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_3 } } } } }
+APDC_eco_law_icon_distribution_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_distribution_4_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_distribution_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_4 } }
+APDC_eco_law_icon_distribution_4_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_distribution_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_4 } } } }
+APDC_eco_law_icon_distribution_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_distribution_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_4 } } } } }
+APDC_eco_law_icon_distribution_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_distribution_5_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_distribution_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } has_idea = APDC_economic_system_central_planning_idea NOT = { has_idea = APDC_eco_distribution_5 } }
+APDC_eco_law_icon_distribution_5_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_distribution_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } has_idea = APDC_economic_system_central_planning_idea NOT = { has_idea = APDC_eco_distribution_5 } } } }
+APDC_eco_law_icon_distribution_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_distribution_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } has_idea = APDC_economic_system_central_planning_idea NOT = { has_idea = APDC_eco_distribution_5 } } } } }
+APDC_eco_law_icon_distribution_5_disabled_click_enabled = { always = no }
+APDC_eco_law_button_consumption_1_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } }
+APDC_eco_law_button_consumption_1_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_1 } }
+APDC_eco_law_icon_consumption_1_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } OR = { has_idea = APDC_eco_consumption_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_1 } } } }
+APDC_eco_law_icon_consumption_1_disabled_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } NOT = { OR = { has_idea = APDC_eco_consumption_1 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_1 } } } } }
+APDC_eco_law_icon_consumption_1_disabled_click_enabled = { always = no }
+APDC_eco_law_button_consumption_2_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } }
+APDC_eco_law_button_consumption_2_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_2 } }
+APDC_eco_law_icon_consumption_2_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } OR = { has_idea = APDC_eco_consumption_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_2 } } } }
+APDC_eco_law_icon_consumption_2_disabled_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } NOT = { OR = { has_idea = APDC_eco_consumption_2 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_2 } } } } }
+APDC_eco_law_icon_consumption_2_disabled_click_enabled = { always = no }
+APDC_eco_law_button_consumption_3_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } }
+APDC_eco_law_button_consumption_3_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_3 } }
+APDC_eco_law_icon_consumption_3_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } OR = { has_idea = APDC_eco_consumption_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_3 } } } }
+APDC_eco_law_icon_consumption_3_disabled_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } NOT = { OR = { has_idea = APDC_eco_consumption_3 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_3 } } } } }
+APDC_eco_law_icon_consumption_3_disabled_click_enabled = { always = no }
+APDC_eco_law_button_consumption_4_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } }
+APDC_eco_law_button_consumption_4_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_4 } }
+APDC_eco_law_icon_consumption_4_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } OR = { has_idea = APDC_eco_consumption_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_4 } } } }
+APDC_eco_law_icon_consumption_4_disabled_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } NOT = { OR = { has_idea = APDC_eco_consumption_4 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_4 } } } } }
+APDC_eco_law_icon_consumption_4_disabled_click_enabled = { always = no }
+APDC_eco_law_button_consumption_5_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } }
+APDC_eco_law_button_consumption_5_click_enabled = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_5 } }
+APDC_eco_law_icon_consumption_5_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } OR = { has_idea = APDC_eco_consumption_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_5 } } } }
+APDC_eco_law_icon_consumption_5_disabled_visible = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } NOT = { OR = { has_idea = APDC_eco_consumption_5 AND = { NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_5 } } } } }
+APDC_eco_law_icon_consumption_5_disabled_click_enabled = { always = no }
 APDC_eco_law_current_visible = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } }
-APDC_eco_law_button_click_enabled = { OR = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } AND = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } NOT = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } }
-OR = { NOT = { check_variable = { APDC_eco_selected_group = 9 } } AND = { APDC_eco_is_planned = yes check_variable = { APDC_eco_law_level = 5 } } AND = { APDC_eco_is_planned = no check_variable = { APDC_eco_law_level < 5 } } } } } }
-APDC_eco_law_icon_click_enabled = { OR = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } AND = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } NOT = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } }
-OR = { NOT = { check_variable = { APDC_eco_selected_group = 9 } } AND = { APDC_eco_is_planned = yes check_variable = { APDC_eco_law_level = 5 } } AND = { APDC_eco_is_planned = no check_variable = { APDC_eco_law_level < 5 } } } } } }
 }
 effects = {
-APDC_eco_law_button_click = { if = { limit = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } NOT = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } }
-OR = { NOT = { check_variable = { APDC_eco_selected_group = 9 } } AND = { APDC_eco_is_planned = yes check_variable = { APDC_eco_law_level = 5 } } AND = { APDC_eco_is_planned = no check_variable = { APDC_eco_law_level < 5 } } } }
-set_variable = { APDC_eco_requested_law = APDC_eco_law_level }
+APDC_eco_law_button_tax_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
 APDC_eco_change_law = yes
 clear_variable = APDC_eco_selected_group
 APDC_eco_sync_ui = yes
@@ -176,9 +761,440 @@ APDC_eco_sync_ui = yes
  
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
-APDC_eco_law_icon_click = { if = { limit = { NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } NOT = { OR = { AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_tax_1 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_tax_2 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_tax_3 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_tax_4 } AND = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_tax_5 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_food_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_food_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_food_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_food_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_food_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_education_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_education_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_education_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_education_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_education_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_medical_spending_1 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_medical_spending_2 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_medical_spending_3 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_medical_spending_4 } AND = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_medical_spending_5 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_development_1 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_development_2 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_development_3 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_development_4 } AND = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_development_5 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_research_1 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_research_2 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_research_3 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_research_4 } AND = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_research_5 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_military_1 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_military_2 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_military_3 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_military_4 } AND = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_military_5 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_investment_1 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_investment_2 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_investment_3 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_investment_4 } AND = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_investment_5 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_distribution_1 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_distribution_2 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_distribution_3 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_distribution_4 } AND = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_distribution_5 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } has_idea = APDC_eco_consumption_1 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } has_idea = APDC_eco_consumption_2 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } has_idea = APDC_eco_consumption_3 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } has_idea = APDC_eco_consumption_4 } AND = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } has_idea = APDC_eco_consumption_5 } } }
-OR = { NOT = { check_variable = { APDC_eco_selected_group = 9 } } AND = { APDC_eco_is_planned = yes check_variable = { APDC_eco_law_level = 5 } } AND = { APDC_eco_is_planned = no check_variable = { APDC_eco_law_level < 5 } } } }
-set_variable = { APDC_eco_requested_law = APDC_eco_law_level }
+APDC_eco_law_button_tax_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_tax_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_tax_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_tax_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 1 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_tax_next_date } NOT = { check_variable = { global.date < APDC_eco_law_tax_next_date } } } NOT = { has_idea = APDC_eco_tax_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_food_spending_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_food_spending_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_food_spending_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_food_spending_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_food_spending_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 2 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_food_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_food_spending_next_date } } } NOT = { has_idea = APDC_eco_food_spending_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_education_spending_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_education_spending_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_education_spending_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_education_spending_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_education_spending_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 3 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_education_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_education_spending_next_date } } } NOT = { has_idea = APDC_eco_education_spending_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_medical_spending_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_medical_spending_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_medical_spending_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_medical_spending_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_medical_spending_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 4 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_medical_spending_next_date } NOT = { check_variable = { global.date < APDC_eco_law_medical_spending_next_date } } } NOT = { has_idea = APDC_eco_medical_spending_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_development_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_development_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_development_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_development_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_development_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 5 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_development_next_date } NOT = { check_variable = { global.date < APDC_eco_law_development_next_date } } } NOT = { has_idea = APDC_eco_development_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_research_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_research_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_research_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_research_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_research_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 6 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_research_next_date } NOT = { check_variable = { global.date < APDC_eco_law_research_next_date } } } NOT = { has_idea = APDC_eco_research_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_military_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_military_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_military_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_military_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_military_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 7 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_military_next_date } NOT = { check_variable = { global.date < APDC_eco_law_military_next_date } } } NOT = { has_idea = APDC_eco_military_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_investment_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_investment_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_investment_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_investment_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_investment_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 8 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_investment_next_date } NOT = { check_variable = { global.date < APDC_eco_law_investment_next_date } } } NOT = { has_idea = APDC_eco_investment_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_distribution_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_distribution_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_distribution_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_distribution_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } NOT = { has_idea = APDC_economic_system_central_planning_idea } NOT = { has_idea = APDC_eco_distribution_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_distribution_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 9 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_distribution_next_date } NOT = { check_variable = { global.date < APDC_eco_law_distribution_next_date } } } has_idea = APDC_economic_system_central_planning_idea NOT = { has_idea = APDC_eco_distribution_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_consumption_1_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 1 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_1 } }
+set_variable = { APDC_eco_requested_law = 1 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_consumption_2_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 2 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_2 } }
+set_variable = { APDC_eco_requested_law = 2 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_consumption_3_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 3 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_3 } }
+set_variable = { APDC_eco_requested_law = 3 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_consumption_4_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 4 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_4 } }
+set_variable = { APDC_eco_requested_law = 4 }
+APDC_eco_change_law = yes
+clear_variable = APDC_eco_selected_group
+APDC_eco_sync_ui = yes
+}
+ 
+add_to_variable = { APDC_eco_ui_revision = 1 }
+}
+APDC_eco_law_button_consumption_5_click = { if = { limit = { check_variable = { APDC_eco_selected_group = 10 } check_variable = { APDC_eco_law_level = 5 } NOT = { has_political_power < 150 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { NOT = { has_variable = APDC_eco_law_consumption_next_date } NOT = { check_variable = { global.date < APDC_eco_law_consumption_next_date } } } NOT = { has_idea = APDC_eco_consumption_5 } }
+set_variable = { APDC_eco_requested_law = 5 }
 APDC_eco_change_law = yes
 clear_variable = APDC_eco_selected_group
 APDC_eco_sync_ui = yes
@@ -218,61 +1234,60 @@ array = APDC_eco_trade_partners index = APDC_eco_trade_index change_scope = yes 
 APDC_eco_purchase_ui = {
 context_type = player_context
 dirty = APDC_eco_ui_revision
-parent_window_name = "APDC_eco_purchase_hook"
 window_name = "APDC_eco_purchase"
-visible = { has_variable = APDC_eco_panel_open has_variable = APDC_eco_purchase_open }
+visible = { has_variable = APDC_eco_purchase_open }
 effects = {
 APDC_eco_qty_add_1_click = {
 add_to_variable = { APDC_eco_purchase_quantity = 1 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_remove_1_click = {
 add_to_variable = { APDC_eco_purchase_quantity = -1 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_add_10_click = {
 add_to_variable = { APDC_eco_purchase_quantity = 10 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_remove_10_click = {
 add_to_variable = { APDC_eco_purchase_quantity = -10 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_add_100_click = {
 add_to_variable = { APDC_eco_purchase_quantity = 100 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_remove_100_click = {
 add_to_variable = { APDC_eco_purchase_quantity = -100 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_add_1000_click = {
 add_to_variable = { APDC_eco_purchase_quantity = 1000 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_remove_1000_click = {
 add_to_variable = { APDC_eco_purchase_quantity = -1000 }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_qty_max_click = {
 set_variable = { APDC_eco_purchase_quantity = APDC_eco_purchase_stock }
-APDC_eco_prepare_purchase = yes APDC_eco_refresh_purchase_number_ui = yes
+APDC_eco_prepare_transaction = yes APDC_eco_refresh_purchase_number_ui = yes
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -282,8 +1297,16 @@ clear_variable = APDC_eco_purchase_open
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 APDC_eco_purchase_accept_click = {
-APDC_eco_purchase_equipment = yes
+APDC_eco_execute_transaction = yes
+if = { limit = { has_variable = APDC_eco_panel_open }
 APDC_eco_sync_ui = yes
+
+}
+else = {
+APDC_eco_refresh_purchase_number_ui = yes
+
+}
+
 
 add_to_variable = { APDC_eco_ui_revision = 1 }
 }
@@ -291,7 +1314,7 @@ add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 triggers = {
 APDC_eco_purchase_accept_click_enabled = {
-check_variable = { APDC_eco_purchase_quantity > 0 } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { check_variable = { APDC_eco_cash_m > APDC_eco_purchase_cost_m } AND = { check_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m } NOT = { check_variable = { APDC_eco_cash_k < APDC_eco_purchase_cost_k } } } }
+check_variable = { APDC_eco_purchase_quantity > 0 } OR = { AND = { OR = { check_variable = { APDC_eco_purchase_mode = 2 } check_variable = { APDC_eco_purchase_mode = 4 } } APDC_eco_disallows_private = no } AND = { NOT = { OR = { check_variable = { APDC_eco_purchase_mode = 2 } check_variable = { APDC_eco_purchase_mode = 4 } } } NOT = { check_variable = { APDC_eco_cash_m < 0 } } OR = { check_variable = { APDC_eco_cash_m > APDC_eco_purchase_cost_m } AND = { check_variable = { APDC_eco_cash_m = APDC_eco_purchase_cost_m } NOT = { check_variable = { APDC_eco_cash_k < APDC_eco_purchase_cost_k } } } } } }
 }
 
 }

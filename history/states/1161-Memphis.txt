@@ -4,14 +4,15 @@ state = {
 	provinces = {
 		7797
 	}
-	manpower = 174437
+	manpower = 3300824
 	resources = {
 		steel = 4
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -20,7 +21,17 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 3
+			APDC_medical_center = 2
+			APDC_office_park = 2
 			infrastructure = 3
+			APDC_isolation_wall = 5
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

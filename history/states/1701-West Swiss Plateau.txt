@@ -1,0 +1,39 @@
+state={
+	id=1701
+	name="STATE_1701"
+	provinces={
+		6683 9618 9620 9638 11604 18124 18145 18146 
+	}
+	manpower=1830367
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = SWI
+		controller = SWI
+		add_core_of = SWI
+		add_extra_state_shared_building_slots = 38
+		victory_points = { 9618 1 }
+		victory_points = { 9620 3 }
+		victory_points = { 9638 3 }
+		victory_points = { 11604 2 }
+		victory_points = { 18145 1 }
+		victory_points = { 18146 1 }
+		buildings = {
+			APDC_administrative_hub = 3
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			infrastructure = 3
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { aluminium = 8 }
+	state_category = metropolis
+}

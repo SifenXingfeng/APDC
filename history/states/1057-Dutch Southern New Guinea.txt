@@ -4,6 +4,7 @@ state = {
 	resources = {
 	}
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = INS
 		controller = INS
 		add_core_of = PNG
@@ -22,7 +23,11 @@ state = {
 		}
 		buildings = {
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1602
 		1617
@@ -33,7 +38,7 @@ state = {
 		10505
 		12457
 	}
-	manpower = 110543
-	state_category = rural
+	manpower = 3899998
+	state_category = large_island
 	local_supplies = 0.0
 }

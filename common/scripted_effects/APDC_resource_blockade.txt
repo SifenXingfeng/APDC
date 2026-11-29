@@ -1,0 +1,148 @@
+# Public country-scope API. The flag remains compatible with direct story scripts.
+APDC_begin_full_blockade = {
+    set_country_flag = APDC_fully_blockaded
+    APDC_resource_blockade_request_sync = yes
+}
+APDC_end_full_blockade = {
+    clr_country_flag = APDC_fully_blockaded
+    APDC_resource_blockade_request_sync = yes
+}
+APDC_resource_blockade_request_sync = {
+    hidden_effect = {
+        country_event = { id = apdc_resource_blockade.1 hours = 1 }
+    }
+}
+
+# Hidden carrier for the native market rule. The owning law's on_add does not
+# depend on whether the engine has already exposed the new idea to has_idea.
+APDC_native_trade_market_gate_enable = {
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_idea = APDC_native_trade_market_rule } }
+            add_ideas = APDC_native_trade_market_rule
+        }
+    }
+}
+APDC_native_trade_market_gate_disable = {
+    hidden_effect = {
+        if = {
+            limit = { has_idea = APDC_native_trade_market_rule }
+            remove_ideas = APDC_native_trade_market_rule
+        }
+    }
+}
+# Startup/old-save reconciliation; ordinary law changes use synchronous hooks.
+APDC_native_trade_market_gate_sync = {
+    hidden_effect = {
+        if = {
+            limit = { OR = { has_idea = uncontrolled_exports has_idea = autarkic_economy_improved } }
+            APDC_native_trade_market_gate_enable = yes
+        }
+        else_if = {
+            limit = { has_idea = APDC_native_trade_market_rule }
+            remove_ideas = APDC_native_trade_market_rule
+        }
+    }
+}
+
+# Must run in the embargo sender's own country event: ROOT = sender, FROM = target.
+# Origin 1 belongs to this system; origin 2 is an existing ordinary embargo.
+APDC_resource_blockade_ensure_from = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes FROM = { APDC_country_is_active = yes } }
+
+    if = {
+        limit = {
+            NOT = { tag = FROM }
+            FROM = { NOT = { APDC_can_import_strategic_resources = yes } }
+        }
+        if = {
+            limit = { NOT = { has_variable = APDC_resource_blockade_origin@FROM } }
+            if = {
+                limit = { is_embargoing = FROM }
+                set_variable = { APDC_resource_blockade_origin@FROM = 2 }
+            }
+            else = { set_variable = { APDC_resource_blockade_origin@FROM = 1 } }
+            add_to_array = { APDC_resource_blockade_targets = FROM }
+        }
+        if = {
+            limit = { NOT = { is_embargoing = FROM } }
+            # The native action observes the diplomacy hook too. Grant a strictly
+            # synchronous script-only exemption; no player input can run here.
+            set_country_flag = APDC_resource_blockade_native_action
+            # APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes FROM = { APDC_country_is_active = yes } }
+send_embargo = FROM
+}
+            clr_country_flag = APDC_resource_blockade_native_action
+            if = {
+                limit = {
+                    check_variable = { APDC_resource_blockade_origin@FROM = 1 }
+                    is_embargoing = FROM
+                }
+                FROM = {
+                    remove_opinion_modifier = { target = ROOT modifier = embargoed_us }
+                }
+            }
+            else_if = {
+                limit = {
+                    check_variable = { APDC_resource_blockade_origin@FROM = 2 }
+                    is_embargoing = FROM
+                }
+                # An external script removed an original embargo. Restore one
+                # native embargo penalty, without accumulating another copy.
+                # This branch never runs for an intact pre-existing embargo.
+                FROM = {
+                    remove_opinion_modifier = { target = ROOT modifier = embargoed_us }
+                    add_opinion_modifier = { target = ROOT modifier = embargoed_us }
+                }
+            }
+        }
+    }
+
+}
+}
+
+# ROOT must be the sender. Reverse iteration permits removing array entries.
+# Retained ordinary embargoes and their opinion modifiers are never removed.
+APDC_resource_blockade_release_inactive = {
+    set_temp_variable = { APDC_resource_blockade_i = APDC_resource_blockade_targets^num }
+    while_loop_effect = {
+        limit = { check_variable = { APDC_resource_blockade_i > 0 } }
+        subtract_from_temp_variable = { APDC_resource_blockade_i = 1 }
+        set_temp_variable = { APDC_resource_blockade_target = APDC_resource_blockade_targets^APDC_resource_blockade_i }
+        var:APDC_resource_blockade_target = {
+            if = {
+                limit = { APDC_can_import_strategic_resources = yes }
+                ROOT = {
+                    if = {
+                        limit = {
+                            check_variable = { APDC_resource_blockade_origin@PREV = 1 }
+                            is_embargoing = PREV
+                        }
+                        break_embargo = PREV
+                    }
+                    clear_variable = APDC_resource_blockade_origin@PREV
+                    remove_from_array = { array = APDC_resource_blockade_targets value = PREV }
+                }
+            }
+        }
+    }
+}
+
+# No all-pairs scan when no country is restricted. Only active targets fan out.
+APDC_resource_blockade_poll_world = {
+    every_country = {
+limit = { APDC_country_is_active = yes }
+
+        APDC_native_trade_market_gate_sync = yes
+        if = {
+            limit = { NOT = { APDC_can_import_strategic_resources = yes } }
+            APDC_resource_blockade_request_sync = yes
+        }
+        if = {
+            limit = { check_variable = { APDC_resource_blockade_targets^num > 0 } }
+            country_event = { id = apdc_resource_blockade.3 hours = 1 }
+        }
+    }
+}

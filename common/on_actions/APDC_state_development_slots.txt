@@ -1,0 +1,15 @@
+on_actions = {
+    on_startup = {
+        # New games already have the capacity in state history.
+        effect = { set_global_flag = APDC_state_development_slots_ready_v1 }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = { NOT = { has_global_flag = APDC_state_development_slots_ready_v1 } }
+                set_global_flag = APDC_state_development_slots_ready_v1
+                every_state = { APDC_migrate_state_development_opening_slots = yes }
+            }
+        }
+    }
+}

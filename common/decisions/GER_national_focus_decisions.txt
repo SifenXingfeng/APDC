@@ -3,7 +3,9 @@ GER_APDC_border_defense_assessment = {
 
 political_actions = {
     GER_APDC_arrest_uncontrollable_decision = {
-        allowed = { original_tag = GER }
+        allowed = {
+hidden_trigger = { APDC_country_is_active = yes }
+ original_tag = GER }
         available = { has_country_flag = GER_APDC_arrest_uncontrollable_decision_unlocked }
         visible = { has_country_flag = GER_APDC_arrest_uncontrollable_decision_unlocked }
         cost = 20
@@ -18,9 +20,11 @@ political_actions = {
             }
             every_country = {
                 limit = {
+APDC_country_is_active = yes
+
                     exists = yes
                     NOT = { tag = ROOT }
-                    OR = { original_tag = ALB original_tag = BEL original_tag = BUL original_tag = CAN original_tag = CRO original_tag = CZE original_tag = DEN original_tag = ENG original_tag = EST original_tag = FIN original_tag = FRA original_tag = GRE original_tag = HUN original_tag = ICE original_tag = ITA original_tag = LAT original_tag = LIT original_tag = LUX original_tag = MAC original_tag = MNT original_tag = HOL original_tag = NOR original_tag = POL original_tag = POR original_tag = ROM original_tag = SLO original_tag = SLV original_tag = SPR original_tag = SWE original_tag = TUR original_tag = USA }
+                    OR = { original_tag = ALB original_tag = BEL original_tag = BUL original_tag = CAN original_tag = CRO original_tag = CZE original_tag = NOR original_tag = ENG original_tag = EST original_tag = FIN original_tag = FRA original_tag = GRE original_tag = HUN original_tag = ICE original_tag = ITA original_tag = LAT original_tag = LIT original_tag = LUX original_tag = MAC original_tag = MNT original_tag = HOL original_tag = NOR original_tag = POL original_tag = POR original_tag = ROM original_tag = SLO original_tag = SLV original_tag = SPR original_tag = SWE original_tag = TUR original_tag = USA }
                 }
                 add_opinion_modifier = { target = ROOT modifier = GER_APDC_human_rights_condemnation_opinion }
             }

@@ -1,23 +1,30 @@
 state = {
 	id = 144
 	name = "STATE_144"
-	manpower = 142100
-	state_category = rural
+	manpower = 15560
+	state_category = large_town
 	resources = {
 		steel = 6
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = NOR
 		controller = NOR
 		add_core_of = NOR
 		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
 			infrastructure = 2
 			air_base = 1
 			192 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		38
 		192

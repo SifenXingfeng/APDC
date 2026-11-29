@@ -1,25 +1,34 @@
 state = {
 	id = 911
 	name = "STATE_911"
-	manpower = 497073
-	state_category = town
+	manpower = 37550
+	state_category = large_city
 	history = {
-		owner = DEN
-		controller = DEN
-		add_core_of = DEN
+		add_extra_state_shared_building_slots = 33
+		owner = NOR
+		controller = NOR
+		add_core_of = NOR
 		victory_points = {
 			3325
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
 			infrastructure = 3
 			industrial_complex = 1
-			dockyard = 1
+			dockyard = 2
 			3325 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 31.25 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3325
 		13259

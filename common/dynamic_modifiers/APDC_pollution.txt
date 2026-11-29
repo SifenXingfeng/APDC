@@ -1,0 +1,28 @@
+APDC_pollution_green = {
+    enable = { always = yes }
+    # No icon: hide the native state-modifier entry; effects still apply.
+    local_manpower = -0.10
+    local_supplies = -0.10
+    state_production_speed_buildings_factor = -0.25
+    APDC_local_population_cap_factor = -0.05
+}
+APDC_pollution_yellow = {
+    enable = { always = yes }
+    # No icon: hide the native state-modifier entry; effects still apply.
+    APDC_weekly_reconstruction_change = -0.005
+    local_manpower = -0.50
+    local_supplies = -0.60
+    supply_factor = -0.20
+    army_speed_factor_for_controller = -0.20
+    attrition = 0.10
+    local_org_regain = -0.20
+    dig_in_speed_factor = -0.20
+    state_production_speed_buildings_factor = -0.50
+    APDC_local_population_cap_factor = -0.25
+}
+APDC_pollution_red = {
+    enable = { always = yes }
+    # No icon: keep the native state-modifier entry hidden.
+    APDC_weekly_population_change = -0.10
+    APDC_weekly_reconstruction_change = -0.01
+}

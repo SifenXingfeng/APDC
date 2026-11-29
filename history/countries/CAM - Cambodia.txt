@@ -8,27 +8,45 @@ capital = 741 # Phnom Penh
 set_research_slots = 3
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.2.16"
 	election_frequency = 36
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 25
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 40
-	authoritarianism = 0
-	dictatorship = 35
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_free_market = yes
-APDC_add_liberalism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 10 conservatism = 90 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = CAM_APDC_2060_ed2b7a802c5c
+promote_character = { character = CAM_APDC_2060_ed2b7a802c5c ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:CAM_APDC_2060_ed2b7a802c5c }
+recruit_character = CAM_APDC_2060_df2e72a70ed2
+promote_character = { character = CAM_APDC_2060_df2e72a70ed2 ideology = strongman_developmentalism }
+set_variable = { APDC_document_party_leader_conservatism = token:CAM_APDC_2060_df2e72a70ed2 }
+promote_character = { character = CAM_APDC_2060_df2e72a70ed2 ideology = strongman_developmentalism }
+set_temp_variable = { apdc_nc_id = 26847 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 26847 }
+set_variable = { APDC_prime_minister_character = token:CAM_APDC_2060_df2e72a70ed2 }
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

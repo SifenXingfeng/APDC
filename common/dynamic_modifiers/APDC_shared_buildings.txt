@@ -1,0 +1,78 @@
+APDC_shared_efficiency_supercomputer_complex = {
+    enable = { always = yes }
+    APDC_building_output_science_factor = APDC_shared_efficiency_supercomputer_complex_effect_1
+    state_production_speed_APDC_research_center_factor = APDC_shared_efficiency_supercomputer_complex_effect_2
+}
+
+APDC_shared_efficiency_medical_complex = {
+    enable = { always = yes }
+    APDC_building_output_medical_factor = APDC_shared_efficiency_medical_complex_effect_1
+    state_production_speed_APDC_medical_center_factor = APDC_shared_efficiency_medical_complex_effect_2
+}
+
+APDC_shared_efficiency_civilian_industrial_complex = {
+    enable = { always = yes }
+    local_factory_energy_consumption = APDC_shared_efficiency_civilian_industrial_complex_effect_1
+    state_production_speed_industrial_complex_factor = APDC_shared_efficiency_civilian_industrial_complex_effect_2
+    state_repair_speed_industrial_complex_factor = APDC_shared_efficiency_civilian_industrial_complex_effect_3
+}
+
+APDC_shared_efficiency_military_industrial_complex = {
+    enable = { always = yes }
+    local_factory_energy_consumption = APDC_shared_efficiency_military_industrial_complex_effect_1
+    state_production_speed_arms_factory_factor = APDC_shared_efficiency_military_industrial_complex_effect_2
+    state_repair_speed_arms_factory_factor = APDC_shared_efficiency_military_industrial_complex_effect_3
+}
+
+APDC_shared_efficiency_dockyard_industrial_complex = {
+    enable = { always = yes }
+    local_factory_energy_consumption = APDC_shared_efficiency_dockyard_industrial_complex_effect_1
+    state_production_speed_dockyard_factor = APDC_shared_efficiency_dockyard_industrial_complex_effect_2
+    state_repair_speed_dockyard_factor = APDC_shared_efficiency_dockyard_industrial_complex_effect_3
+}
+
+APDC_shared_efficiency_basic_education_research_center = {
+    enable = { always = yes }
+    APDC_building_output_education_factor = APDC_shared_efficiency_basic_education_research_center_effect_1
+    state_production_speed_APDC_basic_education_school_factor = APDC_shared_efficiency_basic_education_research_center_effect_2
+}
+
+APDC_shared_efficiency_officer_education_base = {
+    enable = { always = yes }
+    APDC_building_output_defense_factor = APDC_shared_efficiency_officer_education_base_effect_1
+    state_production_speed_APDC_officer_school_factor = APDC_shared_efficiency_officer_education_base_effect_2
+}
+
+APDC_shared_efficiency_academy_of_social_sciences = {
+    enable = { always = yes }
+    APDC_building_output_society_factor = APDC_shared_efficiency_academy_of_social_sciences_effect_1
+    state_production_speed_APDC_social_sciences_school_factor = APDC_shared_efficiency_academy_of_social_sciences_effect_2
+}
+
+APDC_shared_efficiency_special_economic_zone = {
+    enable = { always = yes }
+    APDC_building_output_finance_factor = APDC_shared_efficiency_special_economic_zone_effect_1
+    state_production_speed_APDC_office_park_factor = APDC_shared_efficiency_special_economic_zone_effect_2
+}
+
+APDC_shared_efficiency_agricultural_research_center = {
+    enable = { always = yes }
+    APDC_building_output_food_factor = APDC_shared_efficiency_agricultural_research_center_effect_1
+    state_production_speed_APDC_agricultural_park_factor = APDC_shared_efficiency_agricultural_research_center_effect_2
+}
+
+APDC_shared_efficiency_mining_hub = {
+    enable = { always = yes }
+    state_resources_factor = APDC_shared_efficiency_mining_hub_effect_1
+    state_production_speed_infrastructure_factor = APDC_shared_efficiency_mining_hub_effect_2
+}
+
+APDC_shared_efficiency_government_building = {
+    enable = { always = yes }
+    APDC_building_output_political_power_factor = APDC_shared_efficiency_government_building_effect_1
+    state_production_speed_APDC_administrative_hub_factor = APDC_shared_efficiency_government_building_effect_2
+}
+APDC_administrative_political_power = {
+    enable = { always = yes }
+    political_power_gain = APDC_admin_pp
+}

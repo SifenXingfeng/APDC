@@ -14,11 +14,12 @@ state = {
 		6928
 		19615
 	}
-	manpower = 615836
+	manpower = 495285
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = KOR
 		controller = KOR
 		add_core_of = KOR
@@ -41,5 +42,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -6,15 +6,19 @@ state = {
 		12958
 		13813
 	}
-	manpower = 162667
+	manpower = 2510341
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ANG
 		controller = ANG
 		add_core_of = ANG
 		buildings = {
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			industrial_complex = 1
 			infrastructure = 1
 		}
 		victory_points = {
@@ -29,5 +33,9 @@ state = {
 			13813
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

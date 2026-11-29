@@ -1,0 +1,11 @@
+on_actions = {
+    on_monthly = { effect = {
+        if = { limit = {
+            has_global_flag = APDC_pollution_ready_v1
+            NOT = { has_global_flag = APDC_population_migration_monthly_lock }
+        }
+            set_global_flag = { flag = APDC_population_migration_monthly_lock value = 1 days = 7 }
+            set_global_flag = APDC_population_migration_pending
+        }
+    } }
+}

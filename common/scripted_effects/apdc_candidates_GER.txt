@@ -1,5 +1,8 @@
 # Native candidate definitions. Edit here; no build step.
 apdc_candidate_1_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1 }
@@ -11,24 +14,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_romy_riefenstahl }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = GER_APDC_romy_riefenstahl
+
+}
 }
 apdc_candidate_1_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = GER_APDC_romy_riefenstahl
+
+}
 }
 apdc_candidate_1_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1
+
+}
 }
 apdc_candidate_1_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1
+
+}
 }
 apdc_parl_appoint_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_2_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_2 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_2 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_2 }
@@ -40,24 +73,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_eugene_rugosa }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_2_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = GER_APDC_eugene_rugosa
+
+}
 }
 apdc_candidate_2_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = GER_APDC_eugene_rugosa
+
+}
 }
 apdc_candidate_2_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_2
+
+}
 }
 apdc_candidate_2_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_2
+
+}
 }
 apdc_parl_appoint_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 2 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_3_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_3 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_3 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_3 }
@@ -69,24 +132,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_3_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_3
+
+}
 }
 apdc_candidate_3_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_3
+
+}
 }
 apdc_candidate_3_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_3
+
+}
 }
 apdc_candidate_3_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_3
+
+}
 }
 apdc_parl_appoint_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 3 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_4_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_4 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_4 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_4 }
@@ -98,24 +191,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_4_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_4
+
+}
 }
 apdc_candidate_4_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_4
+
+}
 }
 apdc_candidate_4_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_4
+
+}
 }
 apdc_candidate_4_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_4
+
+}
 }
 apdc_parl_appoint_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 4 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_5_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_5 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_5 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_5 }
@@ -127,24 +250,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_5_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_5
+
+}
 }
 apdc_candidate_5_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_5
+
+}
 }
 apdc_candidate_5_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_5
+
+}
 }
 apdc_candidate_5_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_5
+
+}
 }
 apdc_parl_appoint_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 5 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_6_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_6 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_6 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_6 }
@@ -156,24 +309,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_6_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_6
+
+}
 }
 apdc_candidate_6_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_6
+
+}
 }
 apdc_candidate_6_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_6
+
+}
 }
 apdc_candidate_6_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_6
+
+}
 }
 apdc_parl_appoint_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 6 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_7_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_7 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_7 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_7 }
@@ -185,24 +368,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_7_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_7
+
+}
 }
 apdc_candidate_7_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_7
+
+}
 }
 apdc_candidate_7_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_7
+
+}
 }
 apdc_candidate_7_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_7
+
+}
 }
 apdc_parl_appoint_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 7 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_8_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_8 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_8 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_8 }
@@ -214,24 +427,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_8_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_8
+
+}
 }
 apdc_candidate_8_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_8
+
+}
 }
 apdc_candidate_8_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_8
+
+}
 }
 apdc_candidate_8_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_8
+
+}
 }
 apdc_parl_appoint_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 8 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_9_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_9 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_9 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_9 }
@@ -243,24 +486,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_9_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_9
+
+}
 }
 apdc_candidate_9_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_9
+
+}
 }
 apdc_candidate_9_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_9
+
+}
 }
 apdc_candidate_9_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_9
+
+}
 }
 apdc_parl_appoint_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 9 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_10_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_10 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_10 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_10 }
@@ -272,24 +545,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_10_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_10
+
+}
 }
 apdc_candidate_10_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_10
+
+}
 }
 apdc_candidate_10_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_10
+
+}
 }
 apdc_candidate_10_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_10
+
+}
 }
 apdc_parl_appoint_10 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 10 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_11_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_11 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_11 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_11 }
@@ -301,24 +604,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_11_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_11
+
+}
 }
 apdc_candidate_11_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_11
+
+}
 }
 apdc_candidate_11_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_11
+
+}
 }
 apdc_candidate_11_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_11
+
+}
 }
 apdc_parl_appoint_11 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 11 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_12_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_12 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_12 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_12 }
@@ -330,24 +663,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_12_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_12
+
+}
 }
 apdc_candidate_12_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_12
+
+}
 }
 apdc_candidate_12_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_12
+
+}
 }
 apdc_candidate_12_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_12
+
+}
 }
 apdc_parl_appoint_12 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 12 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_13_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_13 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_13 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_13 }
@@ -359,24 +722,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_13_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_13
+
+}
 }
 apdc_candidate_13_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_13
+
+}
 }
 apdc_candidate_13_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_13
+
+}
 }
 apdc_candidate_13_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_13
+
+}
 }
 apdc_parl_appoint_13 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 13 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_14_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_14 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_14 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_14 }
@@ -388,24 +781,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_14_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_14
+
+}
 }
 apdc_candidate_14_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_14
+
+}
 }
 apdc_candidate_14_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_14
+
+}
 }
 apdc_candidate_14_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_14
+
+}
 }
 apdc_parl_appoint_14 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 14 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_15_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_15 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_15 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_15 }
@@ -417,24 +840,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_15_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_15
+
+}
 }
 apdc_candidate_15_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_15
+
+}
 }
 apdc_candidate_15_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_15
+
+}
 }
 apdc_candidate_15_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_15
+
+}
 }
 apdc_parl_appoint_15 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 15 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_16_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_16 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_16 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_16 }
@@ -446,24 +899,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_16_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_16
+
+}
 }
 apdc_candidate_16_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_16
+
+}
 }
 apdc_candidate_16_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_16
+
+}
 }
 apdc_candidate_16_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_16
+
+}
 }
 apdc_parl_appoint_16 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 16 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_17_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_17 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_17 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_17 }
@@ -475,24 +958,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_17_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_17
+
+}
 }
 apdc_candidate_17_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_17
+
+}
 }
 apdc_candidate_17_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_17
+
+}
 }
 apdc_candidate_17_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_17
+
+}
 }
 apdc_parl_appoint_17 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 17 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_18_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_18 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_18 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_18 }
@@ -504,24 +1017,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_18_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_18
+
+}
 }
 apdc_candidate_18_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_18
+
+}
 }
 apdc_candidate_18_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_18
+
+}
 }
 apdc_candidate_18_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_18
+
+}
 }
 apdc_parl_appoint_18 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 18 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_19_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_19 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_19 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_19 }
@@ -533,24 +1076,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_19_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_19
+
+}
 }
 apdc_candidate_19_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_19
+
+}
 }
 apdc_candidate_19_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_19
+
+}
 }
 apdc_candidate_19_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_19
+
+}
 }
 apdc_parl_appoint_19 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 19 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_20_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_20 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_20 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_20 }
@@ -562,24 +1135,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_20_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_20
+
+}
 }
 apdc_candidate_20_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_20
+
+}
 }
 apdc_candidate_20_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_20
+
+}
 }
 apdc_candidate_20_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_20
+
+}
 }
 apdc_parl_appoint_20 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 20 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_21_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_21 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_21 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_21 }
@@ -591,24 +1194,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_21_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_21
+
+}
 }
 apdc_candidate_21_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_21
+
+}
 }
 apdc_candidate_21_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_21
+
+}
 }
 apdc_candidate_21_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_21
+
+}
 }
 apdc_parl_appoint_21 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 21 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_22_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_22 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_22 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_22 }
@@ -620,24 +1253,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_22_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_22
+
+}
 }
 apdc_candidate_22_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_22
+
+}
 }
 apdc_candidate_22_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_22
+
+}
 }
 apdc_candidate_22_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_22
+
+}
 }
 apdc_parl_appoint_22 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 22 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_23_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_23 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_23 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_23 }
@@ -649,24 +1312,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_23_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_23
+
+}
 }
 apdc_candidate_23_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_23
+
+}
 }
 apdc_candidate_23_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_23
+
+}
 }
 apdc_candidate_23_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_23
+
+}
 }
 apdc_parl_appoint_23 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 23 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_24_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_24 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_24 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_24 }
@@ -678,24 +1371,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_24_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_24
+
+}
 }
 apdc_candidate_24_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_24
+
+}
 }
 apdc_candidate_24_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_24
+
+}
 }
 apdc_candidate_24_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_24
+
+}
 }
 apdc_parl_appoint_24 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 24 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_25_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_25 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_25 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_25 }
@@ -707,24 +1430,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_25_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_25
+
+}
 }
 apdc_candidate_25_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_25
+
+}
 }
 apdc_candidate_25_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_25
+
+}
 }
 apdc_candidate_25_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_25
+
+}
 }
 apdc_parl_appoint_25 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 25 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_26_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_26 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_26 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_26 }
@@ -736,24 +1489,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_26_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_26
+
+}
 }
 apdc_candidate_26_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_26
+
+}
 }
 apdc_candidate_26_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_26
+
+}
 }
 apdc_candidate_26_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_26
+
+}
 }
 apdc_parl_appoint_26 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 26 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_27_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_27 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_27 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_27 }
@@ -765,24 +1548,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_27_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_27
+
+}
 }
 apdc_candidate_27_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_27
+
+}
 }
 apdc_candidate_27_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_27
+
+}
 }
 apdc_candidate_27_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_27
+
+}
 }
 apdc_parl_appoint_27 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 27 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_28_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_28 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_28 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_28 }
@@ -794,24 +1607,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_28_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_28
+
+}
 }
 apdc_candidate_28_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_28
+
+}
 }
 apdc_candidate_28_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_28
+
+}
 }
 apdc_candidate_28_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_28
+
+}
 }
 apdc_parl_appoint_28 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 28 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_29_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_29 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_29 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_29 }
@@ -823,24 +1666,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_29_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_29
+
+}
 }
 apdc_candidate_29_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_29
+
+}
 }
 apdc_candidate_29_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_29
+
+}
 }
 apdc_candidate_29_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_29
+
+}
 }
 apdc_parl_appoint_29 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 29 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_30_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_30 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_30 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_30 }
@@ -852,24 +1725,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_30_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_30
+
+}
 }
 apdc_candidate_30_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_30
+
+}
 }
 apdc_candidate_30_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_30
+
+}
 }
 apdc_candidate_30_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_30
+
+}
 }
 apdc_parl_appoint_30 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 30 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_31_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_31 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_31 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_31 }
@@ -881,24 +1784,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_31_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_31
+
+}
 }
 apdc_candidate_31_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_31
+
+}
 }
 apdc_candidate_31_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_31
+
+}
 }
 apdc_candidate_31_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_31
+
+}
 }
 apdc_parl_appoint_31 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 31 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_32_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_32 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_32 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_32 }
@@ -910,24 +1843,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_32_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_32
+
+}
 }
 apdc_candidate_32_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_32
+
+}
 }
 apdc_candidate_32_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_32
+
+}
 }
 apdc_candidate_32_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_32
+
+}
 }
 apdc_parl_appoint_32 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 32 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_33_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_33 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_33 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_33 }
@@ -939,24 +1902,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_33_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_33
+
+}
 }
 apdc_candidate_33_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_33
+
+}
 }
 apdc_candidate_33_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_33
+
+}
 }
 apdc_candidate_33_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_33
+
+}
 }
 apdc_parl_appoint_33 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 33 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_34_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_34 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_34 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_34 }
@@ -968,24 +1961,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_34_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_34
+
+}
 }
 apdc_candidate_34_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_34
+
+}
 }
 apdc_candidate_34_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_34
+
+}
 }
 apdc_candidate_34_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_34
+
+}
 }
 apdc_parl_appoint_34 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 34 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_35_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_35 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_35 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_35 }
@@ -997,24 +2020,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_35_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_35
+
+}
 }
 apdc_candidate_35_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_35
+
+}
 }
 apdc_candidate_35_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_35
+
+}
 }
 apdc_candidate_35_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_35
+
+}
 }
 apdc_parl_appoint_35 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 35 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_36_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_36 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_36 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_36 }
@@ -1026,24 +2079,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_36_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_36
+
+}
 }
 apdc_candidate_36_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_36
+
+}
 }
 apdc_candidate_36_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_36
+
+}
 }
 apdc_candidate_36_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_36
+
+}
 }
 apdc_parl_appoint_36 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 36 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_37_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_37 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_37 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_37 }
@@ -1055,24 +2138,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_37_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_37
+
+}
 }
 apdc_candidate_37_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_37
+
+}
 }
 apdc_candidate_37_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_37
+
+}
 }
 apdc_candidate_37_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_37
+
+}
 }
 apdc_parl_appoint_37 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 37 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_38_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_38 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_38 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_38 }
@@ -1084,24 +2197,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_38_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_38
+
+}
 }
 apdc_candidate_38_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_38
+
+}
 }
 apdc_candidate_38_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_38
+
+}
 }
 apdc_candidate_38_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_38
+
+}
 }
 apdc_parl_appoint_38 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 38 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_39_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_39 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_39 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_39 }
@@ -1113,24 +2256,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_39_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_39
+
+}
 }
 apdc_candidate_39_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_39
+
+}
 }
 apdc_candidate_39_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_39
+
+}
 }
 apdc_candidate_39_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_39
+
+}
 }
 apdc_parl_appoint_39 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 39 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_40_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_40 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_40 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_40 }
@@ -1142,24 +2315,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_40_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_40
+
+}
 }
 apdc_candidate_40_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_40
+
+}
 }
 apdc_candidate_40_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_40
+
+}
 }
 apdc_candidate_40_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_40
+
+}
 }
 apdc_parl_appoint_40 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 40 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_41_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_41 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_41 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_41 }
@@ -1171,24 +2374,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_41_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_41
+
+}
 }
 apdc_candidate_41_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_41
+
+}
 }
 apdc_candidate_41_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_41
+
+}
 }
 apdc_candidate_41_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_41
+
+}
 }
 apdc_parl_appoint_41 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 41 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_42_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_42 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_42 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_42 }
@@ -1200,24 +2433,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_42_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_42
+
+}
 }
 apdc_candidate_42_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_42
+
+}
 }
 apdc_candidate_42_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_42
+
+}
 }
 apdc_candidate_42_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_42
+
+}
 }
 apdc_parl_appoint_42 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 42 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_43_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_43 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_43 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_43 }
@@ -1229,24 +2492,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_43_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_43
+
+}
 }
 apdc_candidate_43_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_43
+
+}
 }
 apdc_candidate_43_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_43
+
+}
 }
 apdc_candidate_43_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_43
+
+}
 }
 apdc_parl_appoint_43 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 43 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_44_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_44 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_44 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_44 }
@@ -1258,24 +2551,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_44_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_44
+
+}
 }
 apdc_candidate_44_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_44
+
+}
 }
 apdc_candidate_44_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_44
+
+}
 }
 apdc_candidate_44_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_44
+
+}
 }
 apdc_parl_appoint_44 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 44 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_45_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_45 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_45 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_45 }
@@ -1287,24 +2610,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_45_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_45
+
+}
 }
 apdc_candidate_45_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_45
+
+}
 }
 apdc_candidate_45_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_45
+
+}
 }
 apdc_candidate_45_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_45
+
+}
 }
 apdc_parl_appoint_45 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 45 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_46_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_46 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_46 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_46 }
@@ -1316,24 +2669,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_46_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_46
+
+}
 }
 apdc_candidate_46_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_46
+
+}
 }
 apdc_candidate_46_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_46
+
+}
 }
 apdc_candidate_46_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_46
+
+}
 }
 apdc_parl_appoint_46 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 46 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_47_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_47 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_47 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_47 }
@@ -1345,24 +2728,54 @@ if = {
 limit = { OR = { original_tag = GER } }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_47_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_47
+
+}
 }
 apdc_candidate_47_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_47
+
+}
 }
 apdc_candidate_47_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_47
+
+}
 }
 apdc_candidate_47_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_47
+
+}
 }
 apdc_parl_appoint_47 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 47 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1077_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1077 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1077 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1077 }
@@ -1374,24 +2787,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_alexis_richter }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1077_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1077
+
+}
 }
 apdc_candidate_1077_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1077
+
+}
 }
 apdc_candidate_1077_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1077
+
+}
 }
 apdc_candidate_1077_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1077
+
+}
 }
 apdc_parl_appoint_1077 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1077 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1078_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1078 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1078 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1078 }
@@ -1403,24 +2846,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_doc_779349af9bbf }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1078_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1078
+
+}
 }
 apdc_candidate_1078_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1078
+
+}
 }
 apdc_candidate_1078_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1078
+
+}
 }
 apdc_candidate_1078_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1078
+
+}
 }
 apdc_parl_appoint_1078 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1078 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1079_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1079 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1079 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1079 }
@@ -1432,24 +2905,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_doc_8b01921a6606 }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1079_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1079
+
+}
 }
 apdc_candidate_1079_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1079
+
+}
 }
 apdc_candidate_1079_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1079
+
+}
 }
 apdc_candidate_1079_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1079
+
+}
 }
 apdc_parl_appoint_1079 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1079 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1080_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1080 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1080 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1080 }
@@ -1461,24 +2964,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_felix_koch }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1080_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1080
+
+}
 }
 apdc_candidate_1080_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1080
+
+}
 }
 apdc_candidate_1080_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1080
+
+}
 }
 apdc_candidate_1080_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1080
+
+}
 }
 apdc_parl_appoint_1080 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1080 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1081_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1081 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1081 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1081 }
@@ -1490,24 +3023,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_gilfa_ulrich }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1081_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1081
+
+}
 }
 apdc_candidate_1081_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1081
+
+}
 }
 apdc_candidate_1081_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1081
+
+}
 }
 apdc_candidate_1081_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1081
+
+}
 }
 apdc_parl_appoint_1081 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1081 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1082_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1082 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1082 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1082 }
@@ -1519,24 +3082,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_ilan_walter }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1082_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1082
+
+}
 }
 apdc_candidate_1082_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1082
+
+}
 }
 apdc_candidate_1082_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1082
+
+}
 }
 apdc_candidate_1082_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1082
+
+}
 }
 apdc_parl_appoint_1082 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1082 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1083_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1083 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1083 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1083 }
@@ -1548,24 +3141,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_johann_strauss }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1083_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1083
+
+}
 }
 apdc_candidate_1083_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1083
+
+}
 }
 apdc_candidate_1083_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1083
+
+}
 }
 apdc_candidate_1083_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1083
+
+}
 }
 apdc_parl_appoint_1083 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1083 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1084_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1084 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1084 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1084 }
@@ -1577,24 +3200,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_karl_hoffmann }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1084_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1084
+
+}
 }
 apdc_candidate_1084_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1084
+
+}
 }
 apdc_candidate_1084_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1084
+
+}
 }
 apdc_candidate_1084_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1084
+
+}
 }
 apdc_parl_appoint_1084 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1084 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1085_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1085 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1085 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1085 }
@@ -1606,24 +3259,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_lukas_baumann }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1085_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1085
+
+}
 }
 apdc_candidate_1085_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1085
+
+}
 }
 apdc_candidate_1085_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1085
+
+}
 }
 apdc_candidate_1085_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1085
+
+}
 }
 apdc_parl_appoint_1085 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1085 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1086_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1086 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1086 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1086 }
@@ -1635,24 +3318,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_rudolf_von_oberstein }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1086_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1086
+
+}
 }
 apdc_candidate_1086_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1086
+
+}
 }
 apdc_candidate_1086_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1086
+
+}
 }
 apdc_candidate_1086_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1086
+
+}
 }
 apdc_parl_appoint_1086 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1086 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_candidate_1087_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_name = token:apdc_parl_candidate_1087 }
 set_temp_variable = { apdc_nc_portrait = token:GFX_apdc_parl_portrait_1087 }
 set_temp_variable = { apdc_nc_member_text = token:apdc_parl_member_traits_1087 }
@@ -1664,24 +3377,54 @@ if = {
 limit = { OR = { original_tag = GER } has_character = GER_APDC_wilden_kurz }
 set_temp_variable = { apdc_nc_visible = 1 }
 }
+
+}
 }
 apdc_candidate_1087_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_member_1087
+
+}
 }
 apdc_candidate_1087_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_member_1087
+
+}
 }
 apdc_candidate_1087_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 add_ideas = apdc_parl_chief_1087
+
+}
 }
 apdc_candidate_1087_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 remove_ideas = apdc_parl_chief_1087
+
+}
 }
 apdc_parl_appoint_1087 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_candidate = 1087 }
 apdc_parl_appoint_selected = yes
+
+}
 }
 apdc_register_candidates_GER = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_temp_variable = { apdc_nc_id = 1 }
 apdc_register_candidate = yes
 set_temp_variable = { apdc_nc_id = 2 }
@@ -1798,4 +3541,6 @@ set_temp_variable = { apdc_nc_id = 1086 }
 apdc_register_candidate = yes
 set_temp_variable = { apdc_nc_id = 1087 }
 apdc_register_candidate = yes
+
+}
 }

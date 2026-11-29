@@ -2,11 +2,12 @@ state = {
 	id = 647
 	name = "STATE_647"
 	state_category = small_island
-	manpower = 12100
+	manpower = 12388
 	resources = {
 		aluminium = 5
 	}
 	history = {
+		add_extra_state_shared_building_slots = 6
 		owner = PLU
 		controller = PLU
 		add_core_of = FSM
@@ -16,6 +17,10 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
 			infrastructure = 2
 			air_base = 1
 			4357 = {
@@ -28,7 +33,11 @@ state = {
 		strategic_province_location = {
 			defensible_coastline = 4357
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4357
 		12103

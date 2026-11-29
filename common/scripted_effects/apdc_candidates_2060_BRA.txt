@@ -1,0 +1,75 @@
+# Native 2060 chief-office metadata; authored independently of legacy JSON.
+apdc_candidate_23239_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { apdc_nc_name = token:BRA_anton_araujo }
+set_temp_variable = { apdc_nc_portrait = token:GFX_APDC_south_america_generic_political_male_6 }
+set_temp_variable = { apdc_nc_character = token:BRA_anton_araujo }
+set_temp_variable = { apdc_nc_party = 5 }
+set_temp_variable = { apdc_nc_member_only = 0 }
+if = { limit = { original_tag = BRA has_character = BRA_anton_araujo } set_temp_variable = { apdc_nc_visible = 1 } }
+
+}
+}
+apdc_candidate_23239_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_23239_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_23239_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_23239_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_64087_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { apdc_nc_name = token:BRA_mora_cardoso }
+set_temp_variable = { apdc_nc_portrait = token:GFX_APDC_south_america_generic_political_female_6 }
+set_temp_variable = { apdc_nc_character = token:BRA_mora_cardoso }
+set_temp_variable = { apdc_nc_party = 5 }
+set_temp_variable = { apdc_nc_member_only = 0 }
+if = { limit = { original_tag = BRA has_character = BRA_mora_cardoso } set_temp_variable = { apdc_nc_visible = 1 } }
+
+}
+}
+apdc_candidate_64087_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_64087_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_64087_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_64087_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}

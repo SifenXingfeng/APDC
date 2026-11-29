@@ -1,0 +1,36 @@
+set_technology = { APDC_land_units_bootstrap = 1 }
+set_oob = "APDC_empty"
+capital = 1661 # Monaco
+set_research_slots = 2
+set_convoys = 0
+set_stability = 0.5
+set_war_support = 0.5
+set_politics = { ruling_party = conservatism last_election = "2060.1.1" election_frequency = 48 elections_allowed = yes }
+
+# APDC political reference 2026-11-27 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 10 liberalism = 0 conservatism = 90 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = MCO_APDC_2060_6831cce3c006
+promote_character = { character = MCO_APDC_2060_6831cce3c006 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:MCO_APDC_2060_6831cce3c006 }
+recruit_character = MCO_APDC_2060_afdb11aa03f4
+promote_character = { character = MCO_APDC_2060_afdb11aa03f4 ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:MCO_APDC_2060_afdb11aa03f4 }
+set_temp_variable = { apdc_nc_id = 79003 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 79003 }
+set_variable = { APDC_prime_minister_character = token:MCO_APDC_2060_afdb11aa03f4 }
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-27 END

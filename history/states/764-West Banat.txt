@@ -1,9 +1,10 @@
 state = {
 	id = 764
 	name = "STATE_764"
-	manpower = 585579
-	state_category = rural
+	manpower = 1112056
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = YUG
 		controller = YUG
 		add_core_of = YUG
@@ -16,9 +17,14 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		614
 		3614

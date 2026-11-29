@@ -1,14 +1,15 @@
 state = {
 	id = 1060
 	name = "STATE_1060"
-	manpower = 1023100
-	state_category = town
+	manpower = 3218717
+	state_category = metropolis
 	resources = {
 		rubber = 40
 		steel = 2
 		aluminium = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MAL
 		controller = MAL
 		add_core_of = MAL
@@ -29,13 +30,21 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
 			13376 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4424
 		10313

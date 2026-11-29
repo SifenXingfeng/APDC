@@ -1,0 +1,54 @@
+APDC_region_spec_capital = {
+enable = { always = yes }
+state_production_speed_buildings_factor = 0.50
+local_factory_energy_consumption = -0.25
+local_factory_energy_consumption_per_infrastructure = -0.25
+}
+
+APDC_region_spec_downtown = {
+enable = { always = yes }
+state_production_speed_APDC_basic_education_school_factor = 0.25
+state_production_speed_APDC_officer_school_factor = 0.25
+state_production_speed_APDC_social_sciences_school_factor = 0.25
+state_production_speed_APDC_research_center_factor = 0.25
+state_production_speed_APDC_medical_center_factor = 0.25
+state_production_speed_APDC_office_park_factor = 0.25
+state_production_speed_APDC_administrative_hub_factor = 0.25
+}
+
+APDC_region_spec_industrial = {
+enable = { always = yes }
+state_production_speed_industrial_complex_factor = 0.25
+state_production_speed_arms_factory_factor = 0.25
+state_production_speed_dockyard_factor = 0.25
+}
+
+APDC_region_spec_suburb = {
+enable = { always = yes }
+state_production_speed_bunker_factor = 0.25
+state_production_speed_coastal_bunker_factor = 0.25
+state_production_speed_APDC_agricultural_park_factor = 0.25
+state_production_speed_infrastructure_factor = 0.25
+}
+
+APDC_region_spec_military = {
+enable = { always = yes }
+resistance_target = -0.20
+resistance_growth = -0.25
+resistance_activity = -0.25
+resistance_garrison_penetration_chance = -0.50
+resistance_damage_to_garrison = -0.25
+required_garrison_factor = 0.25
+local_factory_sabotage = -0.25
+state_production_speed_buildings_factor = -0.25
+local_non_core_manpower = 0.15
+}
+
+APDC_region_spec_contract = {
+enable = { always = yes }
+recruitable_population_factor = -1.00
+local_factories = -1.00
+state_resources_factor = -1.00
+local_supplies = -1.00
+state_production_speed_buildings_factor = -1.00
+}

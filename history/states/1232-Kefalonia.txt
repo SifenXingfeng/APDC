@@ -5,20 +5,25 @@ state = {
 		1106
 		10203
 	}
-	manpower = 117062
+	manpower = 674824
 	resources = {
 		chromium = 2
 		steel = 2
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = GRE
 		controller = GRE
 		add_core_of = GRE
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -53,14 +53,15 @@ state = {
 		19895
 		19915
 	}
-	manpower = 36011699
+	manpower = 592
 	resources = {
 		steel = 1
 	}
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = PRC
@@ -264,5 +265,9 @@ state = {
 			}
 			dockyard = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 72.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -10,11 +10,12 @@ state = {
 		19553
 		19666
 	}
-	manpower = 1913702
+	manpower = 191532
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -39,9 +40,15 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_purification_tower = 3
+			arms_factory = 2
+			dockyard = 6
 			infrastructure = 2
-			industrial_complex = 1
-		}
+			industrial_complex = 3
+				APDC_isolation_wall = 4
+	}
 		set_state_flag = GDP_regions_fujian
 		set_variable = {
 			china_state_ref = 34
@@ -49,5 +56,9 @@ state = {
 		set_variable = {
 			china_region_ref = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,9 +1,10 @@
 state = {
 	id = 760
 	name = "STATE_760"
-	manpower = 700000
-	state_category = rural
+	manpower = 1713683
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -12,8 +13,11 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 1
+			industrial_complex = 5
 			infrastructure = 2
-			arms_factory = 1
 		}
 		set_variable = {
 			china_state_ref = 43
@@ -22,7 +26,11 @@ state = {
 			china_region_ref = 5
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	local_supplies = 0.0
 	buildings_max_level_factor = 1.000
 	provinces = {

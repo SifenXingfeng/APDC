@@ -1,9 +1,10 @@
 state = {
 	id = 721
 	name = "STATE_721"
-	manpower = 455604
-	state_category = pastoral
+	manpower = 1111351
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = TML
 		controller = TML
 		add_core_of = TML
@@ -12,6 +13,7 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
 			infrastructure = 2
 			12190 = {
 				naval_base = 1
@@ -20,7 +22,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1326
 		12178

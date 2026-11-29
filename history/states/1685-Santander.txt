@@ -1,0 +1,28 @@
+state={
+	id=1685
+	name="STATE_1685"
+	provinces={
+		2363 2509 2520 2660 7993 12845 15327 15516 15623 17362 
+	}
+	manpower=3038157
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = COL
+		controller = COL
+		add_core_of = COL
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 2363 5 }
+		victory_points = { 2660 2 }
+		victory_points = { 15327 5 }
+		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			infrastructure = 2
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	state_category = large_city
+}

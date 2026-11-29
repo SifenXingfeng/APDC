@@ -1,9 +1,10 @@
 state = {
 	id = 238
 	name = "STATE_238"
-	manpower = 556677
-	state_category = rural
+	manpower = 974594
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -16,9 +17,15 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			industrial_complex = 2
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		426
 		775

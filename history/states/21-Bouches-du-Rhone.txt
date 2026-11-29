@@ -1,12 +1,13 @@
 state = {
 	id = 21
 	name = "STATE_21"
-	manpower = 1670310
+	manpower = 2528520
 	resources = {
 		aluminium = 60
 	}
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = FRA
 		controller = FRA
 		add_core_of = FRA
@@ -19,10 +20,13 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 1
-			dockyard = 1
-			arms_factory = 1
 			fuel_silo = 1
 			air_base = 10
 			11834 = {
@@ -30,7 +34,11 @@ state = {
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		958
 		3762

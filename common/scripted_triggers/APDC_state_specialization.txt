@@ -1,0 +1,68 @@
+APDC_spec_is_capital = {
+is_capital = yes
+}
+
+APDC_spec_owned = {
+is_owned_by = ROOT
+}
+
+APDC_spec_can_edit = {
+APDC_spec_owned = yes
+NOT = { is_owned_by = ZZZ }
+APDC_spec_is_capital = no
+NOT = { check_variable = { APDC_spec_mode = 6 } }
+NOT = { check_variable = { APDC_spec_mode = 1 } }
+NOT = { check_variable = { APDC_spec_mode = 7 } }
+}
+
+APDC_spec_can_pay = {
+ROOT = { NOT = { has_political_power < 50 } }
+}
+
+APDC_spec_auto_needs_military = {
+NOT = { is_core_of = OWNER } OR = { resistance > 50 compliance < 50 }
+}
+
+APDC_spec_auto_military_changed = {
+OR = { AND = { check_variable = { APDC_spec_result = 5 } NOT = { APDC_spec_auto_needs_military = yes } } AND = { NOT = { check_variable = { APDC_spec_result = 5 } } APDC_spec_auto_needs_military = yes } }
+}
+
+APDC_spec_eligible_downtown = {
+OR = { has_state_category = city has_state_category = large_city has_state_category = metropolis has_state_category = megalopolis }
+}
+
+APDC_spec_eligible_industrial = {
+OR = { has_state_category = large_island has_state_category = town has_state_category = large_town has_state_category = city has_state_category = large_city }
+}
+
+APDC_spec_eligible_suburb = {
+OR = { has_state_category = wasteland has_state_category = enclave has_state_category = tiny_island has_state_category = pastoral has_state_category = small_island has_state_category = rural has_state_category = large_island has_state_category = town }
+}
+
+APDC_spec_eligible_military = {
+NOT = { is_core_of = OWNER }
+}
+
+APDC_spec_manual_valid = {
+OR = { AND = { check_variable = { APDC_spec_mode = 2 } APDC_spec_eligible_downtown = yes } AND = { check_variable = { APDC_spec_mode = 3 } APDC_spec_eligible_industrial = yes } AND = { check_variable = { APDC_spec_mode = 4 } APDC_spec_eligible_suburb = yes } AND = { check_variable = { APDC_spec_mode = 5 } APDC_spec_eligible_military = yes } }
+}
+
+APDC_spec_can_choose_auto = {
+APDC_spec_can_edit = yes NOT = { check_variable = { APDC_spec_mode = 0 } }
+}
+
+APDC_spec_can_choose_downtown = {
+APDC_spec_can_edit = yes NOT = { check_variable = { APDC_spec_mode = 2 } } APDC_spec_eligible_downtown = yes APDC_spec_can_pay = yes
+}
+
+APDC_spec_can_choose_industrial = {
+APDC_spec_can_edit = yes NOT = { check_variable = { APDC_spec_mode = 3 } } APDC_spec_eligible_industrial = yes APDC_spec_can_pay = yes
+}
+
+APDC_spec_can_choose_suburb = {
+APDC_spec_can_edit = yes NOT = { check_variable = { APDC_spec_mode = 4 } } APDC_spec_eligible_suburb = yes APDC_spec_can_pay = yes
+}
+
+APDC_spec_can_choose_military = {
+APDC_spec_can_edit = yes NOT = { check_variable = { APDC_spec_mode = 5 } } APDC_spec_eligible_military = yes APDC_spec_can_pay = yes
+}

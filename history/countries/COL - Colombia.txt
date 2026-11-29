@@ -27,17 +27,6 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 12
-	socialism = 12
-	social_democracy = 9
-	conservatism = 10
-	liberalism = 12
-	authoritarianism = 0
-	dictatorship = 16
-	fascism = 15
-	fundamentalism = 14
-}
 
 
 
@@ -45,33 +34,67 @@ set_popularities = {
 
 
 
-set_variable = { APDC_prime_minister_character = token:COL_mateo_garcia }
-set_variable = { APDC_deputy_prime_minister_character = token:COL_hugo_perez }
+
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = COL_APDC_doc_177441bef04b
-promote_character = { character = COL_dylan_morales ideology = orthodox_communism }
-promote_character = { character = COL_martin_ruiz ideology = bolivarianism }
-promote_character = { character = COL_hugo_perez ideology = left_agrarianism }
-promote_character = { character = COL_mateo_garcia ideology = liberal_corporatism }
-promote_character = { character = COL_leo_rodriguez_liberalism ideology = liberal_conservatism }
-promote_character = { character = COL_leo_rodriguez_authoritarianism ideology = non_dominant_system }
-promote_character = { character = COL_mercenary_group ideology = military_state }
-promote_character = { character = COL_crocodile_bruno ideology = criminal_state }
-promote_character = { character = COL_APDC_doc_177441bef04b ideology = mysticism }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 12 socialism = 12 social_democracy = 9 conservatism = 10 liberalism = 12 authoritarianism = 0 dictatorship = 16 fascism = 15 fundamentalism = 14 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
 APDC_add_liberalism_to_governing_coalition = yes
 APDC_add_conservatism_to_governing_coalition = yes
-APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+promote_character = { character = COL_dylan_morales ideology = orthodox_communism }
 set_variable = { APDC_document_party_leader_communism = token:COL_dylan_morales }
+promote_character = { character = COL_martin_ruiz ideology = bolivarianism }
 set_variable = { APDC_document_party_leader_socialism = token:COL_martin_ruiz }
+promote_character = { character = COL_hugo_perez ideology = left_agrarianism }
 set_variable = { APDC_document_party_leader_social_democracy = token:COL_hugo_perez }
+promote_character = { character = COL_mateo_garcia ideology = liberal_corporatism }
 set_variable = { APDC_document_party_leader_conservatism = token:COL_mateo_garcia }
+promote_character = { character = COL_leo_rodriguez_liberalism ideology = liberal_conservatism }
 set_variable = { APDC_document_party_leader_liberalism = token:COL_leo_rodriguez_liberalism }
+promote_character = { character = COL_leo_rodriguez_authoritarianism ideology = non_dominant_system }
 set_variable = { APDC_document_party_leader_authoritarianism = token:COL_leo_rodriguez_authoritarianism }
+promote_character = { character = COL_mercenary_group ideology = military_state }
 set_variable = { APDC_document_party_leader_dictatorship = token:COL_mercenary_group }
+promote_character = { character = COL_crocodile_bruno ideology = criminal_state }
 set_variable = { APDC_document_party_leader_fascism = token:COL_crocodile_bruno }
+promote_character = { character = COL_APDC_doc_177441bef04b ideology = mysticism }
 set_variable = { APDC_document_party_leader_fundamentalism = token:COL_APDC_doc_177441bef04b }
+promote_character = { character = COL_leo_rodriguez_liberalism ideology = liberal_conservatism }
+set_temp_variable = { apdc_nc_id = 1067 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 1067 }
+set_variable = { APDC_prime_minister_character = token:COL_mateo_garcia }
+set_temp_variable = { apdc_nc_id = 1063 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 1063 }
+set_variable = { APDC_deputy_prime_minister_character = token:COL_hugo_perez }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

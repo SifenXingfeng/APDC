@@ -5,15 +5,18 @@ state = {
 		10743
 		18484
 	}
-	manpower = 41050
+	manpower = 3152411
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SUD
 		controller = SUD
 		add_core_of = SUD
 		buildings = {
+			APDC_medical_center = 1
+			APDC_office_park = 1
 			infrastructure = 1
 		}
 		victory_points = {
@@ -24,5 +27,9 @@ state = {
 			18484
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

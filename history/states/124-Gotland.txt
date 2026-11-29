@@ -1,9 +1,10 @@
 state = {
 	id = 124
 	name = "STATE_124"
-	manpower = 56988
+	manpower = 2
 	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = NOR
@@ -14,7 +15,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 63.33 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		408
 		6258

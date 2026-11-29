@@ -14,12 +14,41 @@ set_politics = {
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 40
-	fascism = 1
-	communism = 9
-	dictatorship = 50
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = dictatorship }
+set_popularities = { communism = 5 socialism = 0 social_democracy = 5 conservatism = 10 liberalism = 0 authoritarianism = 15 dictatorship = 65 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = BHR_APDC_2060_9c5ffb1380ca
+promote_character = { character = BHR_APDC_2060_9c5ffb1380ca ideology = marxism_leninism }
+set_variable = { APDC_document_party_leader_communism = token:BHR_APDC_2060_9c5ffb1380ca }
+recruit_character = BHR_APDC_2060_26be86703f1b
+promote_character = { character = BHR_APDC_2060_26be86703f1b ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:BHR_APDC_2060_26be86703f1b }
+recruit_character = BHR_APDC_2060_39b27f5543d5
+promote_character = { character = BHR_APDC_2060_39b27f5543d5 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:BHR_APDC_2060_39b27f5543d5 }
+recruit_character = BHR_APDC_2060_00a656dc8521
+promote_character = { character = BHR_APDC_2060_00a656dc8521 ideology = sharia_democracy }
+set_variable = { APDC_document_party_leader_authoritarianism = token:BHR_APDC_2060_00a656dc8521 }
+recruit_character = BHR_APDC_2060_5bda6f77dfc9
+promote_character = { character = BHR_APDC_2060_5bda6f77dfc9 ideology = absolute_monarchy }
+set_variable = { APDC_document_party_leader_dictatorship = token:BHR_APDC_2060_5bda6f77dfc9 }
+promote_character = { character = BHR_APDC_2060_5bda6f77dfc9 ideology = absolute_monarchy }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

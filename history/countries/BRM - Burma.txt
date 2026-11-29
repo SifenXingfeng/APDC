@@ -3,7 +3,7 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 995 # Rangoon
+capital = 640 # Nay Pyi Taw
 
 set_convoys = 5
 
@@ -14,24 +14,35 @@ set_politics = {
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 100
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = BRM_APDC_doc_88f5f0e823d0
-promote_character = { character = BRM_APDC_doc_88f5f0e823d0 ideology = military_junta }
+
 APDC_set_economic_system_state_capitalism = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = dictatorship }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 100 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_state_capitalism = yes
+promote_character = { character = BRM_APDC_doc_88f5f0e823d0 ideology = military_junta }
 set_variable = { APDC_document_party_leader_dictatorship = token:BRM_APDC_doc_88f5f0e823d0 }
+promote_character = { character = BRM_APDC_doc_88f5f0e823d0 ideology = military_junta }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -16,24 +16,35 @@ set_politics = {
 	elections_allowed = no
 }
 	
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 100
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = AFG_APDC_doc_ace2f095ace9
-promote_character = { character = AFG_APDC_doc_ace2f095ace9 ideology = sharia_democracy }
+
 APDC_set_economic_system_traditional_agriculture = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 100 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_traditional_agriculture = yes
+promote_character = { character = AFG_APDC_doc_ace2f095ace9 ideology = sharia_democracy }
 set_variable = { APDC_document_party_leader_authoritarianism = token:AFG_APDC_doc_ace2f095ace9 }
+promote_character = { character = AFG_APDC_doc_ace2f095ace9 ideology = sharia_democracy }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

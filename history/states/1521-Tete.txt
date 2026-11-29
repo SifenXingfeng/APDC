@@ -10,11 +10,12 @@ state = {
 		17856
 		17859
 	}
-	manpower = 82513
+	manpower = 2160377
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = MZB
 		controller = MZB
 		add_core_of = MZB
@@ -29,5 +30,9 @@ state = {
 			13771
 			3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

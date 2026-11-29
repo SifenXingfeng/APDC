@@ -23,11 +23,12 @@ state = {
 		12578
 		17231
 	}
-	manpower = 443941
+	manpower = 41692
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = wasteland
 	local_supplies = 4
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -37,9 +38,11 @@ state = {
 		}
 		buildings = {
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 1
 			air_base = 3
-		}
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

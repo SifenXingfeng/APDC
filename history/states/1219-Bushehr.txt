@@ -10,14 +10,15 @@ state = {
 		18707
 		18717
 	}
-	manpower = 178620
+	manpower = 2294784
 	resources = {
 		oil = 2
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = PER
 		controller = PER
 		add_core_of = PER
@@ -30,11 +31,17 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			dockyard = 1
 			infrastructure = 1
 			12832 = {
 				naval_base = 2
 			}
 		}
 		set_state_flag = GDP_category_large_city
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

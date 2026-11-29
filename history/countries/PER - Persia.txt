@@ -19,25 +19,50 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 90
-	dictatorship = 10
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = PER_navid_jalali ideology = sharia_democracy }
-promote_character = { character = PER_kia_esfahani ideology = military_junta }
+
+
 APDC_set_economic_system_state_capitalism = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 5 social_democracy = 10 conservatism = 15 liberalism = 10 authoritarianism = 40 dictatorship = 20 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = PER_APDC_2060_e742d7a79a32
+promote_character = { character = PER_APDC_2060_e742d7a79a32 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:PER_APDC_2060_e742d7a79a32 }
+recruit_character = PER_APDC_2060_d51bd3d10801
+promote_character = { character = PER_APDC_2060_d51bd3d10801 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:PER_APDC_2060_d51bd3d10801 }
+recruit_character = PER_APDC_2060_5a8bd9351447
+promote_character = { character = PER_APDC_2060_5a8bd9351447 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:PER_APDC_2060_5a8bd9351447 }
+recruit_character = PER_APDC_2060_df53dee3ed3a
+promote_character = { character = PER_APDC_2060_df53dee3ed3a ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:PER_APDC_2060_df53dee3ed3a }
+promote_character = { character = PER_navid_jalali ideology = sharia_democracy }
 set_variable = { APDC_document_party_leader_authoritarianism = token:PER_navid_jalali }
+promote_character = { character = PER_kia_esfahani ideology = military_junta }
 set_variable = { APDC_document_party_leader_dictatorship = token:PER_kia_esfahani }
+promote_character = { character = PER_navid_jalali ideology = sharia_democracy }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

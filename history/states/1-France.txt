@@ -1,9 +1,10 @@
 state = {
 	id = 1
 	name = "STATE_1"
-	manpower = 322900
-	state_category = town
+	manpower = 1395950
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = FRA
 		controller = FRA
 		add_core_of = FRA
@@ -12,14 +13,24 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 3
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 2
 			air_base = 1
 			3838 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3838
 		9851

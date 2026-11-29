@@ -14,11 +14,12 @@ state = {
 		18376
 		18383
 	}
-	manpower = 684061
+	manpower = 117
 	buildings_max_level_factor = 1
-	state_category = large_town
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = NOR
@@ -40,5 +41,9 @@ state = {
 				coastal_bunker = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

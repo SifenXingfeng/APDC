@@ -49,7 +49,7 @@ name = "APDC_cold_war_entry_hook" position = { x = 339 y = 501 } size = { width 
 	
 
 		# APDC economic systems use the lower-centre plate in pol_view_bg.
-		# A 90x90 icon is centred inside this unchanged 100x100 anchor.
+		# A 90x90 icon uses the original +5,+5 offset inside this 100x100 anchor.
 		containerWindowType = {
 			name = "APDC_economic_system_hook"
 			position = { x = 228 y = 493 }
@@ -599,6 +599,12 @@ name = "APDC_cold_war_entry_hook" position = { x = 339 y = 501 } size = { width 
 			position = { x = 18 y = 58 }
 			spriteType = "GFX_leader_unknown"
 		}
+containerWindowType = { name = "APDC_head_of_state_politics_hook" position = { x = 18 y = 58 } size = { width = 156 height = 210 } clipping = no }
+
+
+
+
+
 		
 		iconType = {
 			name = "leader_frame2"
@@ -610,7 +616,7 @@ name = "APDC_cold_war_entry_hook" position = { x = 339 y = 501 } size = { width 
 
 		instantTextboxType = {
 			name = "leader_name"
-			position = { x = 18 y = 262 }
+			position = { x = -10000 y = -10000 }
 			font = "hoi_18mbs"
 			text = "leader_name"
 			maxWidth = 155
@@ -618,6 +624,10 @@ name = "APDC_cold_war_entry_hook" position = { x = 339 y = 501 } size = { width 
 			format = center
 			vertical_alignment = center
 		}
+containerWindowType = { name = "APDC_head_of_state_politics_name_hook" position = { x = 18 y = 262 } size = { width = 155 height = 36 } clipping = no }
+
+
+
 		
 		containerWindowType = {
 			name = "ideas"

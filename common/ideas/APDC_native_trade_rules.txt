@@ -1,0 +1,13 @@
+# Native market permission remains an actual country rule. Its hidden carrier
+# lets the two laws render their native and custom restrictions in one section.
+ideas = {
+    hidden_ideas = {
+        APDC_native_trade_market_rule = {
+            allowed = { always = yes }
+            visible = { always = no }
+            removal_cost = -1
+            cancel_if_invalid = no
+            rule = { can_access_market = no }
+        }
+    }
+}

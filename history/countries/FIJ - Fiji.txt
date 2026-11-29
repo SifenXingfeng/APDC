@@ -8,18 +8,46 @@ capital = 636 # Fiji
 set_convoys = 20
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 50
-	fascism = 6
-	communism = 6
-	dictatorship = 38
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 20 conservatism = 35 liberalism = 25 authoritarianism = 0 dictatorship = 20 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = FIJ_APDC_2060_aba623c8a6bf
+promote_character = { character = FIJ_APDC_2060_aba623c8a6bf ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:FIJ_APDC_2060_aba623c8a6bf }
+recruit_character = FIJ_APDC_2060_4d094244550c
+promote_character = { character = FIJ_APDC_2060_4d094244550c ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:FIJ_APDC_2060_4d094244550c }
+recruit_character = FIJ_APDC_2060_836fa6a0f92b
+promote_character = { character = FIJ_APDC_2060_836fa6a0f92b ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:FIJ_APDC_2060_836fa6a0f92b }
+recruit_character = FIJ_APDC_2060_489b4904a984
+promote_character = { character = FIJ_APDC_2060_489b4904a984 ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:FIJ_APDC_2060_489b4904a984 }
+promote_character = { character = FIJ_APDC_2060_4d094244550c ideology = middle_way }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

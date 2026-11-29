@@ -1,12 +1,13 @@
 state = {
 	id = 1024
 	name = "STATE_1024"
-	manpower = 329800
+	manpower = 2503026
 	resources = {
 		rubber = 20
 	}
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = MAL
 		controller = MAL
 		add_core_of = MAL
@@ -31,6 +32,9 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			industrial_complex = 1
 			infrastructure = 2
 			12228 = {
 				naval_base = 1
@@ -42,7 +46,11 @@ state = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1306
 		1335

@@ -1,12 +1,13 @@
 state = {
 	id = 324
 	name = "STATE_324"
-	manpower = 450000
-	state_category = town
+	manpower = 3166992
+	state_category = large_city
 	resources = {
 		tungsten = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -19,11 +20,17 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
 			infrastructure = 1
-			arms_factory = 1
-			industrial_complex = 2
+			arms_factory = 2
+			industrial_complex = 7
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		8010
 		12860

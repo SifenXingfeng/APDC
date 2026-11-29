@@ -1,12 +1,13 @@
 state = {
 	id = 669
 	name = "STATE_669"
-	manpower = 314300
-	state_category = rural
+	manpower = 6554998
+	state_category = large_town
 	resources = {
 		oil = 1
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = INS
 		controller = INS
 		add_core_of = PNG
@@ -53,7 +54,11 @@ state = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1546
 		4468

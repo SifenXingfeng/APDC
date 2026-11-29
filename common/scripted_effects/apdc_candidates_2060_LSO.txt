@@ -1,0 +1,38 @@
+# Native 2060 chief-office metadata; authored independently of legacy JSON.
+apdc_candidate_79905_setup = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { apdc_nc_name = token:LSO_APDC_2060_92b6c726d848 }
+set_temp_variable = { apdc_nc_portrait = token:GFX_leader_unknown }
+set_temp_variable = { apdc_nc_character = token:LSO_APDC_2060_92b6c726d848 }
+set_temp_variable = { apdc_nc_party = 4 }
+set_temp_variable = { apdc_nc_member_only = 0 }
+if = { limit = { original_tag = LSO has_character = LSO_APDC_2060_92b6c726d848 } set_temp_variable = { apdc_nc_visible = 1 } }
+
+}
+}
+apdc_candidate_79905_on_appoint_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_79905_on_remove_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_79905_on_appoint_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}
+apdc_candidate_79905_on_remove_chief = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+ 
+}
+}

@@ -16,11 +16,12 @@ state = {
 		15640
 		15828
 	}
-	manpower = 1366686
+	manpower = 112
 	buildings_max_level_factor = 1
 	state_category = town
 	local_supplies = 12
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = GER
@@ -44,5 +45,9 @@ state = {
 		buildings = {
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

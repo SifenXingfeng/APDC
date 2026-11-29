@@ -1,12 +1,13 @@
 state = {
 	id = 46
 	name = "STATE_46"
-	manpower = 3971400
+	manpower = 1081076
 	resources = {
 		oil = 44
 	}
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ROM
 		controller = ROM
 		add_core_of = ROM
@@ -31,13 +32,24 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			arms_factory = 3
-			industrial_complex = 1
 			air_base = 3
 		}
 		set_state_flag = GDP_category_town
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		660
 		674

@@ -1,16 +1,36 @@
 apdc_parl_refresh_special_catalogue = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_parl_refresh_scripted_special_bills = yes
 
+
+}
 }
 apdc_parl_special_submitted_dispatch = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_parl_scripted_special_submitted = yes
 
+
+}
 }
 apdc_parl_special_passed_dispatch = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_parl_scripted_special_passed = yes
 
+
+}
 }
 apdc_parl_special_failed_dispatch = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 apdc_parl_scripted_special_failed = yes
 
+
+}
 }

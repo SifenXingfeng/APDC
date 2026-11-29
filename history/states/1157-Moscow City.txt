@@ -9,11 +9,12 @@ state = {
 		6380
 		6414
 	}
-	manpower = 555733
+	manpower = 2401426
 	buildings_max_level_factor = 1
 	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -22,6 +23,15 @@ state = {
 			50
 		}
 		buildings = {
+			APDC_administrative_hub = 4
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 5
+			APDC_office_park = 5
+			APDC_officer_school = 5
+			APDC_research_center = 5
+			APDC_social_sciences_school = 5
 			infrastructure = 4
 			6380 = {
 				landmark_kremlin = {
@@ -33,5 +43,9 @@ state = {
 			}
 		}
 		set_state_flag = GDP_category_metropolis
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

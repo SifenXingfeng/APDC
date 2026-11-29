@@ -8,15 +8,16 @@ state = {
 		14528
 		17058
 	}
-	manpower = 300865
+	manpower = 72112
 	resources = {
 		coal = 1
 		oil = 3
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = large_town
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = GDB
 		controller = GDB
 		add_core_of = MEX
@@ -30,7 +31,13 @@ state = {
 			1
 		}
 		buildings = {
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,0 +1,29 @@
+state={
+	id=806
+	name="STATE_806"
+	provinces={
+		3740 6775 6792 9734 9751 9884 11697 11699 11720 14621 15210 15212 15213 15214 15245 15247 15248 
+	}
+	manpower=1486938
+	buildings_max_level_factor=1
+	state_category=large_town
+	local_supplies=0
+	history = {
+		owner = FRA
+		controller = FRA
+		add_core_of = FRA
+		add_extra_state_shared_building_slots = 23
+		victory_points = { 11697 1 }
+		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			infrastructure = 3
+			industrial_complex = 1
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+}

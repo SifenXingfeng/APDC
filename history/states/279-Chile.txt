@@ -1,14 +1,15 @@
 state = {
 	id = 279
 	name = "STATE_279"
-	manpower = 2635146
-	state_category = large_city
+	manpower = 7614131
+	state_category = metropolis
 	resources = {
 		steel = 14
 		tungsten = 8
 		chromium = 4
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = CHL
 		controller = CHL
 		add_core_of = CHL
@@ -77,10 +78,16 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 3
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 3
-			dockyard = 2
 			air_base = 3
 			8222 = {
 				naval_base = 5
@@ -93,7 +100,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		650
 		8222

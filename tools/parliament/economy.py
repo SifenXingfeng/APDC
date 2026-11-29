@@ -52,20 +52,13 @@ def generate(loc):
     node=next(n for n in parse(triggers) if n.key=='APDC_has_economic_system')
     triggers=triggers[:node.start]+block('APDC_has_economic_system','OR = { '+' '.join('has_idea = APDC_economic_system_'+key+'_idea' for key in eco)+' }')+triggers[node.end:]
     write('common/scripted_triggers/APDC_economic_system_scripted_triggers.txt',triggers)
-    # Preserve distribution-policy classification. Split only private-industry
-    # prohibition/nationalization, so decentralized planning retains firms.
     ep='tools/economy/build_backend.py'
     source=read(ep)
-    old="triggers=block(P+'is_planned','OR = { has_idea = APDC_economic_system_decentralized_planning_idea has_idea = APDC_economic_system_central_planning_idea }')"
-    extra="\n triggers+=block(P+'disallows_private','has_idea = APDC_economic_system_central_planning_idea')"
-    if extra.strip() not in source:
-        assert old in source
-        source=source.replace(old,old+extra)
     source=source.replace("c+=cond(P+'is_planned = yes',setv(kind+'_capacity',0)+setv(kind+'_velocity',0))","c+=cond(P+'disallows_private = yes',setv(kind+'_capacity',0)+setv(kind+'_velocity',0))")
     start=source.index('def build_planned():');end=source.index('\ndef build_budget():',start)
     new="""def build_planned():
  b='APDC_eco_initialize_stock_arrays = yes\\n'
- b+=cond(P+'is_planned = yes',
+ b+=cond(CENTRAL_PLANNING,
   cond('NOT = { has_idea = APDC_eco_distribution_5 }',
    ''.join('remove_ideas = APDC_eco_distribution_'+str(i)+'\\n' for i in range(1,5))+'add_ideas = APDC_eco_distribution_5\\n'),
   cond('has_idea = APDC_eco_distribution_5','remove_ideas = APDC_eco_distribution_5\\nadd_ideas = APDC_eco_distribution_1\\n'))
@@ -102,7 +95,8 @@ def generate(loc):
         runtime=runtime[:old_node.start]+text+runtime[old_node.end:]
     write('common/scripted_effects/APDC_economy_backend.txt',runtime)
     tr=read('common/scripted_triggers/APDC_economy_triggers.txt')
-    if 'APDC_eco_disallows_private' not in tr:tr+='\n'+block('APDC_eco_disallows_private','has_idea = APDC_economic_system_central_planning_idea')
+    tr=replace_effect(tr,'APDC_eco_is_planned',gen.PLANNED_DISTRIBUTION)
+    if 'APDC_eco_disallows_private' not in tr:tr+='\n'+block('APDC_eco_disallows_private',gen.CENTRAL_PLANNING)
     tr+='\n' if not tr.endswith('\n') else ''
     for key,body in [('APDC_eco_can_acquire_private','NOT = { has_country_flag = APDC_eco_private_acquisition_forbidden }'),('APDC_eco_can_plunder_private','has_country_flag = APDC_eco_private_plunder_allowed')]:
         if key not in tr:tr+=block(key,body)
@@ -127,8 +121,8 @@ def generate(loc):
         img=SOURCE/'economic_systems'/(key+'.png')
         write('gfx/interface/APDC/economic_systems/'+key+'.png',img.read_bytes())
         gfx+=block('spriteType','name = "GFX_APDC_economic_system_'+key+'"\ntexturefile = "gfx/interface/APDC/economic_systems/'+key+'.png"')
-        ui+=block('buttonType','name = "APDC_economic_system_'+key+'"\nposition = { x = 26 y = 654 }\nquadTextureSprite = "GFX_APDC_economic_system_'+key+'"\nclicksound = click_default\npdx_tooltip = "APDC_economic_system_'+key+'_idea_desc"')
-        events+='APDC_economic_system_'+key+'_click = { clear_variable = APDC_eco_selected_group clear_variable = APDC_eco_purchase_open clear_variable = APDC_eco_trade_open set_variable = { APDC_eco_panel_open = 1 } clr_country_flag = APDC_eco_research_counted_today APDC_eco_refresh_current_supply = yes APDC_eco_calculate_budget = yes APDC_eco_sync_ui = yes }\n'
+        ui+=block('buttonType','name = "APDC_economic_system_'+key+'"\nposition = { x = 26 y = 654 }\nquadTextureSprite = "GFX_APDC_economic_system_'+key+'"\nclicksound = click_default\npdx_tooltip = "APDC_economic_system_'+key+'_idea_desc"\npdx_tooltip_delayed = "APDC_ECO_OPEN_TIP_DELAYED"')
+        events+='APDC_economic_system_'+key+'_click = { clear_variable = APDC_eco_selected_group clear_variable = APDC_eco_trade_open set_variable = { APDC_eco_panel_open = 1 } clr_country_flag = APDC_eco_research_counted_today APDC_eco_refresh_current_supply = yes APDC_eco_calculate_budget = yes APDC_eco_sync_ui = yes }\n'
         visibility+='APDC_economic_system_'+key+'_visible = { has_idea = APDC_economic_system_'+key+'_idea }\n'
     # Preserve the original entry coordinates instead of guessing a new slot.
     old_ui=read('interface/APDC_economic_system.gui')
@@ -137,6 +131,8 @@ def generate(loc):
     button=next(n for n in window.children if n.key=='buttonType')
     position=button.get('position')
     if position:ui=re.sub(r'position = \{ x = 26 y = 654 \}',old_ui[position.start:position.end],ui)
+    # Keep the approved display size and top-left origin when regenerating.
+    if button.get('scale'):ui=ui.replace('clicksound = click_default','scale = '+button.val('scale')+'\ncenterposition = '+button.val('centerposition','no')+'\nclicksound = click_default')
     # Keep outer container attributes and only replace its button entries.
     kept='\n'.join(old_ui[n.start:n.end] for n in window.children if n.key!='buttonType')
     write('interface/APDC_economic_system.gui',block('guiTypes',block('containerWindowType',kept+'\n'+ui)))

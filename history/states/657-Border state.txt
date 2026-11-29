@@ -5,16 +5,22 @@ state={
 	provinces={
 		4805 7672 10722 12678 
 	}
-	manpower=61676
+	manpower=452742
 	buildings_max_level_factor=1
-	state_category=pastoral
+	state_category=rural
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		buildings = {
+			APDC_agricultural_park = 4
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

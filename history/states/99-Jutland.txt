@@ -1,12 +1,13 @@
 state = {
 	id = 99
 	name = "STATE_99"
-	manpower = 1254177
-	state_category = rural
+	manpower = 206452
+	state_category = large_city
 	history = {
-		owner = DEN
-		controller = DEN
-		add_core_of = DEN
+		add_extra_state_shared_building_slots = 33
+		owner = NOR
+		controller = NOR
+		add_core_of = NOR
 		victory_points = {
 			394
 			2
@@ -16,9 +17,13 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 3
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			industrial_complex = 1
-			dockyard = 1
 			air_base = 2
 			394 = {
 				naval_base = 2
@@ -30,7 +35,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 29.17 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		316
 		394

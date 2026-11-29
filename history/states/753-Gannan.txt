@@ -14,15 +14,20 @@ state = {
 		19718
 		19742
 	}
-	manpower = 3419144
+	manpower = 3588109
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = town
 	local_supplies = 1
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 1
+			industrial_complex = 5
 			infrastructure = 2
 		}
 		set_state_flag = GDP_regions_chuanxi
@@ -32,5 +37,9 @@ state = {
 		set_variable = {
 			china_region_ref = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 }

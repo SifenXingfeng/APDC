@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		13462
 	}
-	manpower = 63875
+	manpower = 3034489
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SAU
 		controller = SAU
 		add_core_of = SAU
@@ -17,7 +18,17 @@ state = {
 			10
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_civilian_industrial_complex = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

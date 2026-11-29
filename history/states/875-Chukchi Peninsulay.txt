@@ -2,6 +2,7 @@ state = {
 	id = 875
 	name = "STATE_875"
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -11,13 +12,17 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13204
 		13254
 	}
-	manpower = 30000
+	manpower = 927
 	buildings_max_level_factor = 1
-	state_category = "pastoral"
+	state_category = "tiny_island"
 	local_supplies = 0.0
 }

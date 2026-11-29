@@ -1,0 +1,34 @@
+state={
+	id=1697
+	name="STATE_1697"
+	provinces={
+		1633 4611 4624 
+	}
+	manpower=2417147
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = CMT
+		controller = CMT
+		add_core_of = PAN
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 4611 2 }
+		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			dockyard = 2
+			infrastructure = 2
+			air_base = 1
+			arms_factory = 1
+			industrial_complex = 3
+			4611 = {
+				naval_base = 1
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	resources = { oil = 1 }
+	state_category = city
+}

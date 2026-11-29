@@ -4,15 +4,21 @@ state = {
 	provinces = {
 		11350
 	}
-	manpower = 19121
+	manpower = 209280
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = small_island
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BRB
 		controller = BRB
 		add_core_of = BRB
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			11350 = {
 				naval_base = 1
@@ -22,5 +28,9 @@ state = {
 			11350
 			3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -4,11 +4,12 @@ state={
 	provinces={
 		1949 7080 10807 16084 18828 18907 18911 18912 
 	}
-	manpower=3131556
+	manpower=11399999
 	buildings_max_level_factor=1
-	state_category=rural
+	state_category=metropolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = RAJ
 		controller = RAJ
 		add_core_of = IPL
@@ -29,6 +30,10 @@ state={
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
 }

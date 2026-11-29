@@ -3,6 +3,7 @@ from fractions import Fraction
 import random
 import re
 from common import *
+from opening_calendar import MARKER
 
 
 def hamilton(popularity,coefficients,banned=(),seed=1):
@@ -26,6 +27,12 @@ def run():
         checks.append(name)
     check('single_party_500',hamilton([100]+[0]*8,[0]*9)==[500]+[0]*8)
     check('german_opening',hamilton([0,40,10,10,30,10,0,0,0],[0]*9)==[0,200,50,50,150,50,0,0,0])
+    import_end='# APDC political reference 2026-11-11 END'
+    for path in (ROOT/'history/countries').glob('*.txt'):
+        history=path.read_text('utf-8-sig')
+        if import_end in history and MARKER in history:
+            assert history.index(import_end)<history.index(MARKER),path
+    checks.append('political_import_cannot_disable_opening_calendar')
     check('coefficients_do_not_add_percentage_points',hamilton([30,70]+[0]*7,[.1]+[0]*8)[0]==160)
     check('ban_removes_weight',hamilton([30,70]+[0]*7,[0]*9,banned=[0])==[0,500]+[0]*7)
     tied=hamilton([1]*9,[0]*9,seed=19)

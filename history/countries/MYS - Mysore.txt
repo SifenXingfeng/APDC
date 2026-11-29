@@ -3,23 +3,56 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 321 # Mysore
+capital = 425 # Bengaluru
 
 set_research_slots = 2
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.2.11"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 20
-	communism = 15
-	dictatorship = 60
-	fascism = 5
-}
+
+
+
+
+
+# The documented Deccan pact includes several main ideologies.
+set_rule = { can_join_opposite_factions = yes }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 70 conservatism = 30 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = MYS_APDC_2060_4c3d8632dd4d
+promote_character = { character = MYS_APDC_2060_4c3d8632dd4d ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:MYS_APDC_2060_4c3d8632dd4d }
+recruit_character = MYS_APDC_2060_d25e51d78a48
+promote_character = { character = MYS_APDC_2060_d25e51d78a48 ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:MYS_APDC_2060_d25e51d78a48 }
+promote_character = { character = MYS_APDC_2060_4c3d8632dd4d ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
+
+# APDC Deccan AI BEGIN
+add_ai_strategy = { type = alliance id = WIS value = 200 }
+add_ai_strategy = { type = befriend id = WIS value = 200 }
+# APDC Deccan AI END
 
 # APDC parliament election calendar schema 1
 if = {

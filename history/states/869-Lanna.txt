@@ -24,6 +24,7 @@ state = {
 		19160
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SIA
 		controller = SIA
 		add_core_of = SIA
@@ -48,14 +49,22 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
-	manpower = 2000000
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
+	manpower = 6667166
 	resources = {
 		coal = 1
 	}
-	state_category = town
+	state_category = city
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
 }

@@ -5,15 +5,15 @@ ideas = {
 		use_list_view = yes
 
 		undisturbed_isolation = {
+			
 
 
-			allowed = {
-				always = no
-			}
+
+			allowed = { always = yes }
 			removal_cost = -1
 
 			modifier = {
-				APDC_eco_population_base = 1
+				APDC_eco_population_base = 1.40
 				production_speed_industrial_complex_factor = -0.5
 				production_speed_arms_factory_factor = -0.5
 				production_speed_dockyard_factor = -0.5
@@ -28,41 +28,50 @@ ideas = {
 				fuel_gain_factor = -0.6
 				agency_upgrade_time = 1.0
 				factory_energy_consumption = -0.3
-			}
 
-			allowed_to_remove = {
-				IF = {
-					limit = {
-						original_tag = USA
-					}
-					OR = {
-						has_war_support > 0.5
-						has_war = yes
-						always = no
-					}
-				}
-				ELSE = {
-					OR = {
-						has_war_support > 0.5
-						has_war = yes
-					}
-				}
-			}
+custom_modifier_tooltip = APDC_ECO_NATIVE_undisturbed_isolation_COOLDOWN
+}
+
+			allowed_to_remove = { always = yes }
 
 			cancel_if_invalid = no
 		
-traits = { APDC_eco_population_display_100 }
+traits = { APDC_eco_population_display_140 }
+
+available = {
+
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = undisturbed_isolation OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } } }
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+
+visible = { always = yes }
+
+cost = 150
 }
 
 		isolation = {
+			
 
-			allowed = {
-				always = no
-			}
+
+			allowed = { always = yes }
 			removal_cost = -1
 
 			modifier = {
-				APDC_eco_population_base = 1
+				APDC_eco_population_base = 1.15
 				production_speed_industrial_complex_factor = -0.4
 				production_speed_arms_factory_factor = -0.4
 				production_speed_dockyard_factor = -0.4
@@ -77,32 +86,43 @@ traits = { APDC_eco_population_display_100 }
 				fuel_gain_factor = -0.5
 				agency_upgrade_time = 0.8
 				factory_energy_consumption = -0.3
-			}
-			allowed_to_remove = {
-				IF = {
-					limit = {
-						original_tag = USA
-					}
-					OR = {
-						has_war_support > 0.75
-						has_war = yes
-						always = no
-					}
-				}
-				ELSE = {
-					OR = {
-						has_war_support > 0.75
-						has_war = yes
-					}
-				}
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_isolation_COOLDOWN
+}
+			allowed_to_remove = { always = yes }
 
 			cancel_if_invalid = no
 		
-traits = { APDC_eco_population_display_100 }
+traits = { APDC_eco_population_display_115 }
+
+available = {
+
+
+has_war_support > 0.15
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = isolation OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } } }
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+
+visible = { always = yes }
+
+cost = 150
 }
 
 		civilian_economy = {
+			
+
 
 
 			cost = 150
@@ -117,7 +137,9 @@ traits = { APDC_eco_population_display_100 }
 				max_fuel_factor = -0.25
 				fuel_gain_factor = -0.4
 				factory_energy_consumption = -0.3
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_civilian_economy_COOLDOWN
+}
 
 			default = yes
 
@@ -142,108 +164,42 @@ traits = { APDC_eco_population_display_100 }
 
 					set_variable = { SIA_current_economy_law = 0 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+}
 		
 traits = { APDC_eco_population_display_100 }
+
+available = {
+
+
+has_war_support > 0.25
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = civilian_economy OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } } }
+}
 }
 
 		low_economic_mobilisation = {
+			
+
 
 			available = {
-				has_war_support > 0.15
-				
-				IF = {
-					limit = {
-						original_tag = HUN
-						has_dlc = "Death or Dishonor"
-						NOT = {
-							has_dlc = "Gotterdammerung"
-						}
-					}
-					IF = {
-						limit = {
-							has_dlc = "Arms Against Tyranny"
-						}
-						NOT = { has_idea = HUN_treaty_of_triannon_aat }
-					}
-					ELSE = {
-						NOT = { has_idea = HUN_treaty_of_triannon }
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						original_tag = HUN
-						has_dlc = "Gotterdammerung"
-					}
-					IF = {
-						limit = {
-							has_dlc = "Arms Against Tyranny"
-						}
-						custom_trigger_tooltip = {
-							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = { 
-								OR = {
-									has_idea = HUN_treaty_of_triannon_aat_wuw 
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff 
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff 
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff 
-								}
-							}
-							
-						}		
-					}
-					ELSE = {
-						custom_trigger_tooltip = {
-							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = { 
-								OR = {
-									has_idea = HUN_treaty_of_triannon_wuw 
-									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff 
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff 
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff 
-								}
-							}
-						}
-					}
-				}
 
-				if = {
-					limit = {
-						always = no
-						has_defensive_war = no
-					}
-					has_war_support > 0.3
-					congress_high_support_trigger = yes
-				}
-				if = {
-					limit = {
-						original_tag = TUR
-						has_dlc = "Battle for the Bosporus"
-					}
-					NOT = {
-						OR = {
-							always = no
-							always = no
-							always = no
-						}
-					}
-				}
-				if = {
-					limit = {
-						original_tag = CZE
-						has_dlc = "Peace For Our Time"
-					}
-					custom_trigger_tooltip = {
-						tooltip = CZE_bop_no_industrialists_tt
-						NOT = {
-							OR = {
-								has_idea = CZE_industrialists_veto
-								has_idea = CZE_industrialists_veto_2
-							}
-						}
-					}
-				}
-			}
+
+has_war_support > 0.5
+threat > 0.25
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = low_economic_mobilisation OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } } }
+}
 			on_add = {
 				if = {
 					limit = {
@@ -271,7 +227,16 @@ traits = { APDC_eco_population_display_100 }
 
 					set_variable = { SIA_current_economy_law = 1 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -282,7 +247,9 @@ traits = { APDC_eco_population_display_100 }
 				production_speed_arms_factory_factor = -0.1
 				fuel_gain_factor = -0.25
 				factory_energy_consumption = -0.15
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_low_economic_mobilisation_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -310,93 +277,18 @@ traits = { APDC_eco_population_display_85 }
 }
 
 		partial_economic_mobilisation = {
+			
+
 
 			available = {
-				has_war_support > 0.25
 
-				IF = {
-					limit = {
-						original_tag = HUN
-						has_dlc = "Death or Dishonor"
-						NOT = {
-							has_dlc = "Gotterdammerung"
-						}
-					}
-					IF = {
-						limit = {
-							has_dlc = "Arms Against Tyranny"
-						}
-						OR = {
-							always = no
-							NOT = { has_idea = HUN_treaty_of_triannon_aat }
-						}
-					}
-					ELSE = {
-						OR = {
-							always = no
-							NOT = { has_idea = HUN_treaty_of_triannon }
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						original_tag = HUN
-						has_dlc = "Gotterdammerung"
-					}
-					IF = {
-						limit = {
-							has_dlc = "Arms Against Tyranny"
-						}
-						OR = {
-							always = no
-							NOT = { has_idea = HUN_treaty_of_triannon_aat_wuw }
-						}
-					}
-					ELSE = {
-						OR = {
-							always = no
-							NOT = { has_idea = HUN_treaty_of_triannon_wuw }
-						}
-					}
-				}
 
-				if = {
-					limit = {
-						always = no
-						has_defensive_war = no
-					}
-					has_war_support > 0.5
-					congress_high_support_trigger = yes
-				}
-				if = {
-					limit = {
-						original_tag = TUR
-						has_dlc = "Battle for the Bosporus"
-					}
-					NOT = {
-						OR = {
-							always = no
-							always = no
-							always = no
-						}
-					}
-				}
-				if = {
-					limit = {
-						original_tag = CZE
-						has_dlc = "Peace For Our Time"
-					}
-					custom_trigger_tooltip = {
-						tooltip = CZE_bop_no_industrialists_tt
-						NOT = {
-							OR = {
-								has_idea = CZE_industrialists_veto
-								has_idea = CZE_industrialists_veto_2
-							}
-						}
-					}
-				}
-			}
+has_war_support > 0.5
+threat > 0.5
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = partial_economic_mobilisation OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } } }
+}
 
 			cost = 150
 			removal_cost = -1
@@ -407,7 +299,9 @@ traits = { APDC_eco_population_display_85 }
 				conversion_cost_civ_to_mil_factor= -0.1
 				conversion_cost_mil_to_civ_factor = -0.1
 				fuel_gain_factor = -0.1
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_partial_economic_mobilisation_COOLDOWN
+}
 
 			cancel_if_invalid = no
 			on_add = {
@@ -437,7 +331,16 @@ traits = { APDC_eco_population_display_85 }
 
 					set_variable = { SIA_current_economy_law = 2 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+}
 			ai_will_do = {
    				factor = 2
 
@@ -487,13 +390,25 @@ traits = { APDC_eco_population_display_70 }
 }
 
 		war_economy = {
+			
+
 
 
 			available = {
-				has_war_support > 0.5
+
+
+				has_war_support > 0.75
+threat > 0.75
 				OR = {
-					has_government = fascism
 					has_government = communism
+has_government = authoritarianism
+has_government = dictatorship
+has_government = fascism
+has_government = fundamentalism
+					
+
+
+
 					if = {
 						limit = {
 							PHI_SEA = yes
@@ -527,7 +442,11 @@ traits = { APDC_eco_population_display_70 }
 							}
 						}
 					}
-				}
+				
+
+
+
+}
 
 				IF = {
 					limit = {
@@ -620,7 +539,13 @@ traits = { APDC_eco_population_display_70 }
 						}
 					}
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = war_economy OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -631,7 +556,9 @@ traits = { APDC_eco_population_display_70 }
 				conversion_cost_civ_to_mil_factor= -0.2
 				conversion_cost_mil_to_civ_factor = -0.2
 				factory_energy_consumption = 0.25
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_war_economy_COOLDOWN
+}
 
 			cancel_if_invalid = no
 			on_add = {
@@ -661,7 +588,16 @@ traits = { APDC_eco_population_display_70 }
 
 					set_variable = { SIA_current_economy_law = 3 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+}
 			ai_will_do = {
    				base = 3
 
@@ -719,6 +655,8 @@ traits = { APDC_eco_population_display_55 }
 }
 
 		tot_economic_mobilisation = {
+			
+
 
 			visible = {
 				if = {
@@ -739,8 +677,10 @@ traits = { APDC_eco_population_display_55 }
 			}
 
 			available = {
+
+
 				has_war = yes
-				has_war_support > 0.8
+				has_war_support > 0.9
 				any_enemy_country = {
 					ic_ratio = {
 						tag = ROOT
@@ -839,7 +779,13 @@ traits = { APDC_eco_population_display_55 }
 						}
 					}
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = tot_economic_mobilisation OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+}
 			on_add = {
 				if = {
 					limit = {
@@ -867,7 +813,16 @@ traits = { APDC_eco_population_display_55 }
 
 					set_variable = { SIA_current_economy_law = 4 }
 				}
-			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+}
 			ai_will_do = {
    				base = 1
 
@@ -929,7 +884,9 @@ traits = { APDC_eco_population_display_55 }
 				conversion_cost_civ_to_mil_factor= -0.3
 				conversion_cost_mil_to_civ_factor = -0.3
 				factory_energy_consumption = 0.5
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_tot_economic_mobilisation_COOLDOWN
+}
 
 			cancel_if_invalid = no
 		
@@ -937,13 +894,14 @@ traits = { APDC_eco_population_display_40 }
 }
 
 		totaler_krieg_economy = {
+			allowed = { always = no }
 
-			visible = {
-				original_tag = GER
-				always = no
-			}
+
+			visible = { always = no }
 
 			available = {
+
+
 				always = no
 				has_war_with_major = yes
 				has_war_support > 0.8
@@ -953,7 +911,13 @@ traits = { APDC_eco_population_display_40 }
 						ratio > 0.5
 					}
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = totaler_krieg_economy OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -968,25 +932,37 @@ traits = { APDC_eco_population_display_40 }
 				industrial_capacity_factory = 0.05
 				industrial_capacity_dockyard = 0.05
 				factory_energy_consumption = 0.5
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_totaler_krieg_economy_COOLDOWN
+}
 			cancel_if_invalid = no
 		
 traits = { APDC_eco_population_display_100 }
+
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
 }
 
-		national_defense_state = { 
+}
+}
+
+		national_defense_state = {
+			allowed = { always = no }
+ 
 
 			picture = JAP_national_defense_state
 
-			visible = {
-				original_tag = JAP
-				OR = {
-					always = no
-					always = no
-				}
-			}
+			visible = { always = no }
 
 			available = {
+
+
 				OR = {
 					always = no
 					always = no
@@ -1001,7 +977,13 @@ traits = { APDC_eco_population_display_100 }
 						ratio > 0.5
 					}
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = national_defense_state OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1012,19 +994,33 @@ traits = { APDC_eco_population_display_100 }
 				conversion_cost_civ_to_mil_factor= -0.3
 				conversion_cost_mil_to_civ_factor = -0.3
 				factory_energy_consumption = 0.45
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_national_defense_state_COOLDOWN
+}
 			cancel_if_invalid = no
 		
 traits = { APDC_eco_population_display_100 }
+
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
 }
 
 		new_economic_policy = {
+			visible = { always = no }
+
 
 			picture = new_economic_policy
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				OR = {
 					surrender_progress > 0.75
@@ -1038,7 +1034,9 @@ traits = { APDC_eco_population_display_100 }
 				APDC_eco_population_factor = 0.15
 				production_speed_buildings_factor = -0.15
 				factory_energy_consumption = 0.25
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_new_economic_policy_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1047,15 +1045,37 @@ traits = { APDC_eco_population_display_100 }
    			}
 		
 traits = { APDC_eco_population_display_100 }
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = new_economic_policy OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
 }
 		new_economic_policy_2 = {
+			visible = { always = no }
+
 			name = new_economic_policy
 
 			picture = new_economic_policy
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				OR = {
 					surrender_progress > 0.75
@@ -1070,7 +1090,9 @@ traits = { APDC_eco_population_display_100 }
 				production_speed_buildings_factor = -0.2
 				global_building_slots_factor = 0.1
 				factory_energy_consumption = 0.35
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_new_economic_policy_2_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1079,16 +1101,38 @@ traits = { APDC_eco_population_display_100 }
    			}
 		
 traits = { APDC_eco_population_display_100 }
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = new_economic_policy_2 OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
 }
 
 		capital_investment_model = {
+			visible = { always = no }
+
 			name = capital_investment_model
 
 			picture = RAJ_trickle_down_economy
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 
 
 			removal_cost = -1
@@ -1104,7 +1148,9 @@ traits = { APDC_eco_population_display_100 }
 				political_power_factor = -0.1
 				factory_energy_consumption = 0.35
 
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_capital_investment_model_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1113,15 +1159,37 @@ traits = { APDC_eco_population_display_100 }
    			}
 		
 traits = { APDC_eco_population_display_100 }
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = capital_investment_model OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
 }
 
 		JAP_war_communism_idea = {
+			visible = { always = no }
+
 
 			picture = new_economic_policy
 
-			allowed = {
-				always = no
-			}
+			allowed = { always = no }
 			allowed_to_remove = {
 				OR = {
 					surrender_progress > 0.75
@@ -1143,7 +1211,9 @@ traits = { APDC_eco_population_display_100 }
 				industrial_capacity_dockyard = 0.05
 				production_speed_arms_factory_factor = 0.2
 				production_speed_dockyard_factor = 0.2
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_JAP_war_communism_idea_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1152,6 +1222,28 @@ traits = { APDC_eco_population_display_100 }
    			}
 		
 traits = { APDC_eco_population_display_100 }
+
+available = {
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = JAP_war_communism_idea OR = { NOT = { has_variable = APDC_eco_law_native_economy_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_economy_next_date } } } }
+}
+
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_economy_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_economy_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_economy_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_economy_day = APDC_eco_law_calendar_day }
+
+}
+
+}
 }
 	}
 
@@ -1159,76 +1251,15 @@ traits = { APDC_eco_population_display_100 }
 		law = yes
 		use_list_view = yes
 
-		uncontrolled_exports = {
-
-
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = isolation
-
-			rule = {
-				can_access_market = no
-			}
-
-			modifier = {
-				min_export = 0.25
-				APDC_eco_population_factor = 0.05
-				civilian_intel_to_others = 40.0
-				navy_intel_to_others = 40.0
-				agency_upgrade_time = 0.15
-				cic_construction_boost = 0.15
-			}
-
-			allowed_to_remove = {
-				OR = {
-					has_war = yes
-					always = no
-					always = no
-					NOT = {
-						owns_state = 807
-						owns_state = 1023
-					}
-					any_owned_state = {
-						NOT = {
-							state = 807
-							state = 1023
-						}
-						is_coastal = yes
-					}
-				}
-			}
-
-			on_remove = {
-				effect_tooltip =  {
-					remove_dynamic_modifier = { modifier = international_city }
-				}
-				hidden_effect = {
-					if = {
-						limit = {
-							tag = POL
-							807 = { is_demilitarized_zone = no }
-							has_civil_war = no 
-						}
-						807 = {
-							if = {
-								limit = {
-									has_dynamic_modifier = { modifier = international_city }
-								}
-								remove_dynamic_modifier = { modifier = international_city }
-							}
-						}
-					}
-				}
-			}
-			
-			cancel_if_invalid = no
-		}
+		
 
 		free_trade = {
+			
+
 
 			available = {
+
+
 				if = {
 					limit = {
 						original_tag = SPR
@@ -1250,7 +1281,13 @@ traits = { APDC_eco_population_display_100 }
 					}
 					NOT = { always = no }
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = free_trade OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1266,7 +1303,9 @@ traits = { APDC_eco_population_display_100 }
 				cic_construction_boost_factor = 0.05
 			
 APDC_eco_consumer_trade_freedom = 0.8
-APDC_eco_consumer_tariff = 0
+hidden_modifier = { APDC_eco_consumer_tariff = 0 }
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_free_trade_COOLDOWN
 }
 
 			cancel_if_invalid = no
@@ -1325,12 +1364,28 @@ APDC_eco_consumer_tariff = 0
 
 					set_variable = { SIA_current_trade_law = 0 }
 				}
-   			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+APDC_resource_blockade_request_sync = yes
+APDC_native_trade_market_gate_disable = yes
+}
 		}
 
 		export_focus = {
+			
+
 
 			available = {
+
+
 
 				if = {
 					limit = {
@@ -1360,7 +1415,13 @@ APDC_eco_consumer_tariff = 0
 					}
 					NOT = { always = no }
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = export_focus OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 
 
 			cost = 150
@@ -1377,7 +1438,12 @@ APDC_eco_consumer_tariff = 0
 				cic_construction_boost_factor = 0.1
 			
 APDC_eco_consumer_trade_freedom = 0.5
-APDC_eco_consumer_tariff = 1
+hidden_modifier = { APDC_eco_consumer_tariff = 0.5 }
+custom_modifier_tooltip = APDC_eco_export_focus_consumer_tariff_tt
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_export_focus_COOLDOWN
+
+
 }
 
 			default = yes
@@ -1429,14 +1495,30 @@ APDC_eco_consumer_tariff = 1
 
 					set_variable = { SIA_current_trade_law = 1 }
 				}
-   			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+APDC_resource_blockade_request_sync = yes
+APDC_native_trade_market_gate_disable = yes
+}
 		}
 
 		limited_exports = {
+			
+
 			available = {
+
+
 				OR = {
 					AND = {
-						has_government = liberalism
+						OR = { has_government = socialism has_government = social_democracy has_government = liberalism has_government = conservatism }
 						has_war = yes
 						any_enemy_country = {
 							ic_ratio = {
@@ -1446,7 +1528,7 @@ APDC_eco_consumer_tariff = 1
 						}
 					}
 					AND = {
-						NOT = { has_government = liberalism }
+						NOT = { OR = { has_government = socialism has_government = social_democracy has_government = liberalism has_government = conservatism } }
 						OR = {
 							has_idea = partial_economic_mobilisation
 							has_idea = war_economy
@@ -1488,7 +1570,13 @@ APDC_eco_consumer_tariff = 1
 					}
 					NOT = { always = no }
 				}
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = limited_exports OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1505,7 +1593,12 @@ APDC_eco_consumer_tariff = 1
 				cic_construction_boost = -0.05
 			
 APDC_eco_consumer_trade_freedom = 0.25
-APDC_eco_consumer_tariff = 2.5
+hidden_modifier = { APDC_eco_consumer_tariff = 1.25 }
+custom_modifier_tooltip = APDC_eco_limited_exports_consumer_tariff_tt
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_limited_exports_COOLDOWN
+
+
 }
 
 			cancel_if_invalid = no
@@ -1572,27 +1665,36 @@ APDC_eco_consumer_tariff = 2.5
 
 					set_variable = { SIA_current_trade_law = 2 }
 				}
-   			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+APDC_resource_blockade_request_sync = yes
+APDC_native_trade_market_gate_disable = yes
+}
 		}
 
 		autarkic_economy = {
-			visible = {
-				OR = {
-					AND = {
-						original_tag = GER
-						always = no
-						NOT = { always = no }
-					}
-					AND = {
-						has_dlc = "Thunder at Our Gates"
-						original_tag = AST
-						always = no
-					}
-				}
-			}
+			allowed = { always = no }
+
+			visible = { always = no }
 
 			available = {
-			}
+
+
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = autarkic_economy OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 
 			cost = 150
 			removal_cost = -1
@@ -1606,7 +1708,9 @@ APDC_eco_consumer_tariff = 2.5
 				lend_lease_tension = 0.20
 				faction_trade_opinion_factor = 0.25
 				#cic_construction_boost = -0.05
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_autarkic_economy_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
@@ -1624,55 +1728,30 @@ APDC_eco_consumer_tariff = 2.5
    					has_large_ally_not_pick_closed_economy = yes
    				}
    			}
-		}
 
-		autarkic_economy_improved = {
-			picture = autarkic_economy
-			name = autarkic_economy
-			visible = {
-				original_tag = GER
-				always = no
-			}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
 
-			available = {
-			}
+}
 
-			cost = 150
-			removal_cost = -1
+}
+}
 
-			modifier = {
-				min_export = 0.15
-				industrial_capacity_factory = 0.05
-				industrial_capacity_dockyard = 0.05
-				production_speed_buildings_factor = 0.1
-				research_speed_factor = 0.05
-				lend_lease_tension = 0.20
-				faction_trade_opinion_factor = 0.5
-				#cic_construction_boost = -0.05
-			}
-
-			cancel_if_invalid = no
-
-			ai_will_do = { #Germany should always for AutarkicEconomy if its available
-   				factor = 100
-
-   				modifier = {
-   					add = 500
-   					has_idea = limited_exports
-   				}
-
-   				modifier = {
-   					add = 1500
-   					has_idea = closed_economy
-   					has_large_ally_not_pick_closed_economy = yes
-   				}
-   			}
-		}
+		
 
 		closed_economy = {
+			
+
 
 
 			available = {
+
+
 
 				has_war = yes
 
@@ -1683,22 +1762,41 @@ APDC_eco_consumer_tariff = 2.5
 						}
 					}
 					OR = {
-						has_government = fascism
 						has_government = communism
-					}
+has_government = authoritarianism
+has_government = dictatorship
+has_government = fascism
+has_government = fundamentalism
+						
+					
+
+
+
+}
 				}
 				ELSE_IF = {
 					limit = {
 						original_tag = JAP
 					}
 					OR = {
-						has_government = fascism
 						has_government = communism
+has_government = authoritarianism
+has_government = dictatorship
+has_government = fascism
+has_government = fundamentalism
+						
+
+
+
 						AND = {
 							always = no
 							has_government = dictatorship
 						}
-					}
+					
+
+
+
+}
 				}
 				
 				OR = {
@@ -1721,10 +1819,7 @@ APDC_eco_consumer_tariff = 2.5
 						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 				}
-				OR = {
-					NOT = {	tag = SOV }
-					NOT = { has_opinion_modifier = MR_pact }
-				}
+				
 
 				IF = {
 					limit = {
@@ -1734,7 +1829,13 @@ APDC_eco_consumer_tariff = 2.5
 					NOT = { has_idea = CHI_nine_power_treaty }
 				}
 
-			}
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = closed_economy OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 
 			rule = {
 				can_access_market = no
@@ -1751,7 +1852,9 @@ APDC_eco_consumer_tariff = 2.5
 				cic_construction_boost = -0.1
 			
 APDC_eco_consumer_trade_freedom = 0
-APDC_eco_consumer_tariff = 0
+hidden_modifier = { APDC_eco_consumer_tariff = 0 }
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_closed_economy_COOLDOWN
 }
 
 			cancel_if_invalid = no
@@ -1813,20 +1916,43 @@ APDC_eco_consumer_tariff = 0
 
 					set_variable = { SIA_current_trade_law = 3 }
 				}
-   			}
+
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+APDC_resource_blockade_request_sync = yes
+APDC_native_trade_market_gate_disable = yes
+}
 		}
 
 		special_economic_zones = {
-			available = {
-				always = no
-			}
-			visible = {
-				original_tag = RAJ
-				always = no
-			}
+			allowed = { always = no }
+
 			available = {
 
-			}
+
+				always = no
+
+hidden_trigger = {
+APDC_country_is_active = yes
+
+OR = { has_idea = special_economic_zones OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
+			visible = { always = no }
+			available = {
+
+
+hidden_trigger = {
+OR = { has_idea = special_economic_zones OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } }
+}
+}
 			picture = RAJ_special_economic_zones
 			cost = 0
 			removal_cost = -1
@@ -1843,10 +1969,157 @@ APDC_eco_consumer_tariff = 0
 				civilian_intel_to_others = 80
 				navy_intel_to_others = 30.0
 				resource_trade_cost_bonus_per_factory = 1
-			}
+
+custom_modifier_tooltip = APDC_ECO_NATIVE_special_economic_zones_COOLDOWN
+}
 
 			cancel_if_invalid = no
 
-		}
-	}
+
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+}
+}
+	
+uncontrolled_exports = {
+
+
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = uncontrolled_exports
+
+			
+
+			modifier = {
+production_speed_buildings_factor = -0.1
+research_speed_factor = -0.05
+industrial_capacity_factory = -0.1
+industrial_capacity_dockyard = -0.1
+min_export = 0
+lend_lease_tension = 1
+cic_construction_boost = -0.2
+agency_upgrade_time = 0.25
+APDC_eco_population_factor = 0.2
+custom_modifier_tooltip = APDC_ECO_NATIVE_uncontrolled_exports_COOLDOWN
+custom_modifier_tooltip = APDC_NATIVE_TRADE_RESTRICTION_RULES
+}
+
+			allowed_to_remove = { always = yes }
+
+			
+			
+			cancel_if_invalid = no
+
+available = {
+
+
+custom_trigger_tooltip = { tooltip = APDC_NATIVE_LAW_FULL_BLOCKADE APDC_is_fully_blockaded = yes }
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = uncontrolled_exports OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } } }
+}
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+
+APDC_resource_blockade_request_sync = yes
+
+
+
+APDC_native_trade_market_gate_enable = yes
+}
+
+visible = { always = yes }
+
+cost = 150
+
+}
+autarkic_economy_improved = {
+			picture = autarkic_economy
+			name = autarkic_economy
+			visible = { always = yes }
+
+			available = {
+
+
+custom_trigger_tooltip = { tooltip = APDC_NATIVE_LAW_FULL_BLOCKADE APDC_is_fully_blockaded = yes }
+custom_trigger_tooltip = { tooltip = APDC_NATIVE_LAW_GOODS_SUFFICIENT APDC_consumer_goods_sufficient = yes }
+hidden_trigger = {
+APDC_country_is_active = yes
+ OR = { has_idea = autarkic_economy_improved OR = { NOT = { has_variable = APDC_eco_law_native_trade_laws_next_date } NOT = { check_variable = { global.date < APDC_eco_law_native_trade_laws_next_date } } } } }
+}
+
+			cost = 150
+			removal_cost = -1
+
+			modifier = {
+production_speed_buildings_factor = 0.05
+research_speed_factor = 0.01
+industrial_capacity_factory = 0.05
+industrial_capacity_dockyard = 0.05
+min_export = 0
+lend_lease_tension = 0.4
+cic_construction_boost = -0.1
+custom_modifier_tooltip = APDC_ECO_NATIVE_autarkic_economy_improved_COOLDOWN
+custom_modifier_tooltip = APDC_NATIVE_TRADE_RESTRICTION_RULES
+}
+
+			cancel_if_invalid = no
+
+			ai_will_do = { #Germany should always for AutarkicEconomy if its available
+   				factor = 100
+
+   				modifier = {
+   					add = 500
+   					has_idea = limited_exports
+   				}
+
+   				modifier = {
+   					add = 1500
+   					has_idea = closed_economy
+   					has_large_ally_not_pick_closed_economy = yes
+   				}
+   			}
+
+on_add = {
+if = { limit = { has_country_flag = APDC_eco_initialized }
+APDC_eco_calculate_law_cooldown = yes
+set_variable = { APDC_eco_law_native_trade_laws_next_date = APDC_eco_law_calendar_next_date }
+set_variable = { APDC_eco_law_native_trade_laws_year = APDC_eco_law_calendar_year }
+set_variable = { APDC_eco_law_native_trade_laws_month = APDC_eco_law_calendar_month }
+set_variable = { APDC_eco_law_native_trade_laws_day = APDC_eco_law_calendar_day }
+
+}
+
+
+APDC_resource_blockade_request_sync = yes
+
+
+
+APDC_native_trade_market_gate_enable = yes
+}
+
+allowed = { always = yes }
+
+allowed_to_remove = { always = yes }
+
+
+
+}
+}
 }

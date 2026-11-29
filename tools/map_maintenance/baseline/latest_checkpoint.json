@@ -1,24 +1,857 @@
 {
-  "date": "2026-11-06",
-  "report": "docs/map-maintenance/20261106-taraz",
-  "state_history_archive": "docs/map-maintenance/20261106-taraz/states-checkpoint.zip",
-  "state_history_sha256": "3bad9b844ec4c4333eb2d7f3daff5c442344e2ac8a470708987938a645975650",
+  "date": "2026-11-29",
+  "report": "docs/map-maintenance/20261129-black-zone-buildings",
+  "state_history_archive": "docs/map-maintenance/20261129-black-zone-buildings/states-checkpoint.zip",
+  "state_history_sha256": "94ec128f9a742be20bc500d4763a98ed204835d31bc57f125abc1a918db73eee",
   "political_relations": "tools/map_maintenance/baseline/initial_territories.json",
   "state_index": "tools/map_maintenance/baseline/current_state_files.json",
   "cold_war_geometry": "docs/cold-war/20261024/geometry.json",
-  "cold_war_geometry_sha256": "92584d51540cc3cb82e7a745f47dbf982a0866c2e478ec9b1c53f85e09511918",
-  "runtime": "GER 2060.2.1.1; all 1646 state relations checked; world/SOV/return reviewed; own game/helpers stopped",
-  "runtime_report": "docs/map-maintenance/20261106-taraz/runtime-audit.json",
-  "visual_report": "docs/map-maintenance/20261106-taraz/visual-review.json",
-  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261106-135421-taraz-map-finish",
-  "previous_report": "docs/map-maintenance/20261106-laukkai-rename",
-  "geography_backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261106-135421-taraz-map-finish",
+  "cold_war_geometry_sha256": "6c222fc21df39d5843c18dbecaa43ffff44960dec987b597209524f8ea10adcc",
+  "runtime": "GER 2060.2.1.1: zero state and province buildings, including supply/rail and the internal grid lock, across 11 opening black-zone states and 41 provinces.",
+  "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261129-140813-109794-black-zone-buildings",
+  "previous_report": "docs/map-maintenance/20261129-zaire-building-flags-terrain",
+  "geography_backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261127-swiss-plateau",
   "railways": "map/railways.txt",
-  "railways_sha256": "6a7041946d29790fa867abb5999775344433e8741943e6effe81826709bea29c",
-  "railways_checkpoint": "docs/map-maintenance/20261027-railways/railways-checkpoint.txt",
+  "railways_sha256": "90a427b07a3ac3f3c918769f31abd6831213451e41459e4a0fc5873643210ef6",
+  "railways_checkpoint": "docs/map-maintenance/20261129-black-zone-buildings/railways-checkpoint.txt",
   "map_checkpoint_archive": "docs/map-maintenance/20261106-taraz/map-checkpoint.zip",
   "map_checkpoint_sha256": "c3a596f08785fa4ba2f7fd343fbde144e504b815f816d19a22b9d88b782bb033",
-  "states": 1646,
+  "states": 1701,
   "south_asia_identity": "tools/map_maintenance/baseline/south_asia_identity_20261102.json",
-  "city_review": "docs/map-maintenance/20261106-taraz/city-review.json"
+  "city_review": "docs/map-maintenance/20261106-taraz/city-review.json",
+  "country_history_archive": "docs/country-setup/20261128-americas-alliance/countries-checkpoint.zip",
+  "country_history_sha256": "7d971b5bf388034fe6a7b989fdc7ae0efc891b4e913346a2031c1f3af2425138",
+  "country_identity": "tools/map_maintenance/baseline/country_identity_20261111.json",
+  "static_report": "docs/map-maintenance/20261129-black-zone-buildings/installation.json",
+  "map_visual_report": "docs/map-maintenance/20261129-zaire-building-flags-terrain/installation.json",
+  "visual_scope": "Private engine near-view at two government buildings; exact city map footprint, tree and night-light pixel checks.",
+  "unchanged_map_and_railway_archives_retained": false,
+  "political_setup_backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261111-country-ideology-refresh",
+  "runtime_overlay_archive": "docs/country-setup/20261111-cooperation-colors-only/runtime-checkpoint.zip",
+  "runtime_overlay_archive_sha256": "8f7fd3b37c555034c9dd9eeb32736c148a078365a82cd35877b4545ceae1cd41",
+  "runtime_overlay_retired_files": [
+    "interface/subideology.gui",
+    "common/scripted_guis/subideology_scripted_gui.txt",
+    "common/scripted_localisation/APDC_2060_subideologies.txt",
+    "common/on_actions/APDC_cooperation_map_labels.txt",
+    "common/scripted_effects/APDC_cooperation_map_geometry.txt",
+    "common/scripted_effects/APDC_cooperation_map_labels.txt",
+    "common/scripted_guis/APDC_cooperation_map_labels.txt",
+    "common/scripted_triggers/APDC_cooperation_map_label_state.txt",
+    "interface/APDC_cooperation_map_labels.gui",
+    "common/buildings/GFCC_area_buildings.txt",
+    "common/technologies/GFCC_tech.txt",
+    "gfx/entities/GFCC_area_building.gfx",
+    "gfx/entities/GFCC_area_building.asset"
+  ],
+  "state_history_and_country_history_archives_unchanged": false,
+  "previous_ui_backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261111-head-of-state-ui-fix",
+  "runtime_overlay_archives": [
+    {
+      "archive": "docs/country-setup/20261111-ui-fix/ui-runtime-checkpoint.zip",
+      "sha256": "6163e69b573874e6b117014aafbff6d545a3e8eda05102f71b63a719261e3d53",
+      "retired_files": [
+        "interface/subideology.gui",
+        "common/scripted_guis/subideology_scripted_gui.txt",
+        "common/scripted_localisation/APDC_2060_subideologies.txt"
+      ]
+    },
+    {
+      "archive": "docs/country-setup/20261111-ui-final-adjustments/ui-runtime-checkpoint.zip",
+      "sha256": "260512b5dac01220163dab517d3a231ba56bc598a19aad83381a1fc9c3d4144c",
+      "retired_files": []
+    },
+    {
+      "archive": "docs/country-setup/20261111-cooperation-map-mode/runtime-checkpoint.zip",
+      "sha256": "0de2f9342a842839d990eea43f8b9571a910fece761cf80bf957f13c8e7ae23a",
+      "retired_files": []
+    },
+    {
+      "archive": "docs/country-setup/20261111-cooperation-colors-only/runtime-checkpoint.zip",
+      "sha256": "8f7fd3b37c555034c9dd9eeb32736c148a078365a82cd35877b4545ceae1cd41",
+      "retired_files": [
+        "common/on_actions/APDC_cooperation_map_labels.txt",
+        "common/scripted_effects/APDC_cooperation_map_geometry.txt",
+        "common/scripted_effects/APDC_cooperation_map_labels.txt",
+        "common/scripted_guis/APDC_cooperation_map_labels.txt",
+        "common/scripted_triggers/APDC_cooperation_map_label_state.txt",
+        "interface/APDC_cooperation_map_labels.gui"
+      ]
+    },
+    {
+      "archive": "docs/pollution/20261123-retire-old-tower/runtime-cleanup-checkpoint.zip",
+      "sha256": "32cef18e6de5a5ee886b9fd2bcf79f58f6b52a8ea0da10bec09995cc8d4fed5c",
+      "retired_files": [
+        "common/buildings/GFCC_area_buildings.txt",
+        "common/technologies/GFCC_tech.txt",
+        "gfx/entities/GFCC_area_building.gfx",
+        "gfx/entities/GFCC_area_building.asset"
+      ]
+    },
+    {
+      "archive": "docs/isolation-wall/20261123/runtime-checkpoint.zip",
+      "sha256": "c73c4fe1b566fad3a145b848ea82560e6d2cd82adb1ae7255fa116e6156c2a85",
+      "scope": "Independent isolation walls; 48 state histories only add opening wall levels; native land/coastal model and receiver diffusion runtime; overlay after prior checkpoints"
+    },
+    {
+      "archive": "docs/isolation-wall/20261123-frontier-connections/runtime-checkpoint.zip",
+      "sha256": "690f9490fe246e40cdfbe226c013c4b0a97957dcc68b182c61c8b56d88abd2e1",
+      "scope": "Only isolation-wall model connection predicates and one-time old-cache migration; all geometry, history, diffusion and numeric effects unchanged"
+    },
+    {
+      "archive": "docs/isolation-wall/20261123-grounding/runtime-checkpoint.zip",
+      "sha256": "53d2a73239bdd66581e4331ac20fcb81c3792388ff432137e2ecdd99abcc0db7",
+      "scope": "Wall terrain-relative script placement and compensated clipped-tail centers/shadows only; topology, mesh assets, history and numeric effects unchanged"
+    },
+    {
+      "archive": "docs/isolation-wall/20261123-facing/runtime-checkpoint.zip",
+      "sha256": "aca948881613d7c3db0f75400341980fa4ea73a48e18a35fe2cbff868d815de4",
+      "scope": "Isolation-wall numbered fronts face higher pollution; Clausewitz LH mesh-coordinate and winding correction; slope/short-tail reversals preserve grounded endpoints; source blend, textures, topology, history and gameplay byte-preserved"
+    },
+    {
+      "archive": "docs/ui/20261123-six-independent-slots/runtime-checkpoint.zip",
+      "sha256": "5d721a4ffa061a3a4808ecfc4c03dddf220a815d720cb4ea8145ab0bcfb04b4b",
+      "scope": "Only native state_building_entries column pitch 50 to 61; six full-size independent building entries fit the widened panel; no artwork or gameplay changes"
+    },
+    {
+      "archive": "docs/isolation-wall/20261123-continuous-joints/runtime-checkpoint.zip",
+      "sha256": "1d928adc3d940ee2e06b8b15eec2ddf990e70ec7c3bbb7b35278680f9d9d35e7",
+      "scope": "Continuous shared wall seam heights and matching pillar endpoints; Joined surface/shadow shaders cancel independent native center elevation; original art, topology, entity centers/IDs/yaw, history, pollution and gameplay preserved"
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-capitals-and-microstates/registrations-and-map-palette-overlay.zip",
+      "sha256": "95600c06bfd9e4e8616eceebbfff17ce9e059c52df864a0a4a35508d00244ba9",
+      "scope": "Four microstate registrations, flags, ten-language labels, current political and victory-point authorities, opening pollution owner metadata and cold-war/cooperation palette. Includes the four verified generic name pools."
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-nanmei-americas/runtime-overlay.zip",
+      "sha256": "96636389cb725cb3a841ea8eea10f2ebdcf484de5b39a128d8449b57a529300e",
+      "scope": "Five nanmei country identities, two country renames, ten-language naming, provisional flags and random names, initial territory and pollution-owner data, cold-war and cooperation map colors."
+    },
+    {
+      "archive": "docs/country-setup/20261127-flag-replacements/flags-overlay.zip",
+      "sha256": "fc6d2a844951673ca0e908175da2c37ff941ac97d301fff05d331683c587af0d",
+      "scope": "Twelve user-supplied opening flags in all three native sizes. Includes the Bolivarian Guerrilla Army default and opening socialist flags."
+    },
+    {
+      "archive": "docs/country-setup/20261127-opening-country-update/runtime-overlay.zip",
+      "sha256": "5a5ca37d3203639ab1b0e28d65d95ada9cbfb30f685060b99925fe7e9e5b8962",
+      "scope": "SNSL opening specification for twelve targeted countries, Monaco head-of-state UI and candidate data, Chinese names, party flags, and opening cooperation membership."
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-state-categories/opening-wall-levels-overlay.zip",
+      "sha256": "86eeb54d41d85d1783ce7b67711afba1b1ccc2c818d491e71f4fb0c911725f61",
+      "scope": "Recategorisation retains the existing opening isolation-wall state inventory and updates its category-dependent level table only."
+    },
+    {
+      "archive": "docs/map-maintenance/20261128-opening-population-zones/runtime-overlay.zip",
+      "sha256": "73639b0cf46ab60ccc8a4dd3bf900315ede358660ac4c2dc2e2ccc45821e9d8e",
+      "scope": "Remove the custom refugee gameplay and apply opening population quotas.",
+      "retired_files": [
+        "common/dynamic_modifiers/APDC_refugee_influx.txt",
+        "common/scripted_effects/APDC_refugees.txt",
+        "common/scripted_triggers/APDC_refugees.txt",
+        "gfx/interface/APDC_population_density/refugees.dds",
+        "tools/assets/population_density/refugees.png"
+      ]
+    },
+    {
+      "archive": "docs/isolation-wall/20261128-opening/runtime-overlay.zip",
+      "sha256": "aabc64278b5a3ea143d17a2de02475441be6982f3db436dd66abdd88233f1f18",
+      "scope": "Opening isolation wall plan metadata and seven-day restoration batches using current ownership, land adjacency, and state categories."
+    },
+    {
+      "archive": "docs/country-setup/20261128-opening-polities/runtime-overlay.zip",
+      "sha256": "9a4c55dd6e1d2ba0d6c3a310fbea99e1c9543c9c2c4d6da4d5e65e8876992be1",
+      "scope": "Opening PTG/LLU/ARG politics, LLU parliament opening economy, selected party labels, Pan-European membership and LLU map color."
+    },
+    {
+      "archive": "docs/country-setup/20261128-opening-polities/llu-opening-name-overlay.zip",
+      "sha256": "671cd3afa7c6c1e8ca486fdc91919b7a44415200d167bda37b3271b06a213690",
+      "scope": "Chinese opening-country name, definite form and adjective for LLU under broad socialism."
+    },
+    {
+      "archive": "docs/country-setup/20261128-subject-types/runtime-overlay.zip",
+      "sha256": "c02d5598e6fe83cee1c9bcd7f84c1f9b296387de9dc6f4d4a07fa82800a56eef",
+      "scope": "Two new APDC autonomy states, assignment labels, icons and colors, plus the POL and SPE country palette."
+    },
+    {
+      "archive": "docs/country-setup/20261128-americas-alliance/runtime-overlay.zip",
+      "sha256": "0c99b2e3fc64e0958b3800bc1f4cd13585c72d9917e46d15c70d4ef0b5cab163",
+      "scope": "Alliance of the Americas opening template, organization name and source insignia."
+    },
+    {
+      "archive": "docs/economy/20261128-opening-progress/runtime-overlay.zip",
+      "sha256": "a29977dd09d70def5178bffdf6c5cc4424be76289933fb240ff7da8e769e342b",
+      "scope": "2060 country opening development and living-standard profiles, economy initializer and generator."
+    },
+    {
+      "archive": "docs/economy/20261128-opening-buildings/runtime-overlay.zip",
+      "sha256": "0a5e3cecddffc0d2f1c3df5edd9ae34a25de459d09113eb59a7082cf14ee8037",
+      "retired_files": []
+    },
+    {
+      "archive": "docs/map-maintenance/20261129-prc-food-alaska-cores/economy-overlay.zip",
+      "sha256": "25e49a188380afe8cc2196004e237b16615fc4d91b503f874e5d55676eb9dd7d",
+      "scope": "PRC 2060 opening Balanced Market and editable initial consumer-goods reservation under decentralized planning."
+    },
+    {
+      "archive": "docs/map-maintenance/20261129-zaire-building-flags-terrain/runtime-overlay.zip",
+      "sha256": "a8bda6330d4c1c41ff20bfd54c0505dccb89d40992708438d59c7eefe5ab6201",
+      "scope": "COG opening economic policy and government building roof attachment assets and effects."
+    },
+    {
+      "archive": "docs/map-maintenance/20261129-black-zone-buildings/runtime-overlay.zip",
+      "sha256": "ae95cd6d73919025e81494859cc5e606df1553b78ce7feae9162672655661324",
+      "scope": "Do not add the state grid lock while APDC_pollution_black is present."
+    }
+  ],
+  "previous_political_save_report": "docs/country-setup/20261111-cooperation-map-mode/actual-save-validation.json",
+  "strategic_regions_checkpoint_archive": "docs/map-maintenance/20261119-strategic-enclaves/strategic-regions-checkpoint.zip",
+  "strategic_regions_checkpoint_sha256": "a32ab8f02294991f0677ff22808e692ce18215f01e3a0e701c091353d2a1b42f",
+  "map_checkpoint_overlay_archives": [
+    {
+      "archive": "docs/map-maintenance/20261119-strategic-enclaves/strategic-regions-checkpoint.zip",
+      "sha256": "a32ab8f02294991f0677ff22808e692ce18215f01e3a0e701c091353d2a1b42f",
+      "scope": "Final full map/strategicregions directory; overlay after the retained base map archive"
+    },
+    {
+      "archive": "docs/pollution/20261123-retire-old-tower/map-models-checkpoint.zip",
+      "sha256": "187c8a727bfa6373efebefacc44d32c85ebd45380154131623102885e347689e",
+      "scope": "Final map/buildings.txt after removing only retired purification-tower spawn rows; no geography/history changes"
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-state-boundaries/map-overlay.zip",
+      "sha256": "66e3bbb9194b6b16c014fc63ab5a1a9878eda658ac911c22bb6d2a23261f53e5",
+      "scope": "Final map/buildings.txt and all strategic-region files after the November 27 state boundary changes."
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-centered-victory-points/victory-point-marker-overlay.zip",
+      "sha256": "ea428d21b0a1085f8daecb613871eba28675814aa9549944cc33c1d19f447847",
+      "scope": "Current map/unitstacks.txt with centered active victory-point markers"
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-swiss-plateau/map-models-overlay.zip",
+      "sha256": "d9f4f8e8dab71ee3f5e90b0feb0f9c10ad7f76025d1e61d3eef42090623d5ebd",
+      "scope": "Final map/buildings.txt after the Swiss Plateau state boundary adjustment."
+    },
+    {
+      "archive": "docs/map-maintenance/20261127-capitals-and-microstates/victory-point-models-overlay.zip",
+      "sha256": "477b9bc7fb517e5b8afa7da9567a3cb70bdaed8d10d8649416c960e8573964c7",
+      "scope": "Center the two newly active microstate victory-point markers only."
+    },
+    {
+      "archive": "docs/map-maintenance/20261129-zaire-building-flags-terrain/map-overlay.zip",
+      "sha256": "770a8ffd0e5267c165a14070aede7223bb14673506e08cd79e2b12e081e487fc",
+      "scope": "Game land terrain, COG city/terrain/tree/emissive maps, rail and supply hubs; captures current building anchors used by government complexes."
+    },
+    {
+      "archive": "docs/map-maintenance/20261129-black-zone-buildings/map-overlay.zip",
+      "sha256": "0b685a52fc2bbe37ba8940892c6e09960535fa1f4a9fb4efff6c7745625f8a3b",
+      "scope": "Black-zone opening supply nodes and railway edges removed; preserves original outside levels."
+    }
+  ],
+  "strategic_region_geometry_report": "docs/map-maintenance/20261127-swiss-plateau/geographic-audit.json",
+  "strategic_region_visual_scope": "Province-pixel-derived before/after map inspection; no foreground game screenshot claimed",
+  "current_state_index_byte_preserved": true,
+  "current_political_relations_byte_preserved": true,
+  "retired_building_cleanup": {
+    "date": "2026-11-23",
+    "report": "docs/pollution/20261123-retire-old-tower",
+    "building_id": "GFCC_area_Pollution_B1",
+    "retired_technology": "GFCC_area_Pollution_B1_tech",
+    "removed_spawn_rows": 1652,
+    "remaining_model_rows": 105372,
+    "map_buildings_sha256": "78402b43134281d0aff8c7e1c849da68bf403c1306dd244c7344b093f3126ae1",
+    "runtime_report": "docs/pollution/20261123-retire-old-tower/runtime-validation.json",
+    "history_and_political_relations_unchanged": true
+  },
+  "isolation_wall": {
+    "date": "2026-11-23",
+    "report": "docs/isolation-wall/20261123",
+    "opening_states": 48,
+    "opening_levels": 125,
+    "states_checkpoint": "docs/isolation-wall/20261123/states-checkpoint.zip",
+    "states_checkpoint_sha256": "c6b3937e651868dcf042f2f618c0f08f4c78940bdb4cbdb459ae672482807ed8",
+    "runtime": {
+      "archive": "docs/isolation-wall/20261123/runtime-checkpoint.zip",
+      "sha256": "c73c4fe1b566fad3a145b848ea82560e6d2cd82adb1ae7255fa116e6156c2a85",
+      "scope": "Independent isolation walls; 48 state histories only add opening wall levels; native land/coastal model and receiver diffusion runtime; overlay after prior checkpoints"
+    },
+    "maintenance_checkpoint": "docs/isolation-wall/20261123/maintenance-checkpoint.zip",
+    "maintenance_sha256": "593401695a02def2738b56c6c2a56e7fa6f800106a4d46729eb59639fdde9028",
+    "native_checks": 63,
+    "date_reached": "2060.2.1.1",
+    "weekly_updates": 4,
+    "native_yaw_sign_verified": true,
+    "political_relations_and_state_index_unchanged": true,
+    "source_model_unchanged": true,
+    "frontier_connections": {
+      "date": "2026-11-23",
+      "version": 1,
+      "report": "docs/isolation-wall/20261123-frontier-connections",
+      "runtime": {
+        "archive": "docs/isolation-wall/20261123-frontier-connections/runtime-checkpoint.zip",
+        "sha256": "690f9490fe246e40cdfbe226c013c4b0a97957dcc68b182c61c8b56d88abd2e1",
+        "scope": "Only isolation-wall model connection predicates and one-time old-cache migration; all geometry, history, diffusion and numeric effects unchanged"
+      },
+      "maintenance": {
+        "archive": "docs/isolation-wall/20261123-frontier-connections/maintenance-checkpoint.zip",
+        "sha256": "01bda154de600bf7577c7785d2b40bc593177744a79e7cb4b68ac676153e1712"
+      },
+      "native_checks": 74,
+      "date_reached": "2060.3.1.1",
+      "weekly_updates": 8,
+      "genuine_triangle_retained": [
+        993,
+        4100,
+        7016
+      ],
+      "candidate_edges": 32854,
+      "possible_frontier_edges": 19900,
+      "opening_edges": 211,
+      "all_geometry_and_pillar_ids_unchanged": true,
+      "protected_files_unchanged": 1887
+    },
+    "grounding": {
+      "date": "2026-11-23",
+      "version": 1,
+      "report": "docs/isolation-wall/20261123-grounding",
+      "runtime": {
+        "archive": "docs/isolation-wall/20261123-grounding/runtime-checkpoint.zip",
+        "sha256": "53d2a73239bdd66581e4331ac20fcb81c3792388ff432137e2ecdd99abcc0db7",
+        "scope": "Wall terrain-relative script placement and compensated clipped-tail centers/shadows only; topology, mesh assets, history and numeric effects unchanged"
+      },
+      "maintenance": {
+        "archive": "docs/isolation-wall/20261123-grounding/maintenance-checkpoint.zip",
+        "sha256": "fa6081461a4d7214d91b1f3f352701afa7e3c8c4df30701b651f95b77df6e4c2"
+      },
+      "native_checks": 74,
+      "date_reached": "2060.2.1.1",
+      "weekly_updates": 4,
+      "foot_offset": -0.04,
+      "height_argument": "native terrain-relative offset",
+      "tail_actor": "visible midpoint with compensated local shift and slope",
+      "frontier_rules_and_ids_preserved": true,
+      "native_assets_unchanged": true,
+      "process_and_helpers_stopped": true
+    },
+    "numbered_facing": {
+      "date": "2026-11-23",
+      "version": 2,
+      "handedness_version": 1,
+      "report": "docs/isolation-wall/20261123-facing",
+      "runtime": {
+        "archive": "docs/isolation-wall/20261123-facing/runtime-checkpoint.zip",
+        "sha256": "aca948881613d7c3db0f75400341980fa4ea73a48e18a35fe2cbff868d815de4",
+        "scope": "Isolation-wall numbered fronts face higher pollution; Clausewitz LH mesh-coordinate and winding correction; slope/short-tail reversals preserve grounded endpoints; source blend, textures, topology, history and gameplay byte-preserved"
+      },
+      "maintenance": {
+        "archive": "docs/isolation-wall/20261123-facing/maintenance-checkpoint.zip",
+        "sha256": "fafe764ecc48e21a70a5bca1cff460209f45a192b01b4a05f3ec00ca088d5ef7"
+      },
+      "native_checks": 80,
+      "date_reached": "2060.2.1.1",
+      "weekly_updates": 4,
+      "source_front": "Blender -Y / Clausewitz -Z",
+      "same_value_stable": true,
+      "two_sided_direction_changes_verified": true,
+      "digits_native_visual_readable": true,
+      "mesh_coordinate_conversions": 282,
+      "source_art_and_textures_unchanged": true,
+      "topology_grounding_and_ids_preserved": true,
+      "process_and_helpers_stopped": true
+    },
+    "continuous_joints": {
+      "date": "2026-11-23",
+      "version": 1,
+      "report": "docs/isolation-wall/20261123-continuous-joints",
+      "runtime": {
+        "archive": "docs/isolation-wall/20261123-continuous-joints/runtime-checkpoint.zip",
+        "sha256": "1d928adc3d940ee2e06b8b15eec2ddf990e70ec7c3bbb7b35278680f9d9d35e7",
+        "scope": "Continuous shared wall seam heights and matching pillar endpoints; Joined surface/shadow shaders cancel independent native center elevation; original art, topology, entity centers/IDs/yaw, history, pollution and gameplay preserved"
+      },
+      "maintenance": {
+        "archive": "docs/isolation-wall/20261123-continuous-joints/maintenance-checkpoint.zip",
+        "sha256": "308d91488e18cd06bda7c97f22d4194259517b6c5c8308541ddd04246a68c150"
+      },
+      "native_checks": 80,
+      "date_reached": "2060.3.1.1",
+      "weekly_updates": 8,
+      "shared_seams_checked": 101925,
+      "first_and_last_match_pillars": true,
+      "native_center_elevation_canceled": true,
+      "all_original_art_topology_and_gameplay_preserved": true,
+      "native_slope_and_flat_visual_verified": true,
+      "surface_and_shadow_height_agree": true,
+      "process_and_helpers_stopped": true
+    }
+  },
+  "state_panel_independent_building_row": {
+    "date": "2026-11-23",
+    "report": "docs/ui/20261123-six-independent-slots",
+    "columns": 6,
+    "column_pitch": 61,
+    "entry_width": 62,
+    "row_span": 367,
+    "runtime": {
+      "archive": "docs/ui/20261123-six-independent-slots/runtime-checkpoint.zip",
+      "sha256": "5d721a4ffa061a3a4808ecfc4c03dddf220a815d720cb4ea8145ab0bcfb04b4b",
+      "scope": "Only native state_building_entries column pitch 50 to 61; six full-size independent building entries fit the widened panel; no artwork or gameplay changes"
+    },
+    "maintenance": {
+      "archive": "docs/ui/20261123-six-independent-slots/maintenance-checkpoint.zip",
+      "sha256": "00cbef5f20b4a982fcb940796983ec50e1b7a6629b4b8ddd7db2207b69bc3dd7"
+    },
+    "native_visual_verified": true,
+    "other_controls_unchanged": true,
+    "process_and_helpers_stopped": true
+  },
+  "purification_tower": {
+    "date": "2026-11-23",
+    "report": "docs/purification-tower/20261123-install",
+    "building": "APDC_purification_tower",
+    "retired_building": "APDC_medical_center",
+    "independent_state_cap": 5,
+    "cost_per_level": 6000,
+    "opening_levels": 0,
+    "pollution_points_per_level_per_week": -0.5,
+    "population_repair_bonus_per_level": 0.2,
+    "map_buildings_sha256": "2a61ab73cf3687ab507edd43e67b4bc3ace8d8dc2cc43129832aacecda15e521",
+    "native_model_sha256": "76835ed362de444cbf837fa92f26bdfc4fff4d89ace87311b31b5d3c8970173d",
+    "model_anchors": 1652,
+    "native_dimensions": [
+      1.2980912923812866,
+      3.9800000190734863,
+      1.9341559410095215
+    ],
+    "history_and_political_relations_unchanged": true,
+    "native_assertions": 95,
+    "front_end_visual_checked": false
+  },
+  "red_pollution_gradient": {
+    "date": "2026-11-23",
+    "report": "docs/pollution/20261123-red-gradient",
+    "endpoints": [
+      100.0,
+      45.0
+    ],
+    "black_100": 11,
+    "red_land": 88,
+    "red_sea": 6,
+    "land_border_at_45": 62,
+    "sea_border_at_45": 6,
+    "red_min": 45.0,
+    "red_max": 72.5
+  },
+  "previous_completed_map_report": "docs/map-maintenance/20261127-state-boundaries",
+  "state_boundary_refresh_20261127": {
+    "date": "2026-11-27",
+    "new_state_ids": [
+      1647,
+      1648,
+      1649,
+      1650,
+      1651,
+      1652,
+      1653,
+      1654,
+      1655,
+      1656,
+      1657,
+      1658,
+      1659,
+      1660,
+      1661,
+      1662,
+      1663,
+      1664,
+      1665,
+      1666,
+      1667,
+      1668,
+      1669,
+      1670,
+      1671,
+      1672,
+      1673,
+      1674,
+      1675,
+      1676,
+      1677,
+      1678,
+      1679,
+      1680,
+      1681,
+      1682,
+      1683,
+      1684,
+      1685,
+      1686,
+      1687,
+      1688,
+      1689,
+      1690,
+      1691,
+      1692,
+      1693,
+      1694,
+      1695,
+      1696,
+      1697,
+      1698,
+      1699,
+      1700
+    ],
+    "confirmed_pollution_bands": {
+      "80": "yellow",
+      "879": "yellow",
+      "263": "yellow",
+      "1314": "ordinary"
+    },
+    "pollution_land_sha256": "c56bc3d73f81340c2bcfc66763e3a93f7018f9ec1b5da6fbe7cd7ad8d81dbf89",
+    "pollution_sea_sha256": "501b3eff2ebca08e1df1c722a596bbfb2b1d0bf09317c6669db4e77aabb0b940",
+    "reconstruction_opening_population_sha256": "b38c18009c0375155cc0fa9a7898ac37716205ebb7ed65c49391fa187b1bbc96",
+    "cloud_layout_sha256": "94ab0f62489ae9860be3b9a6323bbe0f6094fc9f1495db28150adf2549a344ce",
+    "wall_topology_sha256": "ed333637154d7ff26818a79c41ef632db89069af4d0131cb371fac5e5077ec71",
+    "wall_joints_sha256": "11443aeaaf511a3aeb80d4ad40e0d990167b0994e902efc5f5b3e1586dfd097a",
+    "replay_inputs": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261127-state-boundaries\\project-before.zip"
+  },
+  "victory_point_display_centering_20261127": {
+    "report": "docs/map-maintenance/20261127-centered-victory-points/audit.json",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261127-centered-victory-points",
+    "unitstacks_sha256": "c80d21a7589800789bbe72464b66167879e4930354cc5776bc677456c71e4e58",
+    "victory_points": 5447
+  },
+  "swiss_plateau_20261127": {
+    "state_ids": {
+      "east": 3,
+      "west": 1701
+    },
+    "capital_province": 9620,
+    "capital_state": 1701,
+    "province_moves": 11,
+    "pollution_land_sha256": "f10d41b78cc63a3c525261b6d4502a9a930be10f9a926c471ca72f298fbedbfc",
+    "pollution_sea_sha256": "501b3eff2ebca08e1df1c722a596bbfb2b1d0bf09317c6669db4e77aabb0b940",
+    "reconstruction_opening_population_sha256": "cc2ea58c81abb6bb7af9039136620f266ed8556c23293da49f9fcb7abf48ecd8",
+    "cloud_layout_sha256": "01786af01e447ce9c884bda2767f3b8411360e738da7b55b59e7bab890e190a4",
+    "wall_topology_sha256": "800b4d248ee2eabea1db4e515e219ad5cb0f41116f540fee890d884d652c73f1",
+    "wall_joints_sha256": "e3ec282881fed76fc6707854f590671029d7f30b1baada1f345e34ff96407fda",
+    "victory_point_markers_sha256": "c80d21a7589800789bbe72464b66167879e4930354cc5776bc677456c71e4e58"
+  },
+  "capitals_and_microstates_20261127": {
+    "plan": "docs/map-maintenance/20261127-capitals-and-microstates/capital-plan.json",
+    "previous_geography_report": "docs/map-maintenance/20261127-swiss-plateau",
+    "new_opening_tags": [
+      "AND",
+      "MCO",
+      "SMR",
+      "VAT"
+    ],
+    "active_tags": 172,
+    "new_or_relocated_capitals": 39,
+    "victory_points": 5449,
+    "victory_point_sum": 20294,
+    "unitstacks_sha256": "23178559a000f0fd0bca755e09a49c637e364348fcafd49dae01bbb9cef61414",
+    "name_generation_recheck": "docs/map-maintenance/20261127-capitals-and-microstates/name-generation-recheck.zip"
+  },
+  "americas_identity": "tools/map_maintenance/baseline/americas_identity_20261127.json",
+  "americas_opening_20261127": {
+    "source_save_sha256": "3896818e3a0cbbbcfe040d965be75ada059b2c0ce3b5b7594237d30f9a1d3755",
+    "plan": "docs/map-maintenance/20261127-nanmei-americas/opening-plan.json",
+    "changed_states": 34,
+    "new_tags": [
+      "SPE",
+      "PTG",
+      "AGM",
+      "CMT",
+      "VFR"
+    ],
+    "opening_demilitarized_states": [
+      301,
+      311,
+      313
+    ],
+    "dormant_preexisting_tags": [
+      "BLZ",
+      "COS",
+      "GUA",
+      "GYA",
+      "HON",
+      "PAN",
+      "PAR",
+      "SUR"
+    ]
+  },
+  "country_flags_20261127": {
+    "manifest": "docs/country-setup/20261127-flag-replacements/manifest.json",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261127-flag-replacements",
+    "archive": "docs/country-setup/20261127-flag-replacements/flags-overlay.zip",
+    "sha256": "fc6d2a844951673ca0e908175da2c37ff941ac97d301fff05d331683c587af0d",
+    "scope": "Twelve user-supplied opening flags in all three native sizes. Includes the Bolivarian Guerrilla Army default and opening socialist flags.",
+    "tags": [
+      "SMR",
+      "VAT",
+      "CMT",
+      "AGM",
+      "PRU",
+      "SPE",
+      "PTG",
+      "BRA",
+      "VFR",
+      "AND",
+      "MCO",
+      "VEN"
+    ]
+  },
+  "opening_country_setup_20261127": {
+    "report": "docs/country-setup/20261127-opening-country-update",
+    "source_scope": [
+      "ELS",
+      "PRU",
+      "VEN",
+      "SPE",
+      "PTG",
+      "AGM",
+      "CMT",
+      "VFR",
+      "AND",
+      "MCO",
+      "SMR",
+      "VAT"
+    ],
+    "source_docx_sha256": "9c3d684741b564d4d04b16cf4737a38b4d8f0271f8e1017609411134fe7b6b76",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261127-opening-country-update",
+    "runtime": {
+      "archive": "docs/country-setup/20261127-opening-country-update/runtime-evidence.zip",
+      "sha256": "72e086725b8bb15508265d15bfc4e7d58215b439551d35da76ee667c63807133"
+    },
+    "country_history": {
+      "archive": "docs/country-setup/20261127-opening-country-update/countries-checkpoint.zip",
+      "sha256": "f0c670c7cf9e9027b9340aa16728f71913188bd03da519f2e0b6554c0f7270b3"
+    },
+    "overlay": {
+      "archive": "docs/country-setup/20261127-opening-country-update/runtime-overlay.zip",
+      "sha256": "5a5ca37d3203639ab1b0e28d65d95ada9cbfb30f685060b99925fe7e9e5b8962",
+      "scope": "SNSL opening specification for twelve targeted countries, Monaco head-of-state UI and candidate data, Chinese names, party flags, and opening cooperation membership."
+    },
+    "states_checked": 1701,
+    "native_assertions": 73
+  },
+  "state_categories_20261127": {
+    "states": 1701,
+    "changed": 1467,
+    "offline_only": true,
+    "export": "docs/map-maintenance/20261127-state-categories/state-development.csv",
+    "raster": "docs/map-maintenance/20261127-state-categories/state_areas.tif",
+    "analysis_archive": {
+      "archive": "docs/map-maintenance/20261127-state-categories/analysis-data.zip",
+      "sha256": "4b9874690d871a5bcecaa48f05b48eab0f511efe418a9cbff9d511e24ae32910"
+    },
+    "runtime_evidence": {
+      "archive": "docs/map-maintenance/20261127-state-categories/runtime-evidence.zip",
+      "sha256": "275604ded9f1db3f985c59db0d1f98ec3fd29d30be5e19233096287b090672ea"
+    }
+  },
+  "opening_population_source": "tools/assets/reconstruction/real_population_source.json",
+  "opening_population_total": 5000000000,
+  "opening_population_by_band": {
+    "white": 3519956696,
+    "yellow": 100000000,
+    "green": 1380013304,
+    "red": 30000,
+    "black": 0
+  },
+  "opening_migration_projection": {
+    "months": 300,
+    "manifest": "docs/map-maintenance/20261128-opening-migration-yellow-isolation/projection.json",
+    "table": "docs/map-maintenance/20261128-opening-migration-yellow-isolation/state-population.csv",
+    "baseline_capacity_capture": {
+      "report": "docs/map-maintenance/20261128-opening-population-zones/runtime.json",
+      "archive": "docs/map-maintenance/20261128-opening-population-zones/runtime-evidence.zip",
+      "sha256": "e56815ec4b751145ebef51b1496f1205eab598548a3a6ad6b14d193eca7a1aba"
+    },
+    "isolated_bands": [
+      "yellow"
+    ]
+  },
+  "runtime_report": "docs/map-maintenance/20261129-black-zone-buildings/runtime.json",
+  "runtime_archive": "docs/map-maintenance/20261129-black-zone-buildings/runtime-evidence.zip",
+  "runtime_archive_sha256": "fbcb8cb702c0f0ebae91a4cba15643197513f86b513679bf71bb3379358291cb",
+  "runtime_process_report": "docs/map-maintenance/20261129-black-zone-buildings/runtime-evidence.zip",
+  "runtime_stop_report": "docs/map-maintenance/20261129-black-zone-buildings/runtime-evidence.zip",
+  "opening_isolation_wall_20261128": {
+    "report": "docs/isolation-wall/20261128-opening",
+    "opening_states": 56,
+    "opening_total_levels": 185,
+    "usa_states": 16,
+    "usa_levels": 60
+  },
+  "opening_polities_20261128": {
+    "report": "docs/country-setup/20261128-opening-polities",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261128-opening-polities",
+    "runtime": "docs/country-setup/20261128-opening-polities/runtime.json",
+    "static": "docs/country-setup/20261128-opening-polities/static.json",
+    "countries": [
+      "PTG",
+      "LLU",
+      "ARG",
+      "VEN",
+      "FRA",
+      "ITA"
+    ]
+  },
+  "subject_types_20261128": {
+    "report": "docs/country-setup/20261128-subject-types",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261128-subject-types",
+    "assignments": [
+      {
+        "overlord": "USA",
+        "subject": "AGM",
+        "autonomy": "autonomy_apdc_military_occupation_zone"
+      },
+      {
+        "overlord": "SOV",
+        "subject": "POL",
+        "autonomy": "autonomy_apdc_military_occupation_zone"
+      },
+      {
+        "overlord": "BOL",
+        "subject": "SPE",
+        "autonomy": "autonomy_apdc_federal_member_state"
+      }
+    ]
+  },
+  "americas_alliance_20261128": {
+    "report": "docs/country-setup/20261128-americas-alliance",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261128-americas-alliance",
+    "chair": "USA",
+    "members": [
+      "USA",
+      "MEX",
+      "DOM",
+      "HAI",
+      "VCT",
+      "CMT",
+      "COL",
+      "VFR",
+      "AGM",
+      "ECU",
+      "PRU",
+      "SPE",
+      "BOL",
+      "AMZ",
+      "BRA",
+      "URG",
+      "ARG"
+    ]
+  },
+  "opening_progress_20261128": {
+    "report": "docs/economy/20261128-opening-progress",
+    "inspection": "docs/economy/20261128-opening-progress/runtime.json",
+    "table": "tools/economy/opening_progress.json",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261128-opening-progress"
+  },
+  "opening_buildings_20261128": {
+    "report": "docs/economy/20261128-opening-buildings",
+    "table": "docs/economy/20261128-opening-buildings/assignments.json",
+    "runtime": "docs/economy/20261128-opening-buildings/runtime.json",
+    "backup": "D:\\C-Drive-Migration-20260929\\Permanent\\Users\\ASUS\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod\\.codex_backups\\APDC\\20261128-opening-buildings",
+    "previous_state_archive": "docs/isolation-wall/20261128-opening/states-checkpoint.zip"
+  },
+  "opening_capitals_20261128": {
+    "report": "docs/economy/20261128-opening-capitals",
+    "table": "docs/economy/20261128-opening-capitals/assignments.json",
+    "runtime": "docs/economy/20261128-opening-capitals/runtime.json",
+    "prior_state_history_archive": "docs/economy/20261128-opening-buildings/states-checkpoint.zip",
+    "tool_checkpoint": "docs/economy/20261128-opening-capitals/tool-checkpoint.zip",
+    "tool_sha256": "003f01a9acb96cb50a605a2cad216a14cf2af138c1cf08d10ffdd89d867a769f"
+  },
+  "opening_prc_food_alaska_20261129": {
+    "report": "docs/map-maintenance/20261129-prc-food-alaska-cores/README.md",
+    "runtime": "docs/map-maintenance/20261129-prc-food-alaska-cores/runtime.json",
+    "runtime_evidence": "docs/map-maintenance/20261129-prc-food-alaska-cores/runtime-evidence.zip",
+    "runtime_evidence_sha256": "15e22b4dee85d819b1ba45615b47d061e318d6efc371b7813ef1bcf2f07d1bd2",
+    "prior_state_history_archive": "docs/economy/20261128-opening-capitals/states-checkpoint.zip",
+    "prior_state_history_sha256": "6472b92a4a5fba53ab902f814e3948732ab98bd03b19162e231d6c4dfb4da7a8",
+    "alaska_states": [
+      463,
+      650,
+      1151,
+      1152,
+      1153,
+      1154,
+      1155,
+      1156,
+      1440
+    ],
+    "new_usa_cores": [
+      463,
+      650,
+      1151,
+      1152,
+      1153,
+      1154,
+      1155,
+      1156
+    ]
+  },
+  "prc_opening_civilian_factories_20261129": {
+    "report": "docs/economy/20261129-china-opening-civilian-factories/README.md",
+    "state_history_archive_before": "docs/map-maintenance/20261129-prc-food-alaska-cores/states-checkpoint.zip",
+    "state_history_archive_before_sha256": "c08e6dd503a045198653f90e9de7cd280bfe2daa05fcde66d71e470156209d0d",
+    "stock_table": "docs/economy/20261128-government-buildings/assignments.json",
+    "affected_states": [
+      324,
+      434,
+      618,
+      619,
+      621,
+      745,
+      751,
+      787,
+      985,
+      1017,
+      1046,
+      1253,
+      1254,
+      1255,
+      1256,
+      1259,
+      1261,
+      1278,
+      1291
+    ],
+    "added_public_civ": 80
+  },
+  "opening_zaire_and_modern_terrain_20261129": {
+    "report": "docs/map-maintenance/20261129-zaire-building-flags-terrain/README.md",
+    "terrain_audit": {
+      "archive": "docs/map-maintenance/20261129-zaire-building-flags-terrain/terrain-audit.zip",
+      "sha256": "4559adf1207a998758e9fefdf61ed95e94042c83b3396408af55465ad021600f"
+    },
+    "state_history_archive_before": "docs/economy/20261129-china-opening-civilian-factories/states-checkpoint.zip",
+    "cog_states": 38,
+    "coastal_and_land_infrastructure_only_inside_cog": true
+  },
+  "black_zone_buildings_20261129": {
+    "report": "docs/map-maintenance/20261129-black-zone-buildings/README.md",
+    "prior_state_history_archive": "docs/map-maintenance/20261129-zaire-building-flags-terrain/states-checkpoint.zip",
+    "states": [
+      145,
+      613,
+      926,
+      1172,
+      1174,
+      1175,
+      1176,
+      1239,
+      1297,
+      1325,
+      1326
+    ],
+    "provinces": 41,
+    "removed_hubs": 7,
+    "removed_rail_edges": 36
+  }
 }

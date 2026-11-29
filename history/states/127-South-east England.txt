@@ -1,12 +1,13 @@
 state = {
 	id = 127
 	name = "STATE_127"
-	manpower = 3193383
+	manpower = 3009533
 	resources = {
 		coal = 6
 	}
-	state_category = large_city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ENG
 		controller = ENG
 		add_core_of = ENG
@@ -47,10 +48,15 @@ state = {
 			2
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_academy_of_social_sciences = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 4
-			arms_factory = 1
-			industrial_complex = 1
-			dockyard = 2
 			fuel_silo = 1
 			anti_air_building = 2
 			radar_station = 1
@@ -66,7 +72,11 @@ state = {
 				naval_facility = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		507
 		3501

@@ -15,15 +15,16 @@ state = {
 		16216
 		16253
 	}
-	manpower = 708088
+	manpower = 2610416
 	resources = {
 		chromium = 16
 		coal = 1
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -44,7 +45,17 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_civilian_industrial_complex = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

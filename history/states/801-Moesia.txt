@@ -1,17 +1,22 @@
 state = {
 	id = 801
 	name = "STATE_801"
-	manpower = 1218780
-	state_category = rural
+	manpower = 782725
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = BUL
 		controller = BUL
 		add_core_of = BUL
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
+			industrial_complex = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		3796
 		3819

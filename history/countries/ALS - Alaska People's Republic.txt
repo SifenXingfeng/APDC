@@ -31,47 +31,70 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 100
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
 
 
 
 
-set_variable = { APDC_prime_minister_character = token:ALS_elyssa_marion }
-set_variable = { APDC_deputy_prime_minister_character = token:ALS_roman_filipazzi }
+
+
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = ALS_APDC_doc_ddd1e0af658c
 recruit_character = ALS_APDC_doc_6255fc3036c2
-promote_character = { character = ALS_nicholas_winfrey ideology = frontier_communism }
-promote_character = { character = ALS_APDC_doc_ddd1e0af658c ideology = market_socialism }
-promote_character = { character = ALS_zachary_fisher ideology = democratic_socialism }
-promote_character = { character = ALS_raymond_uxbridge ideology = oligarchic_liberalism }
-promote_character = { character = ALS_APDC_doc_6255fc3036c2 ideology = liberal_conservatism }
-promote_character = { character = ALS_barron_mccormick ideology = constitutional_rossartrism }
-promote_character = { character = ALS_chloe_kipling ideology = right_technocracy }
-promote_character = { character = ALS_enzo_chevalier ideology = extreme_militarism }
-promote_character = { character = ALS_harper_argentoni ideology = esoteric_theocracy }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_central_planning = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 100 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_communism_to_governing_coalition = yes
+APDC_set_economic_system_central_planning = yes
+promote_character = { character = ALS_nicholas_winfrey ideology = frontier_communism }
 set_variable = { APDC_document_party_leader_communism = token:ALS_nicholas_winfrey }
+promote_character = { character = ALS_APDC_doc_ddd1e0af658c ideology = left_nationalism }
 set_variable = { APDC_document_party_leader_socialism = token:ALS_APDC_doc_ddd1e0af658c }
+promote_character = { character = ALS_zachary_fisher ideology = democratic_socialism }
 set_variable = { APDC_document_party_leader_social_democracy = token:ALS_zachary_fisher }
+promote_character = { character = ALS_raymond_uxbridge ideology = oligarchic_liberalism }
 set_variable = { APDC_document_party_leader_conservatism = token:ALS_raymond_uxbridge }
+promote_character = { character = ALS_APDC_doc_6255fc3036c2 ideology = liberal_conservatism }
 set_variable = { APDC_document_party_leader_liberalism = token:ALS_APDC_doc_6255fc3036c2 }
+promote_character = { character = ALS_barron_mccormick ideology = constitutional_rossartrism }
 set_variable = { APDC_document_party_leader_authoritarianism = token:ALS_barron_mccormick }
+promote_character = { character = ALS_chloe_kipling ideology = right_technocracy }
 set_variable = { APDC_document_party_leader_dictatorship = token:ALS_chloe_kipling }
+promote_character = { character = ALS_enzo_chevalier ideology = extreme_militarism }
 set_variable = { APDC_document_party_leader_fascism = token:ALS_enzo_chevalier }
+promote_character = { character = ALS_harper_argentoni ideology = esoteric_theocracy }
 set_variable = { APDC_document_party_leader_fundamentalism = token:ALS_harper_argentoni }
+promote_character = { character = ALS_nicholas_winfrey ideology = frontier_communism }
+set_temp_variable = { apdc_nc_id = 25100 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 25100 }
+set_variable = { APDC_prime_minister_character = token:ALS_elyssa_marion }
+set_temp_variable = { apdc_nc_id = 50493 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 50493 }
+set_variable = { APDC_deputy_prime_minister_character = token:ALS_roman_filipazzi }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

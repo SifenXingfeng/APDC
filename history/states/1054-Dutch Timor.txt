@@ -4,6 +4,7 @@ state = {
 	resources = {
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = INS
 		controller = INS
 		add_core_of = TML
@@ -26,13 +27,17 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1339
 		1355
 		4358
 	}
-	manpower = 216435
-	state_category = small_island
+	manpower = 9404998
+	state_category = large_city
 	local_supplies = 0.0
 }

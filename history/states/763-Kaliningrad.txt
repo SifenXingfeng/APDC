@@ -1,9 +1,10 @@
 state = {
 	id = 763
 	name = "STATE_763"
-	manpower = 2140234
-	state_category = city
+	manpower = 27
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = GER
@@ -22,7 +23,11 @@ state = {
 			}
 			air_base = 6
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 63.33 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		281
 		348

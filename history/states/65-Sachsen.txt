@@ -1,13 +1,14 @@
 state = {
 	id = 65
 	name = "STATE_65"
-	manpower = 5592576
+	manpower = 536988
 	resources = {
 		steel = 41
 		coal = 13
 	}
 	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -28,11 +29,14 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_purification_tower = 2
 			infrastructure = 4
-			arms_factory = 2
-			industrial_complex = 7
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 20.83 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		514
 		573

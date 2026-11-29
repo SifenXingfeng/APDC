@@ -7,11 +7,12 @@ state = {
 		12843
 		13212
 	}
-	manpower = 734231
+	manpower = 3155835
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = TOG
 		controller = TOG
 		add_core_of = TOG
@@ -32,7 +33,12 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_basic_education_school = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

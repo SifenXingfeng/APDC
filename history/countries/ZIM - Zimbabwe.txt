@@ -8,27 +8,49 @@ capital = 545 # South Mashonaland
 set_convoys = 5
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = communism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 100
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 50 socialism = 10 social_democracy = 15 conservatism = 0 liberalism = 25 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+recruit_character = ZIM_APDC_2060_7c36ee1d0b08
+promote_character = { character = ZIM_APDC_2060_7c36ee1d0b08 ideology = pan_africanism }
+set_variable = { APDC_document_party_leader_communism = token:ZIM_APDC_2060_7c36ee1d0b08 }
+recruit_character = ZIM_APDC_2060_d8cb774f1e62
+promote_character = { character = ZIM_APDC_2060_d8cb774f1e62 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:ZIM_APDC_2060_d8cb774f1e62 }
+recruit_character = ZIM_APDC_2060_bbc360d7411f
+promote_character = { character = ZIM_APDC_2060_bbc360d7411f ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:ZIM_APDC_2060_bbc360d7411f }
+recruit_character = ZIM_APDC_2060_532da7b22040
+promote_character = { character = ZIM_APDC_2060_532da7b22040 ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:ZIM_APDC_2060_532da7b22040 }
+promote_character = { character = ZIM_APDC_2060_7c36ee1d0b08 ideology = pan_africanism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

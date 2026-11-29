@@ -15,11 +15,12 @@ state = {
 		19927
 		19929
 	}
-	manpower = 7752162
+	manpower = 622367
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 4
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -60,9 +61,13 @@ state = {
 			5
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 5
+			APDC_purification_tower = 3
 			infrastructure = 2
-			industrial_complex = 1
-		}
+				APDC_isolation_wall = 5
+	}
 		set_state_flag = GDP_regions_shandong_taiyue
 		set_variable = {
 			china_state_ref = 12
@@ -70,5 +75,9 @@ state = {
 		set_variable = {
 			china_region_ref = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

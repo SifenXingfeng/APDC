@@ -1,21 +1,27 @@
 state = {
 	id = 1059
 	name = "STATE_1059"
-	manpower = 89800
+	manpower = 726686
 	resources = {
 		oil = 1
 		coal = 2
 	}
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = MAL
 		controller = MAL
 		add_core_of = BRN
 		add_core_of = MAL
 		buildings = {
+			APDC_agricultural_park = 4
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13377
 		13378

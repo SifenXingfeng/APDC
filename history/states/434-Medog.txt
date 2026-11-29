@@ -1,12 +1,13 @@
 state = {
 	id = 434
 	name = "STATE_434"
-	manpower = 200000
-	state_category = wasteland
+	manpower = 5450982
+	state_category = large_city
 	resources = {
 		tungsten = 49
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -21,6 +22,10 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			arms_factory = 2
+			industrial_complex = 7
 			infrastructure = 1
 		}
 		set_state_flag = state_renamings
@@ -30,7 +35,11 @@ state = {
 		set_variable = {
 			china_region_ref = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1996
 		10810

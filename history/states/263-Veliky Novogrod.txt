@@ -1,32 +1,26 @@
-state = {
-	id = 263
-	name = "STATE_263"
-	provinces = {
-		117
-		320
-		3089
-		9234
-		11072
-		11109
-		18265
-		18287
-		18352
+state={
+	id=263
+	name="STATE_263"
+	provinces={
+		117 248 320 3089 9234 11072 11109 18265 18287 18352 
 	}
-	manpower = 546289
-	buildings_max_level_factor = 1
-	state_category = town
-	local_supplies = 11
+	manpower=46898
+	buildings_max_level_factor=1
+	state_category=town
+	local_supplies=11
 	history = {
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
-		victory_points = {
-			117
-			2
-		}
+		add_extra_state_shared_building_slots = 18
+		set_state_flag = GDP_regions_pleskau
+		victory_points = { 117 2 }
 		buildings = {
+			APDC_purification_tower = 2
 			infrastructure = 3
 		}
-		set_state_flag = GDP_regions_pleskau
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
 	}
 }

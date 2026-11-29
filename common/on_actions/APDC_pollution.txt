@@ -1,0 +1,19 @@
+on_actions = {
+    on_startup = { effect = { GER = { APDC_pollution_initialize = yes APDC_population_initialize = yes APDC_reconstruction_initialize = yes } } }
+    on_daily = { effect = {
+        if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_reconstruction_ready_v1 } } APDC_reconstruction_initialize = yes }
+        if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_sea_pollution_ready_v1 } } APDC_sea_pollution_initialize = yes }
+        if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_pollution_caps_ready_v1 } }
+            APDC_pollution_caps_initialize = yes
+        }
+        if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_population_ready_v1 } }
+            APDC_population_initialize = yes
+        }
+    } }
+    on_weekly = { effect = {
+        if = { limit = { has_global_flag = APDC_pollution_ready_v1 NOT = { has_global_flag = APDC_pollution_weekly_lock } }
+            set_global_flag = { flag = APDC_pollution_weekly_lock value = 1 days = 6 }
+            APDC_pollution_weekly_tick = yes
+        }
+    } }
+}

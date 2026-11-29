@@ -13,11 +13,12 @@ state = {
 		7644
 		10244
 	}
-	manpower = 429548
+	manpower = 2397842
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = city
 	local_supplies = 11
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -26,12 +27,22 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			dockyard = 2
 			infrastructure = 3
-			industrial_complex = 1
+			industrial_complex = 3
 			7361 = {
 				naval_base = 4
 			}
 			air_base = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 }

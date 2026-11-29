@@ -1,0 +1,11 @@
+APDC_update_malaysian_ceremonial_rotation = {
+set_temp_variable = { APDC_ceremonial_year = global.year }
+subtract_from_temp_variable = { APDC_ceremonial_year = 2060 }
+divide_temp_variable = { APDC_ceremonial_year = 5 }
+set_temp_variable = { APDC_ceremonial_exact = APDC_ceremonial_year }
+round_temp_variable = APDC_ceremonial_year
+if = { limit = { check_variable = { APDC_ceremonial_year > APDC_ceremonial_exact } } subtract_from_temp_variable = { APDC_ceremonial_year = 1 } }
+modulo_temp_variable = { APDC_ceremonial_year = 9 }
+set_variable = { APDC_ceremonial_index = APDC_ceremonial_year }
+add_to_variable = { APDC_ceremonial_index = 1 }
+}

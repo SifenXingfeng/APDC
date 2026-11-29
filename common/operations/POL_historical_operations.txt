@@ -1,4 +1,6 @@
-operation_warsaw_uprising = { ### 8 2/40
+operation_warsaw_uprising = {
+available = { hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } } }
+ ### 8 2/40
 	icon = GFX_operations_boost_resistance
 	map_icon = GFX_operations_boost_resistance_map
 	name = operation_warsaw_uprising
@@ -119,6 +121,8 @@ operation_warsaw_uprising = { ### 8 2/40
 						state = 96
 						state = 97
 						state = 98
+						state = 1653
+						state = 1654
 					}
 					impassable = no
 				}
@@ -199,7 +203,10 @@ operation_warsaw_uprising = { ### 8 2/40
 			# create war if necesarry
 			if = {
 				limit = { NOT = { has_war_with = new_occupied_country } }
-				declare_war_on = { target = new_occupied_country type = annex_everything }
+				# APDC isolated action guard
+if = { limit = { APDC_country_is_active = yes new_occupied_country = { APDC_country_is_active = yes } }
+declare_war_on = { target = new_occupied_country type = annex_everything }
+}
 			}
 			
 			var:occupier_country = {

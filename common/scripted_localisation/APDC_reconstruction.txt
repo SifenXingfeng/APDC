@@ -1,0 +1,62 @@
+defined_text = { name = APDC_reconstruction_pollution_effect
+text = { trigger = { check_variable = { APDC_pollution > 0 } } localization_key = APDC_RECONSTRUCTION_POLLUTION_EFFECT }
+text = { localization_key = APDC_RECONSTRUCTION_EMPTY }
+}
+
+defined_text = { name = APDC_reconstruction_effect_tooltip
+text = { trigger = { check_variable = { APDC_reconstruction < 100 } } localization_key = APDC_RECONSTRUCTION_EFFECTS }
+text = { localization_key = APDC_RECONSTRUCTION_EMPTY }
+}
+
+defined_text = { name = APDC_reconstruction_cap_source
+text = { trigger = { check_variable = { APDC_pollution > 0 } } localization_key = APDC_RECONSTRUCTION_CAP_SOURCE }
+text = { localization_key = APDC_RECONSTRUCTION_EMPTY }
+}
+
+defined_text = { name = APDC_reconstruction_category
+text = { trigger = { has_state_category = wasteland } localization_key = wasteland }
+text = { trigger = { has_state_category = enclave } localization_key = enclave }
+text = { trigger = { has_state_category = tiny_island } localization_key = tiny_island }
+text = { trigger = { has_state_category = pastoral } localization_key = pastoral }
+text = { trigger = { has_state_category = small_island } localization_key = small_island }
+text = { trigger = { has_state_category = large_island } localization_key = large_island }
+text = { trigger = { has_state_category = rural } localization_key = rural }
+text = { trigger = { has_state_category = town } localization_key = town }
+text = { trigger = { has_state_category = large_town } localization_key = large_town }
+text = { trigger = { has_state_category = city } localization_key = city }
+text = { trigger = { has_state_category = large_city } localization_key = large_city }
+text = { trigger = { has_state_category = metropolis } localization_key = metropolis }
+text = { trigger = { has_state_category = megalopolis } localization_key = megalopolis }
+}
+
+defined_text = { name = APDC_reconstruction_status
+text = { trigger = { check_variable = { APDC_pollution_status = 1 } } localization_key = APDC_RECONSTRUCTION_ZONE_1 }
+text = { trigger = { check_variable = { APDC_pollution_status = 2 } } localization_key = APDC_RECONSTRUCTION_ZONE_2 }
+text = { trigger = { check_variable = { APDC_pollution_status = 3 } } localization_key = APDC_RECONSTRUCTION_ZONE_3 }
+text = { trigger = { check_variable = { APDC_pollution_status = 4 } } localization_key = APDC_RECONSTRUCTION_ZONE_4 }
+text = { trigger = { check_variable = { APDC_pollution_status = 5 } } localization_key = APDC_RECONSTRUCTION_ZONE_5 }
+}
+
+defined_text = { name = APDC_reconstruction_damage_source
+text = { trigger = { NOT = { check_variable = { APDC_reconstruction_damage = 0 } } } localization_key = APDC_RECONSTRUCTION_DAMAGE }
+text = { localization_key = APDC_RECONSTRUCTION_EMPTY }
+}
+
+defined_text = { name = APDC_reconstruction_category_source
+text = { trigger = { NOT = { check_variable = { APDC_reconstruction_damage = 0 } } check_variable = { APDC_reconstruction_category_pct < 0 } } localization_key = APDC_RECONSTRUCTION_CATEGORY_NEGATIVE }
+text = { trigger = { NOT = { check_variable = { APDC_reconstruction_damage = 0 } } check_variable = { APDC_reconstruction_category_pct > 0 } } localization_key = APDC_RECONSTRUCTION_CATEGORY_POSITIVE }
+text = { localization_key = APDC_RECONSTRUCTION_EMPTY }
+}
+
+defined_text = { name = APDC_reconstruction_population
+text = { trigger = { check_variable = { APDC_reconstruction_population_k < 1 } } localization_key = APDC_RECONSTRUCTION_POP_UNITS }
+text = { trigger = { check_variable = { APDC_reconstruction_population_k < 1000 } } localization_key = APDC_RECONSTRUCTION_POP_K }
+text = { trigger = { check_variable = { APDC_reconstruction_population_k < 1000000 } } localization_key = APDC_RECONSTRUCTION_POP_M }
+text = { localization_key = APDC_RECONSTRUCTION_POP_B }
+}
+
+defined_text = { name = APDC_reconstruction_weekly_value
+text = { trigger = { check_variable = { APDC_reconstruction_weekly > 0 } } localization_key = APDC_RECONSTRUCTION_POSITIVE }
+text = { trigger = { check_variable = { APDC_reconstruction_weekly < 0 } } localization_key = APDC_RECONSTRUCTION_NEGATIVE }
+text = { localization_key = APDC_RECONSTRUCTION_ZERO }
+}

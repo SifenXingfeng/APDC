@@ -30,11 +30,12 @@ state = {
 		14783
 		14784
 	}
-	manpower = 4092089
+	manpower = 6577238
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
@@ -119,8 +120,16 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 10
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
 			infrastructure = 1
 			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

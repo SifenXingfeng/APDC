@@ -9,11 +9,12 @@ state = {
 		3772
 		11735
 	}
-	manpower = 396393
+	manpower = 766894
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = YUG
 		controller = YUG
 		add_core_of = YUG
@@ -22,8 +23,12 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_complex = 1
 			infrastructure = 3
-			dockyard = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

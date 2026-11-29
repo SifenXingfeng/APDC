@@ -26,6 +26,8 @@ operation_SIA_sabotage_indochina_ports = {
 	}
 
 	available = {
+hidden_trigger = { ROOT = { APDC_country_is_active = yes } } hidden_trigger = { FROM = { APDC_country_is_active = yes } }
+
 		any_of_scopes = {
 			array = SIA.indochina_states
 			is_controlled_by = FROM

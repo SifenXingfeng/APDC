@@ -1,9 +1,10 @@
 state = {
 	id = 392
 	name = "STATE_392"
-	manpower = 2470938
-	state_category = city
+	manpower = 557271
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -24,10 +25,18 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
 			infrastructure = 3
-			industrial_complex = 4
+			industrial_complex = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1586
 		1678

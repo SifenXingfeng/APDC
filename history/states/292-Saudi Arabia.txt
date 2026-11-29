@@ -15,11 +15,12 @@ state = {
 		18543
 		18580
 	}
-	manpower = 600385
+	manpower = 1966707
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SAU
 		controller = SAU
 		add_core_of = SAU
@@ -44,9 +45,20 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 3
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 3
 			infrastructure = 1
-			arms_factory = 1
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

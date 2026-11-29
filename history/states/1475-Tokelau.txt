@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		13050
 	}
-	manpower = 6
+	manpower = 0
 	buildings_max_level_factor = 1
 	local_supplies = 0
 	state_category = tiny_island
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = NZL
 		controller = NZL
 		add_core_of = HAW
@@ -19,5 +20,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

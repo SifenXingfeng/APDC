@@ -8,11 +8,12 @@ state = {
 		15738
 		18585
 	}
-	manpower = 172804
+	manpower = 2075481
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = ISR
 		controller = ISR
 		add_core_of = ISR
@@ -22,7 +23,7 @@ state = {
 		}
 		victory_points = {
 			4206
-			20
+			10
 		}
 		victory_points = {
 			7107
@@ -37,11 +38,20 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 1
 			4206 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

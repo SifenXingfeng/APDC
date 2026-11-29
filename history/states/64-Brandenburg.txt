@@ -1,10 +1,11 @@
 state = {
 	id = 64
 	name = "STATE_64"
-	manpower = 7265029
+	manpower = 756157
 	buildings_max_level_factor = 1
-	state_category = megalopolis
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -18,15 +19,21 @@ state = {
 		}
 		victory_points = {
 			6521
-			25
+			5
 		}
 		victory_points = {
 			11415
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 6
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 4
+			APDC_military_industrial_complex = 1
+			APDC_purification_tower = 2
 			infrastructure = 4
-			arms_factory = 5
+			arms_factory = 3
 			industrial_complex = 4
 			anti_air_building = 2
 			air_base = 6
@@ -42,7 +49,11 @@ state = {
 				land_facility = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 25.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		375
 		478

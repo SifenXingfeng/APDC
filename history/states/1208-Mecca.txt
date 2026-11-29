@@ -13,11 +13,12 @@ state = {
 		13477
 		18554
 	}
-	manpower = 463875
+	manpower = 2885079
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SAU
 		controller = SAU
 		add_core_of = SAU
@@ -30,11 +31,21 @@ state = {
 			3
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 2
+			APDC_research_center = 3
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 			12883 = {
 				naval_base = 5
 			}
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

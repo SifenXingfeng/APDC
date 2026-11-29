@@ -1,41 +1,27 @@
-state = {
-	id = 957
-	name = "STATE_957"
-	manpower = 500000
-	state_category = pastoral
-	resources = {
-		tungsten = 5
-		steel = 2
+state={
+	id=957
+	name="STATE_957"
+	resources={ steel = 1 tungsten = 4 }
+	provinces={
+		12922 12943 14909 14929 14996 15057 15060 
 	}
+	manpower=762867
+	buildings_max_level_factor=1
+	state_category=rural
+	local_supplies=0
 	history = {
 		owner = ARG
 		controller = ARG
+		add_core_of = PAR
 		add_core_of = ARG
-		add_claim_by = BOL
-		add_claim_by = PAR
-		victory_points = {
-			12922
-			3
-		}
-		victory_points = {
-			14997
-			1
-		}
+		add_extra_state_shared_building_slots = 8
+		victory_points = { 12922 3 }
 		buildings = {
+			APDC_agricultural_park = 1
 			infrastructure = 1
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		12922
-		12943
-		14897
-		14909
-		14929
-		14996
-		14997
-		15022
-		15057
-		15060
-	}
-	local_supplies = 0.0
 }

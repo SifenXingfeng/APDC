@@ -1,0 +1,21 @@
+on_actions = {
+    on_startup = { effect = { GER = { APDC_isolation_sync_world = yes } } }
+    on_daily = { effect = {
+        if = { limit = { NOT = { has_global_flag = APDC_isolation_daily_lock } }
+            set_global_flag = { flag = APDC_isolation_daily_lock value = 1 days = 1 }
+            ZZZ = { APDC_isolation_initialize = yes }
+            every_country = { limit = { NOT = { has_country_flag = APDC_isolation_registered_v1 } APDC_country_is_active = yes }
+                APDC_isolation_register_country = yes
+            }
+            every_country = { limit = { APDC_country_is_active = yes has_intelligence_agency = yes }
+                APDC_isolation_stop_operative_missions = yes
+            }
+        }
+    } }
+    on_weekly = { effect = {
+        if = { limit = { NOT = { has_global_flag = APDC_isolation_weekly_lock } }
+            set_global_flag = { flag = APDC_isolation_weekly_lock value = 1 days = 7 }
+            GER = { APDC_isolation_sync_world = yes }
+        }
+    } }
+}

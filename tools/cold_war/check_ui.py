@@ -2,6 +2,7 @@
 import json, math
 from PIL import Image
 from common import ROOT, OUT, parse
+from pie_assets import PIE_SIZE, PIE_WIDTH
 
 def walk(nodes):
     for n in nodes:
@@ -41,7 +42,7 @@ def run():
     assert 'apdc_cw_law_stop_cost' not in body
     alpha=Image.open(ROOT/'gfx/interface/APDC/cold_war/pie_0.png').getchannel('A')
     for radius in [16,32,64,96]:
-        x=128+math.sin(math.radians(.5))*radius;y=128-math.cos(math.radians(.5))*radius
+        x=PIE_WIDTH/2+math.sin(math.radians(.5))*radius;y=PIE_SIZE/2-math.cos(math.radians(.5))*radius
         patch=alpha.crop((int(x)-2,int(y)-2,int(x)+3,int(y)+3))
         assert patch.getextrema()[1]>0,('hollow sector',radius)
     result={'button_extents':extents,'three_tabs_stack_like_cooperation':True,'one_shared_switch_cost':True,'solid_pie_interior':True,'boundary':'Native texture geometry and script bindings; does not send mouse or keyboard input.'}

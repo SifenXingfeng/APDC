@@ -1,0 +1,2932 @@
+# State scope. Snapshot all legal wall levels, without advancing pollution.
+# UI chooses the native building level directly, including on the completion frame.
+APDC_wall_reset_raw_sources = {
+ clear_array = APDC_wall_raw_land_sources
+ clear_array = APDC_wall_raw_land_levels
+ clear_array = APDC_wall_raw_land_amounts
+ clear_array = APDC_wall_raw_sea_sources
+ clear_array = APDC_wall_raw_sea_levels
+ clear_array = APDC_wall_raw_sea_amounts
+}
+APDC_wall_cache_live_previews = {
+ set_variable = { APDC_wall_other_weekly = APDC_pollution_weekly }
+ subtract_from_variable = { APDC_wall_other_weekly = APDC_pollution_diffusion }
+ # Native wall level 0. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_0 = 0 }
+ clear_array = APDC_wall_land_amounts_0
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_0 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_0
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_0 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 1.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_0 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_0 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 1.0 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_0 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_0 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_0 = 0 } }
+ # Native wall level 1. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_1 = 0 }
+ clear_array = APDC_wall_land_amounts_1
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_1 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_1
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_1 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.9 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_1 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_1 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.9 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_1 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_1 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_1 = 0 } }
+ # Native wall level 2. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_2 = 0 }
+ clear_array = APDC_wall_land_amounts_2
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_2 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_2
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_2 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.8 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_2 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_2 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.8 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_2 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_2 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_2 = 0 } }
+ # Native wall level 3. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_3 = 0 }
+ clear_array = APDC_wall_land_amounts_3
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_3 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_3
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_3 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.7 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_3 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_3 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.7 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_3 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_3 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_3 = 0 } }
+ # Native wall level 4. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_4 = 0 }
+ clear_array = APDC_wall_land_amounts_4
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_4 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_4
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_4 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.6 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_4 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_4 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.6 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_4 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_4 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_4 = 0 } }
+ # Native wall level 5. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_5 = 0 }
+ clear_array = APDC_wall_land_amounts_5
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_5 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_5
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_5 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.5 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_5 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_5 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.5 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_5 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_5 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_5 = 0 } }
+ # Native wall level 6. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_6 = 0 }
+ clear_array = APDC_wall_land_amounts_6
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_6 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_6
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_6 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.4 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_6 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_6 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.4 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_6 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_6 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_6 = 0 } }
+ # Native wall level 7. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_7 = 0 }
+ clear_array = APDC_wall_land_amounts_7
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_7 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_7
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_7 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.3 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_7 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_7 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.3 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_7 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_7 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_7 = 0 } }
+ # Native wall level 8. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_8 = 0 }
+ clear_array = APDC_wall_land_amounts_8
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_8 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_8
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_8 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.2 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_8 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_8 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.2 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_8 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_8 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_8 = 0 } }
+ # Native wall level 9. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_9 = 0 }
+ clear_array = APDC_wall_land_amounts_9
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_9 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_9
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_9 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.1 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_9 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_9 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.1 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_9 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_9 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_9 = 0 } }
+ # Native wall level 10. Threshold each source after reduction.
+ set_variable = { APDC_wall_live_diffusion = 0 }
+ set_variable = { APDC_wall_live_ceiling = APDC_pollution }
+ set_variable = { APDC_wall_source_count_10 = 0 }
+ clear_array = APDC_wall_land_amounts_10
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 5 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^5 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^5 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^5 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 6 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^6 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^6 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^6 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 7 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^7 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^7 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^7 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 8 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^8 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^8 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^8 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 9 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^9 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^9 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^9 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 10 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^10 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^10 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^10 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 11 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^11 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^11 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^11 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_land_amounts^num > 12 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_land_amounts^12 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_land_levels^12 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_land_levels^12 }
+   }
+  }
+  add_to_array = { array = APDC_wall_land_amounts_10 value = APDC_wall_live_amount }
+ }
+ clear_array = APDC_wall_sea_amounts_10
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 0 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^0 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^0 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^0 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 1 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^1 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^1 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^1 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 2 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^2 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^2 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^2 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 3 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^3 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^3 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^3 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_10 value = APDC_wall_live_amount }
+ }
+ if = { limit = { check_variable = { APDC_wall_raw_sea_amounts^num > 4 } }
+  set_variable = { APDC_wall_live_amount = APDC_wall_raw_sea_amounts^4 }
+  multiply_variable = { APDC_wall_live_amount = 0.0 }
+  if = { limit = { check_variable = { APDC_wall_live_amount < 0.01 } }
+   set_variable = { APDC_wall_live_amount = 0 }
+  } else = {
+   add_to_variable = { APDC_wall_live_diffusion = APDC_wall_live_amount }
+   add_to_variable = { APDC_wall_source_count_10 = 1 }
+   if = { limit = { check_variable = { APDC_wall_live_ceiling < APDC_wall_raw_sea_levels^4 } }
+    set_variable = { APDC_wall_live_ceiling = APDC_wall_raw_sea_levels^4 }
+   }
+  }
+  add_to_array = { array = APDC_wall_sea_amounts_10 value = APDC_wall_live_amount }
+ }
+ set_variable = { APDC_wall_live_headroom = APDC_wall_live_ceiling }
+ subtract_from_variable = { APDC_wall_live_headroom = APDC_pollution }
+ multiply_variable = { APDC_wall_live_headroom = 0.0 }
+ clamp_variable = { var = APDC_wall_live_diffusion min = 0 max = APDC_wall_live_headroom }
+ set_variable = { APDC_wall_weekly_10 = APDC_wall_live_diffusion }
+ add_to_variable = { APDC_wall_weekly_10 = APDC_wall_other_weekly }
+ if = { limit = { has_state_flag = APDC_pollution_black } set_variable = { APDC_wall_weekly_10 = 0 } }
+ APDC_tower_cache_pollution = yes
+ set_state_flag = APDC_wall_live_preview_v1
+ set_variable = { APDC_wall_preview_level = building_level@APDC_isolation_wall }
+}

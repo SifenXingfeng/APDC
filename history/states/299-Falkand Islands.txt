@@ -1,9 +1,10 @@
 state = {
 	id = 299
 	name = "STATE_299"
-	manpower = 2463
-	state_category = enclave
+	manpower = 201
+	state_category = large_island
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = ENG
 		controller = ENG
 		add_claim_by = ARG
@@ -18,7 +19,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		12960
 		13292

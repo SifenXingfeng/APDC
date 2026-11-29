@@ -20,14 +20,15 @@ state = {
 		17322
 		14525
 	}
-	manpower = 1255094
+	manpower = 282585
 	resources = {
 		coal = 1
 	}
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = town
 	local_supplies = 6
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = MEX
 		controller = MEX
 		add_core_of = MEX
@@ -60,11 +61,17 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_purification_tower = 3
+			industrial_complex = 3
 			infrastructure = 2
 			8057 = {
 				naval_base = 3
 			}
-			dockyard = 1
-		}
+				APDC_isolation_wall = 3
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

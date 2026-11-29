@@ -8,27 +8,54 @@ capital = 300 # Montevideo
 set_convoys = 15
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.4.19"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 3
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 44
-	authoritarianism = 0
-	dictatorship = 53
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 15 socialism = 10 social_democracy = 40 conservatism = 10 liberalism = 25 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_add_socialism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = URG_APDC_2060_768ce30acca8
+promote_character = { character = URG_APDC_2060_768ce30acca8 ideology = marxism_leninism }
+set_variable = { APDC_document_party_leader_communism = token:URG_APDC_2060_768ce30acca8 }
+recruit_character = URG_APDC_2060_1dcf209c88b9
+promote_character = { character = URG_APDC_2060_1dcf209c88b9 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:URG_APDC_2060_1dcf209c88b9 }
+recruit_character = URG_APDC_2060_ca8f74c31a07
+promote_character = { character = URG_APDC_2060_ca8f74c31a07 ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:URG_APDC_2060_ca8f74c31a07 }
+recruit_character = URG_APDC_2060_dad313501742
+promote_character = { character = URG_APDC_2060_dad313501742 ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:URG_APDC_2060_dad313501742 }
+recruit_character = URG_APDC_2060_249844f599e2
+promote_character = { character = URG_APDC_2060_249844f599e2 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:URG_APDC_2060_249844f599e2 }
+promote_character = { character = URG_APDC_2060_ca8f74c31a07 ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

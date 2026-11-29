@@ -1,16 +1,27 @@
 state = {
 	id = 863
 	name = "STATE_863"
-	manpower = 70000
-	state_category = pastoral
+	manpower = 1591752
+	state_category = town
 	history = {
+		add_extra_state_shared_building_slots = 18
 		owner = USA
 		controller = USA
 		add_core_of = USA
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 4
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			dockyard = 2
+			industrial_complex = 3
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1356
 		4419

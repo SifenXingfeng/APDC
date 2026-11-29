@@ -4,16 +4,21 @@ state = {
 	provinces = {
 		15924
 	}
-	manpower = 33896
+	manpower = 194348
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = MAD
 		controller = MAD
 		add_core_of = MAD
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

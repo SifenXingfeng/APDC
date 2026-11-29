@@ -1,5 +1,5 @@
 state = {
-	impassable = yes
+	
 	id = 613
 	name = "STATE_613"
 	provinces = {
@@ -14,11 +14,12 @@ state = {
 		19858
 		19925
 	}
-	manpower = 6180392
+	manpower = 0
 	buildings_max_level_factor = 1
-	state_category = large_city
+	state_category = wasteland
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 0
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = PRC
@@ -63,16 +64,11 @@ state = {
 			19925
 			1
 		}
-		buildings = {
-			infrastructure = 3
-			arms_factory = 2
-			7014 = {
-				naval_base = 6
-				coastal_bunker = 1
-				bunker = 1
-			}
-			air_base = 6
-			dockyard = 1
-		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 100.00 }
+        set_state_flag = APDC_pollution_black
+        set_demilitarized_zone = yes
+        # APDC_POLLUTION_END
+}
 }

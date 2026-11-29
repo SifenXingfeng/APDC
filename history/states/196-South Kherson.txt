@@ -1,0 +1,31 @@
+state={
+	id=196
+	name="STATE_196"
+	resources={ chromium = 10 }
+	provinces={
+		568 588 737 767 3755 6596 6771 9712 11700 14530 18245 
+	}
+	manpower=1176951
+	buildings_max_level_factor=1
+	state_category=city
+	local_supplies=0
+	history = {
+		owner = SOV
+		controller = SOV
+		add_core_of = SOV
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 588 2 }
+		victory_points = { 737 3 }
+		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			dockyard = 3
+			industrial_complex = 1
+			infrastructure = 3
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+	}
+}

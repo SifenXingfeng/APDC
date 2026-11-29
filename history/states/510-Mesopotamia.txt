@@ -1,13 +1,14 @@
 state = {
 	id = 510
 	name = "STATE_510"
-	manpower = 1497169
+	manpower = 4774651
 	resources = {
 		oil = 2
 		rubber = 3
 	}
-	state_category = rural
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = ARG
 		controller = ARG
 		add_core_of = ARG
@@ -52,10 +53,19 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 2
+			dockyard = 4
 			infrastructure = 1
-			industrial_complex = 1
+			industrial_complex = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1449
 		8187

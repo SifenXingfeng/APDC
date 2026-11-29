@@ -6,6 +6,9 @@
 # focuses, events or decisions.
 
 APDC_add_communism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_communism } }
 
@@ -15,10 +18,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_communism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = communism } }
@@ -28,10 +36,15 @@ APDC_remove_communism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_socialism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_socialism } }
 
@@ -41,10 +54,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_socialism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = socialism } }
@@ -54,10 +72,15 @@ APDC_remove_socialism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_social_democracy_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_social_democracy } }
 
@@ -67,10 +90,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_social_democracy_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = social_democracy } }
@@ -80,10 +108,15 @@ APDC_remove_social_democracy_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_conservatism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_conservatism } }
 
@@ -93,10 +126,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_conservatism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = conservatism } }
@@ -106,10 +144,15 @@ APDC_remove_conservatism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_liberalism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_liberalism } }
 
@@ -119,10 +162,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_liberalism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = liberalism } }
@@ -132,10 +180,15 @@ APDC_remove_liberalism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_authoritarianism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_authoritarianism } }
 
@@ -145,10 +198,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_authoritarianism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = authoritarianism } }
@@ -158,10 +216,15 @@ APDC_remove_authoritarianism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_dictatorship_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_dictatorship } }
 
@@ -171,10 +234,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_dictatorship_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = dictatorship } }
@@ -184,10 +252,15 @@ APDC_remove_dictatorship_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_fascism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_fascism } }
 
@@ -197,10 +270,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_fascism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = fascism } }
@@ -210,10 +288,15 @@ APDC_remove_fascism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 APDC_add_fundamentalism_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { NOT = { has_country_flag = APDC_governing_coalition_fundamentalism } }
 
@@ -223,10 +306,15 @@ if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_
 
 }
 
+
+}
 }
 
 
 APDC_remove_fundamentalism_from_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 
 	if = {
 		limit = { NOT = { has_government = fundamentalism } }
@@ -236,11 +324,16 @@ APDC_remove_fundamentalism_from_governing_coalition = {
 
 if = { limit = { has_country_flag = apdc_parl_initialized } APDC_update_cabinet_statistics = yes apdc_parl_refresh = yes apdc_parl_refresh_candidates = yes }
 
+
+}
 }
 
 
 # Ensures that the party actually forming the government is always a member.
 APDC_add_current_ruling_party_to_governing_coalition = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = {
 		limit = { has_government = communism }
 		APDC_add_communism_to_governing_coalition = yes
@@ -277,6 +370,8 @@ APDC_add_current_ruling_party_to_governing_coalition = {
 		limit = { has_government = fundamentalism }
 		APDC_add_fundamentalism_to_governing_coalition = yes
 	}
+
+}
 }
 
 # Removes all partners, then restores the current ruling party as the sole

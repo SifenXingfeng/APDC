@@ -13,11 +13,12 @@ state = {
 		16262
 		18470
 	}
-	manpower = 684754
+	manpower = 2259160
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = TUR
 		controller = TUR
 		add_core_of = TUR
@@ -26,6 +27,7 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
 			infrastructure = 2
 		}
 		victory_points = {
@@ -36,5 +38,9 @@ state = {
 			3935
 			2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

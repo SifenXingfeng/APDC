@@ -3,7 +3,9 @@ ideas = {
 		
 		bold_attack_spirit = {
 			ledger = army
-			available = { has_military_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_military_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = bold_attack_spirit_tt
 			}
@@ -17,7 +19,9 @@ ideas = {
 		}
 		tenacious_defense_spirit = {
 			ledger = army
-			available = { has_military_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_military_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = tenacious_defense_spirit_tt
 			}
@@ -31,7 +35,9 @@ ideas = {
 		}
 		meticulous_preparation_spirit = {
 			ledger = army
-			available = { has_military_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_military_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = meticulous_preparation_spirit_tt
 			}
@@ -44,6 +50,8 @@ ideas = {
 			}
 		}
 		best_of_the_best_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = {
 				AND = { 
@@ -75,6 +83,8 @@ ideas = {
 
 		}
 		academy_scholarships_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = { 
 				AND = {
@@ -106,6 +116,8 @@ ideas = {
 			}
 		}
 		political_loyalty_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = { 
 				AND = {
@@ -145,7 +157,9 @@ ideas = {
 		}
 		inventive_leadership_spirit = {
 			ledger = army
-			available = { has_military_academy = yes }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_military_academy = yes }
 			modifier = {
 				custom_modifier_tooltip = inventive_leadership_spirit_tt
 				trait_naval_invader_xp_gain_factor = 0.2
@@ -173,6 +187,8 @@ ideas = {
 		mobile_warfare_academy_spirit = {
 			ledger = army
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = {
 				has_military_academy = yes 
 				has_doctrine = new_mobile_warfare	
@@ -198,7 +214,9 @@ ideas = {
 		}
 		superior_firepower_academy_spirit = {
 			ledger = army
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				AND = {
 				has_military_academy = yes 
 				has_doctrine = superior_firepower	
@@ -227,6 +245,8 @@ ideas = {
 		theatre_training_spirit = {
 			ledger = army
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = { 
 				has_military_academy = yes 
 				has_doctrine = grand_battleplan
@@ -253,6 +273,8 @@ ideas = {
 		mass_assault_academy_spirit = {
 			ledger = army
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				AND = { 
 				has_military_academy = yes 
 				has_doctrine = mass_assault
@@ -282,7 +304,9 @@ ideas = {
 				has_military_academy = yes 
 				always = no
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				always = no 
 			}
 			modifier = {
@@ -303,7 +327,9 @@ ideas = {
 		}	
 		CHI_whampoa_military_academy_spirit = {
 			ledger = army
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				has_military_academy = yes 
 				NOT = {
 					always = no
@@ -341,7 +367,9 @@ ideas = {
 		cult_of_heroism_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 					has_doctrine = grand_battleplan
 			}
 
@@ -364,6 +392,8 @@ ideas = {
 		}
 		
 		professional_officer_corps_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			modifier = {
 				experience_gain_army_unit_factor = 0.15
@@ -382,6 +412,8 @@ ideas = {
 
 	army_spirit = {
 		elevated_engineering_corps_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 
 			modifier = {
@@ -410,6 +442,8 @@ ideas = {
 		proper_heritage_spirit = {
 			ledger = army
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				IF = {
 					limit = { 
 						original_tag = AFG 
@@ -457,6 +491,8 @@ ideas = {
 		}
 
 		relief_of_command_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = { has_government = liberalism }
 			modifier = {
@@ -482,6 +518,8 @@ ideas = {
 		}
 
 		ideological_loyalty_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = { has_government = communism }
 			modifier = {
@@ -507,6 +545,8 @@ ideas = {
 		}
 
 		state_serves_the_military_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			ledger = army
 			visible = { has_government = fascism }
 			modifier = {
@@ -532,7 +572,9 @@ ideas = {
 		}
 
 		mobile_warfare_army_spirit = {
-			available = { has_doctrine = new_mobile_warfare }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_mobile_warfare }
 			ledger = army
 			modifier = {
 
@@ -577,7 +619,9 @@ ideas = {
 		}
 
 		superior_firepower_army_spirit = {
-			available = { has_doctrine = superior_firepower }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = superior_firepower }
 			ledger = army
 			modifier = {
 				experience_gain_apdc_towed_artillery_support_combat_factor = 0.1
@@ -607,7 +651,9 @@ ideas = {
 		}
 
 		grand_battleplan_army_spirit = {
-			available = { has_doctrine = grand_battleplan }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = grand_battleplan }
 			ledger = army
 			modifier = {
 				unit_apdc_marine_design_cost_factor = -0.5
@@ -636,7 +682,9 @@ ideas = {
 
 		mass_assault_army_spirit = {
 			ledger = army
-			available = { has_doctrine = mass_assault }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = mass_assault }
 			modifier = {
 				experience_gain_apdc_infantry_combat_factor = 0.1
 				unit_apdc_infantry_design_cost_factor = -1
@@ -662,7 +710,9 @@ ideas = {
 		
 		heritage_of_accomplishment = {
 			ledger = army
-			available = { has_dlc = "By Blood Alone" }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_dlc = "By Blood Alone" }
 			modifier = {
 				grant_medal_cost_factor = -0.5
 				field_officer_promotion_penalty = -1.0
@@ -679,7 +729,9 @@ ideas = {
 		living_off_the_land_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { has_doctrine = mass_assault }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = mass_assault }
 			modifier = {
 				out_of_supply_factor = -0.10
 				attrition = -0.10
@@ -705,7 +757,9 @@ ideas = {
 				has_dlc = "La Resistance" 
 				}
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = new_mobile_warfare
 					has_doctrine = armored_cavalry 
@@ -752,7 +806,9 @@ ideas = {
 					}
 				} 
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 				has_doctrine = new_mobile_warfare 
 				has_doctrine = armored_cavalry_no_lar 
@@ -788,7 +844,9 @@ ideas = {
 		spirit_of_defiance_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = mass_assault 
 					has_doctrine = guerilla_war
@@ -818,7 +876,9 @@ ideas = {
 		proxy_wars_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = superior_firepower
 					has_doctrine = expeditionary_warfare
@@ -841,7 +901,9 @@ ideas = {
 				}
 			}
 		}
-		CZE_legacy_of_the_czechoslovak_legion_army_spirit = { #Pfot
+		CZE_legacy_of_the_czechoslovak_legion_army_spirit = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+ #Pfot
 			ledger = army
 			picture = tur_sub_zero_survival_training
 			allowed = { 
@@ -871,7 +933,9 @@ ideas = {
 
 	division_command_spirit = {
 		static_warfare_spirit = {
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 					has_doctrine = grand_battleplan	
 					has_doctrine = great_war_infantry
@@ -907,6 +971,8 @@ ideas = {
 
 		flexible_organization_spirit = {
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = new_mobile_warfare 
 					has_doctrine = infiltration_tactics
@@ -940,7 +1006,9 @@ ideas = {
 		}
 
 		aggressive_reconnaisance_spirit = {
-			available = { has_doctrine = new_mobile_warfare }		
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_mobile_warfare }		
 			ledger = army
 			modifier = {
 				tactic_infantry_charge_preferred_weight_factor = 1
@@ -965,7 +1033,9 @@ ideas = {
 		}
 
 		reserve_officers_spirit = {
-			available = { has_doctrine = superior_firepower }			
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = superior_firepower }			
 			ledger = army
 			modifier = {
 				training_time_army_factor = -0.15
@@ -988,7 +1058,9 @@ ideas = {
 		}
 
 		victory_or_death_spirit = {
-			available = { has_doctrine = mass_assault }			
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = mass_assault }			
 			ledger = army
 			modifier = {
 				tactic_human_wave_tactics_preferred_weight_factor = 1
@@ -1013,7 +1085,9 @@ ideas = {
 		}
 
 		maneuver_warfare_spirit = {
-			available = { has_doctrine = new_mobile_warfare }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = new_mobile_warfare }
 			modifier = {
 				tactic_unexpected_thrust_preferred_weight_factor = 1
 				army_speed_factor = 0.05
@@ -1042,7 +1116,9 @@ ideas = {
 
 		smoke_and_fire_spirit = {
 			ledger = army
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				has_doctrine = superior_firepower
 			}
 			modifier = {
@@ -1071,7 +1147,9 @@ ideas = {
 
 		logistical_focus_spirit = {
 			ledger = army
-			available = { has_doctrine = grand_battleplan }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = grand_battleplan }
 			modifier = {
 				tactic_planned_attack_preferred_weight_factor = 1
 				supply_consumption_factor = -0.10
@@ -1101,7 +1179,9 @@ ideas = {
 
 		operational_reserve_spirit = {
 			ledger = army
-			available = { has_doctrine = mass_assault }
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ has_doctrine = mass_assault }
 			modifier = {
 				tactic_relentless_assault_preferred_weight_factor = 1
 				army_strength_factor = 0.1
@@ -1128,7 +1208,9 @@ ideas = {
 		all_arms_at_defense_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = { 
 					has_doctrine = superior_firepower
 					has_doctrine = tank_destroyer_force
@@ -1163,6 +1245,8 @@ ideas = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				OR = {
 					has_doctrine = superior_firepower 
 					has_doctrine = self_propelled_support
@@ -1202,7 +1286,9 @@ ideas = {
 		rapid_emplacement_army_spirit = {
 			ledger = army
 			visible = { has_dlc = "No Compromise, No Surrender" }
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				OR = {
 				has_doctrine = superior_firepower
 				has_doctrine = flying_batteries
@@ -1262,6 +1348,8 @@ ideas = {
 		quick_improvisation_spirit = {
 			ledger = army
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				has_doctrine = new_mobile_warfare
 			}
 			modifier = {

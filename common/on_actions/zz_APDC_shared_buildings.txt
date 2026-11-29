@@ -1,0 +1,22 @@
+on_actions = {
+    on_startup = { effect = {
+        every_country = { limit = { APDC_country_is_active = yes NOT = { has_tech = stronghold_network_tech } } set_technology = { stronghold_network_tech = 1 popup = no } }
+        every_country = { limit = { num_of_controlled_states > 0 } set_variable = { APDC_admin_pp_next = 0 } }
+        every_state = { APDC_update_specialization_grid_gate = yes APDC_sync_state_category_modifier = yes APDC_spec_refresh = yes APDC_population_density_startup = yes APDC_shared_refresh_building_effects = yes APDC_collect_administrative_output = yes clr_state_flag = APDC_roof_flag_present APDC_poll_roof_flag = yes }
+        every_country = { if = { limit = { num_of_controlled_states = 0 has_variable = APDC_admin_pp } set_variable = { APDC_admin_pp_next = 0 } } APDC_update_administrative_output = yes }
+    } }
+    on_daily = { effect = {
+        if = { limit = { APDC_country_is_active = yes NOT = { has_tech = stronghold_network_tech } } set_technology = { stronghold_network_tech = 1 popup = no } }
+        if = { limit = { NOT = { has_global_flag = APDC_specialization_daily_lock } }
+            set_global_flag = { flag = APDC_specialization_daily_lock value = 1 days = 1 }
+            every_country = { APDC_spec_poll_capital = yes }
+            every_country = { limit = { num_of_controlled_states > 0 } set_variable = { APDC_admin_pp_next = 0 } }
+            every_state = { APDC_update_specialization_grid_gate = yes APDC_sync_state_category_modifier = yes APDC_spec_poll_state = yes APDC_population_density_daily = yes APDC_shared_refresh_building_effects = yes APDC_collect_administrative_output = yes APDC_poll_roof_flag = yes }
+            every_country = { if = { limit = { num_of_controlled_states = 0 has_variable = APDC_admin_pp } set_variable = { APDC_admin_pp_next = 0 } } APDC_update_administrative_output = yes }
+            if = { limit = { has_global_flag = APDC_population_migration_pending }
+                APDC_population_migration_settle_month = yes
+                clr_global_flag = APDC_population_migration_pending
+            }
+        }
+    } }
+}

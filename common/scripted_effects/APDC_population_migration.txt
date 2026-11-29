@@ -1,0 +1,231 @@
+# Plan all transfers from the same post-growth density snapshot. The pollution
+# neighbour arrays contain physical land borders and are shared read-only.
+APDC_population_migration_settle_month = {
+    every_country = { APDC_population_migration_clear_country = yes }
+    every_state = {
+        APDC_population_migration_snapshot = yes
+    }
+    every_state = {
+        limit = {
+            OR = {
+                check_variable = { APDC_migration_out_k > 0 }
+                check_variable = { APDC_migration_siphon_k > 0 }
+            }
+        }
+        APDC_population_migration_count_weights = yes
+    }
+    every_state = {
+        limit = { check_variable = { APDC_migration_supply > 0 } }
+        if = { limit = { check_variable = { APDC_migration_destinations^num > 0 } }
+            APDC_population_migration_plan_source = yes
+        }
+    }
+    every_state = { APDC_population_migration_size_limits = yes }
+    every_state = {
+        limit = { check_variable = { APDC_migration_planned_out > 0 } }
+        APDC_population_migration_settle_source = yes
+    }
+    every_state = {
+        if = { limit = { NOT = { check_variable = { APDC_migration_net = 0 } } }
+            set_variable = { APDC_population_delta = APDC_migration_net }
+            # The staged ledger has already enforced the cap and donor budget.
+            APDC_population_apply_native_delta = yes
+            APDC_population_density_update_meter = yes
+        }
+        clear_array = APDC_migration_neighbors
+        clear_array = APDC_migration_destinations
+        clear_variable = APDC_migration_supply
+        clear_variable = APDC_migration_room
+        clear_variable = APDC_migration_out_k
+        clear_variable = APDC_migration_siphon_k
+        clear_variable = APDC_migration_weight
+        clear_variable = APDC_migration_planned_out
+        clear_variable = APDC_migration_planned_in
+        clear_variable = APDC_migration_send_scale
+        clear_variable = APDC_migration_receive_scale
+        clear_variable = APDC_migration_net
+    }
+    every_country = { APDC_population_migration_clear_country = yes }
+}
+
+APDC_population_migration_clear_country = {
+    clear_variable = APDC_migration_coastal_count
+}
+
+APDC_population_migration_snapshot = {
+    set_variable = { APDC_migration_supply = 0 }
+    set_variable = { APDC_migration_room = 0 }
+    set_variable = { APDC_migration_out_k = 0 }
+    set_variable = { APDC_migration_siphon_k = 0 }
+    set_variable = { APDC_migration_weight = 0 }
+    set_variable = { APDC_migration_planned_out = 0 }
+    set_variable = { APDC_migration_planned_in = 0 }
+    set_variable = { APDC_migration_net = 0 }
+    if = { limit = { check_variable = { APDC_pollution_sea_neighbors^num > 0 } }
+        owner = { add_to_variable = { APDC_migration_coastal_count = 1 } }
+    }
+    if = { limit = {
+        has_variable = APDC_density_cap_k
+        owner = { exists = yes }
+        NOT = { has_state_flag = APDC_pollution_black }
+    }
+        set_variable = { APDC_migration_supply = { value = state_population_k multiply = 1000 } }
+        if = { limit = { check_variable = { state_population_k < APDC_density_cap_k } }
+            set_variable = { APDC_migration_room = APDC_density_cap_k }
+            subtract_from_variable = { APDC_migration_room = state_population_k }
+            multiply_variable = { APDC_migration_room = 1000 }
+        }
+
+        # (ratio - 50%) * capacity equals population - 0.5 * capacity.
+        set_temp_variable = { APDC_migration_excess_k = state_population_k }
+        set_temp_variable = { APDC_migration_half_k = { value = APDC_density_cap_k multiply = 0.5 } }
+        subtract_from_temp_variable = { APDC_migration_excess_k = APDC_migration_half_k }
+        if = { limit = {
+            check_variable = { APDC_migration_excess_k > 0 }
+            check_variable = { modifier@APDC_monthly_population_outmigration > 0 }
+        }
+            set_variable = { APDC_migration_out_k = APDC_migration_excess_k }
+            multiply_variable = { APDC_migration_out_k = modifier@APDC_monthly_population_outmigration }
+        }
+        else_if = { limit = {
+            check_variable = { APDC_migration_excess_k < 0 }
+            check_variable = { modifier@APDC_monthly_population_siphon > 0 }
+        }
+            set_variable = { APDC_migration_siphon_k = { value = APDC_migration_excess_k multiply = -1 } }
+            multiply_variable = { APDC_migration_siphon_k = modifier@APDC_monthly_population_siphon }
+        }
+    }
+}
+
+APDC_population_migration_count_weights = {
+    owner = { save_event_target_as = APDC_migration_owner }
+    APDC_population_migration_collect_neighbors = yes
+    if = { limit = { check_variable = { APDC_migration_out_k > 0 } }
+        for_each_scope_loop = { array = APDC_migration_neighbors
+            if = { limit = {
+                is_owned_by = event_target:APDC_migration_owner
+                check_variable = { APDC_migration_room > 0 }
+                check_variable = { APDC_density_percent < PREV.APDC_density_percent }
+            }
+                set_temp_variable = { APDC_migration_gap = PREV.APDC_density_percent }
+                subtract_from_temp_variable = { APDC_migration_gap = APDC_density_percent }
+                add_to_variable = { PREV.APDC_migration_weight = APDC_migration_gap }
+                if = { limit = { NOT = { is_in_array = { array = PREV.APDC_migration_destinations value = THIS } } }
+                    add_to_array = { array = PREV.APDC_migration_destinations value = THIS }
+                }
+            }
+        }
+    }
+    else = {
+        for_each_scope_loop = { array = APDC_migration_neighbors
+            if = { limit = {
+                is_owned_by = event_target:APDC_migration_owner
+                check_variable = { APDC_migration_supply > 0 }
+                check_variable = { APDC_density_percent > PREV.APDC_density_percent }
+            }
+                set_temp_variable = { APDC_migration_gap = APDC_density_percent }
+                subtract_from_temp_variable = { APDC_migration_gap = PREV.APDC_density_percent }
+                add_to_variable = { PREV.APDC_migration_weight = APDC_migration_gap }
+                if = { limit = { NOT = { is_in_array = { array = APDC_migration_destinations value = PREV } } }
+                    add_to_array = { array = APDC_migration_destinations value = PREV }
+                }
+            }
+        }
+    }
+}
+
+APDC_population_migration_plan_source = {
+    owner = { save_event_target_as = APDC_migration_owner }
+    for_each_scope_loop = { array = APDC_migration_destinations
+        APDC_population_migration_measure_edge = yes
+        if = { limit = { check_variable = { APDC_migration_edge > 0 } }
+            APDC_population_migration_plan_edge = yes
+        }
+    }
+}
+
+# Called in the receiving state's scope, with the source in PREV.
+APDC_population_migration_measure_edge = {
+    set_temp_variable = { APDC_migration_edge = 0 }
+    if = { limit = {
+        is_owned_by = event_target:APDC_migration_owner
+        check_variable = { APDC_migration_room > 0 }
+        check_variable = { APDC_density_percent < PREV.APDC_density_percent }
+    }
+        set_temp_variable = { APDC_migration_gap = PREV.APDC_density_percent }
+        subtract_from_temp_variable = { APDC_migration_gap = APDC_density_percent }
+        if = { limit = {
+            check_variable = { PREV.APDC_migration_out_k > 0 }
+            check_variable = { PREV.APDC_migration_weight > 0 }
+            is_in_array = { array = PREV.APDC_migration_neighbors value = THIS }
+        }
+            set_temp_variable = { APDC_migration_share = PREV.APDC_migration_out_k }
+            multiply_temp_variable = { APDC_migration_share = APDC_migration_gap }
+            divide_temp_variable = { APDC_migration_share = PREV.APDC_migration_weight }
+            add_to_temp_variable = { APDC_migration_edge = APDC_migration_share }
+        }
+        if = { limit = {
+            check_variable = { APDC_migration_siphon_k > 0 }
+            check_variable = { APDC_migration_weight > 0 }
+            is_in_array = { array = APDC_migration_neighbors value = PREV }
+        }
+            set_temp_variable = { APDC_migration_share = APDC_migration_siphon_k }
+            multiply_temp_variable = { APDC_migration_share = APDC_migration_gap }
+            divide_temp_variable = { APDC_migration_share = APDC_migration_weight }
+            add_to_temp_variable = { APDC_migration_edge = APDC_migration_share }
+        }
+        multiply_temp_variable = { APDC_migration_edge = 1000 }
+    }
+}
+
+APDC_population_migration_plan_edge = {
+    add_to_variable = { PREV.APDC_migration_planned_out = APDC_migration_edge }
+    add_to_variable = { APDC_migration_planned_in = APDC_migration_edge }
+}
+
+APDC_population_migration_size_limits = {
+    set_variable = { APDC_migration_send_scale = 1 }
+    if = { limit = { check_variable = { APDC_migration_planned_out > APDC_migration_supply } }
+        set_variable = { APDC_migration_send_scale = APDC_migration_supply }
+        divide_variable = { APDC_migration_send_scale = APDC_migration_planned_out }
+    }
+    set_variable = { APDC_migration_receive_scale = 1 }
+    if = { limit = { check_variable = { APDC_migration_planned_in > APDC_migration_room } }
+        set_variable = { APDC_migration_receive_scale = APDC_migration_room }
+        divide_variable = { APDC_migration_receive_scale = APDC_migration_planned_in }
+    }
+}
+
+APDC_population_migration_settle_source = {
+    owner = { save_event_target_as = APDC_migration_owner }
+    for_each_scope_loop = { array = APDC_migration_destinations
+        APDC_population_migration_measure_edge = yes
+        if = { limit = { check_variable = { APDC_migration_edge > 0 } }
+            APDC_population_migration_settle_edge = yes
+        }
+    }
+}
+
+APDC_population_migration_settle_edge = {
+    set_temp_variable = { APDC_migration_move = APDC_migration_edge }
+    # A shared edge uses the stricter of its two endpoint limits.
+    set_temp_variable = { APDC_migration_scale = PREV.APDC_migration_send_scale }
+    if = { limit = { check_variable = { APDC_migration_receive_scale < APDC_migration_scale } }
+        set_temp_variable = { APDC_migration_scale = APDC_migration_receive_scale }
+    }
+    multiply_temp_variable = { APDC_migration_move = APDC_migration_scale }
+    set_temp_variable = { APDC_migration_unrounded = APDC_migration_move }
+    round_temp_variable = APDC_migration_move
+    if = { limit = { check_variable = { APDC_migration_move > APDC_migration_unrounded } }
+        subtract_from_temp_variable = { APDC_migration_move = 1 }
+    }
+    # Floor once per edge. Use the same people count on both sides.
+    clamp_temp_variable = { var = APDC_migration_move min = 0 max = PREV.APDC_migration_supply }
+    clamp_temp_variable = { var = APDC_migration_move min = 0 max = APDC_migration_room }
+    if = { limit = { check_variable = { APDC_migration_move > 0 } }
+        subtract_from_variable = { PREV.APDC_migration_supply = APDC_migration_move }
+        subtract_from_variable = { APDC_migration_room = APDC_migration_move }
+        subtract_from_variable = { PREV.APDC_migration_net = APDC_migration_move }
+        add_to_variable = { APDC_migration_net = APDC_migration_move }
+    }
+}

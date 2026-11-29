@@ -4,23 +4,32 @@ state={
 	provinces={
 		3653 16231 
 	}
-	manpower=158571
+	manpower=1482380
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
 		set_state_flag = GDP_regions_georgia
 		victory_points = { 3653 2 }
 		buildings = {
+			industrial_infrastructure = 1
+			arms_factory = 2
+			dockyard = 3
+			industrial_complex = 2
 			infrastructure = 2
 			3653 = {
 				naval_base = 2
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = town
+	state_category = city
 }

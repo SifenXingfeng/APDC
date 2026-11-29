@@ -1,24 +1,25 @@
 state = {
 	id = 311
 	name = "STATE_311"
-	manpower = 51000
-	state_category = pastoral
+	manpower = 7686232
+	state_category = large_city
 	history = {
-		owner = BLZ
-		controller = BLZ
+		add_extra_state_shared_building_slots = 33
+		owner = MEX
+		controller = MEX
+		set_demilitarized_zone = yes
 		add_core_of = BLZ
-		add_claim_by = GUA
 		victory_points = {
 			2077
 			1
 		}
 		victory_points = {
 			16165
-			2
+			1
 		}
 		victory_points = {
 			16168
-			1
+			2
 		}
 		buildings = {
 			infrastructure = 2
@@ -26,7 +27,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2077
 		16165

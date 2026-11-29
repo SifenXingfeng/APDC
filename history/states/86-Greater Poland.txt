@@ -12,7 +12,7 @@ state = {
 		11260
 		11558
 	}
-	manpower = 1940964
+	manpower = 96197
 	resources = {
 		aluminium = 1
 		steel = 1
@@ -21,6 +21,7 @@ state = {
 	state_category = city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = POL
 		controller = POL
 		add_core_of = POL
@@ -33,12 +34,18 @@ state = {
 			1
 		}
 		buildings = {
+			arms_factory = 2
 			infrastructure = 3
-			industrial_complex = 1
+			industrial_complex = 2
 			9532 = {
 				bunker = 1
 			}
 			air_base = 3
-		}
+				APDC_isolation_wall = 4
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,7 +1,9 @@
-"""Read every development/law value from the user's Word source, without edits."""
+"""Import the original Word design and apply the current balance to its values."""
 import json, re, zipfile
 from lxml import etree
 from common import ROOT, WORK, write, block
+from number_format import compact_literal
+from economy_progress import WEEKLY_MODIFIERS, scale_rate
 
 SOURCE = 'D:/Desktop/发展度加经济系统.docx'
 TRACKS = [('society','社会发展等级',3,70),('science','科研发展等级',71,120),
@@ -55,6 +57,59 @@ CUSTOM = {
 for k,n,a,b in TRACKS:
  CUSTOM['每周'+n+'增长']=k+'_weekly'
 
+POPULATION_BALANCE_FACTORS = {
+ 'APDC_eco_civ_goods': 2,
+ 'APDC_eco_head_tax': 0.5,
+ 'APDC_eco_consumption_tax': 0.5,
+ 'APDC_eco_food_cost': 0.5,
+ 'APDC_eco_education_cost': 0.5,
+ 'APDC_eco_medical_cost': 0.5,
+ 'APDC_eco_subsidy': 0.5,
+}
+
+WELFARE_TRACKS = {'food': '温饱水平', 'education': '教育水平', 'medical': '医疗水平'}
+
+
+def apply_welfare_influences(data):
+ for group in WELFARE_TRACKS:
+  for entry, change in zip(data[group]['entries'], (-.04, -.02, 0, .01, .02), strict=True):
+   for target, label in WELFARE_TRACKS.items():
+    if target == group:
+     continue
+    modifier = f'APDC_eco_{target}_weekly'
+    label = f'每周{label}增长：'
+    entry['source'] = [line for line in entry['source'] if not line.startswith(label)]
+    if change:
+     entry['custom'][modifier] = change
+     entry['source'].append(f'{label}{change:+.2f}')
+    else:
+     entry['custom'].pop(modifier, None)
+
+
+def development_modifier_lines(idea, modifiers, loc):
+ lines = []
+ for key, value in modifiers.items():
+  if key in WEEKLY_MODIFIERS:
+   value = scale_rate(value)
+  if key != 'APDC_eco_civ_goods':
+   lines.append(f'{key} = {value:g}\n')
+   continue
+  tooltip = idea + '_civ_goods_tt'
+  amount = compact_literal(value * 1000000)
+  loc[tooltip] = f'民用工厂消费品产出：§Y{amount}§!'
+  lines.append(f'hidden_modifier = {{ {key} = {value:g} }}\ncustom_modifier_tooltip = {tooltip}\n')
+ return ''.join(lines)
+
+
+def political_slot_localisation(language):
+ titles = {'city_idea': '科研发展等级', 'society_development_idea': '社会发展等级',
+           'poverty_level_idea': '国防发展等级'}
+ return f'l_{language}:\n' + ''.join(
+  f' {key}:0 "{title}"\n EFFECT_CHANGE_LAW_{key}:0 "将{title}改为“$NAME|Y$”，效果为（$DESC$）。"\n'
+  for key, title in titles.items()
+ )
+
+
 def load():
  with zipfile.ZipFile(SOURCE) as z:
   root=etree.fromstring(z.read('word/document.xml'))
@@ -74,10 +129,11 @@ def load():
    if '%' in txt: val/=100
    target=NATIVE.get(attr) or ('APDC_eco_'+CUSTOM[attr] if attr in CUSTOM else None)
    if not target: raise ValueError('Undefined design attribute: '+attr)
-   current['native' if attr in NATIVE else 'custom'][target]=val
+   current['native' if attr in NATIVE else 'custom'][target]=val * POPULATION_BALANCE_FACTORS.get(target, 1)
    current['source'].append(line)
   assert len(entries)==5,(key,len(entries))
   result[key]={'label':label,'entries':entries,'kind':'track' if (key,label,start,end) in TRACKS else 'law'}
+ apply_welfare_influences(result)
  WORK.mkdir(parents=True,exist_ok=True)
  (WORK/'design_data.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
  return result
@@ -92,16 +148,12 @@ def build():
   loc['APDC_ECO_GROUP_'+key]=g['label']
   for level,e in enumerate(g['entries'],1):
    eid=f'APDC_eco_{key}_{level}'; loc[eid]=e['name']
-   loc[eid+'_desc']='\\n'.join(e['source']) or '无额外修正'
    vals={**e['native'],**e['custom']}
    for attr in list(e['custom']):
     if attr=='APDC_eco_civ_goods' or attr=='APDC_eco_investment_cost' or attr in ['APDC_eco_'+v for v in ['construction_maintenance','mil_maintenance','nav_maintenance','research_maintenance','project_maintenance']]:
      vals[attr]/=1000000
    for attr in e['custom']: modifiers[attr]=next(k for k,v in CUSTOM.items() if attr=='APDC_eco_'+v)
-   pictures={'society':['tribal_society','agrarian_society','outdated_industry','modern_society','modern_society'],
-             'science':['poor_science_base','better_science_base','proper_science_base','big_science_base','big_science_base'],
-             'defense':['poverty5','poverty4','poverty3','poverty1','no_poverty']}
-   picture=pictures[key][level-1] if key in cats else 'generic_build_infrastructure'
+   picture=eid.lower() if key in cats else 'generic_build_infrastructure'
    # Political development tiers must all appear in the native selector.
    # Only the active tier is available/coloured; other tiers stay listed but
    # unavailable. Selecting the already active idea cannot change its level.
@@ -109,7 +161,7 @@ def build():
    available='has_idea = '+eid if key in cats else 'always = no'
    body=f'picture = {picture}\nallowed = {{ always = {listed} }}\navailable = {{ {available} }}\nallowed_civil_war = {{ always = yes }}\ncost = -1\nremoval_cost = -1\ncancel_if_invalid = no\n'
    if key in cats: body+='traits = { '+{'society':'society_idea','science':'science_idea','defense':'poverty_idea'}[key]+' }\n'
-   body+='modifier = {\n'+''.join(f'{k} = {v:g}\n' for k,v in vals.items())+'}\n'
+   body+='modifier = {\n'+development_modifier_lines(eid,vals,loc)+'}\n'
    if key=='society' and level==1: body+='rule = { can_join_factions = no can_access_market = no }\n'
    ideatext[cats.get(key,'hidden_ideas')].append(block(eid,body))
  write('common/ideas/APDC_economy_laws.txt',block('ideas',''.join(block(k,('law = yes\nuse_list_view = yes\n' if k!='hidden_ideas' else '')+''.join(v)) for k,v in ideatext.items())))
@@ -117,12 +169,12 @@ def build():
  modifiers['APDC_eco_population_factor']='生活消费品人口系数'
  modifiers['APDC_eco_population_base']='人口消费品基础系数'
  modifiers['APDC_eco_consumer_trade_freedom']='消费品贸易度'
- modifiers['APDC_eco_consumer_tariff']='消费品进出口税（卢布／单位）'
+ modifiers['APDC_eco_consumer_tariff']='消费品进出口税'
  # The native consumer-goods field also changes factory allocation. Keep
  # population consumption custom; presentation must not restore native use.
  native=ROOT/'common/ideas/_economic.txt'
  raw=native.read_text('utf-8-sig'); edits=[]; traits=[]
- coefficients={'undisturbed_isolation':1,'isolation':1,'civilian_economy':1,
+ coefficients={'undisturbed_isolation':1.4,'isolation':1.15,'civilian_economy':1,
                'low_economic_mobilisation':.85,'partial_economic_mobilisation':.7,
                'war_economy':.55,'tot_economic_mobilisation':.4}
  from common import parse,patches
@@ -144,7 +196,7 @@ def build():
  mods=''
  for k,label in modifiers.items():
   percentage=k.endswith(('_factor','_bonus','_distribution','_freedom'))
-  mods+=block(k,'color_type = '+('neutral' if k=='APDC_eco_population_base' else 'bad' if k.endswith('_cost') or 'maintenance' in k else 'good')+'\nvalue_type = '+('percentage' if percentage else 'number')+'\nprecision = 2\ncategory = country')
+  mods+=block(k,'color_type = '+('neutral' if k=='APDC_eco_population_base' else 'bad' if k=='APDC_eco_population_factor' or k.endswith('_cost') or 'maintenance' in k else 'good')+'\nvalue_type = '+('percentage' if percentage else 'number')+'\nprecision = 2\ncategory = country')
   if k in ['APDC_eco_'+v for v in ['civ_goods','investment_cost','construction_maintenance','mil_maintenance','nav_maintenance','research_maintenance','project_maintenance']]: label+='（百万单位）' if k.endswith('civ_goods') else '（百万卢布）'
   loc[k]=label;loc['modifier_'+k]=label
  write('common/modifier_definitions/APDC_economy_modifiers.txt',mods)
@@ -155,9 +207,11 @@ def build():
  # English fallback uses the same supplied names; no missing keys in other UI languages.
  write('localisation/english/APDC_economy_l_english.yml','l_english:\n'+''.join(f' {k}:0 "{v}"\n' for k,v in loc.items()),True)
  for language in ['simp_chinese','english']:
-  write('localisation/replace/zzzz_APDC_economy_slots_l_'+language+'.yml','l_'+language+':\n city_idea:0 "科研发展度"\n society_development_idea:0 "社会发展度"\n poverty_level_idea:0 "国防发展度"\n EFFECT_CHANGE_LAW_city_idea:0 "将科研发展度改为“$NAME|Y$”，效果为（$DESC$）。"\n EFFECT_CHANGE_LAW_society_development_idea:0 "将社会发展度改为“$NAME|Y$”，效果为（$DESC$）。"\n EFFECT_CHANGE_LAW_poverty_level_idea:0 "将国防发展度改为“$NAME|Y$”，效果为（$DESC$）。"\n',True)
+  write('localisation/replace/zzzz_APDC_economy_slots_l_'+language+'.yml',political_slot_localisation(language),True)
  from build_law_stat_display import build as build_law_stat_display
  build_law_stat_display()
+ from law_presentation import apply_native_trade_rates
+ apply_native_trade_rates()
  print('Loaded 6 development tracks, 10 law groups, 80 tiers; generated',len(modifiers),'custom modifiers')
  return data
 

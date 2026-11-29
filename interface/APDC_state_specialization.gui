@@ -1,0 +1,64 @@
+guiTypes = {
+containerWindowType = {
+name = "APDC_spec_window" position = { x = 535 y = 123 } size = { width = 64 height = 64 } clipping = no
+iconType = { name = "APDC_spec_static_auto" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_auto" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_auto" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_auto_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_capital" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_capital" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_capital" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_capital_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_downtown" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_downtown" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_downtown" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_downtown_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_industrial" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_industrial" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_industrial" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_industrial_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_suburb" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_suburb" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_suburb" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_suburb_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_military" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_military" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_military" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_military_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_contract" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_contract" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_contract" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_contract_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_static_uninhabited" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_uninhabited" pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" }
+buttonType = { name = "APDC_spec_entry_uninhabited" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_uninhabited_button" clicksound = click_default pdx_tooltip = "APDC_SPEC_ENTRY_TOOLTIP" pdx_tooltip_delayed = "APDC_SPEC_OPEN" }
+iconType = { name = "APDC_spec_auto_overlay" position = { x = 0 y = 0 } spriteType = "GFX_APDC_spec_auto_overlay" alwaystransparent = yes }
+}
+containerWindowType = {
+name = "APDC_spec_drawer" position = { x = 110 y = 25 } show_position = { x = 612 y = 25 } size = { width = 500 height = 504 } clipping = no
+show_animation_type = decelerated hide_animation_type = accelerated animation_time = 300
+background = { name = "Background" spriteType = "GFX_tiled_plain_bg" }
+instantTextboxType = { name = "APDC_spec_title" position = { x = 15 y = 8 } font = "hoi_20b" text = "APDC_SPEC_TITLE" maxWidth = 450 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes }
+buttonType = { name = "APDC_spec_close" position = { x = 450 y = 5 } size = { x = 40 y = 40 } spriteType = "GFX_closebutton" clicksound = click_default pdx_tooltip = "CLOSE" }
+buttonType = { name = "APDC_spec_row_auto_button" position = { x = 11 y = 54 } size = { x = 462 y = 74 } spriteType = "GFX_apdc_parl_law_option_card" clicksound = click_default pdx_tooltip = "APDC_SPEC_TIP_AUTO" }
+iconType = { name = "APDC_spec_row_auto_card" position = { x = 11 y = 54 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_auto_icon" position = { x = 19 y = 59 } spriteType = "GFX_APDC_spec_auto" alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_auto_name" position = { x = 92 y = 79 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_AUTO" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_auto_cost" position = { x = 211 y = 80 } font = "hoi_16mbs" text = "APDC_SPEC_COST_AUTO" maxWidth = 142 maxHeight = 20 format = center alwaystransparent = yes }
+buttonType = { name = "APDC_spec_row_downtown_button" position = { x = 11 y = 128 } size = { x = 462 y = 74 } spriteType = "GFX_apdc_parl_law_option_card" clicksound = click_default pdx_tooltip = "APDC_SPEC_TIP_DOWNTOWN" }
+iconType = { name = "APDC_spec_row_downtown_card" position = { x = 11 y = 128 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_downtown_icon" position = { x = 19 y = 133 } spriteType = "GFX_APDC_spec_downtown" alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_downtown_name" position = { x = 92 y = 153 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_DOWNTOWN" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_downtown_cost" position = { x = 211 y = 154 } font = "hoi_16mbs" text = "APDC_SPEC_COST" maxWidth = 142 maxHeight = 20 format = center alwaystransparent = yes }
+buttonType = { name = "APDC_spec_row_industrial_button" position = { x = 11 y = 202 } size = { x = 462 y = 74 } spriteType = "GFX_apdc_parl_law_option_card" clicksound = click_default pdx_tooltip = "APDC_SPEC_TIP_INDUSTRIAL" }
+iconType = { name = "APDC_spec_row_industrial_card" position = { x = 11 y = 202 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_industrial_icon" position = { x = 19 y = 207 } spriteType = "GFX_APDC_spec_industrial" alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_industrial_name" position = { x = 92 y = 227 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_INDUSTRIAL" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_industrial_cost" position = { x = 211 y = 228 } font = "hoi_16mbs" text = "APDC_SPEC_COST" maxWidth = 142 maxHeight = 20 format = center alwaystransparent = yes }
+buttonType = { name = "APDC_spec_row_suburb_button" position = { x = 11 y = 276 } size = { x = 462 y = 74 } spriteType = "GFX_apdc_parl_law_option_card" clicksound = click_default pdx_tooltip = "APDC_SPEC_TIP_SUBURB" }
+iconType = { name = "APDC_spec_row_suburb_card" position = { x = 11 y = 276 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_suburb_icon" position = { x = 19 y = 281 } spriteType = "GFX_APDC_spec_suburb" alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_suburb_name" position = { x = 92 y = 301 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_SUBURB" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_suburb_cost" position = { x = 211 y = 302 } font = "hoi_16mbs" text = "APDC_SPEC_COST" maxWidth = 142 maxHeight = 20 format = center alwaystransparent = yes }
+buttonType = { name = "APDC_spec_row_military_button" position = { x = 11 y = 350 } size = { x = 462 y = 74 } spriteType = "GFX_apdc_parl_law_option_card" clicksound = click_default pdx_tooltip = "APDC_SPEC_TIP_MILITARY" }
+iconType = { name = "APDC_spec_row_military_card" position = { x = 11 y = 350 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_military_icon" position = { x = 19 y = 355 } spriteType = "GFX_APDC_spec_military" alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_military_name" position = { x = 92 y = 375 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_MILITARY" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+instantTextboxType = { name = "APDC_spec_row_military_cost" position = { x = 211 y = 376 } font = "hoi_16mbs" text = "APDC_SPEC_COST" maxWidth = 142 maxHeight = 20 format = center alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_capital_card" position = { x = 11 y = 424 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 pdx_tooltip = "APDC_SPEC_TIP_CAPITAL" }
+iconType = { name = "APDC_spec_row_capital_icon" position = { x = 19 y = 429 } spriteType = "GFX_APDC_spec_capital" pdx_tooltip = "APDC_SPEC_TIP_CAPITAL" }
+instantTextboxType = { name = "APDC_spec_row_capital_name" position = { x = 92 y = 449 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_CAPITAL" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_contract_card" position = { x = 11 y = 424 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 pdx_tooltip = "APDC_SPEC_TIP_CONTRACT" }
+iconType = { name = "APDC_spec_row_contract_icon" position = { x = 19 y = 429 } spriteType = "GFX_APDC_spec_contract" pdx_tooltip = "APDC_SPEC_TIP_CONTRACT" }
+instantTextboxType = { name = "APDC_spec_row_contract_name" position = { x = 92 y = 449 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_CONTRACT" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+iconType = { name = "APDC_spec_row_uninhabited_card" position = { x = 11 y = 424 } spriteType = "GFX_apdc_parl_law_option_card" frame = 2 pdx_tooltip = "APDC_SPEC_TIP_UNINHABITED" }
+iconType = { name = "APDC_spec_row_uninhabited_icon" position = { x = 19 y = 429 } spriteType = "GFX_APDC_spec_uninhabited" pdx_tooltip = "APDC_SPEC_TIP_UNINHABITED" }
+instantTextboxType = { name = "APDC_spec_row_uninhabited_name" position = { x = 92 y = 449 } font = "hoi_18mbs" text = "APDC_SPEC_NAME_UNINHABITED" maxWidth = 223 maxHeight = 24 truncate = no alwaystransparent = yes }
+}
+
+}

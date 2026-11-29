@@ -1,9 +1,10 @@
 state = {
 	id = 633
 	name = "STATE_633"
-	manpower = 52517
-	state_category = small_island
+	manpower = 31118
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = MHL
 		controller = MHL
 		add_core_of = FSM
@@ -13,6 +14,10 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
 			infrastructure = 2
 			air_base = 2
 			13040 = {
@@ -40,7 +45,11 @@ state = {
 		strategic_province_location = {
 			natural_harbor = 13041
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1002
 		13039

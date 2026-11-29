@@ -12,11 +12,12 @@ state = {
 		9716
 		11534
 	}
-	manpower = 1227800
+	manpower = 1477804
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = metropolis
 	local_supplies = 7
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = ROM
 		controller = ROM
 		add_core_of = ROM
@@ -33,9 +34,17 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			industrial_complex = 1
 		}
 		set_state_flag = GDP_category_town
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

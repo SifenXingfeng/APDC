@@ -4,10 +4,11 @@ state={
 	provinces={
 		1622 7428 7465 12490 16082 
 	}
-	manpower=30650
+	manpower=8400000
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = HYD
 		controller = HYD
 		add_core_of = IPL
@@ -19,9 +20,18 @@ state={
 		set_state_flag = GDP_regions_madhya_pradesh
 		victory_points = { 1622 2 }
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 5
+			APDC_eco_private_mil = 2
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = {  }
-	state_category = rural
+	state_category = city
 }

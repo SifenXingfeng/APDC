@@ -4,10 +4,11 @@ state={
 	provinces={
 		4278 4291 5032 7244 7250 7395 10208 10799 12105 12208 
 	}
-	manpower=3207992
+	manpower=11399999
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MYS
 		controller = MYS
 		add_core_of = IPL
@@ -33,12 +34,18 @@ state={
 		victory_points = { 12105 3 }
 		victory_points = { 12208 2 }
 		buildings = {
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 			7244 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { chromium = 3 steel = 4 }
-	state_category = rural
+	state_category = metropolis
 }

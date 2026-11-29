@@ -1,29 +1,23 @@
-state = {
-	id = 467
-	name = "STATE_467"
-	provinces = {
-		1848
-		3721
-		4218
-		4790
-		5119
-		9615
-		12145
-		12636
-		12688
-		13163
+state={
+	id=467
+	name="STATE_467"
+	provinces={
+		1848 3721 4218 4790 5119 12145 12636 12688 13163 
 	}
-	manpower = 481803
-	buildings_max_level_factor = 1
-	state_category = rural
-	local_supplies = 9
+	manpower=66599
+	buildings_max_level_factor=1
+	state_category=wasteland
+	local_supplies=9
 	history = {
 		owner = USA
 		controller = USA
 		add_core_of = USA
+		add_extra_state_shared_building_slots = 2
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
 	}
 }

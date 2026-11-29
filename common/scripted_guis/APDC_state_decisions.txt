@@ -1,0 +1,116 @@
+scripted_gui = {
+APDC_sd_entry_window = { context_type = selected_state_context parent_window_token = selected_state_view window_name = "APDC_sd_entry_window" visible = { always = yes } effects = { APDC_sd_entry_click = { hidden_effect = { APDC_sd_toggle_drawer = yes } } } triggers = { APDC_sd_entry_click_enabled = { APDC_sd_entry_available = yes } } ai_enabled = { always = no } }
+APDC_sd_drawer_window = {
+context_type = selected_state_context parent_window_name = "APDC_state_decisions_drawer_hook" window_name = "APDC_sd_drawer_window" visible = { has_variable = APDC_sd_open APDC_sd_entry_available = yes }
+dynamic_lists = { APDC_sd_list = { array = APDC_sd_list entry_container = "[APDC_sd_row_container]" } }
+effects = {
+APDC_sd_entry_click = { hidden_effect = { APDC_sd_toggle_drawer = yes } }
+APDC_sd_1_btn_select_click = {
+hidden_effect = { APDC_sd_1_take = yes }
+}
+APDC_sd_1_complete_info_click = {
+
+}
+APDC_sd_1_remove_info_click = {
+remove_building = { type = infrastructure level = 1 }
+        add_extra_state_shared_building_slots = 1
+        hidden_effect = { add_to_variable = { APDC_sd_development_completed = 1 } }
+}
+APDC_sd_1_timeout_info_click = {
+
+}
+APDC_sd_1_track_decision_checkbox_click = {
+if = {
+limit = {
+check_variable = { APDC_sd_muted^1 = 1 }
+}
+set_variable = { APDC_sd_muted^1 = 0 }
+set_variable = { APDC_sd_track_frame^1 = 2 }
+
+}
+else = {
+set_variable = { APDC_sd_muted^1 = 1 }
+set_variable = { APDC_sd_track_frame^1 = 1 }
+
+}
+
+}
+
+}
+triggers = {
+APDC_sd_entry_click_enabled = { APDC_sd_entry_available = yes }
+APDC_sd_1_bg_1_visible = { NOT = { OR = { check_variable = { APDC_sd_status^1 = 1 } check_variable = { APDC_sd_status^1 = 2 } } } NOT = { APDC_sd_1_can_take = yes } }
+APDC_sd_1_bg_2_visible = { APDC_sd_1_can_take = yes }
+APDC_sd_1_bg_3_visible = { OR = { check_variable = { APDC_sd_status^1 = 1 } check_variable = { APDC_sd_status^1 = 2 } } NOT = { APDC_sd_1_can_take = yes } }
+APDC_sd_1_btn_select_visible = { APDC_sd_1_can_take = yes NOT = { check_variable = { APDC_sd_status^1 = 1 } }  }
+APDC_sd_1_disabled_select_visible = { NOT = { OR = { check_variable = { APDC_sd_status^1 = 1 } check_variable = { APDC_sd_status^1 = 2 } } } NOT = { APDC_sd_1_can_take = yes } }
+APDC_sd_1_disabled_select_click_enabled = { always = no }
+APDC_sd_1_btn_select_click_enabled = { APDC_sd_1_can_take = yes }
+APDC_sd_1_running_clock_visible = { check_variable = { APDC_sd_status^1 = 1 } }
+APDC_sd_1_progress_good_fill_visible = {
+OR = { check_variable = { APDC_sd_status^1 = 1 } always = no }
+}
+APDC_sd_1_progress_good_mask_visible = {
+OR = { check_variable = { APDC_sd_status^1 = 1 } always = no }
+}
+APDC_sd_1_progress_good_right_edge_visible = {
+OR = { check_variable = { APDC_sd_status^1 = 1 } always = no }
+}
+APDC_sd_1_progress_bad_fill_visible = {
+check_variable = { APDC_sd_status^1 = 2 } always = no
+}
+APDC_sd_1_progress_bad_mask_visible = {
+check_variable = { APDC_sd_status^1 = 2 } always = no
+}
+APDC_sd_1_progress_bad_right_edge_visible = {
+check_variable = { APDC_sd_status^1 = 2 } always = no
+}
+APDC_sd_1_requirements_click_enabled = {
+infrastructure > 0
+        custom_trigger_tooltip = {
+            tooltip = APDC_DEVELOPMENT_BELOW_SLOT_LIMIT
+            APDC_state_below_development_cap = yes
+        }
+
+ROOT = { num_of_civilian_factories_available_for_projects > 4 }
+}
+APDC_sd_1_cancel_conditions_click_enabled = {
+OR = {
+            NOT = { is_owned_by = ROOT }
+            infrastructure < 1
+            custom_trigger_tooltip = {
+                tooltip = APDC_DEVELOPMENT_AT_SLOT_LIMIT
+                NOT = { APDC_state_below_development_cap = yes }
+            }
+        }
+}
+APDC_sd_1_requirements_visible = {
+always = no
+}
+APDC_sd_1_cancel_conditions_visible = {
+always = no
+}
+APDC_sd_1_remove_conditions_visible = {
+always = no
+}
+APDC_sd_1_complete_info_visible = {
+always = no
+}
+APDC_sd_1_remove_info_visible = {
+always = no
+}
+APDC_sd_1_timeout_info_visible = {
+always = no
+}
+
+}
+properties = {
+APDC_sd_1_progress_good_mask = { x = APDC_sd_progress_mask_x^1 }
+APDC_sd_1_progress_bad_mask = { x = APDC_sd_progress_mask_x^1 }
+APDC_sd_1_track_decision_checkbox = { frame = APDC_sd_track_frame^1 }
+
+}
+ai_enabled = { always = no }
+}
+
+}

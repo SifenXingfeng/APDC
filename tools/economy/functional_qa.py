@@ -47,11 +47,11 @@ def build():
  b+=calc('qa_damage_delta',var('qa_damage_before'),('subtract',var('qa_damage_after')))+calc('qa_level_delta',var('qa_level_before'),('subtract',var('qa_level_after')))
  b+=assertion('damaged_factory_removal_preserves_damage',check('qa_level_delta','=',1)+' '+check('qa_damage_delta','<',.0001)+' '+check('qa_damage_delta','>',-.0001))
  b+=setv('demand_m',100)+setv('supply_m',90)+'APDC_eco_calculate_gap = yes\n'
- b+=assertion('neutral_band_lower',check('civ_velocity','=',0)+' '+check('mil_velocity','=',0)+' '+check('food_penalty','=',-.01))
+ b+=assertion('neutral_band_lower',check('civ_capacity_target','=',0)+' '+check('mil_capacity_target','=',0)+' '+check('food_penalty','=',-.01))
  b+=setv('supply_m',110)+'APDC_eco_calculate_gap = yes\n'
- b+=assertion('neutral_band_upper',check('civ_velocity','=',0)+' '+check('mil_velocity','=',0))
+ b+=assertion('neutral_band_upper',check('civ_capacity_target','=',0)+' '+check('mil_capacity_target','=',0))
  b+=setv('private_civ',0)+setv('supply_m',50)+'APDC_eco_calculate_gap = yes\n'
- b+=assertion('white_base_five_half_each',check('civ_velocity','=',2.5)+' '+check('mil_velocity','=',2.5))
+ b+=assertion('white_base_five_half_each',check('civ_capacity_target','=',2.5)+' '+check('mil_capacity_target','=',2.5))
  b+=setv('qa_income_before',0)+'APDC_eco_refresh_current_supply = yes\nAPDC_eco_calculate_budget = yes\n'
  b+=calc('qa_tax',var('supply_m'),('multiply','modifier@APDC_eco_consumption_tax'))
  b+=assertion('consumption_tax_final_supply',check('consumption_tax_m','=',var('qa_tax')))
@@ -61,9 +61,9 @@ def build():
  b+='add_equipment_production = { equipment = { type = infantry_equipment_0 creator = GER } requested_factories = 2 }\n'
  b+='APDC_eco_calculate_country = yes\n'
  b+='set_technology = { gwtank_chassis = 1 basic_light_tank_chassis = 1 engines_1 = 1 iw_small_airframe = 1 }\nAPDC_eco_refresh_equipment = yes\n'
- b+=setv('food',5.8)+'APDC_eco_sync_development = yes\n'+assertion('development_upper_clamp',check('food','=',5)+' has_idea = APDC_eco_food_5')
- b+=setv('food',.7)+'APDC_eco_sync_development = yes\n'+assertion('development_lower_clamp',check('food','=',1)+' has_idea = APDC_eco_food_1')
- b+=setv('food',3)+'APDC_eco_sync_development = yes\n'
+ b+=setv('food',10.8)+'APDC_eco_sync_development = yes\n'+assertion('development_upper_clamp',check('food','=',10)+' has_idea = APDC_eco_food_5')
+ b+=setv('food',-.7)+'APDC_eco_sync_development = yes\n'+assertion('development_lower_clamp',check('food','=',0)+' has_idea = APDC_eco_food_1')
+ b+=setv('food',4)+'APDC_eco_sync_development = yes\n'
  s=effect('qa_fixtures',b)
  diag='''log = "APDC_ECO_DIAG COUNTS date=[GetDateText] all=[?num_of_civilian_factories] free=[?num_of_available_civilian_factories] projects=[?num_of_civilian_factories_available_for_projects] active=[?APDC_eco_construction_civ] mil=[?APDC_eco_working_mil] max=[?max_manpower_k] available=[?max_available_manpower_k] pool=[?manpower_k] total=[?deployed_total_manpower_k] army=[?deployed_army_manpower_k] navy=[?deployed_navy_manpower_k] air=[?deployed_airforce_manpower_k] training=[?amount_manpower_in_deployment_queue] garrison_need=[?garrison_manpower_need] foreign=[?foreign_manpower] native_cg=[?modifier@consumer_goods_expected_value] native_factor=[?modifier@consumer_goods_factor]"\n'''
  b='APDC_eco_calculate_country = yes\n'+setv('qa_civ_before',var('private_civ_raw'))+setv('qa_mil_before',var('private_mil_raw'))

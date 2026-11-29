@@ -1,0 +1,33 @@
+state={
+	id=1696
+	name="STATE_1696"
+	provinces={
+		4982 8107 15125 15126 17496 
+	}
+	manpower=520143
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = AGM
+		controller = AGM
+		add_core_of = GYA
+		add_extra_state_shared_building_slots = 18
+		victory_points = { 4982 3 }
+		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 1
+			industrial_complex = 3
+			infrastructure = 1
+			4982 = {
+				naval_base = 1
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+	}
+	resources = { aluminium = 36 }
+	state_category = town
+}

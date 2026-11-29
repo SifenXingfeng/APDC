@@ -29,11 +29,12 @@ state = {
 		11201
 		18372
 	}
-	manpower = 264688
+	manpower = 18
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = pastoral
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = NOR
@@ -45,5 +46,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

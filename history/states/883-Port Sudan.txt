@@ -14,11 +14,12 @@ state = {
 		14303
 		14309
 	}
-	manpower = 401816
+	manpower = 2097383
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SUD
 		controller = SUD
 		add_core_of = SUD
@@ -36,5 +37,9 @@ state = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

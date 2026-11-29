@@ -10,16 +10,22 @@ state = {
 		14356
 		18024
 	}
-	manpower = 6408
+	manpower = 1094
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = pastoral
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = WES
 		controller = WES
 		add_core_of = WES
 		buildings = {
+			industrial_complex = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

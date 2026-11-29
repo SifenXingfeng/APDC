@@ -6,14 +6,15 @@ state = {
 		17832
 		17835
 	}
-	manpower = 237729
+	manpower = 906700
 	resources = {
 		chromium = 4
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = city
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SWZ
 		controller = SWZ
 		add_core_of = SAF
@@ -23,7 +24,16 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

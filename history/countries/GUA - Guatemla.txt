@@ -10,27 +10,46 @@ set_convoys = 5
 set_war_support = 0.1
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.2.8"
 	election_frequency = 48
 	elections_allowed = no
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 30
-	authoritarianism = 0
-	dictatorship = 70
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_state_capitalism = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 35 conservatism = 45 liberalism = 20 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = GUA_APDC_2060_e91307c66ab0
+promote_character = { character = GUA_APDC_2060_e91307c66ab0 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:GUA_APDC_2060_e91307c66ab0 }
+recruit_character = GUA_APDC_2060_e1ede1e83c5d
+promote_character = { character = GUA_APDC_2060_e1ede1e83c5d ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:GUA_APDC_2060_e1ede1e83c5d }
+recruit_character = GUA_APDC_2060_796da803ad81
+promote_character = { character = GUA_APDC_2060_796da803ad81 ideology = liberal_conservatism }
+set_variable = { APDC_document_party_leader_liberalism = token:GUA_APDC_2060_796da803ad81 }
+promote_character = { character = GUA_APDC_2060_e91307c66ab0 ideology = reformism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

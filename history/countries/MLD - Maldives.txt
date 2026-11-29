@@ -8,18 +8,41 @@ capital = 281 # Maldives
 set_convoys = 20
 
 set_politics = {
-	ruling_party = liberalism
+	ruling_party = conservatism
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	liberalism = 75
-	fascism = 1
-	communism = 1
-	dictatorship = 23
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = conservatism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 85 liberalism = 10 authoritarianism = 5 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = MLD_APDC_2060_a7a46dbeb78c
+promote_character = { character = MLD_APDC_2060_a7a46dbeb78c ideology = strongman_developmentalism }
+set_variable = { APDC_document_party_leader_conservatism = token:MLD_APDC_2060_a7a46dbeb78c }
+recruit_character = MLD_APDC_2060_59cd313e5d26
+promote_character = { character = MLD_APDC_2060_59cd313e5d26 ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:MLD_APDC_2060_59cd313e5d26 }
+recruit_character = MLD_APDC_2060_bf072a02abf4
+promote_character = { character = MLD_APDC_2060_bf072a02abf4 ideology = sharia_democracy }
+set_variable = { APDC_document_party_leader_authoritarianism = token:MLD_APDC_2060_bf072a02abf4 }
+promote_character = { character = MLD_APDC_2060_a7a46dbeb78c ideology = strongman_developmentalism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -1,14 +1,15 @@
 state = {
 	id = 1021
 	name = "STATE_1021"
-	manpower = 557745
-	state_category = large_town
+	manpower = 3662458
+	state_category = metropolis
 	resources = {
 		steel = 10
 		tungsten = 29
 		aluminium = 5
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SNG
 		controller = SNG
 		add_core_of = MAL
@@ -18,8 +19,20 @@ state = {
 			30
 		}
 		buildings = {
+			APDC_administrative_hub = 3
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_purification_tower = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 6
 			12299 = {
 				naval_base = 8
@@ -33,7 +46,11 @@ state = {
 				}
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		12299
 	}

@@ -1,0 +1,222 @@
+scripted_gui = {
+APDC_spec_window = {
+context_type = selected_state_context parent_window_token = selected_state_view window_name = "APDC_spec_window"
+ai_enabled = { always = no }
+effects = {
+APDC_spec_entry_auto_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_capital_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_downtown_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_industrial_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_suburb_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_military_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_contract_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+APDC_spec_entry_uninhabited_click = {
+hidden_effect = { APDC_spec_toggle_drawer = yes }
+}
+
+}
+triggers = {
+APDC_spec_static_auto_visible = {
+NOT = { has_variable = APDC_spec_result } APDC_spec_owned = no
+}
+
+APDC_spec_entry_auto_visible = {
+NOT = { has_variable = APDC_spec_result } APDC_spec_owned = yes
+}
+
+APDC_spec_static_capital_visible = {
+check_variable = { APDC_spec_result = 1 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_capital_visible = {
+check_variable = { APDC_spec_result = 1 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_downtown_visible = {
+check_variable = { APDC_spec_result = 2 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_downtown_visible = {
+check_variable = { APDC_spec_result = 2 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_industrial_visible = {
+check_variable = { APDC_spec_result = 3 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_industrial_visible = {
+check_variable = { APDC_spec_result = 3 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_suburb_visible = {
+check_variable = { APDC_spec_result = 4 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_suburb_visible = {
+check_variable = { APDC_spec_result = 4 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_military_visible = {
+check_variable = { APDC_spec_result = 5 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_military_visible = {
+check_variable = { APDC_spec_result = 5 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_contract_visible = {
+check_variable = { APDC_spec_result = 6 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_contract_visible = {
+check_variable = { APDC_spec_result = 6 } APDC_spec_owned = yes
+}
+
+APDC_spec_static_uninhabited_visible = {
+check_variable = { APDC_spec_result = 7 } APDC_spec_owned = no
+}
+
+APDC_spec_entry_uninhabited_visible = {
+check_variable = { APDC_spec_result = 7 } APDC_spec_owned = yes
+}
+
+APDC_spec_auto_overlay_visible = {
+check_variable = { APDC_spec_mode = 0 } has_variable = APDC_spec_result
+}
+
+}
+
+}
+APDC_spec_drawer = {
+context_type = selected_state_context parent_window_name = "APDC_state_decisions_drawer_hook" window_name = "APDC_spec_drawer"
+visible = { APDC_spec_owned = yes has_variable = APDC_spec_open }
+ai_enabled = { always = no }
+effects = {
+APDC_spec_close_click = {
+clear_variable = APDC_spec_open
+}
+
+APDC_spec_row_auto_button_click = {
+hidden_effect = { APDC_spec_choose_auto = yes }
+}
+
+APDC_spec_row_downtown_button_click = {
+hidden_effect = { APDC_spec_choose_downtown = yes }
+}
+
+APDC_spec_row_industrial_button_click = {
+hidden_effect = { APDC_spec_choose_industrial = yes }
+}
+
+APDC_spec_row_suburb_button_click = {
+hidden_effect = { APDC_spec_choose_suburb = yes }
+}
+
+APDC_spec_row_military_button_click = {
+hidden_effect = { APDC_spec_choose_military = yes }
+}
+
+}
+triggers = {
+APDC_spec_row_auto_button_click_enabled = {
+APDC_spec_can_choose_auto = yes
+}
+
+APDC_spec_row_auto_card_visible = {
+check_variable = { APDC_spec_mode = 0 }
+}
+
+APDC_spec_row_downtown_button_click_enabled = {
+APDC_spec_can_choose_downtown = yes
+}
+
+APDC_spec_row_downtown_card_visible = {
+check_variable = { APDC_spec_mode = 2 }
+}
+
+APDC_spec_row_industrial_button_click_enabled = {
+APDC_spec_can_choose_industrial = yes
+}
+
+APDC_spec_row_industrial_card_visible = {
+check_variable = { APDC_spec_mode = 3 }
+}
+
+APDC_spec_row_suburb_button_click_enabled = {
+APDC_spec_can_choose_suburb = yes
+}
+
+APDC_spec_row_suburb_card_visible = {
+check_variable = { APDC_spec_mode = 4 }
+}
+
+APDC_spec_row_military_button_click_enabled = {
+APDC_spec_can_choose_military = yes
+}
+
+APDC_spec_row_military_card_visible = {
+check_variable = { APDC_spec_mode = 5 }
+}
+
+APDC_spec_row_capital_card_visible = {
+check_variable = { APDC_spec_mode = 1 }
+}
+
+APDC_spec_row_capital_icon_visible = {
+check_variable = { APDC_spec_mode = 1 }
+}
+
+APDC_spec_row_capital_name_visible = {
+check_variable = { APDC_spec_mode = 1 }
+}
+
+APDC_spec_row_contract_card_visible = {
+check_variable = { APDC_spec_mode = 6 }
+}
+
+APDC_spec_row_contract_icon_visible = {
+check_variable = { APDC_spec_mode = 6 }
+}
+
+APDC_spec_row_contract_name_visible = {
+check_variable = { APDC_spec_mode = 6 }
+}
+
+APDC_spec_row_uninhabited_card_visible = {
+check_variable = { APDC_spec_mode = 7 }
+}
+
+APDC_spec_row_uninhabited_icon_visible = {
+check_variable = { APDC_spec_mode = 7 }
+}
+
+APDC_spec_row_uninhabited_name_visible = {
+check_variable = { APDC_spec_mode = 7 }
+}
+
+}
+
+}
+
+}

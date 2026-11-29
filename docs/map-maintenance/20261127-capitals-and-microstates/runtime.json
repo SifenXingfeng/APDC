@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "date": "2060.2.1.1",
+  "states_checked": 1701,
+  "native_victory_points": 5449,
+  "active_capitals_checked": 171,
+  "native_capital_scope_checks": 39,
+  "world_difference": [],
+  "victory_point_differences": {},
+  "capital_differences": {},
+  "trigger_failures": [],
+  "missing_native_checks": [],
+  "relevant_errors": [],
+  "player_files_preserved": true,
+  "stopped": {
+    "remaining_helpers": [],
+    "stopped": "2026-11-27T17:34:25.6067616+08:00",
+    "still_running": false,
+    "closed_helpers": [],
+    "pid": 24708,
+    "steam_app_running": true
+  },
+  "save_sha256": "a231e88e75945f163745df9505052ba1856dc010fa7e431e35693c9ae4a16a32",
+  "enabled_dlc_bitmask": 519679,
+  "launch_manifest": {
+    "enabled_mods": [
+      "mod/APDC.mod",
+      "mod/APDC_CapitalsQA.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "old_log_match_distinct_lines": 744,
+  "log_notes": [
+    "Existing opening warnings include stronghold_network unsynchronized dynamic token and numbered APDC_pollution token messages. The current run advanced and saved normally.",
+    "No diagnostics related to the registrations, edited capital fields, state ownership or cold-war palette were found.",
+    "The first run found 9 name generation errors for the new tags. After assigning their native name pools, the targeted GER opening reached the first day's check with no name generation errors."
+  ],
+  "name_generation_recheck": {
+    "passed": true,
+    "date_reached": "2060.1.1.23",
+    "capital_checks": 39,
+    "original_name_errors": 9,
+    "final_name_errors": 0,
+    "test_stopped": {
+      "steam_app_running": true,
+      "still_running": false,
+      "pid": 5632,
+      "closed_helpers": [],
+      "stopped": "2026-11-27T17:37:50.5130041+08:00",
+      "remaining_helpers": []
+    },
+    "log_location": "The executable interpreted the hyphen in qa-names as an option separator and reused the same isolated qa profile. The first run's logs and save had already been archived.",
+    "evidence": "docs/map-maintenance/20261127-capitals-and-microstates/name-generation-recheck.zip",
+    "evidence_sha256": "31830eb9bee2b85ba0ad7984c0c4dfa51399acc799ce4677686982a08ab70177"
+  }
+}

@@ -6,19 +6,21 @@ state = {
 		10956
 		17466
 	}
-	manpower = 365644
+	manpower = 748095
 	resources = {
 		rubber = 4
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = AMZ
 		controller = AMZ
 		add_core_of = AMZ
 		add_core_of = BRA
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 1
 		}
 		victory_points = {
@@ -29,5 +31,9 @@ state = {
 			17466
 			1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

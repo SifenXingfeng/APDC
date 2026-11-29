@@ -4,8 +4,9 @@ state = {
 	resources = {
 		chromium = 90
 	}
-	state_category = small_island
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = FRA
 		controller = FRA
 		add_core_of = TAH
@@ -19,7 +20,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1263
 		4231
@@ -28,7 +33,7 @@ state = {
 		10160
 		12132
 	}
-	manpower = 31876
+	manpower = 255141
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.0
 }

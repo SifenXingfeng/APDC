@@ -1,0 +1,118 @@
+# Persistent caps use the same percentage-point units as the pollution level.
+APDC_pollution_caps_initialize = {
+    if = { limit = {
+            has_global_flag = APDC_pollution_ready_v1
+            has_global_flag = APDC_sea_pollution_ready_v1
+            NOT = { has_global_flag = APDC_pollution_caps_ready_v1 }
+        }
+        APDC_pollution_load_land_caps = yes
+        APDC_sea_pollution_load_caps = yes
+        every_state = {
+            APDC_pollution_update_cap_marker = yes
+            if = { limit = {
+                    NOT = { has_state_flag = APDC_pollution_black }
+                    check_variable = { APDC_pollution > APDC_pollution_cap }
+                }
+                APDC_pollution_refresh_status = yes
+            }
+        }
+        set_global_flag = APDC_pollution_caps_ready_v1
+        every_state = { APDC_pollution_preview = yes }
+        APDC_sea_pollution_preview_all = yes
+        add_to_variable = { global.APDC_pollution_revision = 1 }
+        force_update_map_mode = { mapmode = APDC_pollution_map_mode }
+        if = { limit = { has_global_flag = APDC_wall_ready_v1 } APDC_wall_models_refresh_all = yes }
+    }
+}
+
+APDC_pollution_update_cap_marker = {
+    set_variable = { APDC_pollution_cap_x = APDC_pollution_cap }
+    multiply_variable = { APDC_pollution_cap_x = 3.49 }
+    add_to_variable = { APDC_pollution_cap_x = 86 }
+    round_variable = APDC_pollution_cap_x
+}
+
+# Invalidate only this state and the receivers of its actual pollution level.
+APDC_pollution_mark_changed = {
+    set_state_flag = APDC_pollution_preview_dirty
+    for_each_scope_loop = { array = APDC_pollution_neighbors
+        set_state_flag = APDC_pollution_preview_dirty
+    }
+    for_each_loop = { array = APDC_pollution_sea_neighbors
+        set_variable = { global.APDC_pollution_dirty_sea_index = v }
+        set_variable = { global.APDC_sea_pollution_dirty^global.APDC_pollution_dirty_sea_index = 1 }
+    }
+    set_global_flag = APDC_pollution_changed_map
+    set_global_flag = APDC_pollution_land_changed_map
+}
+
+APDC_pollution_preview_dirty_regions = {
+    if = { limit = { NOT = { has_global_flag = APDC_purification_tower_ready_v2 } } APDC_tower_refresh_forecasts = yes }
+    every_state = { limit = { OR = {
+            has_state_flag = APDC_pollution_preview_dirty
+            NOT = { check_variable = { APDC_wall_preview_level = building_level@APDC_isolation_wall } }
+            NOT = { check_variable = { APDC_pollution_preview_tower_level = building_level@APDC_purification_tower } }
+        } }
+        APDC_pollution_preview = yes
+    }
+    APDC_sea_pollution_preview_all = yes
+}
+
+# Called with the forecasts from the common pre-tick snapshot. Only flag neighbors
+# here. Recomputing their forecasts before every region settles would chain diffusion.
+APDC_pollution_apply_weekly_state = {
+    if = { limit = {
+            NOT = { has_state_flag = APDC_pollution_black }
+            OR = {
+                AND = { check_variable = { APDC_pollution_weekly > 0 } check_variable = { APDC_pollution < APDC_pollution_cap } }
+                AND = { check_variable = { APDC_pollution_weekly < 0 } check_variable = { APDC_pollution > 0 } }
+            }
+        }
+        add_to_variable = { APDC_pollution = APDC_pollution_weekly }
+        APDC_pollution_refresh_status = yes
+        APDC_pollution_mark_changed = yes
+    }
+    # Ownership can also change independently through scripts. Preserve the usual
+    # reconciliation and retry of a ZZZ state with no eligible return country.
+    else_if = { limit = { OR = {
+            AND = { check_variable = { APDC_pollution_status > 3 } NOT = { is_owned_by = ZZZ } }
+            AND = { check_variable = { APDC_pollution_status < 4 } is_owned_by = ZZZ }
+        } }
+        APDC_pollution_refresh_status = yes
+        set_global_flag = APDC_pollution_changed_map
+        set_global_flag = APDC_pollution_land_changed_map
+    }
+}
+
+APDC_pollution_refresh_changed_map = {
+    add_to_variable = { global.APDC_pollution_revision = 1 }
+    if = { limit = { has_global_flag = APDC_pollution_land_changed_map }
+        force_update_map_mode = { mapmode = APDC_pollution_map_mode }
+        clr_global_flag = APDC_pollution_land_changed_map
+    }
+    APDC_wall_models_refresh_changed = yes
+    clr_global_flag = APDC_pollution_changed_map
+}
+
+# State scope; provide APDC_pollution_requested_cap. Raise without adding pollution,
+# or lower and apply the existing state-status effects if the level is truncated.
+APDC_pollution_set_cap = {
+    if = { limit = { has_global_flag = APDC_pollution_caps_ready_v1 has_variable = APDC_pollution_requested_cap }
+        set_variable = { APDC_pollution_cap = APDC_pollution_requested_cap }
+        clamp_variable = { var = APDC_pollution_cap min = 0 max = 100 }
+        APDC_pollution_update_cap_marker = yes
+        if = { limit = {
+                NOT = { has_state_flag = APDC_pollution_black }
+                check_variable = { APDC_pollution > APDC_pollution_cap }
+            }
+            APDC_pollution_refresh_status = yes
+            APDC_pollution_mark_changed = yes
+            APDC_pollution_preview_dirty_regions = yes
+            APDC_pollution_refresh_changed_map = yes
+        }
+        else = {
+            APDC_pollution_preview = yes
+            add_to_variable = { global.APDC_pollution_revision = 1 }
+        }
+    }
+}

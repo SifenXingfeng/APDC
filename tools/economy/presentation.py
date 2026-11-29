@@ -8,6 +8,9 @@ import zipfile
 from lxml import etree
 
 from common import ROOT, WORK, parse, patches, write
+from living_growth import replace_fixed_tooltip_rates
+from number_format import compact_literal
+from economy_progress import scale_political_rate_text
 
 RUBLE = '£APDC_ruble_texticon£'
 
@@ -37,6 +40,8 @@ def document_colours():
 
 
 def descriptions(data):
+    from build_data import CUSTOM, POPULATION_BALANCE_FACTORS
+
     colours = document_colours()
     result = {}
     for group, values in data.items():
@@ -44,11 +49,28 @@ def descriptions(data):
             lines = []
             for source in entry['source']:
                 attr, value = source.split('：', 1)
-                colour = colours[source]
+                colour = colours.get(source)
+                if attr == '生活消费品人口系数':
+                    amount = float(re.match(r'[+-]?\d+(?:\.\d+)?', value.strip())[0])
+                    colour = 'R' if amount > 0 else 'G' if amount < 0 else 'Y'
+                if colour is None and attr in ('每周温饱水平增长', '每周教育水平增长', '每周医疗水平增长'):
+                    colour = 'G' if float(value) > 0 else 'R'
+                if colour is None:
+                    raise KeyError(source)
+                modifier = 'APDC_eco_' + CUSTOM.get(attr, '')
+                if modifier in POPULATION_BALANCE_FACTORS:
+                    amount = entry['custom'][modifier]
+                    if modifier == 'APDC_eco_civ_goods':
+                        value = compact_literal(amount)
+                    else:
+                        sign = '+' if value.strip().startswith('+') else ''
+                        value = f'{sign}{amount:.2f}₽'
                 lines.append(attr + '：§' + colour + value.replace('₽', RUBLE) + '§!')
             eid = f'APDC_eco_{group}_{level}'
-            result[eid + '_desc'] = '\\n'.join(lines) or '无额外修正'
-            result[eid + '_ui_tip'] = '§Y' + entry['name'] + '§!\\n\\n' + result[eid + '_desc']
+            effects = scale_political_rate_text(replace_fixed_tooltip_rates('\\n'.join(lines)))
+            if values['kind'] != 'track':
+                result[eid + '_desc'] = effects or '无额外修正'
+            result[eid + '_ui_tip'] = '§Y' + entry['name'] + '§!' + ('\\n\\n' + effects if effects else '')
     return result
 
 

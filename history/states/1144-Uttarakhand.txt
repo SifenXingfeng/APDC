@@ -9,11 +9,12 @@ state = {
 		18861
 		18872
 	}
-	manpower = 4390197
+	manpower = 7819322
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = town
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -40,8 +41,15 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 5
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_uttar_pradesh
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

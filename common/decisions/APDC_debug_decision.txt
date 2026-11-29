@@ -1,5 +1,7 @@
 APDC_debug = {
 	APDC_event_debug_1 = {
+allowed = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		icon = generic_political_discourse
 		visible = {
 			is_debug = yes
@@ -12,6 +14,8 @@ APDC_debug = {
 		}
 	}
 	APDC_event_debug_2 = {
+allowed = { hidden_trigger = { APDC_country_is_active = yes } }
+
 		icon = generic_political_discourse
 		visible = {
 			is_debug = yes
@@ -26,6 +30,8 @@ APDC_debug = {
 	GER_APDC_seven_day_countdown_test = {
 		icon = generic_political_discourse
 		allowed = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 			original_tag = GER
 		}
 		visible = {

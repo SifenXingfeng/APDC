@@ -5,11 +5,12 @@ state={
 	provinces={
 		4732 4801 4862 7752 8974 12507 16631 16661 
 	}
-	manpower=89947
+	manpower=667414
 	buildings_max_level_factor=1
 	state_category=large_town
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = MON
 		controller = MON
 		add_core_of = MON
@@ -22,9 +23,20 @@ state={
 		set_state_flag = GDP_regions_outer_mongolia
 		victory_points = { 4801 15 }
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 3
+			APDC_medical_center = 3
+			APDC_office_park = 3
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 1
 			air_base = 1
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -7,19 +7,41 @@ set_convoys = 20
 set_stability = 0.5
 set_war_support = 0.5
 set_politics = { ruling_party = liberalism last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
-set_popularities = {
- communism = 0
- socialism = 0
- social_democracy = 0
- conservatism = 0
- liberalism = 100
- authoritarianism = 0
- dictatorship = 0
- fascism = 0
- fundamentalism = 0
-}
+
+
+APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 30 conservatism = 10 liberalism = 60 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_liberalism_to_governing_coalition = yes
 APDC_set_economic_system_free_market = yes
+recruit_character = LSO_APDC_2060_2eae42c99860
+promote_character = { character = LSO_APDC_2060_2eae42c99860 ideology = reformism }
+set_variable = { APDC_document_party_leader_social_democracy = token:LSO_APDC_2060_2eae42c99860 }
+recruit_character = LSO_APDC_2060_307a9bb9c502
+promote_character = { character = LSO_APDC_2060_307a9bb9c502 ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:LSO_APDC_2060_307a9bb9c502 }
+recruit_character = LSO_APDC_2060_92b6c726d848
+promote_character = { character = LSO_APDC_2060_92b6c726d848 ideology = progressive_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:LSO_APDC_2060_92b6c726d848 }
+promote_character = { character = LSO_APDC_2060_92b6c726d848 ideology = progressive_liberalism }
+set_temp_variable = { apdc_nc_id = 79905 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 79905 }
+set_variable = { APDC_prime_minister_character = token:LSO_APDC_2060_92b6c726d848 }
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

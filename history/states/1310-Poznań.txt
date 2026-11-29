@@ -4,11 +4,12 @@ state = {
 	provinces = {
 		6558
 	}
-	manpower = 234056
+	manpower = 49314
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = city
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = POL
 		controller = POL
 		add_core_of = POL
@@ -17,7 +18,12 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_office_park = 1
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 31.25 }
+        # APDC_POLLUTION_END
+}
 }

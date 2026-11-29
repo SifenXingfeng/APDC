@@ -1,0 +1,114 @@
+# Opening organization definitions from the 2060 country reference.
+APDC_create_commonwealth_cooperation_organization_from_template = {
+set_variable = { APDC_cooperation_organization_definition_id = 3 }
+set_variable = { APDC_cooperation_organization_name_id = 3 }
+set_variable = { APDC_cooperation_organization_icon_id = 3 }
+APDC_create_cooperation_organization = yes
+clear_array = APDC_cooperation_organization_template_opening_members
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = AST }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BLZ }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BOT }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = CYP }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ENG }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = GAM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = GHA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = GYA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = KEN }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = MLW }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NGA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NMB }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NZL }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SIE }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TOG }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ZAM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ATG }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BAH }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BRB }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BRN }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = CMR }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = DMA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = FIJ }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = GRD }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = JAM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = KIR }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = KNA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = LCA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = LSO }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = MLT }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NIU }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NRU }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SAM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SOL }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SWZ }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TON }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TRI }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TUV }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = VAN }
+APDC_apply_cooperation_organization_template_opening_members = yes
+ENG = { APDC_set_cooperation_organization_chair = yes }
+}
+APDC_create_silk_road_cooperation_organization_from_template = {
+set_variable = { APDC_cooperation_organization_definition_id = 4 }
+set_variable = { APDC_cooperation_organization_name_id = 4 }
+set_variable = { APDC_cooperation_organization_icon_id = 4 }
+APDC_create_cooperation_organization = yes
+clear_array = APDC_cooperation_organization_template_opening_members
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BRM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = CAM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = INS }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = LAO }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = MAL }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = PAK }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = PER }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = PRC }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SAF }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SIA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = KOR }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = PHI }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SNG }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = TML }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = MLD }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = SRL }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BAN }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ASM }
+APDC_apply_cooperation_organization_template_opening_members = yes
+PRC = { APDC_set_cooperation_organization_chair = yes }
+}
+APDC_create_pan_european_union_cooperation_organization_from_template = {
+set_variable = { APDC_cooperation_organization_definition_id = 5 }
+set_variable = { APDC_cooperation_organization_name_id = 5 }
+set_variable = { APDC_cooperation_organization_icon_id = 5 }
+APDC_create_cooperation_organization = yes
+clear_array = APDC_cooperation_organization_template_opening_members
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = BUL }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = CZE }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = FRA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = GER }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = HUN }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ITA }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = LLU }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ROM }
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = NOR }
+APDC_apply_cooperation_organization_template_opening_members = yes
+GER = { APDC_set_cooperation_organization_chair = yes }
+}
+APDC_create_islamic_state_cooperation_organization_from_template = {
+set_variable = { APDC_cooperation_organization_definition_id = 6 }
+set_variable = { APDC_cooperation_organization_name_id = 6 }
+set_variable = { APDC_cooperation_organization_icon_id = 6 }
+APDC_create_cooperation_organization = yes
+clear_array = APDC_cooperation_organization_template_opening_members
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = ISP }
+APDC_apply_cooperation_organization_template_opening_members = yes
+ISP = { APDC_set_cooperation_organization_chair = yes }
+}
+APDC_create_al_qaeda_cooperation_organization_from_template = {
+set_variable = { APDC_cooperation_organization_definition_id = 7 }
+set_variable = { APDC_cooperation_organization_name_id = 7 }
+set_variable = { APDC_cooperation_organization_icon_id = 7 }
+APDC_create_cooperation_organization = yes
+clear_array = APDC_cooperation_organization_template_opening_members
+add_to_array = { array = APDC_cooperation_organization_template_opening_members value = JNM }
+APDC_apply_cooperation_organization_template_opening_members = yes
+JNM = { APDC_set_cooperation_organization_chair = yes }
+}

@@ -4,10 +4,11 @@ state={
 	provinces={
 		1275 1317 4280 4472 5104 8087 10171 10511 11950 12114 16093 18833 18838 18957 18965 
 	}
-	manpower=6998085
+	manpower=21711838
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = HYD
 		controller = HYD
 		add_core_of = HYD
@@ -33,10 +34,21 @@ state={
 		victory_points = { 18957 2 }
 		victory_points = { 18965 3 }
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { chromium = 6 steel = 7 }
-	state_category = town
+	state_category = megalopolis
 }

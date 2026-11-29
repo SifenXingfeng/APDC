@@ -1,12 +1,13 @@
 state = {
 	id = 490
 	name = "STATE_490"
-	manpower = 70020
-	state_category = pastoral
+	manpower = 1944722
+	state_category = rural
 	history = {
-		owner = PRU
-		controller = PRU
-		add_core_of = PRU
+		add_extra_state_shared_building_slots = 8
+		owner = ECU
+		controller = ECU
+		add_core_of = ECU
 		victory_points = {
 			13289
 			1
@@ -17,10 +18,13 @@ state = {
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		8149
 		10942

@@ -1,11 +1,13 @@
 state = {
 	id = 301
 	name = "STATE_301"
-	manpower = 890100
-	state_category = town
+	manpower = 5418934
+	state_category = city
 	history = {
-		owner = PAR
-		controller = PAR
+		add_extra_state_shared_building_slots = 33
+		owner = ARG
+		controller = ARG
+		set_demilitarized_zone = yes
 		add_core_of = PAR
 		victory_points = {
 			2152
@@ -36,13 +38,21 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 3
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 3
 			air_base = 1
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2152
 		2173

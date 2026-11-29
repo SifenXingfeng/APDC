@@ -15,11 +15,12 @@ state = {
 		18482
 		18486
 	}
-	manpower = 124065
+	manpower = 3954896
 	buildings_max_level_factor = 1
-	state_category = wasteland
+	state_category = large_town
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SUD
 		controller = SUD
 		add_core_of = SUD
@@ -44,7 +45,12 @@ state = {
 			5
 		}
 		buildings = {
+			industrial_complex = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

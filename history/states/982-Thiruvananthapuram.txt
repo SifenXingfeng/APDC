@@ -5,11 +5,12 @@ state={
 	provinces={
 		1238 1321 7447 
 	}
-	manpower=5700000
+	manpower=21313218
 	buildings_max_level_factor=1
-	state_category=rural
+	state_category=megalopolis
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = KER
 		controller = KER
 		add_core_of = IPL
@@ -23,7 +24,15 @@ state={
 		victory_points = { 1321 25 }
 		victory_points = { 7447 15 }
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

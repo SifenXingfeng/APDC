@@ -7,7 +7,7 @@ state = {
 		14426
 		15286
 	}
-	manpower = 436359
+	manpower = 6262351
 	resources = {
 		chromium = 1
 		steel = 1
@@ -15,8 +15,9 @@ state = {
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = GHA
 		controller = GHA
 		add_core_of = GHA
@@ -37,7 +38,15 @@ state = {
 			5
 		}
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 3
+			APDC_eco_private_mil = 1
+			arms_factory = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,8 +1,8 @@
 state = {
 	id = 1014
 	name = "STATE_1014"
-	manpower = 89970
-	state_category = pastoral
+	manpower = 1118765
+	state_category = metropolis
 	history = {
 		owner = BHR
 		controller = BHR
@@ -12,13 +12,25 @@ state = {
 			15
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			APDC_medical_center = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 			13313 = {
 				naval_base = 2
 			}
 		}
-		add_extra_state_shared_building_slots = 1
-	}
+		add_extra_state_shared_building_slots = 38
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13313
 	}

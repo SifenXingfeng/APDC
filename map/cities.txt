@@ -1,0 +1,756 @@
+types_source = "map/cities.bmp"
+pixel_step_x = 1
+pixel_step_y = 1
+
+# Palette index zero is outside the scenario footprint.
+city_group = { color_index = 0 density = 0 building = { distance = 1 mesh = { "APDC_city_cold_cluster_entity" } } }
+
+city_group = {
+	color_index = 1
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_detached_entity" } }
+}
+
+city_group = {
+	color_index = 2
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_duplex_entity" } }
+}
+
+city_group = {
+	color_index = 3
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 4
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_terraces_entity" } }
+}
+
+city_group = {
+	color_index = 5
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_courtyard_houses_entity" } }
+}
+
+city_group = {
+	color_index = 6
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_shop_lane_entity" } }
+}
+
+city_group = {
+	color_index = 7
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_incremental_entity" } }
+}
+
+city_group = {
+	color_index = 8
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_perimeter_entity" } }
+}
+
+city_group = {
+	color_index = 9
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_open_court_entity" } }
+}
+
+city_group = {
+	color_index = 10
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_corner_entity" } }
+}
+
+city_group = {
+	color_index = 11
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 12
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_parallel_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 13
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_staggered_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 14
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_point_blocks_entity" } }
+}
+
+city_group = {
+	color_index = 15
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_slabs_and_towers_entity" } }
+}
+
+city_group = {
+	color_index = 16
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_twin_podium_entity" } }
+}
+
+city_group = {
+	color_index = 17
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_three_court_entity" } }
+}
+
+city_group = {
+	color_index = 18
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_mixed_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 19
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_mixed_heights_entity" } }
+}
+
+city_group = {
+	color_index = 20
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_tower_plaza_entity" } }
+}
+
+city_group = {
+	color_index = 21
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_twin_offices_entity" } }
+}
+
+city_group = {
+	color_index = 22
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_office_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 23
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_works_entity" } }
+}
+
+city_group = {
+	color_index = 24
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_logistics_entity" } }
+}
+
+city_group = {
+	color_index = 25
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_temperate_works_and_warehouses_entity" } }
+}
+
+city_group = {
+	color_index = 26
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_detached_entity" } }
+}
+
+city_group = {
+	color_index = 27
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_duplex_entity" } }
+}
+
+city_group = {
+	color_index = 28
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 29
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_terraces_entity" } }
+}
+
+city_group = {
+	color_index = 30
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_courtyard_houses_entity" } }
+}
+
+city_group = {
+	color_index = 31
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_shop_lane_entity" } }
+}
+
+city_group = {
+	color_index = 32
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_incremental_entity" } }
+}
+
+city_group = {
+	color_index = 33
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_perimeter_entity" } }
+}
+
+city_group = {
+	color_index = 34
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_open_court_entity" } }
+}
+
+city_group = {
+	color_index = 35
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_corner_entity" } }
+}
+
+city_group = {
+	color_index = 36
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 37
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_parallel_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 38
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_staggered_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 39
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_point_blocks_entity" } }
+}
+
+city_group = {
+	color_index = 40
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_slabs_and_towers_entity" } }
+}
+
+city_group = {
+	color_index = 41
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_twin_podium_entity" } }
+}
+
+city_group = {
+	color_index = 42
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_three_court_entity" } }
+}
+
+city_group = {
+	color_index = 43
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_mixed_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 44
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_mixed_heights_entity" } }
+}
+
+city_group = {
+	color_index = 45
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_tower_plaza_entity" } }
+}
+
+city_group = {
+	color_index = 46
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_twin_offices_entity" } }
+}
+
+city_group = {
+	color_index = 47
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_office_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 48
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_works_entity" } }
+}
+
+city_group = {
+	color_index = 49
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_logistics_entity" } }
+}
+
+city_group = {
+	color_index = 50
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_cold_works_and_warehouses_entity" } }
+}
+
+city_group = {
+	color_index = 51
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_detached_entity" } }
+}
+
+city_group = {
+	color_index = 52
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_duplex_entity" } }
+}
+
+city_group = {
+	color_index = 53
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 54
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_terraces_entity" } }
+}
+
+city_group = {
+	color_index = 55
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_courtyard_houses_entity" } }
+}
+
+city_group = {
+	color_index = 56
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_shop_lane_entity" } }
+}
+
+city_group = {
+	color_index = 57
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_incremental_entity" } }
+}
+
+city_group = {
+	color_index = 58
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_perimeter_entity" } }
+}
+
+city_group = {
+	color_index = 59
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_open_court_entity" } }
+}
+
+city_group = {
+	color_index = 60
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_corner_entity" } }
+}
+
+city_group = {
+	color_index = 61
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 62
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_parallel_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 63
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_staggered_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 64
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_point_blocks_entity" } }
+}
+
+city_group = {
+	color_index = 65
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_slabs_and_towers_entity" } }
+}
+
+city_group = {
+	color_index = 66
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_twin_podium_entity" } }
+}
+
+city_group = {
+	color_index = 67
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_three_court_entity" } }
+}
+
+city_group = {
+	color_index = 68
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_mixed_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 69
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_mixed_heights_entity" } }
+}
+
+city_group = {
+	color_index = 70
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_tower_plaza_entity" } }
+}
+
+city_group = {
+	color_index = 71
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_twin_offices_entity" } }
+}
+
+city_group = {
+	color_index = 72
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_office_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 73
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_works_entity" } }
+}
+
+city_group = {
+	color_index = 74
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_logistics_entity" } }
+}
+
+city_group = {
+	color_index = 75
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_dry_works_and_warehouses_entity" } }
+}
+
+city_group = {
+	color_index = 76
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_detached_entity" } }
+}
+
+city_group = {
+	color_index = 77
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_duplex_entity" } }
+}
+
+city_group = {
+	color_index = 78
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 79
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_terraces_entity" } }
+}
+
+city_group = {
+	color_index = 80
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_courtyard_houses_entity" } }
+}
+
+city_group = {
+	color_index = 81
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_shop_lane_entity" } }
+}
+
+city_group = {
+	color_index = 82
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_incremental_entity" } }
+}
+
+city_group = {
+	color_index = 83
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_perimeter_entity" } }
+}
+
+city_group = {
+	color_index = 84
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_open_court_entity" } }
+}
+
+city_group = {
+	color_index = 85
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_corner_entity" } }
+}
+
+city_group = {
+	color_index = 86
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 87
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_parallel_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 88
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_staggered_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 89
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_point_blocks_entity" } }
+}
+
+city_group = {
+	color_index = 90
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_slabs_and_towers_entity" } }
+}
+
+city_group = {
+	color_index = 91
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_twin_podium_entity" } }
+}
+
+city_group = {
+	color_index = 92
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_three_court_entity" } }
+}
+
+city_group = {
+	color_index = 93
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_mixed_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 94
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_mixed_heights_entity" } }
+}
+
+city_group = {
+	color_index = 95
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_tower_plaza_entity" } }
+}
+
+city_group = {
+	color_index = 96
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_twin_offices_entity" } }
+}
+
+city_group = {
+	color_index = 97
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_office_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 98
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_works_entity" } }
+}
+
+city_group = {
+	color_index = 99
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_logistics_entity" } }
+}
+
+city_group = {
+	color_index = 100
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_monsoon_works_and_warehouses_entity" } }
+}
+
+city_group = {
+	color_index = 101
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_detached_entity" } }
+}
+
+city_group = {
+	color_index = 102
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_duplex_entity" } }
+}
+
+city_group = {
+	color_index = 103
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 104
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_terraces_entity" } }
+}
+
+city_group = {
+	color_index = 105
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_courtyard_houses_entity" } }
+}
+
+city_group = {
+	color_index = 106
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_shop_lane_entity" } }
+}
+
+city_group = {
+	color_index = 107
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_incremental_entity" } }
+}
+
+city_group = {
+	color_index = 108
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_perimeter_entity" } }
+}
+
+city_group = {
+	color_index = 109
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_open_court_entity" } }
+}
+
+city_group = {
+	color_index = 110
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_corner_entity" } }
+}
+
+city_group = {
+	color_index = 111
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 112
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_parallel_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 113
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_staggered_slabs_entity" } }
+}
+
+city_group = {
+	color_index = 114
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_point_blocks_entity" } }
+}
+
+city_group = {
+	color_index = 115
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_slabs_and_towers_entity" } }
+}
+
+city_group = {
+	color_index = 116
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_twin_podium_entity" } }
+}
+
+city_group = {
+	color_index = 117
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_three_court_entity" } }
+}
+
+city_group = {
+	color_index = 118
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_mixed_high_street_entity" } }
+}
+
+city_group = {
+	color_index = 119
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_mixed_heights_entity" } }
+}
+
+city_group = {
+	color_index = 120
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_tower_plaza_entity" } }
+}
+
+city_group = {
+	color_index = 121
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_twin_offices_entity" } }
+}
+
+city_group = {
+	color_index = 122
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_office_cluster_entity" } }
+}
+
+city_group = {
+	color_index = 123
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_works_entity" } }
+}
+
+city_group = {
+	color_index = 124
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_logistics_entity" } }
+}
+
+city_group = {
+	color_index = 125
+	density = 1.0
+	building = { distance = 1 mesh = { "APDC_city_humid_works_and_warehouses_entity" } }
+}

@@ -1,9 +1,10 @@
 state = {
 	id = 1026
 	name = "STATE_1026"
-	manpower = 751793
-	state_category = rural
+	manpower = 8214033
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -46,7 +47,11 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1293
 		1379

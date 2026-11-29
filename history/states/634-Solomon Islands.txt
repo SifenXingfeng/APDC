@@ -1,8 +1,9 @@
 state = {
 	id = 634
 	name = "STATE_634"
-	manpower = 120000
+	manpower = 550550
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = SOL
 		controller = SOL
 		add_core_of = SOL
@@ -19,7 +20,11 @@ state = {
 		strategic_state_location = {
 			favorable_approach = 10291
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1042
 		1085
@@ -33,6 +38,6 @@ state = {
 		12265
 	}
 	buildings_max_level_factor = 1
-	state_category = large_island
+	state_category = large_town
 	local_supplies = 0.0
 }

@@ -1,0 +1,41 @@
+state={
+	id=1693
+	name="STATE_1693"
+	provinces={
+		8080 10761 10823 10912 10932 14308 14436 14437 17391 17394 
+	}
+	manpower=3317461
+	buildings_max_level_factor=1
+	local_supplies=0
+	history = {
+		owner = VFR
+		controller = VFR
+		add_core_of = VFR
+		add_core_of = VEN
+		add_extra_state_shared_building_slots = 28
+		victory_points = { 8080 2 }
+		victory_points = { 10761 5 }
+		victory_points = { 10912 3 }
+		victory_points = { 10932 2 }
+		victory_points = { 14308 3 }
+		victory_points = { 17394 3 }
+		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			dockyard = 1
+			infrastructure = 2
+			air_base = 2
+			industrial_complex = 2
+			10912 = {
+				naval_base = 2
+			}
+		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+	}
+	resources = { oil = 18 }
+	state_category = city
+}

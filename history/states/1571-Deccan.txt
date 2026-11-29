@@ -4,10 +4,11 @@ state={
 	provinces={
 		1359 7411 10259 10324 16092 19001 19003 
 	}
-	manpower=2785367
+	manpower=11400000
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = MYS
 		controller = MYS
 		add_core_of = IPL
@@ -29,9 +30,19 @@ state={
 		victory_points = { 19001 1 }
 		victory_points = { 19003 2 }
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { chromium = 2 steel = 2 }
-	state_category = town
+	state_category = metropolis
 }

@@ -5,11 +5,12 @@ state = {
 		11125
 		11164
 	}
-	manpower = 6763
+	manpower = 5
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = pastoral
 	history = {
+		add_extra_state_shared_building_slots = 4
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = SOV
@@ -17,5 +18,9 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 }

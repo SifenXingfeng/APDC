@@ -103,21 +103,6 @@ ideas = {
 			}		
 		}
 
-#		sp_multi_charge_large_caliber_gun_small_size_ns = { #MM: Used for Small version of V-3 SP. Uncomment if Code Support gets implemented 
-#			allowed = {
-#				always = no
-#			}
-#
-#			allowed_civil_war = {
-#				always = yes
-#			}
-#			
-#			removal_cost = -1
-#			
-#			modifier = {
-#				production_speed_mega_gun_emplacement_factor = 0.5
-#			}
-#		}
 	}
 
 	# Special ones that can be applied on other countries through focus system.
@@ -654,6 +639,8 @@ ideas = {
 		
 	
 generic_tank_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			picture = generic_tank_manufacturer_1
 			
@@ -730,6 +717,8 @@ generic_tank_manufacturer = {
 		
 	
 generic_naval_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_naval_manufacturer_1
 
@@ -823,6 +812,8 @@ generic_naval_manufacturer = {
 		
 	
 generic_light_aircraft_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_air_manufacturer_1
 
@@ -903,6 +894,8 @@ generic_light_aircraft_manufacturer = {
 		}
 
 generic_medium_aircraft_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_air_manufacturer_3
 
@@ -983,6 +976,8 @@ generic_medium_aircraft_manufacturer = {
 		}
 
 generic_heavy_aircraft_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 
 			picture = generic_air_manufacturer_2
 			
@@ -1062,6 +1057,8 @@ generic_heavy_aircraft_manufacturer = {
 		}
 
 generic_naval_aircraft_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_naval_manufacturer_2
 
@@ -1145,6 +1142,8 @@ generic_naval_aircraft_manufacturer = {
 		
 	
 generic_industrial_concern = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_industrial_concern_1
 
@@ -1185,7 +1184,7 @@ generic_industrial_concern = {
 				}
 				NOT = {
 					AND = {
-						OR = { original_tag = ICE original_tag = DEN }
+						OR = { original_tag = ICE original_tag = NOR }
 						has_dlc = "Arms Against Tyranny"
 					}
 				}
@@ -1254,6 +1253,8 @@ generic_industrial_concern = {
 		}
 
 generic_electronics_concern = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_electronics_concern_1
 
@@ -1368,6 +1369,8 @@ generic_electronics_concern = {
 		
 	
 generic_motorized_equipment_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_motorized_equipment_manufacturer_3
 
@@ -1433,6 +1436,8 @@ generic_motorized_equipment_manufacturer = {
 		}
 
 generic_infantry_equipment_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_infantry_equipment_manufacturer_2
 
@@ -1491,6 +1496,8 @@ generic_infantry_equipment_manufacturer = {
 		}
 
 generic_artillery_manufacturer = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_artillery_manufacturer_2
 

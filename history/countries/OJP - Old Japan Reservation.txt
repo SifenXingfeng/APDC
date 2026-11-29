@@ -1,0 +1,107 @@
+# APDC: regular roster and production models available at scenario initialization.
+set_technology = { APDC_land_units_bootstrap = 1 }
+# Shared empty OOB preserves startup initialization until a country OOB is authored.
+set_oob = "APDC_empty"
+
+capital = 1019 # Sendai
+
+set_convoys = 0
+
+set_politics = {
+	ruling_party = liberalism
+	last_election = "2058.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = liberalism }
+set_popularities = { communism = 1 socialism = 2 social_democracy = 23 conservatism = 23 liberalism = 23 authoritarianism = 0 dictatorship = 23 fascism = 4 fundamentalism = 1 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_liberalism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+recruit_character = OJP_APDC_2060_ceae71b26cfe
+promote_character = { character = OJP_APDC_2060_ceae71b26cfe ideology = orthodox_communism }
+set_variable = { APDC_document_party_leader_communism = token:OJP_APDC_2060_ceae71b26cfe }
+recruit_character = OJP_APDC_2060_fe875ce991fb
+promote_character = { character = OJP_APDC_2060_fe875ce991fb ideology = anarcho_communism }
+set_variable = { APDC_document_party_leader_socialism = token:OJP_APDC_2060_fe875ce991fb }
+recruit_character = OJP_APDC_2060_ab127ab8a149
+promote_character = { character = OJP_APDC_2060_ab127ab8a149 ideology = humanitarian_capitalism }
+set_variable = { APDC_document_party_leader_social_democracy = token:OJP_APDC_2060_ab127ab8a149 }
+promote_character = { character = OJP_APDC_2060_ab127ab8a149 ideology = oligarchic_liberalism }
+set_variable = { APDC_document_party_leader_conservatism = token:OJP_APDC_2060_ab127ab8a149 }
+promote_character = { character = OJP_APDC_2060_ab127ab8a149 ideology = anarcho_capitalism }
+set_variable = { APDC_document_party_leader_liberalism = token:OJP_APDC_2060_ab127ab8a149 }
+recruit_character = OJP_APDC_2060_ed3800a9fc37
+promote_character = { character = OJP_APDC_2060_ed3800a9fc37 ideology = non_dominant_system }
+set_variable = { APDC_document_party_leader_authoritarianism = token:OJP_APDC_2060_ed3800a9fc37 }
+promote_character = { character = OJP_APDC_2060_ab127ab8a149 ideology = right_technocracy }
+set_variable = { APDC_document_party_leader_dictatorship = token:OJP_APDC_2060_ab127ab8a149 }
+recruit_character = OJP_APDC_2060_d7f3f82a9539
+promote_character = { character = OJP_APDC_2060_d7f3f82a9539 ideology = mysticism }
+set_variable = { APDC_document_party_leader_fundamentalism = token:OJP_APDC_2060_d7f3f82a9539 }
+promote_character = { character = OJP_APDC_2060_ab127ab8a149 ideology = anarcho_capitalism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
+
+# APDC parliament election calendar schema 1
+if = {
+limit = { has_government = communism }
+set_politics = { ruling_party = communism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = socialism }
+set_politics = { ruling_party = socialism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = social_democracy }
+set_politics = { ruling_party = social_democracy last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = liberalism }
+set_politics = { ruling_party = liberalism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = conservatism }
+set_politics = { ruling_party = conservatism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = authoritarianism }
+set_politics = { ruling_party = authoritarianism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = dictatorship }
+set_politics = { ruling_party = dictatorship last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = fascism }
+set_politics = { ruling_party = fascism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}
+if = {
+limit = { has_government = fundamentalism }
+set_politics = { ruling_party = fundamentalism last_election = "2060.1.1" election_frequency = 24 elections_allowed = no }
+
+}

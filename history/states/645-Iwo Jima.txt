@@ -1,9 +1,10 @@
 state = {
 	id = 645
 	name = "STATE_645"
-	manpower = 1018
-	state_category = small_island
+	manpower = 0
+	state_category = large_island
 	history = {
+		add_extra_state_shared_building_slots = 13
 		owner = ZZZ
 		controller = ZZZ
 		add_core_of = JAP
@@ -18,7 +19,11 @@ state = {
 		strategic_province_location = {
 			defensible_coastline = 13025
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 45.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13025
 		19966

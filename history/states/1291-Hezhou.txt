@@ -6,15 +6,16 @@ state = {
 		7128
 		7210
 	}
-	manpower = 1302780
+	manpower = 6409050
 	resources = {
 		steel = 2
 		tungsten = 2
 	}
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = town
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -27,7 +28,15 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			arms_factory = 2
+			industrial_complex = 7
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

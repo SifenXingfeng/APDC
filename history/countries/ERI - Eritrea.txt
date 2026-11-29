@@ -8,30 +8,45 @@ capital = 550 # Eritrean Highlands
 set_convoys = 10
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = dictatorship
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
-set_popularities = {
-	communism = 0
-	socialism = 100
-	social_democracy = 0
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = ERI_APDC_doc_7b8fd8509380
-promote_character = { character = ERI_APDC_doc_7b8fd8509380 ideology = left_nationalism }
+
 APDC_set_economic_system_free_market = yes
-APDC_add_socialism_to_governing_coalition = yes
-set_variable = { APDC_document_party_leader_socialism = token:ERI_APDC_doc_7b8fd8509380 }
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = dictatorship }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 20 dictatorship = 80 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+recruit_character = ERI_APDC_2060_3725f4982b21
+promote_character = { character = ERI_APDC_2060_3725f4982b21 ideology = transitional_government }
+set_variable = { APDC_document_party_leader_authoritarianism = token:ERI_APDC_2060_3725f4982b21 }
+promote_character = { character = ERI_APDC_doc_7b8fd8509380 ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:ERI_APDC_doc_7b8fd8509380 }
+promote_character = { character = ERI_APDC_doc_7b8fd8509380 ideology = military_junta }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

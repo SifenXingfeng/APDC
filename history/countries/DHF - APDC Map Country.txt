@@ -6,20 +6,34 @@ set_research_slots = 2
 set_convoys = 20
 set_stability = 0.5
 set_war_support = 0.5
-set_politics = { ruling_party = liberalism last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
-set_popularities = {
- communism = 0
- socialism = 0
- social_democracy = 0
- conservatism = 0
- liberalism = 100
- authoritarianism = 0
- dictatorship = 0
- fascism = 0
- fundamentalism = 0
-}
-APDC_add_liberalism_to_governing_coalition = yes
+set_politics = { ruling_party = communism last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
+
+
 APDC_set_economic_system_free_market = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = communism }
+set_popularities = { communism = 100 socialism = 0 social_democracy = 0 conservatism = 0 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_communism_to_governing_coalition = yes
+APDC_set_economic_system_central_planning = yes
+recruit_character = DHF_APDC_2060_c2fa2e923193
+promote_character = { character = DHF_APDC_2060_c2fa2e923193 ideology = red_military_government }
+set_variable = { APDC_document_party_leader_communism = token:DHF_APDC_2060_c2fa2e923193 }
+promote_character = { character = DHF_APDC_2060_c2fa2e923193 ideology = red_military_government }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

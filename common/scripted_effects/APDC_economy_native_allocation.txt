@@ -1,0 +1,191 @@
+APDC_eco_refresh_native_factory_cache = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_variable = { APDC_eco_native_refresh_use = 1 }
+force_update_dynamic_modifier = yes
+set_variable = { APDC_eco_native_refresh_use = 0 }
+force_update_dynamic_modifier = yes
+
+
+}
+}
+APDC_eco_measure_native_allocation = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { APDC_eco_math_1 = APDC_eco_native_zero_available }
+subtract_from_temp_variable = { APDC_eco_math_1 = num_of_civilian_factories_available_for_projects }
+clamp_temp_variable = { var = APDC_eco_math_1 min = 0 }
+set_variable = { APDC_eco_native_public_actual = APDC_eco_math_1 }
+
+
+}
+}
+APDC_eco_evaluate_native_allocation = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { APDC_eco_math_2 = APDC_eco_native_ratio_units }
+divide_temp_variable = { APDC_eco_math_2 = 100000 }
+subtract_from_temp_variable = { APDC_eco_math_2 = APDC_eco_native_other_expected }
+set_variable = { APDC_eco_native_expected = APDC_eco_math_2 }
+APDC_eco_refresh_native_factory_cache = yes
+APDC_eco_measure_native_allocation = yes
+
+
+}
+}
+APDC_eco_recalculate_native_allocation = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_variable = { APDC_eco_native_expected = 0 }
+force_update_dynamic_modifier = yes
+set_variable = { APDC_eco_native_other_expected = modifier@consumer_goods_expected_value }
+set_temp_variable = { APDC_eco_math_3 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_3 = APDC_eco_native_other_expected }
+subtract_from_temp_variable = { APDC_eco_math_3 = 1 }
+set_variable = { APDC_eco_native_expected = APDC_eco_math_3 }
+APDC_eco_refresh_native_factory_cache = yes
+set_temp_variable = { APDC_eco_math_4 = num_of_civilian_factories_available_for_projects }
+clamp_temp_variable = { var = APDC_eco_math_4 max = num_of_civilian_factories }
+clamp_temp_variable = { var = APDC_eco_math_4 min = 0 }
+set_variable = { APDC_eco_native_zero_available = APDC_eco_math_4 }
+set_variable = { APDC_eco_round_original = APDC_eco_native_zero_available }
+round_variable = APDC_eco_native_zero_available
+if = { limit = { check_variable = { APDC_eco_native_zero_available > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_native_zero_available = 1 } }
+set_variable = { APDC_eco_public_available = APDC_eco_native_zero_available }
+clamp_variable = { var = APDC_eco_public_civ min = 0 max = APDC_eco_public_available }
+set_temp_variable = { APDC_eco_math_5 = num_of_civilian_factories }
+add_to_temp_variable = { APDC_eco_math_5 = num_of_military_factories }
+set_variable = { APDC_eco_native_denominator = APDC_eco_math_5 }
+set_variable = { APDC_eco_native_ratio_units = 0 }
+if = { limit = { check_variable = { APDC_eco_public_civ > 0 } check_variable = { APDC_eco_native_denominator > 0 } }
+set_temp_variable = { APDC_eco_math_6 = APDC_eco_public_civ }
+add_to_temp_variable = { APDC_eco_math_6 = 0.5 }
+divide_temp_variable = { APDC_eco_math_6 = APDC_eco_native_denominator }
+clamp_temp_variable = { var = APDC_eco_math_6 max = 1 }
+multiply_temp_variable = { APDC_eco_math_6 = 100000 }
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_math_6 }
+set_variable = { APDC_eco_round_original = APDC_eco_native_ratio_units }
+round_variable = APDC_eco_native_ratio_units
+if = { limit = { check_variable = { APDC_eco_native_ratio_units > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_native_ratio_units = 1 } }
+
+}
+APDC_eco_evaluate_native_allocation = yes
+clr_country_flag = APDC_eco_native_allocation_unrepresentable
+if = { limit = { NOT = { check_variable = { APDC_eco_native_public_actual = APDC_eco_public_civ } } }
+set_variable = { APDC_eco_native_low = 0 }
+set_variable = { APDC_eco_native_high = 100000 }
+set_variable = { APDC_eco_native_search_steps = 0 }
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_native_high }
+APDC_eco_evaluate_native_allocation = yes
+while_loop_effect = {
+limit = {
+check_variable = { APDC_eco_native_public_actual < APDC_eco_public_civ } check_variable = { APDC_eco_native_search_steps < 6 }
+}
+set_temp_variable = { APDC_eco_math_7 = APDC_eco_native_high }
+multiply_temp_variable = { APDC_eco_math_7 = 2 }
+set_variable = { APDC_eco_native_high = APDC_eco_math_7 }
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_native_high }
+APDC_eco_evaluate_native_allocation = yes
+add_to_variable = { APDC_eco_native_search_steps = 1 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_native_public_actual < APDC_eco_public_civ } } }
+set_temp_variable = { APDC_eco_math_8 = APDC_eco_native_high }
+subtract_from_temp_variable = { APDC_eco_math_8 = APDC_eco_native_low }
+set_variable = { APDC_eco_native_search_gap = APDC_eco_math_8 }
+while_loop_effect = {
+limit = {
+check_variable = { APDC_eco_native_search_gap > 1 } check_variable = { APDC_eco_native_search_steps < 32 }
+}
+set_temp_variable = { APDC_eco_math_9 = APDC_eco_native_low }
+add_to_temp_variable = { APDC_eco_math_9 = APDC_eco_native_high }
+divide_temp_variable = { APDC_eco_math_9 = 2 }
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_math_9 }
+set_variable = { APDC_eco_round_original = APDC_eco_native_ratio_units }
+round_variable = APDC_eco_native_ratio_units
+if = { limit = { check_variable = { APDC_eco_native_ratio_units > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_native_ratio_units = 1 } }
+APDC_eco_evaluate_native_allocation = yes
+if = { limit = { check_variable = { APDC_eco_native_public_actual < APDC_eco_public_civ } }
+set_variable = { APDC_eco_native_low = APDC_eco_native_ratio_units }
+
+}
+else = {
+set_variable = { APDC_eco_native_high = APDC_eco_native_ratio_units }
+
+}
+set_temp_variable = { APDC_eco_math_10 = APDC_eco_native_high }
+subtract_from_temp_variable = { APDC_eco_math_10 = APDC_eco_native_low }
+set_variable = { APDC_eco_native_search_gap = APDC_eco_math_10 }
+add_to_variable = { APDC_eco_native_search_steps = 1 }
+
+}
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_native_high }
+APDC_eco_evaluate_native_allocation = yes
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_native_public_actual = APDC_eco_public_civ } } }
+set_variable = { APDC_eco_native_ratio_units = APDC_eco_native_low }
+APDC_eco_evaluate_native_allocation = yes
+if = { limit = { check_variable = { APDC_eco_native_public_actual > APDC_eco_public_civ } }
+set_temp_variable = { APDC_eco_math_11 = 0 }
+subtract_from_temp_variable = { APDC_eco_math_11 = APDC_eco_native_other_expected }
+subtract_from_temp_variable = { APDC_eco_math_11 = 1 }
+set_variable = { APDC_eco_native_expected = APDC_eco_math_11 }
+APDC_eco_refresh_native_factory_cache = yes
+APDC_eco_measure_native_allocation = yes
+
+}
+set_variable = { APDC_eco_public_civ = APDC_eco_native_public_actual }
+set_country_flag = APDC_eco_native_allocation_unrepresentable
+
+}
+
+}
+set_variable = { APDC_eco_native_request_cached = APDC_eco_public_civ }
+set_variable = { APDC_eco_native_civ_cached = num_of_civilian_factories }
+set_variable = { APDC_eco_native_mil_cached = num_of_military_factories }
+set_variable = { APDC_eco_native_projects_cached = modifier@civilian_factory_use }
+set_variable = { APDC_eco_native_expected_cached = modifier@consumer_goods_expected_value }
+set_variable = { APDC_eco_native_factor_cached = modifier@consumer_goods_factor }
+set_country_flag = APDC_eco_native_allocation_v1
+clr_country_flag = APDC_eco_native_allocation_dirty
+set_country_flag = { flag = APDC_eco_native_allocation_checked_today days = 1 }
+
+
+}
+}
+APDC_eco_sync_public_allocation = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_eco_allocation } } }
+add_dynamic_modifier = { modifier = APDC_eco_allocation }
+set_country_flag = APDC_eco_native_allocation_dirty
+
+}
+set_temp_variable = { APDC_eco_math_12 = APDC_eco_public_civ }
+clamp_temp_variable = { var = APDC_eco_math_12 min = 0 }
+set_variable = { APDC_eco_public_civ = APDC_eco_math_12 }
+set_variable = { APDC_eco_round_original = APDC_eco_public_civ }
+round_variable = APDC_eco_public_civ
+if = { limit = { check_variable = { APDC_eco_public_civ > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_public_civ = 1 } }
+set_temp_variable = { APDC_eco_math_13 = num_of_civilian_factories_available_for_projects }
+add_to_temp_variable = { APDC_eco_math_13 = APDC_eco_native_public_actual }
+clamp_temp_variable = { var = APDC_eco_math_13 max = num_of_civilian_factories }
+clamp_temp_variable = { var = APDC_eco_math_13 min = 0 }
+set_variable = { APDC_eco_public_available = APDC_eco_math_13 }
+set_variable = { APDC_eco_round_original = APDC_eco_public_available }
+round_variable = APDC_eco_public_available
+if = { limit = { check_variable = { APDC_eco_public_available > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_public_available = 1 } }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_native_allocation_v1 } has_country_flag = APDC_eco_native_allocation_dirty NOT = { check_variable = { APDC_eco_public_civ = APDC_eco_native_request_cached } } check_variable = { APDC_eco_public_civ > APDC_eco_public_available } AND = { check_variable = { APDC_eco_public_civ > 0 } NOT = { has_country_flag = APDC_eco_native_allocation_checked_today } } NOT = { check_variable = { APDC_eco_native_civ_cached = num_of_civilian_factories } } NOT = { check_variable = { APDC_eco_native_mil_cached = num_of_military_factories } } NOT = { check_variable = { APDC_eco_native_projects_cached = modifier@civilian_factory_use } } NOT = { check_variable = { APDC_eco_native_expected_cached = modifier@consumer_goods_expected_value } } NOT = { check_variable = { APDC_eco_native_factor_cached = modifier@consumer_goods_factor } } } }
+APDC_eco_recalculate_native_allocation = yes
+
+}
+
+
+}
+}

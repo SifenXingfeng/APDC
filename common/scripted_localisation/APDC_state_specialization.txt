@@ -1,0 +1,125 @@
+defined_text = {
+    name = APDCSpecEntryTooltip
+    text = { trigger = { check_variable = { APDC_spec_result = 1 } } localization_key = APDC_SPEC_ENTRY_CAPITAL }
+    text = { trigger = { check_variable = { APDC_spec_result = 2 } } localization_key = APDC_SPEC_ENTRY_DOWNTOWN }
+    text = { trigger = { check_variable = { APDC_spec_result = 3 } } localization_key = APDC_SPEC_ENTRY_INDUSTRIAL }
+    text = { trigger = { check_variable = { APDC_spec_result = 4 } } localization_key = APDC_SPEC_ENTRY_SUBURB }
+    text = { trigger = { check_variable = { APDC_spec_result = 5 } } localization_key = APDC_SPEC_ENTRY_MILITARY }
+    text = { trigger = { check_variable = { APDC_spec_result = 6 } } localization_key = APDC_SPEC_ENTRY_CONTRACT }
+    text = { trigger = { check_variable = { APDC_spec_result = 7 } } localization_key = APDC_SPEC_ENTRY_UNINHABITED }
+    text = { localization_key = APDC_SPEC_TIP_AUTO }
+}
+
+defined_text = {
+    name = APDCSpecAutoStatus
+    text = { trigger = { check_variable = { APDC_spec_mode = 0 } } localization_key = APDC_SPEC_AUTO_STATUS }
+    text = { localization_key = APDC_SPEC_EMPTY }
+}
+
+defined_text = {
+    name = APDCSpecCost
+    text = { trigger = { APDC_spec_can_pay = yes } localization_key = APDC_SPEC_COST_ENOUGH }
+    text = { localization_key = APDC_SPEC_COST_SHORT }
+}
+
+defined_text = {
+    name = APDCSpecRequirement_downtown
+    text = { trigger = { APDC_spec_eligible_downtown = yes } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecRequirement_industrial
+    text = { trigger = { APDC_spec_eligible_industrial = yes } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecRequirement_suburb
+    text = { trigger = { APDC_spec_eligible_suburb = yes } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecRequirement_military
+    text = { trigger = { APDC_spec_eligible_military = yes } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_city
+    text = { trigger = { has_state_category = city } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_enclave
+    text = { trigger = { has_state_category = enclave } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_large_city
+    text = { trigger = { has_state_category = large_city } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_large_island
+    text = { trigger = { has_state_category = large_island } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_large_town
+    text = { trigger = { has_state_category = large_town } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_megalopolis
+    text = { trigger = { has_state_category = megalopolis } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_metropolis
+    text = { trigger = { has_state_category = metropolis } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_pastoral
+    text = { trigger = { has_state_category = pastoral } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_rural
+    text = { trigger = { has_state_category = rural } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_small_island
+    text = { trigger = { has_state_category = small_island } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_tiny_island
+    text = { trigger = { has_state_category = tiny_island } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_town
+    text = { trigger = { has_state_category = town } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}
+
+defined_text = {
+    name = APDCSpecCategoryColour_wasteland
+    text = { trigger = { has_state_category = wasteland } localization_key = APDC_SPEC_PASS }
+    text = { localization_key = APDC_SPEC_FAIL }
+}

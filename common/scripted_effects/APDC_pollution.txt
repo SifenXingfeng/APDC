@@ -1,0 +1,260 @@
+# State variables use percentage points, 0..100. Black is a separate script-only flag.
+# All state loops intentionally include ZZZ. National isolation is a separate system.
+APDC_pollution_preview = {
+    APDC_wall_prepare_receiver = yes
+    APDC_wall_reset_raw_sources = yes
+    set_variable = { APDC_pollution_diffusion = 0 }
+    set_variable = { APDC_pollution_ceiling = APDC_pollution }
+    clear_array = APDC_pollution_sources
+    clear_array = APDC_pollution_amounts
+    if = { limit = { NOT = { has_state_flag = APDC_pollution_black } }
+        for_each_scope_loop = { array = APDC_pollution_neighbors
+            if = { limit = { check_variable = { APDC_pollution > PREV.APDC_pollution } }
+                set_variable = { global.APDC_pollution_contribution = APDC_pollution }
+                subtract_from_variable = { global.APDC_pollution_contribution = PREV.APDC_pollution }
+                multiply_variable = { global.APDC_pollution_contribution = 0.02 }
+                PREV = {
+                    add_to_array = { array = APDC_wall_raw_land_sources value = PREV }
+                    add_to_array = { array = APDC_wall_raw_land_levels value = PREV.APDC_pollution }
+                    add_to_array = { array = APDC_wall_raw_land_amounts value = global.APDC_pollution_contribution }
+                }
+                multiply_variable = { global.APDC_pollution_contribution = PREV.APDC_wall_pass_factor }
+                # Discard each source below 0.01 percentage points; never round it up.
+                if = { limit = { NOT = { check_variable = { global.APDC_pollution_contribution < 0.01 } } }
+                    PREV = {
+                        add_to_array = { array = APDC_pollution_sources value = PREV }
+                        add_to_array = { array = APDC_pollution_amounts value = global.APDC_pollution_contribution }
+                        add_to_variable = { APDC_pollution_diffusion = global.APDC_pollution_contribution }
+                        if = { limit = { check_variable = { APDC_pollution_ceiling < PREV.APDC_pollution } }
+                            set_variable = { APDC_pollution_ceiling = PREV.APDC_pollution }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    APDC_sea_pollution_preview_land = yes
+    set_temp_variable = { APDC_pollution_headroom = APDC_pollution_ceiling }
+    subtract_from_temp_variable = { APDC_pollution_headroom = APDC_pollution }
+    multiply_temp_variable = { APDC_pollution_headroom = APDC_wall_pass_factor }
+    clamp_variable = { var = APDC_pollution_diffusion min = 0 max = APDC_pollution_headroom }
+    set_variable = { APDC_pollution_weekly = APDC_pollution_diffusion }
+    APDC_pollution_add_weekly_sources = yes
+    if = { limit = { has_state_flag = APDC_pollution_black }
+        set_variable = { APDC_pollution_weekly = 0 }
+    }
+    APDC_wall_cache_live_previews = yes
+    set_variable = { APDC_pollution_preview_tower_level = building_level@APDC_purification_tower }
+    clr_state_flag = APDC_pollution_preview_dirty
+}
+
+# Gather cores from every_possible_country, so dormant registered countries can return.
+APDC_pollution_return_state = {
+    clear_array = APDC_pollution_live_cores
+    clear_array = APDC_pollution_dormant_cores
+    every_possible_country = {
+        limit = { APDC_country_is_active = yes PREV = { is_core_of = PREV } }
+        if = { limit = { check_variable = { num_owned_states > 0 } }
+            add_to_array = { array = PREV.APDC_pollution_live_cores value = THIS }
+        }
+        else = { add_to_array = { array = PREV.APDC_pollution_dormant_cores value = THIS } }
+    }
+    if = { limit = { check_variable = { APDC_pollution_live_cores^num > 0 } }
+        random_scope_in_array = { array = APDC_pollution_live_cores
+            transfer_state = PREV
+        }
+    }
+    else_if = { limit = { check_variable = { APDC_pollution_dormant_cores^num > 0 } }
+        random_scope_in_array = { array = APDC_pollution_dormant_cores
+            transfer_state = PREV
+        }
+    }
+    else = { APDC_pollution_find_nearby_country = yes }
+    if = { limit = { NOT = { is_owned_by = ZZZ } }
+        remove_core_of = ZZZ
+        clr_state_flag = APDC_pollution_no_receiver
+    }
+}
+
+# Breadth-first search only when a coreless state is decontaminated. Countries
+# at the nearest populated frontier are deduplicated, then chosen uniformly.
+APDC_pollution_find_nearby_country = {
+    add_to_variable = { global.APDC_pollution_search_serial = 1 }
+    clear_array = global.APDC_pollution_frontier
+    clear_array = global.APDC_pollution_candidates
+    add_to_array = { array = global.APDC_pollution_frontier value = THIS }
+    while_loop_effect = {
+        limit = {
+            check_variable = { global.APDC_pollution_frontier^num > 0 }
+            check_variable = { global.APDC_pollution_candidates^num = 0 }
+        }
+        clear_array = global.APDC_pollution_next_frontier
+        for_each_scope_loop = { array = global.APDC_pollution_frontier
+            if = { limit = { NOT = { check_variable = { APDC_pollution_visited = global.APDC_pollution_search_serial } } }
+                set_variable = { APDC_pollution_visited = global.APDC_pollution_search_serial }
+                if = { limit = { NOT = { is_owned_by = ZZZ } }
+                    owner = {
+                        if = { limit = { NOT = { is_in_array = { array = global.APDC_pollution_candidates value = THIS } } }
+                            add_to_array = { array = global.APDC_pollution_candidates value = THIS }
+                        }
+                    }
+                }
+                else = {
+                    for_each_scope_loop = { array = APDC_pollution_return_neighbors
+                        if = { limit = { NOT = { check_variable = { APDC_pollution_visited = global.APDC_pollution_search_serial } } }
+                            add_to_array = { array = global.APDC_pollution_next_frontier value = THIS }
+                        }
+                    }
+                }
+            }
+        }
+        clear_array = global.APDC_pollution_frontier
+        for_each_scope_loop = { array = global.APDC_pollution_next_frontier
+            add_to_array = { array = global.APDC_pollution_frontier value = THIS }
+        }
+    }
+    if = { limit = { check_variable = { global.APDC_pollution_candidates^num > 0 } }
+        random_scope_in_array = { array = global.APDC_pollution_candidates
+            PREV = { add_core_of = PREV }
+            transfer_state = PREV
+        }
+    }
+    else = { set_state_flag = APDC_pollution_no_receiver }
+}
+
+APDC_pollution_refresh_status = {
+    clamp_variable = { var = APDC_pollution min = 0 max = 100 }
+    if = { limit = { has_variable = APDC_pollution_cap NOT = { has_state_flag = APDC_pollution_black } }
+        clamp_variable = { var = APDC_pollution min = 0 max = APDC_pollution_cap }
+    }
+    if = { limit = { has_state_flag = APDC_pollution_black }
+        set_variable = { APDC_pollution = 100 }
+        set_variable = { APDC_pollution_status = 5 }
+    }
+    else_if = { limit = { check_variable = { APDC_pollution > 40 } }
+        set_variable = { APDC_pollution_status = 4 }
+    }
+    else_if = { limit = { check_variable = { APDC_pollution > 10 } }
+        set_variable = { APDC_pollution_status = 3 }
+    }
+    else_if = { limit = { check_variable = { APDC_pollution > 0 } }
+        set_variable = { APDC_pollution_status = 2 }
+    }
+    else = { set_variable = { APDC_pollution_status = 1 } }
+    if = { limit = { check_variable = { APDC_pollution_status = 2 } }
+        if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_pollution_green } } }
+            add_dynamic_modifier = { modifier = APDC_pollution_green }
+        }
+    }
+    else = { if = { limit = { has_dynamic_modifier = { modifier = APDC_pollution_green } }
+        remove_dynamic_modifier = { modifier = APDC_pollution_green }
+    } }
+    if = { limit = { check_variable = { APDC_pollution_status = 3 } }
+        if = { limit = { NOT = { has_dynamic_modifier = { modifier = APDC_pollution_yellow } } }
+            add_dynamic_modifier = { modifier = APDC_pollution_yellow }
+        }
+    }
+    else = { if = { limit = { has_dynamic_modifier = { modifier = APDC_pollution_yellow } }
+        remove_dynamic_modifier = { modifier = APDC_pollution_yellow }
+    } }
+    if = { limit = { check_variable = { APDC_pollution_status > 3 } }
+        add_core_of = ZZZ
+        if = { limit = { NOT = { is_owned_by = ZZZ } } transfer_state_to = ZZZ }
+    }
+    else = {
+        if = { limit = { is_owned_by = ZZZ } APDC_pollution_return_state = yes }
+        else = { remove_core_of = ZZZ }
+    }
+    APDC_population_update_zone = yes
+    set_variable = { APDC_pollution_marker_frame = APDC_pollution_status }
+    clamp_variable = { var = APDC_pollution_marker_frame min = 1 max = 4 }
+    set_variable = { APDC_pollution_marker_x = APDC_pollution }
+    multiply_variable = { APDC_pollution_marker_x = 3.49 }
+    add_to_variable = { APDC_pollution_marker_x = 82 }
+    round_variable = APDC_pollution_marker_x
+    set_variable = { APDC_pollution_left_x = APDC_pollution_marker_x }
+    add_to_variable = { APDC_pollution_left_x = -9 }
+    set_variable = { APDC_pollution_right_x = APDC_pollution_marker_x }
+    add_to_variable = { APDC_pollution_right_x = 11 }
+    APDC_pollution_update_color = yes
+    if = { limit = { has_global_flag = APDC_reconstruction_ready_v1 } APDC_reconstruction_refresh = yes }
+    APDC_pollution_cloud_refresh = yes
+}
+
+# Change levels through this state-scoped API, then refresh all affected previews.
+APDC_pollution_set_level = {
+    set_variable = { APDC_pollution = APDC_pollution_requested_level }
+    APDC_pollution_refresh_status = yes
+    APDC_pollution_mark_changed = yes
+    APDC_pollution_preview_dirty_regions = yes
+    APDC_pollution_refresh_changed_map = yes
+}
+APDC_pollution_make_black = {
+    set_state_flag = APDC_pollution_black
+    set_variable = { APDC_pollution_requested_level = 100 }
+    APDC_pollution_set_level = yes
+}
+APDC_pollution_clear_black = {
+    clr_state_flag = APDC_pollution_black
+    APDC_pollution_set_level = yes
+}
+
+APDC_pollution_weekly_tick = {
+    APDC_sea_pollution_initialize = yes
+    APDC_pollution_caps_initialize = yes
+    add_to_variable = { global.APDC_sea_pollution_weeks = 1 }
+    # Forecasts and both write passes use one pre-tick snapshot.
+    APDC_pollution_preview_dirty_regions = yes
+    every_state = { APDC_pollution_apply_weekly_state = yes }
+    APDC_sea_pollution_write_all = yes
+    every_state = { APDC_population_weekly_state = yes }
+    set_global_flag = APDC_population_ready_v1
+    if = { limit = { has_global_flag = APDC_reconstruction_ready_v1 } every_state = { APDC_reconstruction_weekly_state = yes } add_to_variable = { global.APDC_reconstruction_revision = 1 } }
+    # Changed values invalidate only affected forecasts for next week.
+    if = { limit = { has_global_flag = APDC_pollution_changed_map }
+        APDC_pollution_preview_dirty_regions = yes
+        APDC_pollution_refresh_changed_map = yes
+    }
+}
+
+APDC_pollution_initialize = {
+    if = { limit = { NOT = { has_global_flag = APDC_pollution_ready_v1 } 64 = { has_variable = APDC_pollution } }
+        APDC_pollution_install_neighbors = yes
+        every_state = {
+            if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_1 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_1 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_2 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_2 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_3 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_3 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_4 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_4 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_5 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_5 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_6 } } remove_dynamic_modifier = { modifier = GFCC_area_Pollution_modifiers_6 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_1 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_1 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_2 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_2 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_3 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_3 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_4 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_4 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_5 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_5 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_6 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_6 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_7 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_7 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_8 } } remove_dynamic_modifier = { modifier = GFCC_area_reconstruction_modifiers_8 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_1 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_1 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_2 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_2 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_3 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_3 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_4 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_4 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_5 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_5 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_6 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_6 } }
+if = { limit = { has_dynamic_modifier = { modifier = GFCC_area_security_modifiers_7 } } remove_dynamic_modifier = { modifier = GFCC_area_security_modifiers_7 } }
+            clear_variable = GFCC_area_Pollution_var
+            clear_variable = GFCC_area_security_var
+            clear_variable = GFCC_area_reconstruction_var
+            clr_state_flag = GFCC_area_Pollution_flag
+            clr_state_flag = GFCC_area_security_flag
+            clr_state_flag = GFCC_area_reconstruction_flag
+            APDC_pollution_refresh_status = yes
+        }
+        set_global_flag = APDC_pollution_ready_v1
+        set_global_flag = APDC_population_ready_v1
+        add_to_variable = { global.APDC_pollution_revision = 1 }
+    }
+    APDC_sea_pollution_initialize = yes
+    APDC_pollution_caps_initialize = yes
+    APDC_wall_initialize = yes
+}

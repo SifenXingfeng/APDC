@@ -1,9 +1,10 @@
 state = {
 	id = 720
 	name = "STATE_720"
-	manpower = 30
-	state_category = tiny_island
+	manpower = 62
+	state_category = pastoral
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = ENG
 		controller = ENG
 		add_claim_by = ARG
@@ -13,6 +14,7 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 7
 			infrastructure = 1
 			10995 = {
 				naval_base = 1
@@ -24,7 +26,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		10995
 		17778

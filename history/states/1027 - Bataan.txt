@@ -13,11 +13,12 @@ state = {
 		14707
 		14708
 	}
-	manpower = 1106776
+	manpower = 1710497
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = large_city
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -42,6 +43,12 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			dockyard = 2
+			industrial_complex = 1
 			infrastructure = 2
 			arms_factory = 1
 			7351 = {
@@ -51,5 +58,9 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

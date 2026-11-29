@@ -1,5 +1,56 @@
 defined_text = {
 	name = APDCCooperationOrganizationIcon
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 3 } } } localization_key = GFX_APDC_cooperation_organization_commonwealth }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 4 } } } localization_key = GFX_APDC_cooperation_organization_silk_road }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 5 } } } localization_key = GFX_APDC_cooperation_organization_pan_european_union }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 6 } } } localization_key = GFX_APDC_cooperation_organization_islamic_state }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 7 } } } localization_key = GFX_APDC_cooperation_organization_al_qaeda }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_icon_id = 8 } } } localization_key = GFX_APDC_cooperation_organization_alliance_of_the_americas }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	# Add icon-id-specific cases above the generic fallback when a new
 	# container needs its own icon. Container behavior itself needs no changes.
 	text = {
@@ -29,6 +80,57 @@ defined_text = {
 
 defined_text = {
 	name = APDCCooperationOrganizationName
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 3 } } } localization_key = APDC_COOPERATION_ORGANIZATION_COMMONWEALTH }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 4 } } } localization_key = APDC_COOPERATION_ORGANIZATION_SILK_ROAD }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 5 } } } localization_key = APDC_COOPERATION_ORGANIZATION_PAN_EUROPEAN_UNION }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 6 } } } localization_key = APDC_COOPERATION_ORGANIZATION_ISLAMIC_STATE }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 7 } } } localization_key = APDC_COOPERATION_ORGANIZATION_AL_QAEDA }
+text = { trigger = { APDC_has_cooperation_organization = yes var:APDC_cooperation_organization_container = { check_variable = { APDC_cooperation_organization_name_id = 8 } } } localization_key = APDC_COOPERATION_ORGANIZATION_ALLIANCE_OF_THE_AMERICAS }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	# Add definition-specific names above the generic fallback. Unregistered
 	# name ids remain fully functional and display the generic name.
 	text = {

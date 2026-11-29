@@ -9,15 +9,19 @@ state = {
 		18499
 		18513
 	}
-	manpower = 123150
+	manpower = 5322649
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = rural
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = SUD
 		controller = SUD
 		add_core_of = SUD
 		buildings = {
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 			air_base = 2
 		}
@@ -33,5 +37,9 @@ state = {
 			14225
 			1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

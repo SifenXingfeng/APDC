@@ -1,0 +1,18 @@
+# Native diplomacy validity hooks: THIS is target, FROM is initiator.
+# Preserve the engine's initiator-only probe (THIS = FROM). Ordinary diplomacy
+# remains available for every unrestricted target. Native embargo toggle uses
+# the embargo action; the revoke alias also protects engines exposing it apart.
+APDC_resource_blockade_allows_embargo_action = {
+    OR = {
+        has_country_flag = APDC_resource_blockade_native_action
+        FROM = { has_country_flag = APDC_resource_blockade_native_action }
+        tag = FROM
+        APDC_can_import_strategic_resources = yes
+    }
+}
+is_diplomatic_action_valid_embargo = {
+hidden_trigger = { APDC_isolation_valid_action = yes }
+
+    APDC_resource_blockade_allows_embargo_action = yes
+}
+

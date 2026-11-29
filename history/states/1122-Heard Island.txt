@@ -1,9 +1,10 @@
 state = {
 	id = 1122
 	name = "HEARD_ISLAND"
-	manpower = 1
+	manpower = 0
 	state_category = tiny_island
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = ENG
 		controller = ENG
 		buildings = {
@@ -11,7 +12,11 @@ state = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		16452
 	}

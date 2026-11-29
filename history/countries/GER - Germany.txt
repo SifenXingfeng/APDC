@@ -1,6 +1,6 @@
 # APDC: regular roster and production models available at scenario initialization.
 set_technology = { APDC_land_units_bootstrap = 1 }
-capital = 64 #柏林
+capital = 1651 # Frankfurt am Main
 
 # Load an explicit OOB even while the scenario has no starting military.
 # Omitting the OOB skips a new-game initialization path used by production.
@@ -29,7 +29,7 @@ recruit_character = GER_APDC_romy_riefenstahl
 recruit_character = GER_APDC_eugene_rugosa
 
 set_politics = {
-	ruling_party = socialism
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = yes
@@ -44,17 +44,7 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 40
-	social_democracy = 10
-	conservatism = 30
-	liberalism = 10
-	authoritarianism = 10
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
 
 # Germany begins inside the Soviet-led Warsaw Pact and cannot create factions.
 set_rule = { can_create_factions = no }
@@ -62,27 +52,61 @@ set_rule = { can_create_factions = no }
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = GER_APDC_doc_8b01921a6606
 recruit_character = GER_APDC_doc_779349af9bbf
-promote_character = { character = GER_APDC_karl_hoffmann ideology = technocratic_communism }
-promote_character = { character = GER_APDC_doc_8b01921a6606 ideology = market_socialism }
-promote_character = { character = GER_APDC_felix_koch ideology = democratic_socialism }
-promote_character = { character = GER_APDC_wilden_kurz ideology = populist_conservatism }
-promote_character = { character = GER_APDC_doc_779349af9bbf ideology = progressive_liberalism }
-promote_character = { character = GER_APDC_alexis_richter ideology = non_dominant_system }
-promote_character = { character = GER_APDC_johann_strauss ideology = military_junta }
-promote_character = { character = GER_APDC_lukas_baumann ideology = neo_nazism }
-promote_character = { character = GER_APDC_ilan_walter ideology = mysticism }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_market_socialism = yes
-APDC_add_socialism_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 10 social_democracy = 25 conservatism = 30 liberalism = 10 authoritarianism = 20 dictatorship = 0 fascism = 5 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_set_economic_system_mixed_market = yes
+promote_character = { character = GER_APDC_karl_hoffmann ideology = technocratic_communism }
 set_variable = { APDC_document_party_leader_communism = token:GER_APDC_karl_hoffmann }
-set_variable = { APDC_document_party_leader_socialism = token:GER_APDC_doc_8b01921a6606 }
-set_variable = { APDC_document_party_leader_social_democracy = token:GER_APDC_felix_koch }
-set_variable = { APDC_document_party_leader_conservatism = token:GER_APDC_wilden_kurz }
-set_variable = { APDC_document_party_leader_liberalism = token:GER_APDC_doc_779349af9bbf }
-set_variable = { APDC_document_party_leader_authoritarianism = token:GER_APDC_alexis_richter }
-set_variable = { APDC_document_party_leader_dictatorship = token:GER_APDC_johann_strauss }
-set_variable = { APDC_document_party_leader_fascism = token:GER_APDC_lukas_baumann }
-set_variable = { APDC_document_party_leader_fundamentalism = token:GER_APDC_ilan_walter }
+promote_character = { character = GER_APDC_felix_koch ideology = anarcho_communism }
+set_variable = { APDC_document_party_leader_socialism = token:GER_APDC_felix_koch }
+recruit_character = GER_APDC_2060_b882ae12cc42
+promote_character = { character = GER_APDC_2060_b882ae12cc42 ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:GER_APDC_2060_b882ae12cc42 }
+promote_character = { character = GER_APDC_alexis_richter ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:GER_APDC_alexis_richter }
+recruit_character = GER_APDC_2060_3960e0e17bc1
+promote_character = { character = GER_APDC_2060_3960e0e17bc1 ideology = market_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:GER_APDC_2060_3960e0e17bc1 }
+recruit_character = GER_APDC_2060_0af3dc76a6fd
+promote_character = { character = GER_APDC_2060_0af3dc76a6fd ideology = broad_rossartrism }
+set_variable = { APDC_document_party_leader_authoritarianism = token:GER_APDC_2060_0af3dc76a6fd }
+recruit_character = GER_APDC_2060_e2546953061e
+promote_character = { character = GER_APDC_2060_e2546953061e ideology = neo_nazism }
+set_variable = { APDC_document_party_leader_fascism = token:GER_APDC_2060_e2546953061e }
+promote_character = { character = GER_APDC_2060_b882ae12cc42 ideology = democratic_socialism }
+set_temp_variable = { apdc_nc_id = 1079 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 1079 }
+set_variable = { APDC_prime_minister_character = token:GER_APDC_doc_8b01921a6606 }
+set_temp_variable = { apdc_nc_id = 1077 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 1077 }
+set_variable = { APDC_deputy_prime_minister_character = token:GER_APDC_alexis_richter }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

@@ -2,13 +2,457 @@ guiTypes = {
 containerWindowType = {
 name = "APDC_eco_law_row" position = { x = 0 y = 0 } size = { width = 462 height = 74 } 
 buttonType = {
-name = "APDC_eco_law_button" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" 
+name = "APDC_eco_law_button_tax_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_tax_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_tax_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_tax_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_tax_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_food_spending_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_food_spending_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_food_spending_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_food_spending_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_food_spending_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_education_spending_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_education_spending_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_education_spending_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_education_spending_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_education_spending_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_medical_spending_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_medical_spending_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_medical_spending_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_medical_spending_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_medical_spending_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_development_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_development_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_development_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_development_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_development_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_research_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_research_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_research_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_research_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_research_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_military_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_military_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_military_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_military_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_military_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_investment_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_investment_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_investment_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_investment_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_investment_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_distribution_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_distribution_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_distribution_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_distribution_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_distribution_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_5_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_consumption_1" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_1_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_consumption_2" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_2_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_consumption_3" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_3_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_consumption_4" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_4_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_law_button_consumption_5" position = { x = 3 y = 0 } size = { x = 462 y = 74 } spriteType = "GFX_idea_entry_bg_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_5_DELAYED"
 }
 iconType = {
 name = "APDC_eco_law_current" position = { x = 3 y = 0 } spriteType = "GFX_idea_entry_bg_3" alwaystransparent = yes frame = 2
 }
+iconType = {
+name = "APDC_eco_law_icon_tax_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_tax_1" alwaystransparent = yes 
+}
 buttonType = {
-name = "APDC_eco_law_icon" position = { x = 12 y = 4 } size = { x = 60 y = 68 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" 
+name = "APDC_eco_law_icon_tax_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_tax_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_tax_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_tax_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_tax_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_tax_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_tax_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_tax_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_tax_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_tax_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_tax_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_tax_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_tax_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_tax_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_food_spending_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_food_spending_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_food_spending_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_food_spending_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_food_spending_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_food_spending_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_food_spending_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_food_spending_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_food_spending_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_food_spending_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_food_spending_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_food_spending_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_food_spending_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_food_spending_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_food_spending_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_food_spending_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_education_spending_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_education_spending_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_education_spending_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_education_spending_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_education_spending_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_education_spending_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_education_spending_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_education_spending_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_education_spending_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_education_spending_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_education_spending_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_education_spending_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_education_spending_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_education_spending_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_education_spending_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_education_spending_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_medical_spending_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_medical_spending_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_medical_spending_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_medical_spending_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_medical_spending_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_medical_spending_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_medical_spending_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_medical_spending_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_medical_spending_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_medical_spending_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_medical_spending_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_medical_spending_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_medical_spending_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_medical_spending_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_medical_spending_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_medical_spending_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_development_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_development_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_development_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_development_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_development_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_development_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_development_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_development_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_development_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_development_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_development_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_development_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_development_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_development_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_development_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_development_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_research_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_research_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_research_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_research_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_research_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_research_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_research_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_research_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_research_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_research_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_research_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_research_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_research_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_research_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_research_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_research_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_military_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_military_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_military_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_military_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_military_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_military_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_military_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_military_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_military_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_military_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_military_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_military_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_military_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_military_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_military_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_military_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_investment_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_investment_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_investment_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_investment_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_investment_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_investment_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_investment_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_investment_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_investment_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_investment_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_investment_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_investment_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_investment_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_investment_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_investment_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_investment_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_distribution_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_distribution_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_distribution_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_distribution_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_distribution_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_distribution_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_distribution_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_distribution_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_distribution_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_distribution_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_distribution_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_distribution_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_distribution_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_distribution_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_distribution_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_distribution_5_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_consumption_1" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_consumption_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_consumption_1_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_1" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_1_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_consumption_2" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_consumption_2" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_consumption_2_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_2" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_2_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_consumption_3" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_consumption_3" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_consumption_3_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_3" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_3_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_consumption_4" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_consumption_4" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_consumption_4_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_4" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_4_DELAYED"
+}
+iconType = {
+name = "APDC_eco_law_icon_consumption_5" position = { x = 10 y = 5 } spriteType = "GFX_APDC_eco_law_consumption_5" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_law_icon_consumption_5_disabled" position = { x = 10 y = 5 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_5" clicksound = click_default pdx_tooltip = "APDC_ECO_LAW_TOOLTIP" pdx_tooltip_delayed = "APDC_ECO_LAW_consumption_5_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_law_name" position = { x = 84 y = -13 } font = "hoi_18mbs" text = "APDC_ECO_LAW_NAME" maxWidth = 160 maxHeight = 100%% fixedsize = yes format = left vertical_alignment = center alwaystransparent = yes 
@@ -30,10 +474,7 @@ instantTextboxType = {
 name = "APDC_eco_eq_stock" position = { x = 136 y = 5 } font = "hoi_18mbs" text = "APDC_ECO_EQ_STOCK" maxWidth = 61 maxHeight = 21 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_eq_buy" position = { x = 208 y = 9 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default pdx_tooltip = "APDC_ECO_BUY_TIP" 
-}
-instantTextboxType = {
-name = "APDC_eco_eq_buy_text" position = { x = 208 y = 8 } font = "hoi_18mbs" text = "APDC_ECO_BUY" maxWidth = 62 maxHeight = 23 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_eq_buy" position = { x = 208 y = 9 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_BUY" buttonFont = "hoi_18mbs"
 }
 iconType = {
 name = "APDC_eco_eq_bar_0" position = { x = 7 y = 34 } spriteType = "GFX_APDC_eco_eqp_0" alwaystransparent = yes 
@@ -121,9 +562,6 @@ name = "APDC_eco_title" position = { x = 20 y = 66 } font = "hoi_36header" text 
 instantTextboxType = {
 name = "APDC_eco_cash" position = { x = 485 y = 65 } font = "hoi_24header" text = "APDC_ECO_CASH" maxWidth = 258 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
 }
-buttonType = {
-name = "APDC_eco_cash_tip" position = { x = 485 y = 65 } size = { x = 258 y = 40 } spriteType = "GFX_APDC_eco_cash_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_CASH_TIP" 
-}
 instantTextboxType = {
 name = "APDC_eco_weekly" position = { x = 742 y = 65 } font = "hoi_24header" text = "APDC_ECO_WEEKLY" maxWidth = 310 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
 }
@@ -139,11 +577,17 @@ name = "APDC_eco_food_bar_0_0" position = { x = 277 y = 149 } spriteType = "GFX_
 iconType = {
 name = "APDC_eco_food_bar_0_1" position = { x = 316 y = 149 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_food_bar_0_tip" position = { x = 284 y = 149 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_FOOD_BAR_0_TIP" 
+}
 iconType = {
 name = "APDC_eco_food_bar_1_0" position = { x = 413 y = 149 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_food_bar_1_1" position = { x = 452 y = 149 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_food_bar_1_tip" position = { x = 420 y = 149 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_FOOD_BAR_1_TIP" 
 }
 iconType = {
 name = "APDC_eco_food_bar_2_0" position = { x = 549 y = 149 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
@@ -151,56 +595,62 @@ name = "APDC_eco_food_bar_2_0" position = { x = 549 y = 149 } spriteType = "GFX_
 iconType = {
 name = "APDC_eco_food_bar_2_1" position = { x = 588 y = 149 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_food_bar_2_tip" position = { x = 556 y = 149 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_FOOD_BAR_2_TIP" 
+}
 iconType = {
 name = "APDC_eco_food_bar_3_0" position = { x = 685 y = 149 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_food_bar_3_1" position = { x = 724 y = 149 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_food_bar_3_tip" position = { x = 692 y = 149 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_FOOD_BAR_3_TIP" 
+}
 iconType = {
 name = "APDC_eco_food_tier_1_tray" position = { x = 210 y = 125 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_food_tier_1_icon" position = { x = 247 y = 162 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_food_tier_1_icon" position = { x = 247 y = 162 } spriteType = "GFX_APDC_eco_food_tier_1" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_food_tier_1_tip" position = { x = 210 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_1_TIP" 
+name = "APDC_eco_food_tier_1_tip" position = { x = 210 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_1_TIP" pdx_tooltip_delayed = "APDC_ECO_food_1_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_food_tier_2_tray" position = { x = 346 y = 125 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_food_tier_2_icon" position = { x = 383 y = 162 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_food_tier_2_icon" position = { x = 383 y = 162 } spriteType = "GFX_APDC_eco_food_tier_2" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_food_tier_2_tip" position = { x = 346 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_2_TIP" 
+name = "APDC_eco_food_tier_2_tip" position = { x = 346 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_2_TIP" pdx_tooltip_delayed = "APDC_ECO_food_2_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_food_tier_3_tray" position = { x = 482 y = 125 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_food_tier_3_icon" position = { x = 519 y = 162 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_food_tier_3_icon" position = { x = 519 y = 162 } spriteType = "GFX_APDC_eco_food_tier_3" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_food_tier_3_tip" position = { x = 482 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_3_TIP" 
+name = "APDC_eco_food_tier_3_tip" position = { x = 482 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_3_TIP" pdx_tooltip_delayed = "APDC_ECO_food_3_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_food_tier_4_tray" position = { x = 618 y = 125 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_food_tier_4_icon" position = { x = 655 y = 162 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_food_tier_4_icon" position = { x = 655 y = 162 } spriteType = "GFX_APDC_eco_food_tier_4" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_food_tier_4_tip" position = { x = 618 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_4_TIP" 
+name = "APDC_eco_food_tier_4_tip" position = { x = 618 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_4_TIP" pdx_tooltip_delayed = "APDC_ECO_food_4_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_food_tier_5_tray" position = { x = 754 y = 125 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_food_tier_5_icon" position = { x = 791 y = 162 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_food_tier_5_icon" position = { x = 791 y = 162 } spriteType = "GFX_APDC_eco_food_tier_5" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_food_tier_5_tip" position = { x = 754 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_5_TIP" 
+name = "APDC_eco_food_tier_5_tip" position = { x = 754 y = 125 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_food_5_TIP" pdx_tooltip_delayed = "APDC_ECO_food_5_TIP_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_food_weekly" position = { x = 840 y = 149 } font = "hoi_16mbs" text = "APDC_ECO_FOOD_WEEKLY" maxWidth = 76 maxHeight = 25 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
@@ -209,7 +659,22 @@ buttonType = {
 name = "APDC_eco_food_weekly_tip" position = { x = 840 y = 149 } size = { x = 76 y = 25 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_FOOD_WEEKLY_TIP" 
 }
 buttonType = {
-name = "APDC_eco_food_law" position = { x = 920 y = 126 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" 
+name = "APDC_eco_food_law_1" position = { x = 923 y = 129 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_food_law_2" position = { x = 923 y = 129 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_food_law_3" position = { x = 923 y = 129 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_food_law_4" position = { x = 923 y = 129 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_food_law_5" position = { x = 923 y = 129 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_food_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_food_law" position = { x = 920 y = 126 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_food_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_food_spending_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_education_heading" position = { x = 20 y = 230 } font = "hoi_36header" text = "APDC_ECO_EDUCATION" maxWidth = 180 maxHeight = 42 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
@@ -220,11 +685,17 @@ name = "APDC_eco_education_bar_0_0" position = { x = 277 y = 237 } spriteType = 
 iconType = {
 name = "APDC_eco_education_bar_0_1" position = { x = 316 y = 237 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_education_bar_0_tip" position = { x = 284 y = 237 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_EDUCATION_BAR_0_TIP" 
+}
 iconType = {
 name = "APDC_eco_education_bar_1_0" position = { x = 413 y = 237 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_education_bar_1_1" position = { x = 452 y = 237 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_education_bar_1_tip" position = { x = 420 y = 237 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_EDUCATION_BAR_1_TIP" 
 }
 iconType = {
 name = "APDC_eco_education_bar_2_0" position = { x = 549 y = 237 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
@@ -232,56 +703,62 @@ name = "APDC_eco_education_bar_2_0" position = { x = 549 y = 237 } spriteType = 
 iconType = {
 name = "APDC_eco_education_bar_2_1" position = { x = 588 y = 237 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_education_bar_2_tip" position = { x = 556 y = 237 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_EDUCATION_BAR_2_TIP" 
+}
 iconType = {
 name = "APDC_eco_education_bar_3_0" position = { x = 685 y = 237 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_education_bar_3_1" position = { x = 724 y = 237 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_education_bar_3_tip" position = { x = 692 y = 237 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_EDUCATION_BAR_3_TIP" 
+}
 iconType = {
 name = "APDC_eco_education_tier_1_tray" position = { x = 210 y = 213 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_education_tier_1_icon" position = { x = 247 y = 250 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_education_tier_1_icon" position = { x = 247 y = 250 } spriteType = "GFX_APDC_eco_education_tier_1" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_education_tier_1_tip" position = { x = 210 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_1_TIP" 
+name = "APDC_eco_education_tier_1_tip" position = { x = 210 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_1_TIP" pdx_tooltip_delayed = "APDC_ECO_education_1_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_education_tier_2_tray" position = { x = 346 y = 213 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_education_tier_2_icon" position = { x = 383 y = 250 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_education_tier_2_icon" position = { x = 383 y = 250 } spriteType = "GFX_APDC_eco_education_tier_2" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_education_tier_2_tip" position = { x = 346 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_2_TIP" 
+name = "APDC_eco_education_tier_2_tip" position = { x = 346 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_2_TIP" pdx_tooltip_delayed = "APDC_ECO_education_2_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_education_tier_3_tray" position = { x = 482 y = 213 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_education_tier_3_icon" position = { x = 519 y = 250 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_education_tier_3_icon" position = { x = 519 y = 250 } spriteType = "GFX_APDC_eco_education_tier_3" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_education_tier_3_tip" position = { x = 482 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_3_TIP" 
+name = "APDC_eco_education_tier_3_tip" position = { x = 482 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_3_TIP" pdx_tooltip_delayed = "APDC_ECO_education_3_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_education_tier_4_tray" position = { x = 618 y = 213 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_education_tier_4_icon" position = { x = 655 y = 250 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_education_tier_4_icon" position = { x = 655 y = 250 } spriteType = "GFX_APDC_eco_education_tier_4" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_education_tier_4_tip" position = { x = 618 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_4_TIP" 
+name = "APDC_eco_education_tier_4_tip" position = { x = 618 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_4_TIP" pdx_tooltip_delayed = "APDC_ECO_education_4_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_education_tier_5_tray" position = { x = 754 y = 213 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_education_tier_5_icon" position = { x = 791 y = 250 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_education_tier_5_icon" position = { x = 791 y = 250 } spriteType = "GFX_APDC_eco_education_tier_5" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_education_tier_5_tip" position = { x = 754 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_5_TIP" 
+name = "APDC_eco_education_tier_5_tip" position = { x = 754 y = 213 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_education_5_TIP" pdx_tooltip_delayed = "APDC_ECO_education_5_TIP_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_education_weekly" position = { x = 840 y = 237 } font = "hoi_16mbs" text = "APDC_ECO_EDUCATION_WEEKLY" maxWidth = 76 maxHeight = 25 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
@@ -290,7 +767,22 @@ buttonType = {
 name = "APDC_eco_education_weekly_tip" position = { x = 840 y = 237 } size = { x = 76 y = 25 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_EDUCATION_WEEKLY_TIP" 
 }
 buttonType = {
-name = "APDC_eco_education_law" position = { x = 920 y = 214 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" 
+name = "APDC_eco_education_law_1" position = { x = 923 y = 217 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_education_law_2" position = { x = 923 y = 217 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_education_law_3" position = { x = 923 y = 217 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_education_law_4" position = { x = 923 y = 217 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_education_law_5" position = { x = 923 y = 217 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_education_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_education_law" position = { x = 920 y = 214 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_education_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_education_spending_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_medical_heading" position = { x = 20 y = 318 } font = "hoi_36header" text = "APDC_ECO_MEDICAL" maxWidth = 180 maxHeight = 42 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
@@ -301,11 +793,17 @@ name = "APDC_eco_medical_bar_0_0" position = { x = 277 y = 325 } spriteType = "G
 iconType = {
 name = "APDC_eco_medical_bar_0_1" position = { x = 316 y = 325 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_medical_bar_0_tip" position = { x = 284 y = 325 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MEDICAL_BAR_0_TIP" 
+}
 iconType = {
 name = "APDC_eco_medical_bar_1_0" position = { x = 413 y = 325 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_medical_bar_1_1" position = { x = 452 y = 325 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
+}
+buttonType = {
+name = "APDC_eco_medical_bar_1_tip" position = { x = 420 y = 325 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MEDICAL_BAR_1_TIP" 
 }
 iconType = {
 name = "APDC_eco_medical_bar_2_0" position = { x = 549 y = 325 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
@@ -313,56 +811,62 @@ name = "APDC_eco_medical_bar_2_0" position = { x = 549 y = 325 } spriteType = "G
 iconType = {
 name = "APDC_eco_medical_bar_2_1" position = { x = 588 y = 325 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_medical_bar_2_tip" position = { x = 556 y = 325 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MEDICAL_BAR_2_TIP" 
+}
 iconType = {
 name = "APDC_eco_medical_bar_3_0" position = { x = 685 y = 325 } spriteType = "GFX_APDC_eco_welfare_0" alwaystransparent = yes 
 }
 iconType = {
 name = "APDC_eco_medical_bar_3_1" position = { x = 724 y = 325 } spriteType = "GFX_APDC_eco_welfare_1" alwaystransparent = yes 
 }
+buttonType = {
+name = "APDC_eco_medical_bar_3_tip" position = { x = 692 y = 325 } size = { x = 62 y = 29 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MEDICAL_BAR_3_TIP" 
+}
 iconType = {
 name = "APDC_eco_medical_tier_1_tray" position = { x = 210 y = 301 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_medical_tier_1_icon" position = { x = 247 y = 338 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_medical_tier_1_icon" position = { x = 247 y = 338 } spriteType = "GFX_APDC_eco_medical_tier_1" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_medical_tier_1_tip" position = { x = 210 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_1_TIP" 
+name = "APDC_eco_medical_tier_1_tip" position = { x = 210 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_1_TIP" pdx_tooltip_delayed = "APDC_ECO_medical_1_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_medical_tier_2_tray" position = { x = 346 y = 301 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_medical_tier_2_icon" position = { x = 383 y = 338 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_medical_tier_2_icon" position = { x = 383 y = 338 } spriteType = "GFX_APDC_eco_medical_tier_2" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_medical_tier_2_tip" position = { x = 346 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_2_TIP" 
+name = "APDC_eco_medical_tier_2_tip" position = { x = 346 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_2_TIP" pdx_tooltip_delayed = "APDC_ECO_medical_2_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_medical_tier_3_tray" position = { x = 482 y = 301 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_medical_tier_3_icon" position = { x = 519 y = 338 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_medical_tier_3_icon" position = { x = 519 y = 338 } spriteType = "GFX_APDC_eco_medical_tier_3" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_medical_tier_3_tip" position = { x = 482 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_3_TIP" 
+name = "APDC_eco_medical_tier_3_tip" position = { x = 482 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_3_TIP" pdx_tooltip_delayed = "APDC_ECO_medical_3_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_medical_tier_4_tray" position = { x = 618 y = 301 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_medical_tier_4_icon" position = { x = 655 y = 338 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_medical_tier_4_icon" position = { x = 655 y = 338 } spriteType = "GFX_APDC_eco_medical_tier_4" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_medical_tier_4_tip" position = { x = 618 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_4_TIP" 
+name = "APDC_eco_medical_tier_4_tip" position = { x = 618 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_4_TIP" pdx_tooltip_delayed = "APDC_ECO_medical_4_TIP_DELAYED"
 }
 iconType = {
 name = "APDC_eco_medical_tier_5_tray" position = { x = 754 y = 301 } spriteType = "GFX_APDC_eco_tray" alwaystransparent = yes 
 }
 iconType = {
-name = "APDC_eco_medical_tier_5_icon" position = { x = 791 y = 338 } spriteType = "GFX_idea_generic_build_infrastructure" alwaystransparent = yes centerposition = yes
+name = "APDC_eco_medical_tier_5_icon" position = { x = 791 y = 338 } spriteType = "GFX_APDC_eco_medical_tier_5" alwaystransparent = yes centerposition = yes
 }
 buttonType = {
-name = "APDC_eco_medical_tier_5_tip" position = { x = 754 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_5_TIP" 
+name = "APDC_eco_medical_tier_5_tip" position = { x = 754 y = 301 } size = { x = 74 y = 74 } spriteType = "GFX_APDC_eco_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_medical_5_TIP" pdx_tooltip_delayed = "APDC_ECO_medical_5_TIP_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_medical_weekly" position = { x = 840 y = 325 } font = "hoi_16mbs" text = "APDC_ECO_MEDICAL_WEEKLY" maxWidth = 76 maxHeight = 25 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
@@ -371,49 +875,190 @@ buttonType = {
 name = "APDC_eco_medical_weekly_tip" position = { x = 840 y = 325 } size = { x = 76 y = 25 } spriteType = "GFX_APDC_eco_weekly_change_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MEDICAL_WEEKLY_TIP" 
 }
 buttonType = {
-name = "APDC_eco_medical_law" position = { x = 920 y = 302 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" 
+name = "APDC_eco_medical_law_1" position = { x = 923 y = 305 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_medical_law_2" position = { x = 923 y = 305 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_medical_law_3" position = { x = 923 y = 305 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_medical_law_4" position = { x = 923 y = 305 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_medical_law_5" position = { x = 923 y = 305 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_medical_spending_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_medical_law" position = { x = 920 y = 302 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_medical_spending" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_medical_spending_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_tax_label" position = { x = 20 y = 421 } font = "hoi_24header" text = "APDC_ECO_TAX" maxWidth = 177 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_tax_law" position = { x = 198 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" 
+name = "APDC_eco_tax_law_1" position = { x = 201 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_tax_law_2" position = { x = 201 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_tax_law_3" position = { x = 201 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_tax_law_4" position = { x = 201 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_tax_law_5" position = { x = 201 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_tax_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_tax_law" position = { x = 198 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_tax" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_tax_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_development_label" position = { x = 283 y = 421 } font = "hoi_24header" text = "APDC_ECO_DEVELOPMENT" maxWidth = 177 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_development_law" position = { x = 461 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" 
+name = "APDC_eco_development_law_1" position = { x = 464 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_development_law_2" position = { x = 464 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_development_law_3" position = { x = 464 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_development_law_4" position = { x = 464 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_development_law_5" position = { x = 464 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_development_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_development_law" position = { x = 461 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_development" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_development_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_research_label" position = { x = 546 y = 421 } font = "hoi_24header" text = "APDC_ECO_RESEARCH" maxWidth = 177 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_research_law" position = { x = 724 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" 
+name = "APDC_eco_research_law_1" position = { x = 727 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_research_law_2" position = { x = 727 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_research_law_3" position = { x = 727 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_research_law_4" position = { x = 727 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_research_law_5" position = { x = 727 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_research_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_research_law" position = { x = 724 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_research" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_research_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_military_label" position = { x = 809 y = 421 } font = "hoi_24header" text = "APDC_ECO_MILITARY" maxWidth = 177 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_military_law" position = { x = 987 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" 
+name = "APDC_eco_military_law_1" position = { x = 990 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_military_law_2" position = { x = 990 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_military_law_3" position = { x = 990 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_military_law_4" position = { x = 990 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_military_law_5" position = { x = 990 y = 408 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_military_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_military_law" position = { x = 987 y = 405 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_military" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_military_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_investment_label" position = { x = 20 y = 793 } font = "hoi_24header" text = "APDC_ECO_INVESTMENT" maxWidth = 145 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_investment_law" position = { x = 165 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" 
+name = "APDC_eco_investment_law_1" position = { x = 168 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_investment_law_2" position = { x = 168 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_investment_law_3" position = { x = 168 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_investment_law_4" position = { x = 168 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_investment_law_5" position = { x = 168 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_investment_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_investment_law" position = { x = 165 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_investment" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_investment_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_distribution_label" position = { x = 255 y = 793 } font = "hoi_24header" text = "APDC_ECO_DISTRIBUTION" maxWidth = 145 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_distribution_law" position = { x = 400 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" 
+name = "APDC_eco_distribution_law_1" position = { x = 403 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_distribution_law_2" position = { x = 403 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_distribution_law_3" position = { x = 403 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_distribution_law_4" position = { x = 403 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_distribution_law_5" position = { x = 403 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_distribution_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_distribution_law" position = { x = 400 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_distribution" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_distribution_DELAYED"
 }
 instantTextboxType = {
 name = "APDC_eco_consumption_label" position = { x = 490 y = 793 } font = "hoi_24header" text = "APDC_ECO_CONSUMPTION" maxWidth = 145 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_consumption_law" position = { x = 635 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" 
+name = "APDC_eco_consumption_law_1" position = { x = 638 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_1" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_consumption_law_2" position = { x = 638 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_2" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_consumption_law_3" position = { x = 638 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_3" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_consumption_law_4" position = { x = 638 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_4" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_consumption_law_5" position = { x = 638 y = 783 } size = { x = 64 y = 64 } spriteType = "GFX_APDC_eco_law_consumption_5" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_consumption_law" position = { x = 635 y = 780 } size = { x = 70 y = 70 } spriteType = "GFX_idea_generic_build_infrastructure" clicksound = click_default pdx_tooltip = "APDC_ECO_ACTIVE_consumption" pdx_tooltip_delayed = "APDC_ECO_ACTIVE_consumption_DELAYED"
+}
+buttonType = {
+name = "APDC_eco_civ_nationalize" position = { x = 20 y = 523 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_NATIONALIZE" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_civ_privatize" position = { x = 94 y = 523 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_PRIVATIZE" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_mil_nationalize" position = { x = 900 y = 540 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_NATIONALIZE" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_mil_privatize" position = { x = 974 y = 540 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_PRIVATIZE" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_plunder_locked" position = { x = 168 y = 523 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy_locked" clicksound = click_default buttonText = "APDC_ECO_PLUNDER_START" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_plunder_start" position = { x = 168 y = 523 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_PLUNDER_START" buttonFont = "hoi_18mbs"
+}
+buttonType = {
+name = "APDC_eco_plunder_stop" position = { x = 168 y = 523 } size = { x = 62 y = 21 } spriteType = "GFX_APDC_eco_buy" clicksound = click_default buttonText = "APDC_ECO_PLUNDER_STOP" buttonFont = "hoi_18mbs"
 }
 instantTextboxType = {
 name = "APDC_eco_public" position = { x = 27 y = 574 } font = "hoi_18mbs" text = "APDC_ECO_PUBLIC" maxWidth = 145 maxHeight = 22 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
@@ -422,16 +1067,10 @@ instantTextboxType = {
 name = "APDC_eco_public_count" position = { x = 63 y = 599 } font = "hoi_18mbs" text = "APDC_ECO_PUBLIC_COUNT" maxWidth = 70 maxHeight = 24 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_public_plus" position = { x = 140 y = 598 } size = { x = 28 y = 25 } spriteType = "GFX_APDC_eco_allocation_hitbox" clicksound = click_default  
-}
-instantTextboxType = {
-name = "APDC_eco_plus" position = { x = 140 y = 598 } font = "hoi_18mbs" text = "APDC_ECO_PLUS" maxWidth = 28 maxHeight = 25 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_public_plus" position = { x = 140 y = 598 } size = { x = 28 y = 25 } spriteType = "GFX_APDC_eco_allocation_plus" clicksound = click_default 
 }
 buttonType = {
-name = "APDC_eco_public_minus" position = { x = 29 y = 598 } size = { x = 28 y = 25 } spriteType = "GFX_APDC_eco_allocation_hitbox" clicksound = click_default  
-}
-instantTextboxType = {
-name = "APDC_eco_minus" position = { x = 29 y = 598 } font = "hoi_18mbs" text = "APDC_ECO_MINUS" maxWidth = 28 maxHeight = 25 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_public_minus" position = { x = 29 y = 598 } size = { x = 28 y = 25 } spriteType = "GFX_APDC_eco_allocation_minus" clicksound = click_default 
 }
 instantTextboxType = {
 name = "APDC_eco_private" position = { x = 27 y = 673 } font = "hoi_18mbs" text = "APDC_ECO_PRIVATE" maxWidth = 145 maxHeight = 22 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
@@ -469,24 +1108,24 @@ name = "APDC_eco_demand_heading" position = { x = 637 y = 606 } font = "hoi_18mb
 instantTextboxType = {
 name = "APDC_eco_demand_value" position = { x = 635 y = 666 } font = "hoi_16mbs" text = "APDC_ECO_DEMAND_VALUE" maxWidth = 64 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
 }
+buttonType = {
+name = "APDC_eco_demand_tip" position = { x = 635 y = 666 } size = { x = 64 y = 30 } spriteType = "GFX_APDC_eco_demand_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_DEMAND_TIP"
+}
 instantTextboxType = {
 name = "APDC_eco_trade_label" position = { x = 279 y = 523 } font = "hoi_18mbs" text = "APDC_ECO_TRADE" maxWidth = 130 maxHeight = 44 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes multiline = yes truncate = no
 }
 iconType = {
 name = "APDC_eco_direction" position = { x = 331 y = 574 } spriteType = "GFX_APDC_eco_direction" alwaystransparent = yes 
 }
-iconType = {
-name = "APDC_eco_trade_toggle_icon" position = { x = 409 y = 534 } spriteType = "GFX_APDC_eco_trade_toggle" alwaystransparent = yes 
-}
 buttonType = {
-name = "APDC_eco_trade_toggle" position = { x = 401 y = 519 } size = { x = 56 y = 52 } spriteType = "GFX_APDC_eco_trade_hitbox" clicksound = click_default 
+name = "APDC_eco_trade_toggle" position = { x = 401 y = 519 } size = { x = 56 y = 52 } spriteType = "GFX_APDC_eco_trade_toggle" clicksound = click_default 
 }
 containerWindowType = {
 name = "APDC_eco_trade_hook" position = { x = 274 y = 292 } size = { width = 1 height = 1 } clipping = no
 
 }
 instantTextboxType = {
-name = "APDC_eco_private_mil" position = { x = 742 y = 533 } font = "hoi_24header" text = "APDC_ECO_PRIVATE_MIL" maxWidth = 310 maxHeight = 42 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_private_mil" position = { x = 746 y = 530 } font = "hoi_18mbs" text = "APDC_ECO_PRIVATE_MIL" maxWidth = 149 maxHeight = 42 fixedsize = yes format = left vertical_alignment = center alwaystransparent = yes  truncate = no
 }
 containerWindowType = {
 name = "APDC_eco_equipment_scroll" position = { x = 750 y = 604 } size = { width = 293 height = 303 } clipping = yes verticalScrollbar = "right_vertical_slider" autohide_scrollbars = yes smooth_scrolling = yes scroll_wheel_factor = 45 margin = { top = 0 right = 10 bottom = 0 }
@@ -574,14 +1213,10 @@ name = "APDC_eco_mil_construction_close" position = { x = 394 y = 900 } font = "
 buttonType = {
 name = "APDC_eco_mil_build_tip" position = { x = 388 y = 875 } size = { x = 333 y = 68 } spriteType = "GFX_APDC_eco_build_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_MIL_BUILD_TIP" 
 }
-containerWindowType = {
-name = "APDC_eco_purchase_hook" position = { x = 276 y = 180 } size = { width = 1 height = 1 } clipping = no
-
-}
 
 }
 containerWindowType = {
-name = "APDC_eco_purchase" position = { x = 0 y = 0 } size = { width = 527 height = 612 } click_to_front = yes clipping = no
+name = "APDC_eco_purchase" position = { x = 0 y = 0 } size = { width = 527 height = 612 } orientation = center origo = center moveable = yes click_to_front = yes clipping = no
 background = { name = "Background" spriteType = "GFX_diplo_action_lend_lease_bg" }
 instantTextboxType = {
 name = "APDC_eco_purchase_title" position = { x = 100 y = 28 } font = "hoi_24header" text = "APDC_ECO_PURCHASE_TITLE" maxWidth = 327 maxHeight = 32 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
@@ -590,13 +1225,16 @@ instantTextboxType = {
 name = "APDC_eco_purchase_name" position = { x = 30 y = 83 } font = "hoi_24header" text = "APDC_ECO_PURCHASE_NAME" maxWidth = 467 maxHeight = 36 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 instantTextboxType = {
-name = "APDC_eco_purchase_stock" position = { x = 30 y = 170 } font = "hoi_20b" text = "APDC_ECO_PURCHASE_STOCK" maxWidth = 467 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_purchase_stock" position = { x = 30 y = 187 } font = "hoi_24header" text = "APDC_ECO_PURCHASE_STOCK" maxWidth = 467 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 instantTextboxType = {
-name = "APDC_eco_purchase_quantity" position = { x = 30 y = 220 } font = "hoi_20b" text = "APDC_ECO_PURCHASE_QUANTITY" maxWidth = 467 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_purchase_quantity" position = { x = 30 y = 222 } font = "hoi_24header" text = "APDC_ECO_PURCHASE_QUANTITY" maxWidth = 467 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 instantTextboxType = {
-name = "APDC_eco_purchase_cost" position = { x = 30 y = 440 } font = "hoi_20b" text = "APDC_ECO_PURCHASE_COST" maxWidth = 467 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
+name = "APDC_eco_purchase_cost" position = { x = 30 y = 440 } font = "hoi_24header" text = "APDC_ECO_PURCHASE_COST" maxWidth = 467 maxHeight = 40 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes  truncate = no
+}
+buttonType = {
+name = "APDC_eco_purchase_cost_tip" position = { x = 108 y = 440 } size = { x = 310 y = 40 } spriteType = "GFX_APDC_eco_weekly_hitbox" clicksound = click_default pdx_tooltip = "APDC_ECO_PURCHASE_COST_TIP" 
 }
 buttonType = {
 name = "APDC_eco_qty_add_1" position = { x = 34 y = 315 } size = { x = 108 y = 32 } spriteType = "GFX_APDC_eco_button_quantity" clicksound = click_default 
@@ -653,10 +1291,7 @@ instantTextboxType = {
 name = "APDC_eco_qty_max_text" position = { x = 190 y = 395 } font = "hoi_18mbs" text = "APDC_ECO_MAX" maxWidth = 145 maxHeight = 30 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
 }
 buttonType = {
-name = "APDC_eco_purchase_accept" position = { x = 170 y = 510 } size = { x = 185 y = 42 } spriteType = "GFX_APDC_eco_button_accept" clicksound = click_default pdx_tooltip = "APDC_ECO_BUY_TIP" 
-}
-instantTextboxType = {
-name = "APDC_eco_purchase_accept_text" position = { x = 170 y = 510 } font = "hoi_20b" text = "APDC_ECO_BUY" maxWidth = 185 maxHeight = 42 fixedsize = yes format = center vertical_alignment = center alwaystransparent = yes 
+name = "APDC_eco_purchase_accept" position = { x = 170 y = 510 } size = { x = 185 y = 42 } spriteType = "GFX_APDC_eco_button_accept" clicksound = click_default buttonText = "APDC_ECO_PURCHASE_ACCEPT" buttonFont = "hoi_20b"
 }
 buttonType = {
 name = "APDC_eco_purchase_close" position = { x = 477 y = 9 } size = { x = 40 y = 40 } spriteType = "GFX_closebutton" clicksound = click_default pdx_tooltip = "APDC_ECO_CLOSE" 

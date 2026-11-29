@@ -1,56 +1,35 @@
-state = {
-	id = 260
-	name = "STATE_260"
-	manpower = 2567983
-	state_category = town
+state={
+	id=260
+	name="STATE_260"
+	provinces={
+		413 437 473 510 3469 3504 3527 3566 6341 6428 6477 6494 6553 6587 6591 9424 9448 9489 9529 9552 11396 11412 11475 11540 18301 18305 18310 18316 18324 
+	}
+	manpower=1549580
+	buildings_max_level_factor=1
+	state_category=large_city
+	local_supplies=9
 	history = {
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
-		victory_points = {
-			413
-			5
-		}
-		victory_points = {
-			6587
-			1
-		}
-		victory_points = {
-			11412
-			1
-		}
+		add_extra_state_shared_building_slots = 33
+		victory_points = { 413 5 }
+		victory_points = { 6587 1 }
+		victory_points = { 11412 1 }
 		buildings = {
+			APDC_administrative_hub = 2
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 3
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			arms_factory = 1
 			synthetic_refinery = 1
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
 	}
-	provinces = {
-		413
-		437
-		510
-		3469
-		3504
-		3527
-		3566
-		6341
-		6428
-		6477
-		6494
-		6553
-		6587
-		6591
-		9448
-		9529
-		11396
-		11412
-		11475
-		11540
-		18301
-		18305
-		18310
-		18316
-		18324
-	}
-	local_supplies = 9.0
 }

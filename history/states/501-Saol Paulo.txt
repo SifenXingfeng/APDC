@@ -11,11 +11,12 @@ state = {
 		17481
 		17483
 	}
-	manpower = 2361600
+	manpower = 9757707
 	buildings_max_level_factor = 1
-	state_category = city
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
@@ -44,12 +45,21 @@ state = {
 			50
 		}
 		buildings = {
-			arms_factory = 1
-			industrial_complex = 3
+			APDC_agricultural_park = 6
+			APDC_basic_education_school = 2
+			APDC_medical_center = 3
+			APDC_office_park = 3
+			APDC_officer_school = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 3
 			infrastructure = 3
 			5112 = {
 				naval_base = 4
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

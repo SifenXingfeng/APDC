@@ -13,11 +13,12 @@ state = {
 		14209
 		14211
 	}
-	manpower = 882000
+	manpower = 7840085
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = metropolis
 	local_supplies = 1
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SEN
 		controller = SEN
 		add_core_of = SEN
@@ -38,10 +39,16 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			4948 = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

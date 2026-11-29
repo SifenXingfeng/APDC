@@ -5,6 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 GAME = Path('D:/SteamLibrary/steamapps/common/Hearts of Iron IV')
 WORK = ROOT / 'docs/economy'
+sys.path.append(str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools/unit_overhaul'))
 from cw import parse, walk, patches
 

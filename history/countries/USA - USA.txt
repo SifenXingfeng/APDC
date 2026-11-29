@@ -32,28 +32,29 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 0
-	socialism = 2
-	social_democracy = 11
-	conservatism = 6
-	liberalism = 6
-	authoritarianism = 42
-	dictatorship = 32
-	fascism = 1
-	fundamentalism = 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+AGM = { set_variable = { APDC_military_occupation_formed_by = USA } }
+set_autonomy = {
+	target = AGM
+	autonomy_state = autonomy_apdc_military_occupation_zone
 }
 
-
-
-
-
-
-
-
-
-set_variable = { APDC_prime_minister_character = token:USA_theodore_hammond }
-set_variable = { APDC_deputy_prime_minister_character = token:USA_sheldon_perry }
+set_autonomy = {
+	target = CMT
+	autonomy_state = autonomy_dominion
+}
 
 set_autonomy = {
 	target = AMZ
@@ -65,33 +66,68 @@ set_autonomy = {
 	autonomy_state = autonomy_dominion
 }
 
+APDC_create_alliance_of_the_americas_cooperation_organization_from_template = yes
+
 # 原红区开局非军事区
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
-promote_character = { character = USA_stella_bloor ideology = technocratic_communism }
-promote_character = { character = USA_joshua_ignatius ideology = market_socialism }
-promote_character = { character = USA_matthew_gridley ideology = great_plains_rossartrism }
-promote_character = { character = USA_ladell_mccauley ideology = oligarchic_liberalism }
-promote_character = { character = USA_jasmine_walden ideology = progressive_liberalism }
-promote_character = { character = USA_robert_hampton ideology = constitutional_rossartrism }
-promote_character = { character = USA_sheldon_perry ideology = league_authority_rossartrism }
-promote_character = { character = USA_benjamin_levinsky ideology = extreme_militarism }
-promote_character = { character = USA_gabriel_clement ideology = esoteric_theocracy }
+
+
+
+
+
+
+
+
+
 APDC_set_economic_system_state_guided = yes
-APDC_add_authoritarianism_to_governing_coalition = yes
-APDC_add_dictatorship_to_governing_coalition = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 2 social_democracy = 11 conservatism = 6 liberalism = 6 authoritarianism = 42 dictatorship = 32 fascism = 1 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_social_democracy_to_governing_coalition = yes
 APDC_add_liberalism_to_governing_coalition = yes
 APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+promote_character = { character = USA_stella_bloor ideology = technocratic_communism }
 set_variable = { APDC_document_party_leader_communism = token:USA_stella_bloor }
+promote_character = { character = USA_joshua_ignatius ideology = reform_socialism }
 set_variable = { APDC_document_party_leader_socialism = token:USA_joshua_ignatius }
+promote_character = { character = USA_matthew_gridley ideology = great_plains_rossartrism }
 set_variable = { APDC_document_party_leader_social_democracy = token:USA_matthew_gridley }
+promote_character = { character = USA_ladell_mccauley ideology = oligarchic_liberalism }
 set_variable = { APDC_document_party_leader_conservatism = token:USA_ladell_mccauley }
+promote_character = { character = USA_jasmine_walden ideology = progressive_liberalism }
 set_variable = { APDC_document_party_leader_liberalism = token:USA_jasmine_walden }
+promote_character = { character = USA_robert_hampton ideology = constitutional_rossartrism }
 set_variable = { APDC_document_party_leader_authoritarianism = token:USA_robert_hampton }
+promote_character = { character = USA_sheldon_perry ideology = league_authority_rossartrism }
 set_variable = { APDC_document_party_leader_dictatorship = token:USA_sheldon_perry }
+promote_character = { character = USA_benjamin_levinsky ideology = extreme_militarism }
 set_variable = { APDC_document_party_leader_fascism = token:USA_benjamin_levinsky }
+promote_character = { character = USA_gabriel_clement ideology = esoteric_theocracy }
 set_variable = { APDC_document_party_leader_fundamentalism = token:USA_gabriel_clement }
+promote_character = { character = USA_robert_hampton ideology = constitutional_rossartrism }
+set_temp_variable = { apdc_nc_id = 72330 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_7 = 72330 }
+set_variable = { APDC_prime_minister_character = token:USA_theodore_hammond }
+set_temp_variable = { apdc_nc_id = 1179 }
+apdc_register_candidate = yes
+set_variable = { apdc_parl_role_8 = 1179 }
+set_variable = { APDC_deputy_prime_minister_character = token:USA_sheldon_perry }
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

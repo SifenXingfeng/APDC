@@ -12,11 +12,12 @@ state = {
 		15396
 		15398
 	}
-	manpower = 62692
+	manpower = 2529243
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = GNA
 		controller = GNA
 		add_core_of = GNA
@@ -49,7 +50,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

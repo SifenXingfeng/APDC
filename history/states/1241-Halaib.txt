@@ -4,16 +4,22 @@ state = {
 	provinces = {
 		1977
 	}
-	manpower = 36529
+	manpower = 747035
 	buildings_max_level_factor = 1
 	local_supplies = 0
 	state_category = rural
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = SUD
 		controller = SUD
 		add_core_of = SUD
 		buildings = {
+			APDC_agricultural_park = 2
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

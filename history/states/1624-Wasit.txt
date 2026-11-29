@@ -4,10 +4,11 @@ state={
 	provinces={
 		15750 15751 15766 16305 16306 
 	}
-	manpower=224564
+	manpower=2459869
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = IRQ
 		controller = IRQ
 		add_core_of = IRQ
@@ -18,9 +19,17 @@ state={
 		victory_points = { 16305 1 }
 		victory_points = { 16306 3 }
 		buildings = {
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { aluminium = 1 oil = 2 }
-	state_category = town
+	state_category = large_city
 }

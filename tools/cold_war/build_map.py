@@ -5,7 +5,7 @@ from scipy.ndimage import distance_transform_edt
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
-from PIL import Image, ImageFilter, ImageDraw
+from PIL import Image, ImageFilter
 from common import ROOT, GAME, ART, OUT, parse, write, block
 
 SCALES=[2**(-4+i/2) for i in range(26)]
@@ -153,15 +153,13 @@ def build():
     ci=Image.new('RGBA',(1000,500),(118,163,181,0));ci.putalpha(coastalpha);ci.save(dest/'coasts.png');sprite('GFX_APDC_cw_coasts','coasts.png')
     for name,path,frames in [('background','background.png',1),('tabs','tabs.png',1),('control','control.png',1),('law','law.png',1),('option','option.png',2),('option_disabled','option_disabled.png',1),('empty','empty.png',1)]:sprite('GFX_APDC_cw_'+name,path,frames)
     # Reuse cabinet geometry, but with project country colours instead of ideologies.
-    alpha=Image.new('L',(2048,2048));draw=ImageDraw.Draw(alpha)
-    draw.pieslice((0,0,2047,2047),start=-90,end=-89,fill=255)
-    alpha=alpha.resize((256,256),Image.Resampling.LANCZOS)
+    from pie_assets import PIE_GROUP, palette_atlas, sector_mask
+    alpha=sector_mask()
     # Split country palette into small atlases so texture dimensions remain bounded.
-    for group in range(math.ceil(len(palette_ids)/32)):
-        count=min(32,len(palette_ids)-group*32);im=Image.new('RGBA',(count*256,256))
-        for j,tag in enumerate(sorted(allcolors)[group*32:(group+1)*32]):
-            tile=Image.new('RGBA',(256,256),tuple(allcolors[tag])+(255,));tile.putalpha(alpha);im.paste(tile,(j*256,0))
-        path=f'pie_{group}.png';im.save(dest/path);sprite(f'GFX_APDC_cw_pie_{group}',path,count)
+    for group in range(math.ceil(len(palette_ids)/PIE_GROUP)):
+        tags=sorted(allcolors)[group*PIE_GROUP:(group+1)*PIE_GROUP]
+        path=f'pie_{group}.png';palette_atlas([allcolors[tag] for tag in tags],alpha).save(dest/path)
+        sprite(f'GFX_APDC_cw_pie_{group}',path,len(tags))
     # Legend swatches use the same palette, with native alpha detection.
     sw=Image.new('RGBA',(16*len(palette_ids),16))
     for j,tag in enumerate(sorted(allcolors)):sw.paste(tuple(allcolors[tag])+(255,),(j*16,0,(j+1)*16,16))

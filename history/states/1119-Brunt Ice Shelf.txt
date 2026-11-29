@@ -1,14 +1,19 @@
 state = {
 	id = 1119
 	name = "BRUNT_ICE_SHELF"
-	manpower = 1
+	manpower = 0
 	state_category = wasteland
 	history = {
+		add_extra_state_shared_building_slots = 2
 		owner = ATU
 		controller = ATU
 		add_core_of = ATU
 		set_state_flag = ice_shelf
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		16392
 		17581

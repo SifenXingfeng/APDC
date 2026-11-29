@@ -7,17 +7,18 @@ state = {
 		15425
 		15903
 	}
-	manpower = 491477
+	manpower = 5185547
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = BEN
 		controller = BEN
 		add_core_of = BEN
 		victory_points = {
 			13415
-			15
+			10
 		}
 		victory_points = {
 			13416
@@ -30,5 +31,9 @@ state = {
 		buildings = {
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

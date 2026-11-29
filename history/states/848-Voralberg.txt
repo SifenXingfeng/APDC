@@ -1,9 +1,10 @@
 state = {
 	id = 848
 	name = "STATE_848"
-	manpower = 154354
-	state_category = pastoral
+	manpower = 852195
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SWI
 		controller = SWI
 		add_core_of = SWI
@@ -13,10 +14,21 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			APDC_military_industrial_complex = 1
+			APDC_purification_tower = 1
+			arms_factory = 1
 			infrastructure = 2
 			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		6678
 		6680

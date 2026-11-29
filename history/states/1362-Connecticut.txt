@@ -7,7 +7,7 @@ state = {
 		9850
 		11830
 	}
-	manpower = 960539
+	manpower = 3411850
 	resources = {
 		steel = 1
 	}
@@ -15,6 +15,7 @@ state = {
 	local_supplies = 0
 	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -27,7 +28,16 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 3
+			APDC_medical_center = 4
+			APDC_office_park = 2
 			infrastructure = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

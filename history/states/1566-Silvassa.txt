@@ -4,10 +4,11 @@ state={
 	provinces={
 		4187 16066 16067 18964 
 	}
-	manpower=1398593
+	manpower=12899999
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = WIS
 		controller = WIS
 		add_core_of = IPL
@@ -24,9 +25,20 @@ state={
 		victory_points = { 16067 5 }
 		victory_points = { 18964 1 }
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { oil = 1 }
-	state_category = town
+	state_category = megalopolis
 }

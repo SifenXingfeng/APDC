@@ -1,0 +1,78 @@
+add_namespace = QA_wall
+country_event = { id = QA_wall.9101 hidden = yes is_triggered_only = yes immediate = {
+log = "QA_WALL PROVINCE_BEGIN"
+if = { limit = { has_global_flag = APDC_wall_province_modifiers_ready_v1 } log = "QA_WALL PASS province_system_initialized" } else = { log = "QA_WALL FAIL province_system_initialized" }
+set_variable = { global.QA_wall_province_weeks = global.APDC_sea_pollution_weeks }
+set_variable = { global.QA_wall_province_sea = global.APDC_sea_pollution^173 }
+64 = { set_variable = { QA_wall_province_pollution = APDC_pollution } set_variable = { QA_wall_province_building = building_level@APDC_isolation_wall } }
+65 = { set_variable = { QA_wall_province_pollution = APDC_pollution } set_variable = { QA_wall_province_building = building_level@APDC_isolation_wall } }
+68 = { set_variable = { QA_wall_province_pollution = APDC_pollution } set_variable = { QA_wall_province_building = building_level@APDC_isolation_wall } }
+1301 = { set_variable = { QA_wall_province_pollution = APDC_pollution } set_variable = { QA_wall_province_building = building_level@APDC_isolation_wall } }
+65 = { set_variable = { APDC_pollution = 99 } set_building_level = { type = APDC_isolation_wall level = 0 } }
+64 = { set_variable = { APDC_pollution = 100 } }
+APDC_wall_models_refresh_all = yes
+if = { limit = { 65 = { NOT = { has_state_flag = APDC_wall_p6441 } check_variable = { APDC_wall_province_level_6441 = 0 } } } log = "QA_WALL PASS no_wall_no_modifier" } else = { log = "QA_WALL FAIL no_wall_no_modifier" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 1 } check_variable = { building_level@APDC_isolation_wall = 1 } } } log = "QA_WALL PASS native_tier_1" } else = { log = "QA_WALL FAIL native_tier_1" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 2 } check_variable = { building_level@APDC_isolation_wall = 2 } } } log = "QA_WALL PASS native_tier_2" } else = { log = "QA_WALL FAIL native_tier_2" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 3 } check_variable = { building_level@APDC_isolation_wall = 3 } } } log = "QA_WALL PASS native_tier_3" } else = { log = "QA_WALL FAIL native_tier_3" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 4 } check_variable = { building_level@APDC_isolation_wall = 4 } } } log = "QA_WALL PASS native_tier_4" } else = { log = "QA_WALL FAIL native_tier_4" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 5 } check_variable = { building_level@APDC_isolation_wall = 5 } } } log = "QA_WALL PASS native_tier_5" } else = { log = "QA_WALL FAIL native_tier_5" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 6 } check_variable = { building_level@APDC_isolation_wall = 6 } } } log = "QA_WALL PASS native_tier_6" } else = { log = "QA_WALL FAIL native_tier_6" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 7 } check_variable = { building_level@APDC_isolation_wall = 7 } } } log = "QA_WALL PASS native_tier_7" } else = { log = "QA_WALL FAIL native_tier_7" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 8 } check_variable = { building_level@APDC_isolation_wall = 8 } } } log = "QA_WALL PASS native_tier_8" } else = { log = "QA_WALL FAIL native_tier_8" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 9 } check_variable = { building_level@APDC_isolation_wall = 9 } } } log = "QA_WALL PASS native_tier_9" } else = { log = "QA_WALL FAIL native_tier_9" }
+65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } }
+APDC_wall_daily = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 10 } check_variable = { building_level@APDC_isolation_wall = 10 } } } log = "QA_WALL PASS native_tier_10" } else = { log = "QA_WALL FAIL native_tier_10" }
+68 = { set_variable = { APDC_pollution = 100 } } APDC_wall_models_refresh_all = yes APDC_wall_models_refresh_all = yes
+if = { limit = { 65 = { has_state_flag = APDC_wall_p9535 check_variable = { APDC_wall_province_level_9535 = 10 } } } log = "QA_WALL PASS multiple_sources_one_tier" } else = { log = "QA_WALL FAIL multiple_sources_one_tier" }
+64 = { set_variable = { APDC_pollution = 99 } } APDC_wall_models_refresh_all = yes
+if = { limit = { 65 = { NOT = { has_state_flag = APDC_wall_p6441 } check_variable = { APDC_wall_province_level_6441 = 0 } } } log = "QA_WALL PASS removed_pillar_removes_modifier" } else = { log = "QA_WALL FAIL removed_pillar_removes_modifier" }
+65 = { set_building_level = { type = APDC_isolation_wall level = 0 } } APDC_wall_daily = yes
+if = { limit = { 65 = { NOT = { has_state_flag = APDC_wall_p9535 } check_variable = { APDC_wall_province_level_9535 = 0 } } } log = "QA_WALL PASS demolition_removes_modifier" } else = { log = "QA_WALL FAIL demolition_removes_modifier" }
+1301 = { set_variable = { APDC_pollution = 99 } set_building_level = { type = APDC_isolation_wall level = 0 } add_building_construction = { type = APDC_isolation_wall level = 3 instant_build = yes } }
+set_variable = { global.APDC_sea_pollution^173 = 100 } APDC_wall_models_refresh_all = yes
+if = { limit = { 1301 = { has_state_flag = APDC_wall_p14 check_variable = { APDC_wall_province_level_14 = 3 } } } log = "QA_WALL PASS sea_pillar_gets_modifier" } else = { log = "QA_WALL FAIL sea_pillar_gets_modifier" }
+set_variable = { global.APDC_sea_pollution^173 = 99 } APDC_wall_models_refresh_all = yes
+if = { limit = { 1301 = { NOT = { has_state_flag = APDC_wall_p14 } check_variable = { APDC_wall_province_level_14 = 0 } } } log = "QA_WALL PASS sea_source_equal_removes_modifier" } else = { log = "QA_WALL FAIL sea_source_equal_removes_modifier" }
+clr_global_flag = APDC_wall_province_modifiers_ready_v1
+64 = { set_variable = { APDC_pollution = 100 } } 65 = { add_building_construction = { type = APDC_isolation_wall level = 1 instant_build = yes } } APDC_wall_daily = yes
+if = { limit = { has_global_flag = APDC_wall_province_modifiers_ready_v1 65 = { has_state_flag = APDC_wall_p6441 check_variable = { APDC_wall_province_level_6441 = 1 } } } log = "QA_WALL PASS old_save_daily_migration" } else = { log = "QA_WALL FAIL old_save_daily_migration" }
+if = { limit = { check_variable = { global.QA_wall_province_weeks = global.APDC_sea_pollution_weeks } 65 = { check_variable = { APDC_pollution = 99 } } } log = "QA_WALL PASS no_extra_weekly_settlement" } else = { log = "QA_WALL FAIL no_extra_weekly_settlement" }
+set_variable = { global.APDC_sea_pollution^173 = global.QA_wall_province_sea }
+64 = { set_variable = { APDC_pollution = QA_wall_province_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_wall_province_building } }
+65 = { set_variable = { APDC_pollution = QA_wall_province_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_wall_province_building } }
+68 = { set_variable = { APDC_pollution = QA_wall_province_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_wall_province_building } }
+1301 = { set_variable = { APDC_pollution = QA_wall_province_pollution } set_building_level = { type = APDC_isolation_wall level = 0 } set_building_level = { type = APDC_isolation_wall level = QA_wall_province_building } }
+every_state = { APDC_pollution_preview = yes } APDC_sea_pollution_preview_all = yes APDC_wall_models_refresh_all = yes
+log = "QA_WALL_ICON LOC0 [QAWallIconLoc0]"
+log = "QA_WALL_ICON LOC1 [QAWallIconLoc1]"
+log = "QA_WALL_ICON LOC2 [QAWallIconLoc2]"
+log = "QA_WALL_ICON LOC3 [QAWallIconLoc3]"
+log = "QA_WALL_ICON LOC4 [QAWallIconLoc4]"
+log = "QA_WALL_ICON LOC5 [QAWallIconLoc5]"
+log = "QA_WALL_ICON LOC6 [QAWallIconLoc6]"
+log = "QA_WALL_ICON LOC7 [QAWallIconLoc7]"
+log = "QA_WALL_ICON LOC8 [QAWallIconLoc8]"
+log = "QA_WALL_ICON LOC9 [QAWallIconLoc9]"
+log = "QA_WALL_ICON LOC10 [QAWallIconLoc10]"
+log = "QA_WALL PROVINCE_DONE"
+} }

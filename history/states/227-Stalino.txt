@@ -1,12 +1,13 @@
 state = {
 	id = 227
 	name = "STATE_227"
-	manpower = 3767336
+	manpower = 1724069
 	resources = {
 		coal = 82
 	}
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -35,9 +36,22 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 3
+			APDC_office_park = 2
+			APDC_officer_school = 3
+			APDC_research_center = 3
+			APDC_social_sciences_school = 2
+			APDC_special_economic_zone = 1
 			infrastructure = 3
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		502
 		3421

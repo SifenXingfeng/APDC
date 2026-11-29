@@ -28,11 +28,12 @@ state = {
 		15742
 		19526
 	}
-	manpower = 10583333
+	manpower = 7429471
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 1
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -117,8 +118,15 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 6
+			APDC_medical_center = 5
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_purification_tower = 2
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			industrial_complex = 1
 			9938 = {
 				naval_base = 1
 				coastal_bunker = 1
@@ -133,5 +141,9 @@ state = {
 			china_region_ref = 4
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 12.50 }
+        # APDC_POLLUTION_END
+}
 }

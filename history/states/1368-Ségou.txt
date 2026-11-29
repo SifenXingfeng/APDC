@@ -10,11 +10,12 @@ state = {
 		14182
 		14186
 	}
-	manpower = 630032
+	manpower = 3078565
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = MLI
 		controller = MLI
 		add_core_of = ISP
@@ -35,8 +36,16 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
 		set_state_flag = state_renamings
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

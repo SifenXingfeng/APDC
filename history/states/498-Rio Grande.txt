@@ -1,12 +1,13 @@
 state = {
 	id = 498
 	name = "STATE_498"
-	manpower = 649000
-	state_category = town
+	manpower = 7726091
+	state_category = large_city
 	resources = {
 		tungsten = 3
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = BRA
 		controller = BRA
 		add_core_of = BRA
@@ -23,10 +24,21 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		2175
 		10933

@@ -1,12 +1,13 @@
 state = {
 	id = 300
 	name = "STATE_300"
-	manpower = 913770
-	state_category = large_city
+	manpower = 1383265
+	state_category = city
 	resources = {
 		steel = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = URG
 		controller = URG
 		add_core_of = URG
@@ -19,10 +20,15 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 2
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 4
-			dockyard = 1
 			air_base = 1
 			10362 = {
 				naval_base = 6
@@ -30,7 +36,11 @@ state = {
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4457
 		10362

@@ -1,14 +1,15 @@
 state = {
 	id = 285
 	name = "STATE_285"
-	state_category = large_city
-	manpower = 2650000
+	state_category = town
+	manpower = 3744628
 	resources = {
 		coal = 12
 		tungsten = 2
 		steel = 16
 	}
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = AST
 		controller = AST
 		add_core_of = AST
@@ -18,7 +19,7 @@ state = {
 		}
 		victory_points = {
 			7859
-			2
+			25
 		}
 		victory_points = {
 			8812
@@ -26,17 +27,20 @@ state = {
 		}
 		victory_points = {
 			12406
-			25
+			2
 		}
 		victory_points = {
 			19965
 			1
 		}
 		buildings = {
+			APDC_basic_education_school = 3
+			APDC_medical_center = 3
+			APDC_office_park = 4
+			APDC_officer_school = 3
+			APDC_research_center = 3
+			APDC_social_sciences_school = 4
 			infrastructure = 3
-			arms_factory = 2
-			industrial_complex = 4
-			dockyard = 2
 			air_base = 5
 			12406 = {
 				naval_base = 6
@@ -49,7 +53,11 @@ state = {
 				coastal_bunker = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1537
 		1611

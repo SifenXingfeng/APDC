@@ -1,0 +1,16 @@
+buildings = {
+ APDC_isolation_wall = {
+  base_cost = 3000
+  icon_frame = 33
+  show_on_map = 0
+  always_shown = yes
+  hide_if_missing_tech = yes
+  show_modifier = yes
+  infrastructure_construction_effect = yes
+  value = 0
+  level_cap = { state_max = 10 }
+  state_modifiers = {
+   APDC_pollution_diffusion_factor = -0.1
+  }
+ }
+}

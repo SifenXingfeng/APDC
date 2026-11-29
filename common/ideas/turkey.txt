@@ -566,6 +566,8 @@ ideas = {
 		
 	
 tulomsas = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_tulomsas
 
@@ -591,6 +593,8 @@ tulomsas = {
 		}
 
 koc_ticaret_as_armor = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_koc_ticaret_as
 
@@ -627,6 +631,8 @@ koc_ticaret_as_armor = {
 		
 	
 thk = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_air_manufacturer_2
 
@@ -652,6 +658,8 @@ thk = {
 		}
 
 ktf = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_air_manufacturer_1
 
@@ -677,6 +685,8 @@ ktf = {
 		}
 
 thk_bftb = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = man_five_year_plan_air
 
@@ -702,6 +712,8 @@ thk_bftb = {
 		}
 
 gok_okulu = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_gok_okulu
 
@@ -727,6 +739,8 @@ gok_okulu = {
 		}
 
 nud = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_nud
 
@@ -752,6 +766,8 @@ nud = {
 		}
 
 tomtasch = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_tomtasch
 
@@ -788,6 +804,8 @@ tomtasch = {
 		
 	
 golcuk_nsy = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_golcuk_naval_base
 
@@ -814,6 +832,8 @@ cgt = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				NOT = { has_war_with = FRA }
 			}
 			
@@ -825,6 +845,8 @@ cgt = {
 		}
 
 koc_ticaret_as_shipyard = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_koc_ticaret_as
 
@@ -855,6 +877,8 @@ koc_ticaret_as_shipyard = {
 		
 	
 istanbul_military_industries = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = generic_infantry_equipment_manufacturer_3
 
@@ -885,6 +909,8 @@ killigil_endustrileri = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				has_country_flag = TUR_sponsored_killigil_armaments_flag
 			}
 			
@@ -900,6 +926,8 @@ killigil_endustrileri = {
 		}
 
 koc_ticaret_as_defense_industry = {
+available = { hidden_trigger = { APDC_country_is_active = yes } }
+
 			
 			picture = tur_koc_ticaret_as
 
@@ -944,7 +972,9 @@ TUR_debt_council = {
 				original_tag = TUR
 				has_dlc = "Battle for the Bosporus"
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				NOT = { has_country_flag = TUR_debt_council_reined_in_flag }
 			}	
 			visible = {
@@ -968,7 +998,9 @@ TUR_tpda = {
 				original_tag = TUR
 				has_dlc = "Battle for the Bosporus"
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				has_country_flag = TUR_debt_council_reined_in_flag
 			}	
 			visible = {
@@ -996,6 +1028,8 @@ koc_ticaret_as_monopoly = {
 			}
 
 			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+
 				TUR_debt_council_has_no_sway = yes
 				IF = {
 					limit = {
@@ -1033,7 +1067,9 @@ tcdd = {
 				original_tag = TUR
 				has_dlc = "Battle for the Bosporus"
 			}
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				TUR_debt_council_has_no_sway = yes
 				always = no
 			}	
@@ -1059,7 +1095,9 @@ etibank = {
 				always = yes
 			}
 
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				TUR_debt_council_has_no_sway = yes
 			}	
 
@@ -1086,7 +1124,9 @@ sumerbank = {
 				always = yes
 			}
 
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				TUR_debt_council_has_no_sway = yes
 				always = no
 			}	
@@ -1111,7 +1151,9 @@ petrol_ofisi = {
 				has_dlc = "Battle for the Bosporus"
 			}
 
-			available = { 
+			available = {
+hidden_trigger = { APDC_country_is_active = yes }
+ 
 				TUR_debt_council_has_no_sway = yes
 				has_country_flag = TUR_petrol_ofisi_formed 
 			}

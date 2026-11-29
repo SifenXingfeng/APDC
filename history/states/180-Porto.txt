@@ -1,12 +1,13 @@
 state = {
 	id = 180
 	name = "STATE_180"
-	manpower = 1904600
+	manpower = 1827872
 	resources = {
 		coal = 2
 	}
-	state_category = large_town
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SPR
 		controller = SPR
 		add_core_of = SPR
@@ -19,15 +20,27 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 3
+			APDC_officer_school = 1
+			APDC_purification_tower = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 2
+			APDC_special_economic_zone = 1
 			infrastructure = 3
-			industrial_complex = 2
-			dockyard = 1
 			9817 = {
 				naval_base = 3
 			}
 		}
 		set_state_flag = GDP_regions_portugal
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		724
 		877

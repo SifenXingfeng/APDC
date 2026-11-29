@@ -1,12 +1,13 @@
 state = {
 	id = 323
 	name = "STATE_323"
-	manpower = 5573791
-	state_category = town
+	manpower = 8541347
+	state_category = megalopolis
 	resources = {
 		chromium = 2
 	}
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -51,11 +52,22 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 4
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 6
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 2
-			arms_factory = 1
-			industrial_complex = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4386
 		4987

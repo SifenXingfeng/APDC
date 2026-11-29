@@ -16,11 +16,12 @@ state = {
 		15423
 		19318
 	}
-	manpower = 872717
+	manpower = 8889940
 	buildings_max_level_factor = 1
-	state_category = rural
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = GHA
 		controller = GHA
 		add_core_of = GHA
@@ -53,10 +54,20 @@ state = {
 			1
 		}
 		buildings = {
+			energy_infrastructure = 1
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_officer_school = 1
+			APDC_research_center = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
 			10862 = {
 				naval_base = 2
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

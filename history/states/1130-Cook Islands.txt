@@ -1,9 +1,10 @@
 state = {
 	id = 1130
 	name = "COOK_ISLANDS"
-	manpower = 14000
-	state_category = tiny_island
+	manpower = 11818
+	state_category = small_island
 	history = {
+		add_extra_state_shared_building_slots = 6
 		owner = COK
 		controller = COK
 		add_core_of = COK
@@ -13,12 +14,20 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_basic_education_school = 1
+			APDC_eco_private_civ = 1
+			APDC_medical_center = 1
 			infrastructure = 1
 			19976 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		19964
 		19976

@@ -12,7 +12,7 @@ def text(name,key,x,y,w,h=24,font='hoi_18mbs',more=''):
 
 
 def button(name,sprite,x,y,w,h,tooltip='',more=''):
-    return block('buttonType','name = "'+name+'" position = { x = '+str(x)+' y = '+str(y)+' } size = { x = '+str(w)+' y = '+str(h)+' } spriteType = "'+sprite+'" clicksound = click_default '+('pdx_tooltip = "'+tooltip+'" ' if tooltip else '')+more)
+    return block('buttonType','name = "'+name+'" position = { x = '+str(x)+' y = '+str(y)+' } size = { x = '+str(w)+' y = '+str(h)+' } spriteType = "'+sprite+'" clicksound = click_default'+(' pdx_tooltip = "'+tooltip+'"' if tooltip else '')+(' '+more if more else ''))
 
 
 def window(name,body,attrs=''):
@@ -57,8 +57,8 @@ def generate(loc):
     layout=load_json('seat_layout.json')['points']
     gui='';sgui='';defs='';ui_effects=''
     loc.update({
-        P+'empty':'',P+'no_agenda':'暂无议案',P+'open_tip':'§Y[ApdcParlAssemblyName]§!\n§W点击打开§!§G议会面板§!',
-        P+'election_heading':'下次议会选举：',P+'no_elections':'无选举',P+'election_date':'[?apdc_parl_next_year|0]年[?apdc_parl_next_month|0]月[?apdc_parl_next_day|0]日',
+        P+'empty':'',P+'no_agenda':'暂无议案',P+'open_tip':'§G点击§!§W开启§!§Y议会§!§W面板§!',
+        P+'election_heading':'下次议会选举：',P+'no_elections':'关闭',P+'election_date':'[?apdc_parl_next_year|0]年[?apdc_parl_next_month|0]月[?apdc_parl_next_day|0]日',
         P+'current_bill':'当前议案：[ApdcParlBillName]',P+'support_label':'议案支持率：[ApdcParlSupportColor][?apdc_parl_support|1]%§!',
         P+'stage_label':'当前阶段：[ApdcParlStageName]',P+'remaining_label':'剩余时间：[ApdcParlRemaining]',P+'remaining_days':'[?apdc_parl_remaining_display|0]天',P+'paused':'暂停',
         P+'stage_0':'—',P+'stage_1':'宣读',P+'stage_2':'辩论',P+'stage_3':'审议',
@@ -81,7 +81,8 @@ def generate(loc):
     defs+=defined('ApdcParlAssemblyName',[(ck('regime','=',i),P+'assembly_'+str(i)) for i in range(1,10)],P+'assembly_4')
     defs+=defined('ApdcParlRegimeIcon',[(ck('regime','=',i),'GFX_apdc_parl_regime_'+key) for i,key in enumerate(regimes,1)],'GFX_apdc_parl_regime_parliamentary_republic')
     defs+=defined('ApdcParlRegimeTooltip',[(ck('regime','=',i),P+'regime_tip_'+str(i)) for i in range(1,10)],P+'empty')
-    defs+=defined('ApdcParlElectionDate',[(ck('elections_enabled','=',0),P+'no_elections')],P+'election_date')
+    disabled='OR = { '+ck('elections_enabled','=',0)+' check_variable = { days_until_next_election < 0 } }'
+    defs+=defined('ApdcParlElectionDate',[(disabled,P+'no_elections')],P+'election_date')
     defs+=defined('ApdcParlStageName',[(ck('stage','=',i),P+'stage_'+str(i)) for i in range(1,4)],P+'stage_0')
     defs+=defined('ApdcParlSupportColor',[(ck('support','>',0),P+'green'),(ck('support','<',0),P+'red')],P+'yellow')
     defs+=defined('ApdcParlRemaining',[(ck('agenda','=',0),P+'stage_0'),(ck('support_speed','<=',0),P+'paused')],P+'remaining_days')
@@ -121,16 +122,24 @@ def generate(loc):
     defs+=defined('ApdcParlReformCurrent',current_rows,P+'empty')+defined('ApdcParlReformTitle',title_rows,P+'empty')+defined('ApdcParlReformIcon',icon_rows,'GFX_idea_generic_build_infrastructure')
     defs+=defined('ApdcParlSelectedGroupName',[(ck('selected_group','=',g['id']),P+'group_'+str(g['id'])) for g in groups],P+'empty')
     # Political-page seats and the only parliament entry button.
+    # Refresh seat frames while the entry is visible, including before the
+    # full parliament panel first invalidates its shared UI revision.
     seats='';seat_props=''
+    # Add one pixel to the diameter while keeping the right edge and baseline fixed.
+    entry_center_x, entry_baseline_y = 115.5, 511
+    outer_radius = max(point['radius'] for point in layout)
+    entry_scale = 0.47 + 1 / (2 * outer_radius)
     for i,point in enumerate(layout):
-        seats+=icon(P+'entry_seat_'+str(i),'GFX_apdc_parl_dot_small',round(116+point['x']*.47),round(511+point['y']*.47),'centerposition = yes alwaystransparent = yes')
+        x = round(entry_center_x + point['x'] * entry_scale)
+        y = round(entry_baseline_y + point['y'] * entry_scale)
+        seats+=icon(P+'entry_seat_'+str(i),'GFX_apdc_parl_dot_small',x,y,'centerposition = yes alwaystransparent = yes')
         seat_props+=P+'entry_seat_'+str(i)+' = { frame = '+P+'seat_colors^'+str(i)+' }\n'
     from PIL import Image
     with Image.open(ROOT/'gfx/interface/APDC/parliament/entry.png') as entry_art:entry_width,entry_height=entry_art.size
-    seats+=button(P+'entry_button','GFX_apdc_parl_entry',98,489,entry_width,entry_height,P+'open_tip')
+    seats+=button(P+'entry_button','GFX_apdc_parl_entry',98,493,entry_width,entry_height,P+'open_tip')
     gui+=window(P+'entry',seats,'position = { x = 0 y = 44 } size = { width = 215 height = 550 }')
     entry_action='if = { limit = { has_country_flag = apdc_parl_open } clr_country_flag = apdc_parl_open clr_country_flag = apdc_parl_candidate_panel_open clear_variable = apdc_parl_selected_group } else = { apdc_parl_initialize = yes apdc_parl_refresh_special_catalogue = yes apdc_parl_refresh = yes APDC_update_cabinet_statistics = yes set_country_flag = apdc_parl_open }'
-    sgui+=scripted(P+'entry_ui',P+'entry',block('properties',seat_props)+block('effects',P+'entry_button_click = { '+entry_action+op('dirty','add',1)+' }')+'visible = { always = yes }','parent_window_token = politics_tab\ndirty = '+P+'dirty')
+    sgui+=scripted(P+'entry_ui',P+'entry',block('properties',seat_props)+block('effects',P+'entry_button_click = { '+entry_action+op('dirty','add',1)+' }')+'visible = { always = yes }','parent_window_token = politics_tab')
     # Shared option row and special rows.
     # Use the actual economic selector, including button/icon hit regions,
     # row metrics, fonts, alignment, scrolling and slide animation.
@@ -274,11 +283,7 @@ def generate(loc):
     option_guard='apdc_parl_can_submit = yes has_political_power > '+str(settings['proposal_cost']-1)+' OR = { '+' '.join(option_enabled)+' }'
     sgui+=scripted(P+'option_row_ui',P+'option_row',block('properties',P+'option_icon = { image = "[ApdcParlOptionIcon]" }')+block('effects',P+'option_button_click = { '+option_click+' }\n'+P+'option_icon_click = { '+option_click+' }')+block('triggers',P+'option_button_click_enabled = { '+option_guard+' }\n'+P+'option_icon_click_enabled = { '+option_guard+' }\n'+P+'option_current_visible = { OR = { '+' '.join(option_current)+' } }'))
     sgui+=scripted(P+'special_row_ui',P+'special_entry',block('effects',P+'special_submit_click = { '+sv('selected_special_index',var('special_context'))+'apdc_parl_submit_special_bill = yes }')+block('triggers',P+'special_submit_click_enabled = { apdc_parl_can_submit = yes check_variable = { '+P+'special_enabled^'+var('special_context')+' = 1 } NOT = { has_political_power < '+P+'special_costs^'+var('special_context')+' } }'))
-    # The original political-page prime/deputy display remains; its six-slot
-    # buttons and the old independent selector are replaced by this system.
-    original_gui=read('tools/parliament/legacy/APDC_cabinet.gui');roots=parse(original_gui)
-    roles=next(n for outer in roots for n in outer.children if n.val('name')=='APDC_cabinet_roles')
-    write('interface/APDC_cabinet.gui',block('guiTypes',original_gui[roles.start:roles.end]))
+    # The political-page role layout is maintained directly in interface/APDC_cabinet.gui.
     original_sgui=read('tools/parliament/legacy/APDC_cabinet_scripted_gui.txt');roots=parse(original_sgui)
     roles=next(n for outer in roots for n in outer.children if n.key=='APDC_cabinet_roles')
     write('common/scripted_guis/APDC_cabinet_scripted_gui.txt',block('scripted_gui',original_sgui[roles.start:roles.end]))

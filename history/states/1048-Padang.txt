@@ -7,6 +7,7 @@ state = {
 		coal = 7
 	}
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = INS
 		controller = INS
 		add_core_of = INS
@@ -63,10 +64,19 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_officer_school = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_sumatra
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1428
 		1460
@@ -99,7 +109,7 @@ state = {
 		19364
 		19365
 	}
-	manpower = 2952394
-	state_category = rural
+	manpower = 11399998
+	state_category = metropolis
 	local_supplies = 0.0
 }

@@ -18,14 +18,15 @@ state = {
 		19732
 		19778
 	}
-	manpower = 6027083
+	manpower = 231514
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = metropolis
 	local_supplies = 9
 	history = {
-		owner = EZO
-		controller = EZO
-		add_core_of = EZO
+		add_extra_state_shared_building_slots = 38
+		owner = OJP
+		controller = OJP
+		add_core_of = OJP
 		add_core_of = JAP
 		victory_points = {
 			1024
@@ -56,9 +57,14 @@ state = {
 			2
 		}
 		buildings = {
-			arms_factory = 1
+			APDC_eco_private_civ = 1
 			industrial_complex = 1
 			infrastructure = 2
-		}
+				APDC_isolation_wall = 5
 	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 37.50 }
+        # APDC_POLLUTION_END
+}
 }

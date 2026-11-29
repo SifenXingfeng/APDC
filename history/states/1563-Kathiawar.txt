@@ -4,10 +4,11 @@ state={
 	provinces={
 		1061 1144 1190 4090 4132 7020 7207 10118 12037 16072 16073 18992 
 	}
-	manpower=4195778
+	manpower=15183851
 	buildings_max_level_factor=1
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = WIS
 		controller = WIS
 		add_core_of = IPL
@@ -31,9 +32,12 @@ state={
 		victory_points = { 18992 2 }
 		buildings = {
 			infrastructure = 2
-			arms_factory = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	resources = { oil = 2 }
-	state_category = town
+	state_category = metropolis
 }

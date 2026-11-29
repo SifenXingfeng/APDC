@@ -7,11 +7,12 @@ state={
 	provinces={
 		1282 1338 1619 3732 4287 6719 7462 10247 10318 12202 12221 12459 17291 17305
 	}
-	manpower=3361885
+	manpower=2888746
 	buildings_max_level_factor=1
-	state_category=metropolis
+	state_category=large_city
 	local_supplies=0
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -20,11 +21,19 @@ state={
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
 			infrastructure = 4
-			arms_factory = 1
-			industrial_complex = 5
+			arms_factory = 2
+			industrial_complex = 3
 			air_base = 10
-			dockyard = 4
+			dockyard = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 }

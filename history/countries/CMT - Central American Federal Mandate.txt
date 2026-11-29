@@ -1,0 +1,42 @@
+set_technology = { APDC_land_units_bootstrap = 1 }
+set_oob = "APDC_empty"
+capital = 316 # San José
+set_research_slots = 2
+set_convoys = 0
+set_stability = 0.5
+set_war_support = 0.5
+set_politics = { ruling_party = authoritarianism last_election = "2060.1.1" election_frequency = 48 elections_allowed = no }
+
+# APDC political reference 2026-11-27 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 0 liberalism = 25 conservatism = 15 authoritarianism = 40 dictatorship = 20 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_authoritarianism_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_add_dictatorship_to_governing_coalition = yes
+APDC_set_economic_system_dependent_economy = yes
+recruit_character = CMT_APDC_2060_85552f48ecd4
+promote_character = { character = CMT_APDC_2060_85552f48ecd4 ideology = establishment_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:CMT_APDC_2060_85552f48ecd4 }
+recruit_character = CMT_APDC_2060_b1000b0e138e
+promote_character = { character = CMT_APDC_2060_b1000b0e138e ideology = constitutional_liberalism }
+set_variable = { APDC_document_party_leader_liberalism = token:CMT_APDC_2060_b1000b0e138e }
+recruit_character = CMT_APDC_2060_8ab18124d1a5
+promote_character = { character = CMT_APDC_2060_8ab18124d1a5 ideology = non_dominant_system }
+set_variable = { APDC_document_party_leader_authoritarianism = token:CMT_APDC_2060_8ab18124d1a5 }
+recruit_character = CMT_APDC_2060_f189efd15284
+promote_character = { character = CMT_APDC_2060_f189efd15284 ideology = military_junta }
+set_variable = { APDC_document_party_leader_dictatorship = token:CMT_APDC_2060_f189efd15284 }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-27 END

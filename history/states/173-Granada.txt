@@ -5,6 +5,7 @@ state = {
 		steel = 8.000
 	}
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = SPR
 		controller = SPR
 		add_core_of = SPR
@@ -25,8 +26,10 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			APDC_office_park = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			industrial_complex = 2
 			air_base = 4
 			9979 = {
 				naval_base = 2
@@ -36,7 +39,11 @@ state = {
 			}
 		}
 		set_state_flag = GDP_category_town
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		747
 		1090
@@ -53,8 +60,8 @@ state = {
 		12038
 		13228
 	}
-	manpower = 1662292
+	manpower = 1427234
 	buildings_max_level_factor = 1.000
-	state_category = city
+	state_category = large_city
 	local_supplies = 6.0
 }

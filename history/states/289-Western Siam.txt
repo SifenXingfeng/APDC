@@ -5,8 +5,9 @@ state = {
 		rubber = 8.000
 		tungsten = 2.000
 	}
-	state_category = rural
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SIA
 		controller = SIA
 		add_core_of = SIA
@@ -27,11 +28,20 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			arms_factory = 1
+			industrial_complex = 2
 			air_base = 1
 			infrastructure = 1
 		}
 		set_state_flag = GDP_regions_south_thailand
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4319
 		4348
@@ -47,6 +57,6 @@ state = {
 		19110
 		19114
 	}
-	manpower = 1373994
+	manpower = 7034651
 	buildings_max_level_factor = 1.000
 }

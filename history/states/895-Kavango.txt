@@ -13,11 +13,12 @@ state = {
 		13732
 		17931
 	}
-	manpower = 71077
+	manpower = 424694
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = rural
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 8
 		owner = NMB
 		controller = NMB
 		add_core_of = NMB
@@ -26,7 +27,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_agricultural_park = 1
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			industrial_complex = 1
 			infrastructure = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": {
+    "land_control_has_yellow": true,
+    "sea_has_red": true,
+    "sea_yellow_removed": true
+  },
+  "mechanism": "Known native add_province_modifier/remove_province_modifier on sea province, invoked from a land state scope",
+  "save": "D:\\APDC_SeaReplaceProbe_20261122_B\\save games\\autosave.hoi4",
+  "save_sha256": "e7496d851e2d200b8df76b24c4c59ba24490e5a6661c02ee2fe87d3f5ebb5873",
+  "date": "2060.2.1.1",
+  "sea_province_record": "\t\t\"5364\"={\n\t\t\tprovince=5364\n\t\t\ttemperature=26.58176\n\t\t\ttemperature_offset=-1.44547\n\t\t\tcustom_modifiers={\n\t\t\t\tQA_sea_red=-1\n\t\t\t}\n\t\t}",
+  "land_control_record": "\t\t\"375\"={\n\t\t\tprovince=375\n\t\t\ttemperature=-2.89632\n\t\t\tsnow=3\n\t\t\ttemperature_offset=0.54531\n\t\t\tcustom_modifiers={\n\t\t\t\tQA_sea_yellow=-1\n\t\t\t}\n\t\t}",
+  "actual_naval_combat_modifier_values_verified": false,
+  "native_selected_region_context_verified": false,
+  "user_files_unchanged": true,
+  "note": "Static sea-province attachment and replacement succeeded; this is not yet proof that all five naval combat calculations consume these province modifiers."
+}

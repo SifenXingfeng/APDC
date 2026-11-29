@@ -19,11 +19,12 @@ state = {
 		19731
 		19795
 	}
-	manpower = 592593
+	manpower = 9013735
 	buildings_max_level_factor = 1
-	state_category = pastoral
+	state_category = megalopolis
 	local_supplies = 0
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = PRC
 		controller = PRC
 		add_core_of = PRC
@@ -68,6 +69,15 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_administrative_hub = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 5
+			APDC_medical_center = 6
+			APDC_office_park = 2
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
+			APDC_special_economic_zone = 1
 			infrastructure = 2
 		}
 		set_variable = {
@@ -76,5 +86,9 @@ state = {
 		set_variable = {
 			china_region_ref = 2
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

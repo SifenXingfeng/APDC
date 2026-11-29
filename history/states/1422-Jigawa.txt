@@ -9,11 +9,12 @@ state = {
 		14168
 		17964
 	}
-	manpower = 88661
+	manpower = 23197634
 	buildings_max_level_factor = 1
 	local_supplies = 0
-	state_category = pastoral
+	state_category = megalopolis
 	history = {
+		add_extra_state_shared_building_slots = 43
 		owner = NGA
 		controller = NGA
 		add_core_of = NGA
@@ -42,7 +43,17 @@ state = {
 			3
 		}
 		buildings = {
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 }

@@ -2,6 +2,7 @@ state = {
 	id = 115
 	name = "STATE_115"
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = ITA
 		controller = ITA
 		add_core_of = ITA
@@ -30,10 +31,16 @@ state = {
 			1
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 3
+			APDC_eco_private_mil = 2
+			APDC_military_industrial_complex = 1
+			arms_factory = 2
 			infrastructure = 3
-			industrial_complex = 1
+			industrial_complex = 4
 			air_base = 10
-			dockyard = 1
+			dockyard = 3
 			10074 = {
 				naval_base = 2
 			}
@@ -47,7 +54,11 @@ state = {
 				naval_base = 3
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1009
 		1156
@@ -60,8 +71,8 @@ state = {
 		12047
 		13256
 	}
-	manpower = 3836571
+	manpower = 2974584
 	buildings_max_level_factor = 1.000
-	state_category = city
+	state_category = large_city
 	local_supplies = 0.000
 }

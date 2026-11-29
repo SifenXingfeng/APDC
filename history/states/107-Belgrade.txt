@@ -26,11 +26,12 @@ state = {
 		18156
 		18166
 	}
-	manpower = 1579269
+	manpower = 820079
 	buildings_max_level_factor = 1
 	state_category = large_city
 	local_supplies = 4
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = YUG
 		controller = YUG
 		add_core_of = YUG
@@ -47,9 +48,20 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_administrative_hub = 3
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_research_center = 2
+			APDC_social_sciences_school = 2
 			infrastructure = 3
-			arms_factory = 3
-			industrial_complex = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 }

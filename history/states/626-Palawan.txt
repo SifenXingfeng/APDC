@@ -1,9 +1,10 @@
 state = {
 	id = 626
 	name = "STATE_626"
-	manpower = 192257
-	state_category = pastoral
+	manpower = 6033176
+	state_category = city
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = PHI
 		controller = PHI
 		add_core_of = PHI
@@ -12,12 +13,18 @@ state = {
 			2
 		}
 		buildings = {
+			APDC_eco_private_civ = 1
+			industrial_complex = 1
 			infrastructure = 2
 			4429 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 5.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		4429
 		7419

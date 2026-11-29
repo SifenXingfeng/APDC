@@ -1,0 +1,4 @@
+on_actions = {
+ on_startup = { effect = { if = { limit = { NOT = { has_global_flag = APDC_sd_independent_world_v2 } } clear_array = global.APDC_sd_active_states set_global_flag = APDC_sd_independent_world_v2 } every_country = { country_event = { id = APDC_sd.1 } } } }
+ on_daily_GER = { effect = { if = { limit = { NOT = { has_global_flag = APDC_sd_independent_world_v2 } } clear_array = global.APDC_sd_active_states set_global_flag = APDC_sd_independent_world_v2 } every_country = { country_event = { id = APDC_sd.1 } } APDC_sd_prune_states = yes } }
+}

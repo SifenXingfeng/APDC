@@ -186,7 +186,7 @@ def audit():
         if pid==13158:affected_model.append({'line':i,'kind':kind,'state':sid})
     assert not affected_model,('moved province carries model',affected_model)
     assert not bad_rows,('bad seven-column models',bad_rows)
-    special_missing=[(sid,k) for sid in states for k in ['APDC_medical_center','GFCC_area_Pollution_spawn'] if slots[sid,k]<1];assert not special_missing
+    special_missing=[(sid,k) for sid in states for k in ['APDC_purification_tower'] if slots[sid,k]<1];assert not special_missing
     # Existing coastal/model placement discrepancies are recorded, not blindly relocated.
     warnings['model_coordinate_land_mismatches']=model_issues
     # Check supply/rail IDs and their actual geometric adjacency, including engine adjacencies.

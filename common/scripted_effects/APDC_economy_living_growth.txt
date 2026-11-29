@@ -1,0 +1,66 @@
+# Population is measured in millions. Welfare effects add progress points.
+APDC_eco_ensure_living_population = {
+if = { limit = { OR = { NOT = { has_variable = APDC_eco_living_cached_population } NOT = { check_variable = { APDC_eco_living_cached_population = APDC_eco_population_m } } NOT = { check_variable = { APDC_eco_living_population_reference_m = 100 } } } }
+set_variable = { APDC_eco_living_population_reference_m = 100 }
+set_variable = { APDC_eco_living_cached_population = APDC_eco_population_m }
+set_variable = { APDC_eco_living_population_scale = APDC_eco_population_m }
+multiply_variable = { APDC_eco_living_population_scale = 0.01 }
+set_variable = { APDC_eco_living_population_base = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_population_base = 0.5 }
+set_variable = { APDC_eco_living_population_display = APDC_eco_population_m }
+set_variable = { APDC_eco_living_population_display_unit = 2 }
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_living_population_display < 1000000 } } NOT = { check_variable = { APDC_eco_living_population_display > -1000000 } } } check_variable = { APDC_eco_living_population_display_unit < 10 } }
+multiply_variable = { APDC_eco_living_population_display = 0.00001 }
+multiply_variable = { APDC_eco_living_population_display = 0.1 }
+add_to_variable = { APDC_eco_living_population_display_unit = 2 }
+}
+while_loop_effect = {
+limit = { OR = { NOT = { check_variable = { APDC_eco_living_population_display < 1000 } } NOT = { check_variable = { APDC_eco_living_population_display > -1000 } } } check_variable = { APDC_eco_living_population_display_unit < 11 } }
+multiply_variable = { APDC_eco_living_population_display = 0.001 }
+add_to_variable = { APDC_eco_living_population_display_unit = 1 }
+}
+while_loop_effect = {
+limit = { check_variable = { APDC_eco_living_population_display < 1 } check_variable = { APDC_eco_living_population_display > -1 } NOT = { check_variable = { APDC_eco_living_population_display = 0 } } check_variable = { APDC_eco_living_population_display_unit > 0 } }
+multiply_variable = { APDC_eco_living_population_display = 1000 }
+subtract_from_variable = { APDC_eco_living_population_display_unit = 1 }
+}
+if = { limit = { check_variable = { APDC_eco_living_population_display = 0 } }
+set_variable = { APDC_eco_living_population_display_unit = 0 }
+}
+set_variable = { APDC_eco_living_rate_loss4000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_loss4000 = -0.4 }
+set_variable = { APDC_eco_living_rate_loss2000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_loss2000 = -0.2 }
+set_variable = { APDC_eco_living_rate_loss1000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_loss1000 = -0.1 }
+set_variable = { APDC_eco_living_rate_gain1000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_gain1000 = 0.1 }
+set_variable = { APDC_eco_living_rate_gain2000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_gain2000 = 0.2 }
+set_variable = { APDC_eco_living_rate_gain4000 = APDC_eco_living_population_scale }
+multiply_variable = { APDC_eco_living_rate_gain4000 = 0.4 }
+
+}
+
+}
+APDC_eco_update_living_growth = {
+APDC_eco_ensure_living_population = yes
+set_variable = { APDC_eco_living_food_shortage = APDC_eco_food_penalty }
+multiply_variable = { APDC_eco_living_food_shortage = 10 }
+multiply_variable = { APDC_eco_living_food_shortage = APDC_eco_living_population_scale }
+set_variable = { APDC_eco_food_change = modifier@APDC_eco_food_weekly }
+multiply_variable = { APDC_eco_food_change = APDC_eco_living_population_scale }
+add_to_variable = { APDC_eco_food_change = APDC_eco_living_food_shortage }
+subtract_from_variable = { APDC_eco_food_change = APDC_eco_living_population_base }
+add_to_variable = { APDC_eco_food_change = APDC_eco_food_building_gain }
+set_variable = { APDC_eco_education_change = modifier@APDC_eco_education_weekly }
+multiply_variable = { APDC_eco_education_change = APDC_eco_living_population_scale }
+subtract_from_variable = { APDC_eco_education_change = APDC_eco_living_population_base }
+add_to_variable = { APDC_eco_education_change = APDC_eco_education_building_gain }
+set_variable = { APDC_eco_medical_change = modifier@APDC_eco_medical_weekly }
+multiply_variable = { APDC_eco_medical_change = APDC_eco_living_population_scale }
+subtract_from_variable = { APDC_eco_medical_change = APDC_eco_living_population_base }
+add_to_variable = { APDC_eco_medical_change = APDC_eco_medical_building_gain }
+
+}

@@ -1,0 +1,9 @@
+on_actions = {
+ on_startup = { effect = { GER = { APDC_pollution_initialize = yes APDC_cloud_restore = yes } } }
+ on_daily_GER = { effect = {
+  if = { limit = { has_global_flag = APDC_pollution_ready_v1 }
+   if = { limit = { NOT = { check_variable = { global.APDC_cloud_schema = 4 } } } APDC_cloud_restore = yes }
+   else = { APDC_cloud_reassert_cached = yes }
+  }
+ } }
+}

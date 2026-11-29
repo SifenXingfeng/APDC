@@ -1,12 +1,13 @@
 state = {
 	id = 369
 	name = "STATE_369"
-	manpower = 2614588
+	manpower = 3431464
 	resources = {
 		coal = 56
 	}
-	state_category = city
+	state_category = large_city
 	history = {
+		add_extra_state_shared_building_slots = 33
 		owner = USA
 		controller = USA
 		add_core_of = USA
@@ -23,11 +24,22 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 5
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 1
+			APDC_military_industrial_complex = 1
+			arms_factory = 2
 			infrastructure = 3
 			industrial_complex = 3
 			air_base = 4
+			APDC_isolation_wall = 4
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1445
 		1582

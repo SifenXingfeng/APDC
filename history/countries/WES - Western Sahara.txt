@@ -3,23 +3,51 @@ set_technology = { APDC_land_units_bootstrap = 1 }
 # Shared empty OOB preserves startup initialization until a country OOB is authored.
 set_oob = "APDC_empty"
 
-capital = 699 # Saguia el-Hamra
+capital = 699 # Rio de Oro
 
 set_convoys = 20
 
 set_politics = {
-	ruling_party = dictatorship
+	ruling_party = social_democracy
 	last_election = "2058.1.1"
 	election_frequency = 48
 	elections_allowed = no
 }
 
-set_popularities = {
-	liberalism = 25
-	fascism = 20
-	communism = 5
-	dictatorship = 50
-}
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 14 social_democracy = 65 conservatism = 19 liberalism = 0 authoritarianism = 0 dictatorship = 2 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_socialism_to_governing_coalition = yes
+APDC_add_social_democracy_to_governing_coalition = yes
+APDC_add_conservatism_to_governing_coalition = yes
+APDC_set_economic_system_traditional_agriculture = yes
+recruit_character = WES_APDC_2060_3e5b8093b3f5
+promote_character = { character = WES_APDC_2060_3e5b8093b3f5 ideology = left_nationalism }
+set_variable = { APDC_document_party_leader_socialism = token:WES_APDC_2060_3e5b8093b3f5 }
+recruit_character = WES_APDC_2060_f1e171678893
+promote_character = { character = WES_APDC_2060_f1e171678893 ideology = democratic_socialism }
+set_variable = { APDC_document_party_leader_social_democracy = token:WES_APDC_2060_f1e171678893 }
+recruit_character = WES_APDC_2060_f7851695e631
+promote_character = { character = WES_APDC_2060_f7851695e631 ideology = middle_way }
+set_variable = { APDC_document_party_leader_conservatism = token:WES_APDC_2060_f7851695e631 }
+recruit_character = WES_APDC_2060_348b7098aead
+promote_character = { character = WES_APDC_2060_348b7098aead ideology = theocracy }
+set_variable = { APDC_document_party_leader_dictatorship = token:WES_APDC_2060_348b7098aead }
+promote_character = { character = WES_APDC_2060_f1e171678893 ideology = democratic_socialism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

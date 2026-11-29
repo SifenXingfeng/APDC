@@ -9,11 +9,12 @@ state = {
 		11322
 		14572
 	}
-	manpower = 405951
+	manpower = 1379161
 	buildings_max_level_factor = 1
-	state_category = town
+	state_category = city
 	local_supplies = 5
 	history = {
+		add_extra_state_shared_building_slots = 28
 		owner = SOV
 		controller = SOV
 		add_core_of = SOV
@@ -26,9 +27,17 @@ state = {
 			3
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_eco_private_civ = 1
+			arms_factory = 2
+			industrial_complex = 1
 			infrastructure = 3
 			air_base = 5
 		}
 		set_state_flag = GDP_regions_belarus
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 }

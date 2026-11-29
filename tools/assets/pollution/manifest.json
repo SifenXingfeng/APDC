@@ -1,0 +1,60 @@
+{
+  "save_sha256": "90fe83657df434ca4eb688156166fcf17cd11fb76eb1c482cd3a47ef1baed5b5",
+  "save_name": "wuranqu.hoi4",
+  "state_count": 1701,
+  "sea_steps": "strategic_region",
+  "same_state_both_endpoints": "arithmetic_mean",
+  "missing_endpoint": "same_gradient_peers",
+  "max_neighbors": 13,
+  "inputs": {
+    "map/provinces.bmp": "c675d71a7275532459afab7ee545fe2be08add90eb17d12f3f4103e76f307d71",
+    "map/definition.csv": "8522a134af1c97d5954586e7789f8c36636e8abafb11c24dd4244ab42ab15a9b",
+    "map/adjacencies.csv": "ecccb37072b9fc896d4f5c76697fa2905fd4d31ca98c9b9eeb34853184e56ca8"
+  },
+  "art_sha256": {
+    "state_background.png": "efca7113e3d8276f15427114ae56775f99a28d42c1e1b634f8366f758a9de859",
+    "向右移动.png": "2b0b100caa1f735ff8928bd975f25c1eed6014a1e773126d3857116fb520d668",
+    "向左移动.png": "0c138ca9f4e508d873391e8588ce77abb900bdf33c472c1079efb73584887dd2",
+    "污染条.png": "ae48997bf5703a60eb6a9b628e3e5ced1fc5cf6fd07f222fd8d055ec80d64cab",
+    "污染条卡扣.png": "9eec1748b2647c01da6a4cd02ec1b01271e1e0700affbe628b402eb4616030fb",
+    "黑区污染条.png": "09fbd492807dd8a61303c108591dbe474bd38d8e516a39136494808cf920ea6b",
+    "mapmode_deselected.png": "4fd8bb73ed5271592c774ffda3bd70ad932956ac9fad547dd96a7602fc183947",
+    "mapmode_selected.png": "78aabf538a4bdd2955699591bda335a199fe54f6d6313924d365be8e372f5df3",
+    "status_placeholder.png": "dec3bb80bc56e75e3620a4ff2785f8e98b1dda638141bde426816e113ae9de3a"
+  },
+  "counts": {
+    "white": 909,
+    "yellow": 223,
+    "green": 470,
+    "red": 88,
+    "black": 11
+  },
+  "vanilla_placeholders": {
+    "status_placeholder.png": "base-game idea_civilian_economy.dds resized to 64x64",
+    "mapmode_selected.png": "base-game selected-small mapmode strip, resistance frame",
+    "mapmode_deselected.png": "base-game deselected-small mapmode strip, resistance frame"
+  },
+  "diffusion_fraction": 0.02,
+  "gradient_endpoints": {
+    "red": [
+      100.0,
+      45.0
+    ],
+    "yellow": [
+      37.5,
+      12.5
+    ],
+    "green_rings": {
+      "1": 7.5,
+      "2": 5.0,
+      "3": 2.5
+    },
+    "white_from_ring": 4
+  },
+  "red_gradient": {
+    "inner_anchor": "black_zone",
+    "outer_anchor": "red_touching_yellow",
+    "outer_anchor_takes_priority": true,
+    "mixed_land_sea": true
+  }
+}

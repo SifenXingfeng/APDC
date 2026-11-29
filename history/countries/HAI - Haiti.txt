@@ -28,40 +28,60 @@ set_politics = {
 
 
 
-set_popularities = {
-	communism = 9
-	socialism = 8
-	social_democracy = 4
-	conservatism = 15
-	liberalism = 15
-	authoritarianism = 12
-	dictatorship = 12
-	fascism = 15
-	fundamentalism = 10
-}
+
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 recruit_character = HAI_APDC_doc_fc1c4c57dde2
-promote_character = { character = HAI_general_toussaint ideology = bolivarianism }
-promote_character = { character = HAI_APDC_doc_fc1c4c57dde2 ideology = left_agrarianism }
-promote_character = { character = HAI_boss_henri ideology = oligarchic_liberalism }
-promote_character = { character = HAI_kingpin_damballa ideology = anarcho_capitalism }
-promote_character = { character = HAI_shamar_ingel ideology = transitional_government }
-promote_character = { character = HAI_robert_ivan ideology = military_state }
-promote_character = { character = HAI_chef_ogun ideology = criminal_state }
-promote_character = { character = HAI_duvalier_iii ideology = esoteric_theocracy }
+
+
+
+
+
+
+
+
 APDC_set_economic_system_state_guided = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = authoritarianism }
+set_popularities = { communism = 9 socialism = 8 social_democracy = 4 conservatism = 15 liberalism = 15 authoritarianism = 12 dictatorship = 12 fascism = 15 fundamentalism = 10 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
+APDC_add_social_democracy_to_governing_coalition = yes
 APDC_add_authoritarianism_to_governing_coalition = yes
 APDC_add_dictatorship_to_governing_coalition = yes
-APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_state_guided = yes
+promote_character = { character = HAI_mirlande_dieudonne ideology = military_political_communism }
+set_variable = { APDC_document_party_leader_communism = token:HAI_mirlande_dieudonne }
+promote_character = { character = HAI_general_toussaint ideology = bolivarianism }
 set_variable = { APDC_document_party_leader_socialism = token:HAI_general_toussaint }
+promote_character = { character = HAI_APDC_doc_fc1c4c57dde2 ideology = left_agrarianism }
 set_variable = { APDC_document_party_leader_social_democracy = token:HAI_APDC_doc_fc1c4c57dde2 }
+promote_character = { character = HAI_boss_henri ideology = oligarchic_liberalism }
 set_variable = { APDC_document_party_leader_conservatism = token:HAI_boss_henri }
+promote_character = { character = HAI_kingpin_damballa ideology = anarcho_capitalism }
 set_variable = { APDC_document_party_leader_liberalism = token:HAI_kingpin_damballa }
+promote_character = { character = HAI_shamar_ingel ideology = transitional_government }
 set_variable = { APDC_document_party_leader_authoritarianism = token:HAI_shamar_ingel }
+promote_character = { character = HAI_robert_ivan ideology = military_state }
 set_variable = { APDC_document_party_leader_dictatorship = token:HAI_robert_ivan }
+promote_character = { character = HAI_chef_ogun ideology = criminal_state }
 set_variable = { APDC_document_party_leader_fascism = token:HAI_chef_ogun }
+promote_character = { character = HAI_duvalier_iii ideology = esoteric_theocracy }
 set_variable = { APDC_document_party_leader_fundamentalism = token:HAI_duvalier_iii }
+promote_character = { character = HAI_shamar_ingel ideology = transitional_government }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

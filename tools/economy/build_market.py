@@ -217,7 +217,7 @@ add_to_array = {{ array = APDC_eco_trade_amounts value = APDC_eco_ui_trade_amoun
 
     s += effect('apply_current_trade', assign(P+'supply_m',
         '{ value = '+P+'domestic_m add = '+P+'extra_input subtract = '+P+'extra_output add = '+P+'imports_m subtract = '+P+'exports_m max = 0 multiply = '+P+'distribution }')+
-        'APDC_eco_calculate_gap = yes\n')
+        'APDC_eco_calculate_gap = yes\nAPDC_eco_apply_plunder = yes\n')
     s += effect('validate_world_trade', choose('validate_market'))
     s += effect('render_trade', 'clear_array = APDC_eco_trade_partners\nclear_array = APDC_eco_trade_amounts\n'+choose('render_trade'))
     s += effect('clear_world_market', 'set_global_flag = APDC_eco_market_requested\n')

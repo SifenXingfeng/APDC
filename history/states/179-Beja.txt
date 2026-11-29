@@ -10,15 +10,26 @@ state = {
 			2
 		}
 		buildings = {
+			industrial_infrastructure = 1
+			APDC_agricultural_park = 2
+			APDC_eco_private_civ = 1
+			APDC_eco_private_mil = 1
+			APDC_purification_tower = 1
+			arms_factory = 1
+			dockyard = 2
 			infrastructure = 3
 			industrial_complex = 3
 			3790 = {
 				naval_base = 2
 			}
 		}
-		add_extra_state_shared_building_slots = 1
+		add_extra_state_shared_building_slots = 28
 		set_state_flag = GDP_regions_portugal
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		970
 		980
@@ -30,8 +41,8 @@ state = {
 		9765
 		9819
 	}
-	manpower = 777895
+	manpower = 1456044
 	buildings_max_level_factor = 1.000
-	state_category = rural
+	state_category = city
 	local_supplies = 0.0
 }

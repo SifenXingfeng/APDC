@@ -2,8 +2,24 @@
 import json,re
 from common import *
 from build_data import TRACKS, LAWS, build as build_data
+from law_rules import CENTRAL_PLANNING, PLANNED_DISTRIBUTION, eligible as law_eligible, start_cooldown, calendar_effect, install_native_cooldowns
+from living_growth import ENSURE as ENSURE_LIVING_POPULATION, REFRESH as REFRESH_LIVING_GROWTH, TRACKS as LIVING_TRACKS, runtime as living_growth_runtime
+from economy_progress import POLITICAL_TRACKS, PROGRESS_SCALE
+
+sys.path.insert(0, str(ROOT / 'tools'))
+from shared_building_catalog import PRIVATE_ICON_FRAMES
+from state_category_modifiers import DEVELOPMENT_TIERS
 
 P='APDC_eco_'
+POLITICAL_LEVELS = tuple(level * PROGRESS_SCALE for level in (0, 4, 6, 8, 12))
+ECONOMIC_LEVELS = tuple(level * PROGRESS_SCALE for level in (0, 2, 4, 6, 8))
+DEVELOPMENT_SCALE_FLAG = P + 'development_scale_v4'
+OPENING_DATE = 'date > 2059.12.31 date < 2060.1.2'
+PRC_OPENING_SUPPLY = (OPENING_DATE +
+                      ' tag = PRC has_idea = APDC_economic_system_decentralized_planning_idea')
+COG_OPENING_SUPPLY = OPENING_DATE + ' tag = COG'
+
+
 def effect(name,s): return block(P+name,s)
 def var(name): return P+name
 def mod(name): return 'modifier@'+P+name
@@ -11,6 +27,22 @@ def lim(n,minimum=0,maximum=None):
  return 'clamp_variable = { var = '+var(n)+f' min = {minimum}'+(f' max = {maximum}' if maximum is not None else '')+' }\n'
 def add(n,v): return f'add_to_variable = {{ {var(n)} = {v} }}\n'
 def mcalc(n,base,m): return calc(n,base,('multiply','{ value = '+mod(m)+' add = 1 max = 0 }'))
+
+
+def development_scale_upgrade():
+ progress = ''
+ for key,*_ in TRACKS:
+  progress += f'multiply_variable = {{ {var(key)} = {PROGRESS_SCALE} }}\n'
+  gain = var(key + '_building_gain')
+  progress += cond('has_variable = ' + gain, f'multiply_variable = {{ {gain} = {PROGRESS_SCALE} }}\n')
+ progress += 'clear_variable = APDC_eco_living_cached_population\n'
+ progress += 'set_country_flag = ' + DEVELOPMENT_SCALE_FLAG + '\n'
+ return cond('NOT = { has_country_flag = ' + DEVELOPMENT_SCALE_FLAG + ' }', progress)
+
+
+def ensure_development_scale():
+ return cond('NOT = { has_country_flag = ' + DEVELOPMENT_SCALE_FLAG + ' }',
+             'APDC_eco_migrate_development_scale = yes\n')
 
 def build_migration():
  """Only replace modifier keys, leaving country-specific scripts and values intact."""
@@ -85,25 +117,27 @@ def build_migration():
   'NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE = 0\n'
   'NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0\n')
  write('common/buildings/APDC_economy_buildings.txt',block('buildings',
-  ''.join(block(P+'private_'+k,f'base_cost = {cost}\nicon_frame = {icon}\nvalue = {val}\nhide_if_missing_tech = yes\nlevel_cap = {{ shares_slots = yes state_max = 50 }}')
-  for k,cost,icon,val in [('civ',10800,1,5),('mil',7200,2,8)])))
- write('common/dynamic_modifiers/APDC_economy_dynamic_modifiers.txt',block(P+'allocation',
-  'enable = { has_country_flag = APDC_eco_initialized }\n'
-  'civilian_factory_use = APDC_eco_public_civ\nconsumer_goods_expected_value = -1\n'))
+  ''.join(block(P+'private_'+k,f'base_cost = {cost}\nicon_frame = {PRIVATE_ICON_FRAMES[k]}\nvalue = {val}\nis_buildable = no\nhide_if_missing_tech = yes\nlevel_cap = {{ shares_slots = yes state_max = 50 }}')
+  for k,cost,val in [('civ',10800,5),('mil',7200,8)])))
+ from native_allocation import build as build_native_allocation
+ build_native_allocation()
  (WORK/'modifier_migration.json').write_text(json.dumps(changed,ensure_ascii=False,indent=2),encoding='utf-8')
  compatibility_file.write_text(json.dumps(compatibility,ensure_ascii=False,indent=2),'utf-8')
 
 def build_laws(data):
  s=''
  s+=effect('is_planned_placeholder','') if False else ''
- triggers=block(P+'is_planned','OR = { has_idea = APDC_economic_system_decentralized_planning_idea has_idea = APDC_economic_system_central_planning_idea }')
- triggers+=block(P+'disallows_private','has_idea = APDC_economic_system_central_planning_idea')
- s+=effect('change_law',cond('has_country_flag = APDC_eco_initialized '+check('selected_group','>','0')+' has_political_power > 149 '+check('cash_m','>=',0),
+ triggers=block(P+'is_planned',PLANNED_DISTRIBUTION)
+ triggers+=block(P+'disallows_private',CENTRAL_PLANNING)
+ triggers+=block(P+'can_acquire_private','NOT = { has_country_flag = APDC_eco_private_acquisition_forbidden }')
+ triggers+=block(P+'can_plunder_private','has_country_flag = APDC_eco_private_plunder_allowed')
+ s+=calendar_effect()
+ s+=effect('change_law',cond('has_country_flag = APDC_eco_initialized '+check('selected_group','>','0')+' NOT = { has_political_power < 150 }',
   ''.join(cond(check('selected_group','=',i),
    ''.join(cond(check('requested_law','=',j)+' NOT = { has_idea = '+P+key+'_'+str(j)+' } '+
-     ((P+'is_planned = yes') if key=='distribution' and j==5 else (P+'is_planned = no') if key=='distribution' else ''),
+     law_eligible(key,j),
     'add_political_power = -150\n'+''.join('remove_ideas = '+P+key+'_'+str(k)+'\n' for k in range(1,6))+
-    'add_ideas = '+P+key+'_'+str(j)+'\nAPDC_eco_refresh_policies = yes\nAPDC_eco_refresh_current_supply = yes\nAPDC_eco_calculate_budget = yes\n') for j in range(1,6)))
+    'add_ideas = '+P+key+'_'+str(j)+'\n'+start_cooldown(key)+'APDC_eco_refresh_policies = yes\nAPDC_eco_refresh_current_supply = yes\nAPDC_eco_calculate_budget = yes\n') for j in range(1,6)))
    for i,(key,*_) in enumerate(LAWS,1))))
  # Derived values read the *aggregate* modifier, so ideas, focuses and events stack.
  # Formulas already read the aggregate modifier directly. Do not also copy
@@ -126,15 +160,53 @@ def build_laws(data):
   'APDC_eco_refresh_policies = yes\n'))
  # Each automatic track replaces the former political-law slot; lower welfare
  # tiers have the same authoritative native/custom modifier path as all other laws.
- trackbody=''
+ conversion=''
+ for key in POLITICAL_TRACKS:
+  conversion+=cond(check(key,'<',2),calc(key,var(key),('subtract',1),('multiply',2)),
+                   cond(check(key,'>',4),calc(key,var(key),('subtract',4),('multiply',2),('add',4))))
+ migration=cond('NOT = { has_country_flag = APDC_eco_development_scale_v2 }',
+  conversion+'set_country_flag = APDC_eco_development_scale_v2\n')
+ # Keep each saved tier, fractional progress and reserve when widening the
+ # scale. Welfare's former first-tier origin was 1; the new origin is 0.
+ conversion=''
  for key,*_ in TRACKS:
-  trackbody+=lim(key,1,5)
-  for j in range(1,6):
-   trackbody+=cond(check(key,'>=',j)+((' '+check(key,'<',j+1)) if j<5 else '')+' NOT = { has_idea = '+P+key+'_'+str(j)+' }',
+  operations=[] if key in POLITICAL_TRACKS else [('subtract',1)]
+  conversion+=calc(key,var(key),*operations,('multiply',2))
+ migration+=cond('NOT = { has_country_flag = APDC_eco_development_scale_v3 }',
+  conversion+'set_country_flag = APDC_eco_development_scale_v3\n')
+ s+=effect('migrate_development_scale',migration+development_scale_upgrade())
+ trackbody='APDC_eco_migrate_development_scale = yes\n'
+ for key,*_ in TRACKS:
+  political=key in POLITICAL_TRACKS
+  levels=POLITICAL_LEVELS if political else ECONOMIC_LEVELS
+  reserve=(4 if political else 2)*PROGRESS_SCALE
+  trackbody+=lim(key,levels[0],levels[-1]+reserve)
+  for j, level in enumerate(levels,1):
+   trackbody+=cond(check(key,'>=',level)+((' '+check(key,'<',levels[j])) if j<5 else '')+' NOT = { has_idea = '+P+key+'_'+str(j)+' }',
     ''.join('remove_ideas = '+P+key+'_'+str(k)+'\n' for k in range(1,6))+'add_ideas = '+P+key+'_'+str(j)+'\n')
  s+=effect('sync_development',trackbody)
  write('common/scripted_triggers/APDC_economy_triggers.txt',triggers)
  return s
+
+def opening_development():
+ tracks = tuple(key for key, *_ in TRACKS)
+ source = Path(__file__).with_name('opening_progress.json')
+ data = json.loads(source.read_text('utf-8'))
+ if tuple(data['tracks']) != tracks:
+  raise ValueError(f'Opening progress track order must be {tracks}')
+ branches = []
+ for tag, values in sorted(data['countries'].items()):
+  if not re.fullmatch(r'[A-Z0-9]{3}', tag) or len(values) != len(tracks):
+   raise ValueError(f'Invalid opening development profile for {tag}')
+  for key, value in zip(tracks, values):
+   highest = POLITICAL_LEVELS[-1] if key in POLITICAL_TRACKS else ECONOMIC_LEVELS[-1]
+   if type(value) not in (int, float) or not 0 <= value < highest:
+    raise ValueError(f'{tag} {key} must start below the highest level, got {value}')
+  branch = 'if' if not branches else 'else_if'
+  assignments = ''.join(setv(key, value) for key, value in zip(tracks, values))
+  branches.append(block(branch, f'limit = {{ tag = {tag} }}\n' + assignments.rstrip()))
+ return cond(OPENING_DATE, ''.join(branches))
+
 
 def build_initialize():
  old=[]
@@ -144,28 +216,43 @@ def build_initialize():
    for idea in category.children:
     if idea.value is None: old.append(idea.key)
  b=cond('NOT = { APDC_has_economic_system = yes }','APDC_assign_initial_economic_system = yes\n')+''.join('remove_ideas = '+x+'\n' for x in old)
- b+=setv('society',3)+setv('science',3)+setv('defense',3)+setv('food',3)+setv('education',3)+setv('medical',3)
+ initial=lambda tier: ''.join(setv(k,(POLITICAL_LEVELS if k in POLITICAL_TRACKS else ECONOMIC_LEVELS)[tier-1]) for k,*_ in TRACKS)
+ b+=initial(3)
  b+=cond('OR = { tag = GER tag = SOV tag = USA tag = JAP tag = ENG tag = FRA tag = LLU tag = CAN tag = AST tag = KOR tag = SWE tag = NOR tag = FIN tag = SWI }',
-  ''.join(setv(k,4) for k in ['society','science','defense','food','education','medical']))
+  initial(4))
  b+=cond('OR = { tag = AFG tag = SOM tag = CHA tag = NGR tag = CAR tag = SSD tag = MRT }',
-  ''.join(setv(k,2) for k in ['society','science','defense','food','education','medical']))
+  initial(2))
+ b+=opening_development()
  b+= ''.join('add_ideas = '+P+k+'_'+str(3 if k in ['tax','food_spending','education_spending','medical_spending','development','research','military','consumption'] else 1)+'\n' for k,*_ in LAWS)
+ # Balanced Market offsets the opening supply loss in the ordinary formula.
+ b+=cond(PRC_OPENING_SUPPLY,
+          'remove_ideas = APDC_eco_distribution_1\nadd_ideas = APDC_eco_distribution_3\n')
+ b+=cond(COG_OPENING_SUPPLY,
+          'remove_ideas = APDC_eco_distribution_1\nadd_ideas = APDC_eco_distribution_3\n'
+          'remove_ideas = APDC_eco_investment_1\nadd_ideas = APDC_eco_investment_3\n')
  b+=setv('cash_m',0)+setv('cash_k',0)+setv('public_civ',0)+setv('research_slot_applied',0)+setv('last_civ_capacity',0)
  for k in ['extra_input','extra_output','civ_progress','mil_progress','day_ticks','week_ticks']: b+=setv(k,0)
- b+='set_country_flag = APDC_eco_initialized\nadd_dynamic_modifier = { modifier = APDC_eco_allocation }\n'
+ b+='set_country_flag = APDC_eco_initialized\nset_country_flag = APDC_eco_development_scale_v2\nset_country_flag = APDC_eco_development_scale_v3\nset_country_flag = '+DEVELOPMENT_SCALE_FLAG+'\nadd_dynamic_modifier = { modifier = APDC_eco_allocation }\n'
  b+='APDC_eco_sync_development = yes\nAPDC_eco_refresh_policies = yes\n'
- # Test opening stock is explicit and recorded. Existing state factories stay intact.
- b+='every_controlled_state = {\n'+cond('is_owned_by = PREV',
-  'set_temp_variable = { APDC_eco_seed_civ = non_damaged_building_level@industrial_complex }\n'
-  'set_temp_variable = { APDC_eco_seed_mil = non_damaged_building_level@arms_factory }\n'
-  'divide_temp_variable = { APDC_eco_seed_civ = 3 }\ndivide_temp_variable = { APDC_eco_seed_mil = 3 }\n'
-  'round_temp_variable = APDC_eco_seed_civ\nround_temp_variable = APDC_eco_seed_mil\n'
-  'if = { limit = { check_variable = { APDC_eco_seed_civ > 0 } free_building_slots = { building = APDC_eco_private_civ size > 0 } } add_building_construction = { type = APDC_eco_private_civ level = 1 instant_build = yes } }\n'
-  'if = { limit = { check_variable = { APDC_eco_seed_mil > 0 } free_building_slots = { building = APDC_eco_private_mil size > 0 } } add_building_construction = { type = APDC_eco_private_mil level = 1 instant_build = yes } }')+'}\n'
+ # The 2060 stock is fully defined in state history.
  b+='APDC_eco_calculate_country = yes\n'+cond(check('goods_per_civ_m','>',0),calc('public_civ',var('demand_m'),('divide',var('goods_per_civ_m')),('subtract',var('private_civ')),('max',0),('min',var('public_available')),('round','down')))
+ # Budget for 78% of opening demand after the ordinary 60% floor and China's
+ # +10 points from Balanced Market. The native reservation stays editable.
+ b+=cond(PRC_OPENING_SUPPLY+' '+check('goods_per_civ_m','>',0),
+          'set_temp_variable = { APDC_eco_opening_prc_consumer = APDC_eco_demand_m }\n'
+          'multiply_temp_variable = { APDC_eco_opening_prc_consumer = 0.78 }\n'
+          'divide_temp_variable = { APDC_eco_opening_prc_consumer = 0.70 }\n'
+          'divide_temp_variable = { APDC_eco_opening_prc_consumer = APDC_eco_goods_per_civ_m }\n'
+          'subtract_from_temp_variable = { APDC_eco_opening_prc_consumer = APDC_eco_private_civ }\n'
+          'clamp_temp_variable = { var = APDC_eco_opening_prc_consumer min = APDC_eco_public_civ }\n'
+          'round_temp_variable = APDC_eco_opening_prc_consumer\n'
+          'clamp_temp_variable = { var = APDC_eco_opening_prc_consumer max = APDC_eco_public_available }\n'
+          'set_variable = { APDC_eco_public_civ = APDC_eco_opening_prc_consumer }\n')
  b+='APDC_eco_calculate_country = yes\nAPDC_eco_calculate_budget = yes\n'
- b+=calc('cash_m',var('population_m'),('multiply',20),('add',100),('round','down'))
- b+='APDC_eco_assign_validation_cohort = yes\nAPDC_eco_refresh_equipment = yes\nAPDC_eco_reconcile_planned = yes\n'
+ b+=calc('cash_m',var('population_m'),('multiply',10),('add',100),('round','down'))
+ b+='APDC_eco_assign_validation_cohort = yes\nAPDC_eco_refresh_equipment = yes\n'
+ b+=cond('OR = { date > 2060.1.1 has_global_flag = apdc_parl_bootstrapped }',
+         'APDC_eco_reconcile_planned = yes\n')
  return effect('initialize_country',cond('NOT = { has_country_flag = APDC_eco_initialized }',b))
 
 def adapt_system_api():
@@ -188,12 +275,10 @@ def build_country():
   b+=f'add_to_variable = {{ PREV.APDC_eco_private_{k} = APDC_eco_state_private }}\n'
  b+='}\nset_country_flag = { flag = APDC_eco_statistics_today value = 1 days = 1 }\n'
  statistics=effect('collect_country_statistics',b)
- statistics+=effect('ensure_country_statistics',cond('NOT = { has_country_flag = APDC_eco_statistics_today }','APDC_eco_collect_country_statistics = yes\n'))
+ statistics+=effect('ensure_country_statistics',cond('NOT = { has_country_flag = APDC_eco_statistics_today }','APDC_eco_collect_country_statistics = yes\n')+ENSURE_LIVING_POPULATION)
  # Daily totals remain exact, including damage and population changes; local
  # UI actions reuse today's rollup. Construction/control changes invalidate it.
- b='APDC_eco_ensure_country_statistics = yes\n'
- b+=calc('public_available','num_of_civilian_factories_available_for_projects',('add',var('public_civ')),('min','num_of_civilian_factories'),('max',0),('round','down'))
- b+='clamp_variable = { var = APDC_eco_public_civ min = 0 max = APDC_eco_public_available }\n'
+ b='APDC_eco_ensure_country_statistics = yes\nAPDC_eco_sync_public_allocation = yes\n'
  b+=calc('demand_m',mod('population_factor'),('add',1),('max',0),('multiply',var('population_base')),('multiply',var('population_m')))
  b+=calc('goods_per_civ_m',mod('civ_goods'),('multiply','{ value = modifier@industrial_capacity_factory add = 1 max = 0 }'),('multiply','{ value = '+mod('goods_output_factor')+' add = 1 max = 0 }'))
  b+=calc('domestic_m',var('public_civ'),('add',var('private_civ')),('multiply',var('goods_per_civ_m')))
@@ -208,7 +293,7 @@ def build_country():
   calc('export_target_m',var('supply_m'),('subtract',var('demand_m')),('multiply',var('trade_freedom'))))
  # Local actions reuse the active trade plan. Only a completed weekly plan
  # changes partners; daily validation can reduce or cancel existing flows.
- refresh='APDC_eco_calculate_country = yes\n'+calc('supply_m',var('domestic_m'),('add',var('extra_input')),('subtract',var('extra_output')),('add',var('imports_m')),('subtract',var('exports_m')),('max',0),('multiply',var('distribution')))+'APDC_eco_calculate_gap = yes\n'
+ refresh='APDC_eco_calculate_country = yes\nAPDC_eco_apply_current_trade = yes\n'
  return statistics+effect('calculate_country',b)+effect('refresh_current_supply',refresh)
 
 def build_trade():
@@ -217,28 +302,104 @@ def build_trade():
  return ''
 
 
+def private_factory_completion(kind):
+ # The weights implement industrial status, development tier, then the matching complex.
+ score = P+'placement_score'
+ best = P+'placement_best'
+ ties = P+'placement_ties'
+ building = P+'private_'+kind
+ complex_type = 'APDC_'+{'civ':'civilian', 'mil':'military'}[kind]+'_industrial_complex'
+ limit = 'free_building_slots = { building = '+building+' size > 0 }'
+ assess = f'set_temp_variable = {{ {score} = 0 }}\n'
+ for tier, (_, categories) in enumerate(DEVELOPMENT_TIERS, 1):
+  tests = 'OR = { '+' '.join(f'has_state_category = {category}' for category in categories)+' }'
+  assess += block('if' if tier == 1 else 'else_if',
+                  f'limit = {{ {tests} }}\nset_temp_variable = {{ {score} = {tier * 2} }}\n')
+ assess += cond('check_variable = { APDC_spec_result = 3 }',
+                f'add_to_temp_variable = {{ {score} = 32 }}\n')
+ assess += cond(f'check_variable = {{ building_level@{complex_type} > 0 }}',
+                f'add_to_temp_variable = {{ {score} = 1 }}\n')
+ assess += cond(f'check_variable = {{ {score} > {best} }}',
+                f'set_temp_variable = {{ {best} = {score} }}\nclear_temp_array = {ties}\n')
+ assess += cond(f'check_variable = {{ {score} = {best} }}',
+                f'add_to_temp_array = {{ {ties} = THIS }}\n')
+ construct = f'add_building_construction = {{ type = {building} level = 1 instant_build = yes }}\n'
+ construct += 'PREV = { clr_country_flag = APDC_eco_statistics_today }\n'
+ construct += 'set_variable = { PREV.APDC_eco_build_done = 1 }\n'
+ return effect('complete_'+kind, setv('build_done',0)
+               +f'set_temp_variable = {{ {best} = -1 }}\nclear_temp_array = {ties}\n'
+               +block('every_controlled_state', f'limit = {{ {limit} }}\n'+assess)
+               +cond(f'check_variable = {{ {best} > -1 }}',
+                     block('random_scope_in_array', f'array = {ties}\n'+construct)))
+
+
 def build_growth():
  s=''
  b=setv('shortage',0)+setv('surplus',0)+setv('food_penalty',0)
  b+=cond(check('demand_m','>',0),calc('shortage',var('demand_m'),('subtract',var('supply_m')),('divide',var('demand_m')),('max',0))+calc('surplus',var('supply_m'),('subtract',var('demand_m')),('divide',var('demand_m')),('max',0)))
  b+=calc('food_penalty',var('shortage'),('min',1),('multiply',-.1))
  for kind in ['civ','mil']:
-  c=calc(kind+'_capacity',mod(kind+'_expansion_base'),('multiply','{ value = modifier@production_speed_buildings_factor add = modifier@production_speed_'+('industrial_complex' if kind=='civ' else 'arms_factory')+'_factor add = 1 max = 0 }'),
-   ('multiply','{ value = '+mod('private_'+kind+'_expansion_factor')+' add = 1 max = 0 }'),('multiply','{ value = APDC_eco_shortage add = 1 }'))
-  c+=calc(kind+'_velocity',var(kind+'_capacity'),('multiply',var('private_civ')),('add',5),('multiply',.5))
-  c+=cond(check('shortage','<=',.1)+' '+check('surplus','<=',.1),setv(kind+'_capacity',0)+setv(kind+'_velocity',0))
-  c+=cond(check('surplus','>',.1),setv(kind+'_capacity',0)+calc(kind+'_velocity',var('surplus'),('multiply',var('private_civ')),('multiply',-2.5)))
-  c+=cond(P+'disallows_private = yes',setv(kind+'_capacity',0)+setv(kind+'_velocity',0))
-  c+=cond(check(kind+'_velocity','>',0)+' NOT = { any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } } }',setv(kind+'_capacity',0)+setv(kind+'_velocity',0))
+  c=calc(kind+'_capacity_target',mod(kind+'_expansion_base'),('multiply','{ value = modifier@production_speed_buildings_factor add = modifier@production_speed_'+('industrial_complex' if kind=='civ' else 'arms_factory')+'_factor add = 1 max = 0 }'),
+   ('multiply','{ value = '+mod('private_'+kind+'_expansion_factor')+' add = 1 max = 0 }'),
+   ('multiply','{ value = APDC_eco_shortage add = 1 }'),('multiply',var('private_civ')),
+   ('add',5),('multiply',.5))
+  c+=cond(check('shortage','<=',.1)+' '+check('surplus','<=',.1),setv(kind+'_capacity_target',0))
+  c+=cond(check('surplus','>',.1),
+          calc(kind+'_capacity_target',var('surplus'),('multiply',var('private_civ')),('multiply',-2.5)))
+  c+=cond(P+'disallows_private = yes',setv(kind+'_capacity_target',0))
+  c+=cond(check(kind+'_capacity_target','>',0)+' NOT = { any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } } }',setv(kind+'_capacity_target',0))
   b+=c
- b+=setv('last_civ_capacity',var('civ_capacity'))
  s+=effect('calculate_gap',b)
+ # Supply entering this effect already includes trade, but never the last
+ # plunder. Normal construction is determined before deducting the new haul.
+ b=setv('plunder_input_m',0)+setv('plunder_velocity_malus',0)
+ b+=setv('civ_capacity_before_plunder',var('civ_capacity_target'))
+ b+=cond('has_country_flag = APDC_eco_plunder_active APDC_eco_can_plunder_private = no',
+         'clr_country_flag = APDC_eco_plunder_active\n')
+ b+=cond('has_country_flag = APDC_eco_plunder_active APDC_eco_can_plunder_private = yes '
+         +check('private_civ_raw','>',0)+' '+check('distribution','>',0)+' '+check('demand_m','>',var('supply_m')),
+         calc('plunder_input_m',var('demand_m'),('subtract',var('supply_m')),('divide',var('distribution')))
+         +calc('plunder_velocity_malus',var('plunder_input_m'),('multiply',-5))
+         +cond(check('plunder_input_m','>',0),add('civ_capacity_target',var('plunder_velocity_malus'))
+               +setv('supply_m',var('demand_m'))+setv('food_penalty',0)))
+ # Preserve existing saves' actual daily progress when migrating from the
+ # former per-factory parameter to total capacity. New countries start at
+ # their initial total target; subsequent refreshes update only the target.
+ migration=''
+ for kind in ['civ','mil']:
+  legacy=cond('has_variable = '+var(kind+'_capacity'),
+              cond(check(kind+'_capacity','>',0),
+                   calc(kind+'_capacity',var(kind+'_capacity'),('multiply',var('private_civ')),('add',5),('multiply',.5))),
+              setv(kind+'_capacity',var(kind+'_capacity_target')))
+  migration+=cond('has_variable = '+var(kind+'_velocity'),
+                  setv(kind+'_capacity',var(kind+'_velocity')),legacy)
+ b+=cond('NOT = { has_country_flag = APDC_eco_total_capacity_v1 }',
+         migration+'set_country_flag = APDC_eco_total_capacity_v1\n')
+ b+='APDC_eco_sync_construction_velocity = yes\n'
+ s+=effect('apply_plunder',b)
+ # Both signs are total daily progress. Multipliers belong to the target
+ # calculation, so they cannot amplify the weekly 1-point adjustment.
+ velocity=''
+ for kind in ['civ','mil']:
+  velocity+=setv(kind+'_velocity',var(kind+'_capacity'))
+  velocity+=cond(P+'disallows_private = yes',setv(kind+'_velocity',0))
+  velocity+=cond(check(kind+'_velocity','>',0)+' NOT = { any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } } }',
+                 setv(kind+'_velocity',0))
+ velocity+=setv('last_civ_capacity',var('civ_capacity'))
+ s+=effect('sync_construction_velocity',velocity)
+ step=''
+ for kind in ['civ','mil']:
+  step+=calc('capacity_step',var(kind+'_capacity_target'),('subtract',var(kind+'_capacity')),
+             ('clamp','{ min = -1 max = 1 }'))
+  step+=add(kind+'_capacity',var('capacity_step'))
+ step+=setv('last_civ_capacity',var('civ_capacity'))+'APDC_eco_refresh_current_supply = yes\n'
+ changed='OR = { '+ ' '.join(check(kind+'_capacity','!=',var(kind+'_capacity_target')) for kind in ['civ','mil'])+' }'
+ s+=effect('step_construction_capacity',
+           cond('NOT = { has_country_flag = APDC_eco_capacity_updated_this_week }',
+                'set_country_flag = { flag = APDC_eco_capacity_updated_this_week value = 1 days = 7 }\n'
+                +cond(changed,step)))
  for kind,cost in [('civ',10800),('mil',7200)]:
-  s+=effect('complete_'+kind,
-   setv('build_done',0)+''.join(cond(check('build_done','=',0),
-    'random_controlled_state = { limit = { '+test+' free_building_slots = { building = '+P+'private_'+kind+' size > 0 } }\n'
-    'add_building_construction = { type = '+P+'private_'+kind+' level = 1 instant_build = yes }\nPREV = { clr_country_flag = APDC_eco_statistics_today }\nset_variable = { PREV.APDC_eco_build_done = 1 }\n}\n')
-    for test in ['is_owned_by = PREV is_core_of = PREV','is_owned_by = PREV NOT = { is_core_of = PREV }','NOT = { is_owned_by = PREV }']))
+  s+=private_factory_completion(kind)
   state_remove=(
    # These hidden buildings have no construction-unlocking technology. The
    # native setter clamps positive levels to the tech cap (zero), so preserve
@@ -268,7 +429,7 @@ def build_growth():
 
 def build_planned():
  b='APDC_eco_initialize_stock_arrays = yes\n'
- b+=cond(P+'is_planned = yes',
+ b+=cond(CENTRAL_PLANNING,
   cond('NOT = { has_idea = APDC_eco_distribution_5 }',
    ''.join('remove_ideas = APDC_eco_distribution_'+str(i)+'\n' for i in range(1,5))+'add_ideas = APDC_eco_distribution_5\n'),
   cond('has_idea = APDC_eco_distribution_5','remove_ideas = APDC_eco_distribution_5\nadd_ideas = APDC_eco_distribution_1\n'))
@@ -276,7 +437,7 @@ def build_planned():
    f'set_temp_variable = {{ APDC_eco_convert = building_level@APDC_eco_private_{k} }}\n'
    f'if = {{ limit = {{ check_variable = {{ APDC_eco_convert > 0 }} }} set_building_level = {{ type = APDC_eco_private_{k} level = 0 }} '
    f'add_building_construction = {{ type = {native} level = APDC_eco_convert instant_build = yes }} }}\n'
-   for k,native in [('civ','industrial_complex'),('mil','arms_factory')])+'}\nAPDC_eco_nationalize_stock = yes\nclr_country_flag = APDC_eco_statistics_today\nset_country_flag = APDC_eco_planned_normalized\n'+setv('civ_progress',0)+setv('mil_progress',0)
+   for k,native in [('civ','industrial_complex'),('mil','arms_factory')])+'}\nAPDC_eco_nationalize_stock = yes\nclr_country_flag = APDC_eco_statistics_today\nset_country_flag = APDC_eco_native_allocation_dirty\nset_country_flag = APDC_eco_planned_normalized\n'+setv('civ_progress',0)+setv('mil_progress',0)
  b+=cond(P+'disallows_private = yes',cond('OR = { NOT = { has_country_flag = APDC_eco_planned_normalized } has_country_flag = APDC_eco_private_stock_dirty '+check('private_civ_raw','>',0)+' '+check('private_mil_raw','>',0)+' }',conversion),'clr_country_flag = APDC_eco_planned_normalized\n')
  return effect('reconcile_planned',b)
 
@@ -315,18 +476,21 @@ def build_budget():
  b+=setv('garrison_personnel_m',0)
  for kind in ['army','navy','air']:
   b+=calc(kind+'_cost_m',var(kind+'_personnel_m'),('multiply',mod(kind+'_maintenance')),('multiply','{ value = '+mod(kind+'_maintenance_factor')+' add = 1 max = 0 }'))
- b+=calc('weekly_income_m',var('head_tax_m'),('add',var('consumption_tax_m')),('add',var('tariffs_m')))
+ b+=calc('public_civ_profit_m',var('public_civ'),('multiply',var('goods_per_civ_m')))
+ b+=calc('weekly_income_m',var('head_tax_m'),('add',var('consumption_tax_m')),('add',var('tariffs_m')),('add',var('public_civ_profit_m')),('add',var('finance_building_gain')))
  expenses=['subsidies','welfare_cost','investment_cost','construction_cost','production_cost','naval_production_cost','research_cost','projects_cost','army_cost','navy_cost','air_cost']
  b+=calc('weekly_expenses_m',0,*[('add',var(n+'_m')) for n in expenses])
  b+=calc('weekly_balance_m',var('weekly_income_m'),('subtract',var('weekly_expenses_m')))
  b+=calc('cash_display_m',var('cash_k'),('divide',1000),('add',var('cash_m')))
  s=effect('count_research_work',research)+effect('calculate_budget',b)
  s+=effect('normalize_cash',calc('cash_carry',var('cash_k'),('divide',1000),('round','down'))+add('cash_m',var('cash_carry'))+calc('cash_k',var('cash_carry'),('multiply',-1000),('add',var('cash_k'))))
- b='clr_country_flag = APDC_eco_research_counted_today\nAPDC_eco_calculate_budget = yes\n'+calc('weekly_whole',var('weekly_balance_m'),('round','down'))+calc('weekly_fraction',var('weekly_balance_m'),('subtract',var('weekly_whole')),('multiply',1000))
+ b='APDC_eco_migrate_development_scale = yes\nclr_country_flag = APDC_eco_research_counted_today\nAPDC_eco_collect_shared_building_output = yes\nAPDC_eco_calculate_budget = yes\n'+calc('weekly_whole',var('weekly_balance_m'),('round','down'))+calc('weekly_fraction',var('weekly_balance_m'),('subtract',var('weekly_whole')),('multiply',1000))
  b+=add('cash_m',var('weekly_whole'))+add('cash_k',var('weekly_fraction'))+'APDC_eco_normalize_cash = yes\nAPDC_eco_bankruptcy = yes\n'
+ b+='APDC_eco_ensure_country_statistics = yes\n'+REFRESH_LIVING_GROWTH
  for k,*_ in TRACKS:
-  b+=add(k,mod(k+'_weekly'))
-  if k=='food': b+=add(k,var('food_penalty'))
+  b+=add(k,var(k+'_change') if k in LIVING_TRACKS else mod(k+'_weekly'))
+  if k not in LIVING_TRACKS:
+   b+=add(k,var(k+'_building_gain'))
  b+='APDC_eco_sync_development = yes\nAPDC_eco_refresh_policies = yes\n'+add('week_ticks',1)
  s+=effect('settle_week',b)
  return s
@@ -337,23 +501,40 @@ def build(runtime_only=True):
   data=json.loads((WORK/'design_data.json').read_text('utf-8'))
  else:
   data=build_data();build_migration();adapt_system_api()
+ install_native_cooldowns()
+ from native_allocation import build as build_native_allocation
+ build_native_allocation()
  s=build_laws(data)+build_initialize()+build_country()+build_trade()+build_growth()+build_planned()+build_budget()
+ from factory_market import build as build_factory_market
+ build_factory_market()
  s+=effect('assign_validation_cohort',cond('NOT = { has_variable = APDC_eco_validation_cohort }',setv('validation_cohort','global.APDC_eco_next_cohort')+'add_to_variable = { global.APDC_eco_next_cohort = 1 }\nmodulo_variable = { global.APDC_eco_next_cohort = 7 }\n'))
- s+=effect('daily_country','APDC_eco_initialize_country = yes\nAPDC_eco_assign_validation_cohort = yes\nclr_country_flag = APDC_eco_statistics_today\nclr_country_flag = APDC_eco_research_counted_today\n'+cond(check('validation_cohort','=','global.APDC_eco_validation_day'),'set_country_flag = APDC_eco_equipment_dirty\nclr_country_flag = APDC_eco_planned_normalized\n')+'APDC_eco_ensure_equipment = yes\nAPDC_eco_ensure_country_statistics = yes\nAPDC_eco_reconcile_planned = yes\nAPDC_eco_refresh_policies = yes\nAPDC_eco_bankruptcy = yes\nAPDC_eco_calculate_country = yes\n')
+ s+=effect('daily_country','APDC_eco_initialize_country = yes\n'+ensure_development_scale()+'APDC_eco_enforce_native_economy = yes\nAPDC_eco_assign_validation_cohort = yes\nclr_country_flag = APDC_eco_statistics_today\nclr_country_flag = APDC_eco_research_counted_today\n'+cond(check('validation_cohort','=','global.APDC_eco_validation_day'),'set_country_flag = APDC_eco_equipment_dirty\nclr_country_flag = APDC_eco_planned_normalized\n')+'APDC_eco_ensure_equipment = yes\nAPDC_eco_ensure_country_statistics = yes\nAPDC_eco_reconcile_planned = yes\nAPDC_eco_refresh_policies = yes\nAPDC_eco_bankruptcy = yes\nAPDC_eco_calculate_country = yes\n')
  # Cash is settled weekly using that day's laws. Only an open human panel
- # needs a daily projection; action APIs and weekly settlement refresh it.
- s+=effect('daily_after_market','APDC_eco_advance_civ = yes\nAPDC_eco_advance_mil = yes\nAPDC_eco_produce_equipment = yes\n'+add('day_ticks',1)+cond('is_ai = no has_variable = APDC_eco_panel_open','APDC_eco_calculate_budget = yes\nAPDC_eco_sync_ui = yes'))
- write('common/scripted_effects/APDC_economy_backend.txt',s)
+ # needs a daily projection; an independent purchase popup refreshes its quote.
+ daily_ui=cond('has_variable = APDC_eco_panel_open','APDC_eco_collect_shared_building_output = yes\nAPDC_eco_calculate_budget = yes\nAPDC_eco_sync_ui = yes',
+               cond('has_variable = APDC_eco_purchase_open','APDC_eco_prepare_transaction = yes\n'
+                    'APDC_eco_refresh_purchase_number_ui = yes\n'+add('ui_revision',1)))
+ s+=effect('daily_after_market',cond('NOT = { AND = { '+OPENING_DATE+' } }',
+                                  'APDC_eco_advance_civ = yes\nAPDC_eco_advance_mil = yes\n')
+           +cond('has_country_flag = APDC_eco_plunder_active NOT = { has_country_flag = APDC_eco_statistics_today }',
+             'APDC_eco_refresh_current_supply = yes\n')
+           +'APDC_eco_produce_equipment = yes\n'+add('day_ticks',1)+cond('is_ai = no',daily_ui))
+ import sys
+ sys.path.insert(0, str(ROOT / 'tools'))
+ from daily_simulation import economy_actions, economy_backend
+ write('common/scripted_effects/APDC_economy_living_growth.txt',living_growth_runtime(data))
+ write('common/scripted_effects/APDC_economy_backend.txt',economy_backend(s))
  # Generic on_daily/on_weekly fire in country scopes. A global date guard
  # runs world matching once, including when the initially selected tag changes.
- startup='every_country = { APDC_eco_initialize_country = yes }\nevery_country = { APDC_eco_calculate_country = yes }\nevery_country = { limit = { NOT = { has_global_flag = APDC_eco_market_v2_ready } } APDC_eco_market_bootstrap = yes }\n'
+ startup='every_country = { APDC_eco_initialize_country = yes APDC_eco_migrate_development_scale = yes }\nevery_country = { APDC_eco_calculate_country = yes }\nevery_country = { limit = { NOT = { has_global_flag = APDC_eco_market_v2_ready } } APDC_eco_market_bootstrap = yes }\n'
  daily=cond('NOT = { has_global_flag = APDC_eco_daily_tick_lock }',
   'set_global_flag = { flag = APDC_eco_daily_tick_lock value = 1 days = 1 }\nevery_country = { APDC_eco_daily_country = yes }\nAPDC_eco_market_bootstrap = yes\nAPDC_eco_validate_world_trade = yes\nAPDC_eco_market_daily = yes\nevery_country = { APDC_eco_daily_after_market = yes }\nadd_to_variable = { global.APDC_eco_validation_day = 1 }\nmodulo_variable = { global.APDC_eco_validation_day = 7 }\n')
  weekly=cond('NOT = { has_global_flag = APDC_eco_weekly_tick_lock }',
-  'set_global_flag = { flag = APDC_eco_weekly_tick_lock value = 1 days = 7 }\nevery_country = { APDC_eco_settle_week = yes }\nAPDC_eco_clear_world_market = yes\n')
- control='ROOT = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized }\nFROM = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized }\n'
+  'set_global_flag = { flag = APDC_eco_weekly_tick_lock value = 1 days = 7 }\nevery_country = { APDC_eco_settle_week = yes APDC_eco_step_construction_capacity = yes }\nAPDC_eco_clear_world_market = yes\n')
+ control='ROOT = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized set_country_flag = APDC_eco_native_allocation_dirty }\nFROM = { clr_country_flag = APDC_eco_statistics_today clr_country_flag = APDC_eco_planned_normalized set_country_flag = APDC_eco_native_allocation_dirty }\n'
  war=cond('has_global_flag = APDC_eco_market_v2_ready','APDC_eco_validate_world_trade = yes\n')
- write('common/on_actions/zz_APDC_economy.txt',block('on_actions',block('on_startup',block('effect',startup))+block('on_daily',block('effect',daily))+block('on_weekly',block('effect',weekly))+block('on_state_control_changed',block('effect',control))+block('on_war_relation_added',block('effect',war))))
+ actions=block('on_actions',block('on_startup',block('effect',startup))+block('on_daily',block('effect',daily))+block('on_weekly',block('effect',weekly))+block('on_state_control_changed',block('effect',control))+block('on_war_relation_added',block('effect',war)))
+ write('common/on_actions/zz_APDC_economy.txt',economy_actions(actions))
  print('Economy backend generated')
 
 if __name__=='__main__':

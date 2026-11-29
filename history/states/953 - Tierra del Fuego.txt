@@ -1,14 +1,16 @@
 state = {
 	id = 953
 	name = "STATE_953"
-	manpower = 80765
-	state_category = pastoral
+	manpower = 567799
+	state_category = large_island
 	resources = {
 		oil = 1
 	}
 	history = {
-		owner = ARG
-		controller = ARG
+		add_extra_state_shared_building_slots = 13
+		owner = PTG
+		controller = PTG
+		add_core_of = PTG
 		add_core_of = ARG
 		add_claim_by = CHL
 		victory_points = {
@@ -20,13 +22,21 @@ state = {
 			1
 		}
 		buildings = {
+			APDC_eco_private_civ = 2
+			APDC_eco_private_mil = 2
+			arms_factory = 2
+			industrial_complex = 2
 			infrastructure = 0
 			13300 = {
 				naval_base = 1
 			}
 		}
 		set_state_flag = GDP_regions_santa_cruz
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		13299
 		13300

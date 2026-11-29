@@ -1,52 +1,95 @@
 APDC_cabinet_clear_slot_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_1 = APDC_cabinet_slot_1 }
 apdc_parl_clear_role_1 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_slot_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_2 = APDC_cabinet_slot_2 }
 apdc_parl_clear_role_2 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_slot_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_3 = APDC_cabinet_slot_3 }
 apdc_parl_clear_role_3 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_slot_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_4 = APDC_cabinet_slot_4 }
 apdc_parl_clear_role_4 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_slot_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_5 = APDC_cabinet_slot_5 }
 apdc_parl_clear_role_5 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_slot_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_role_6 = APDC_cabinet_slot_6 }
 apdc_parl_clear_role_6 = yes
 
+
+}
 }
 
 APDC_cabinet_clear_selected_slot = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	if = { limit = { check_variable = { APDC_cabinet_selected_slot = 1 } } APDC_cabinet_clear_slot_1 = yes }
 	else_if = { limit = { check_variable = { APDC_cabinet_selected_slot = 2 } } APDC_cabinet_clear_slot_2 = yes }
 	else_if = { limit = { check_variable = { APDC_cabinet_selected_slot = 3 } } APDC_cabinet_clear_slot_3 = yes }
 	else_if = { limit = { check_variable = { APDC_cabinet_selected_slot = 4 } } APDC_cabinet_clear_slot_4 = yes }
 	else_if = { limit = { check_variable = { APDC_cabinet_selected_slot = 5 } } APDC_cabinet_clear_slot_5 = yes }
 	else_if = { limit = { check_variable = { APDC_cabinet_selected_slot = 6 } } APDC_cabinet_clear_slot_6 = yes }
+
+}
 }
 APDC_cabinet_dismiss_selected_member = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	APDC_cabinet_clear_selected_slot = yes
 	APDC_update_cabinet_statistics = yes
+
+}
 }
 APDC_cabinet_refresh_selected_candidate = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	clear_variable = APDC_cabinet_selected_candidate
 	if = {
 		limit = { check_variable = { APDC_cabinet_selected_slot = 1 } has_variable = APDC_cabinet_slot_1 }
@@ -72,290 +115,530 @@ APDC_cabinet_refresh_selected_candidate = {
 		limit = { check_variable = { APDC_cabinet_selected_slot = 6 } has_variable = APDC_cabinet_slot_6 }
 		set_variable = { APDC_cabinet_selected_candidate = APDC_cabinet_slot_6 }
 	}
+
+}
 }
 APDC_cabinet_hire_candidate_1 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_1 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_2 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_2 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_3 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_3 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_4 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_4 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_5 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_5 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_6 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_6 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_7 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_7 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_8 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_8 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_9 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_9 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_10 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_10 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_11 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_11 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_12 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_12 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_13 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_13 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_14 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_14 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_15 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_15 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_16 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_16 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_17 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_17 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_18 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_18 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_19 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_19 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_20 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_20 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_21 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_21 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_22 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_22 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_23 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_23 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_24 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_24 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_25 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_25 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_26 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_26 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_27 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_27 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_28 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_28 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_29 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_29 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_30 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_30 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_31 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_31 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_32 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_32 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_33 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_33 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_34 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_34 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_35 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_35 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_36 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_36 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_37 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_37 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_38 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_38 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_39 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_39 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_40 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_40 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_41 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_41 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_42 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_42 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_43 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_43 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_44 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_44 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_45 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_45 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_46 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_46 = yes
 
+
+}
 }
 
 APDC_cabinet_hire_candidate_47 = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 set_variable = { apdc_parl_selected_role = APDC_cabinet_selected_slot }
 apdc_parl_appoint_47 = yes
 
+
+}
 }
 
 APDC_cabinet_remove_party_members_communism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -409,11 +692,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 1 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_socialism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -467,11 +755,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 2 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_social_democracy = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -525,11 +818,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 3 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_conservatism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -583,11 +881,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 5 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_liberalism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -641,11 +944,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 4 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_authoritarianism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -699,11 +1007,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 6 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_dictatorship = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -757,11 +1070,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 7 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_fascism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -815,11 +1133,16 @@ if = {
 limit = { check_variable = { apdc_nc_party = 8 } }
 apdc_parl_clear_role_6 = yes
 }
+}
+
 }
 }
 
 
 APDC_cabinet_remove_party_members_fundamentalism = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 if = {
 limit = { check_variable = { APDC_cabinet_slot_1 > 0 } }
 set_temp_variable = { apdc_nc_id = APDC_cabinet_slot_1 }
@@ -874,10 +1197,15 @@ limit = { check_variable = { apdc_nc_party = 9 } }
 apdc_parl_clear_role_6 = yes
 }
 }
+
+}
 }
 
 
 APDC_rebuild_cabinet_pie = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 	clear_array = APDC_cabinet_pie
 	resize_array = { array = APDC_cabinet_pie value = 1 size = 100 }
 	set_variable = { APDC_cabinet_pie_last_index = 0 }
@@ -982,8 +1310,13 @@ APDC_rebuild_cabinet_pie = {
 	}
 	set_variable = { APDC_cabinet_pie_last_index = APDC_cabinet_pie_cutoff }
 	add_to_variable = { APDC_cabinet_pie_dirty = 1 }
+
+}
 }
 APDC_update_cabinet_statistics = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
 APDC_add_current_ruling_party_to_governing_coalition = yes
 set_variable = { APDC_cabinet_used_communism = 0 }
 set_variable = { APDC_cabinet_used_socialism = 0 }
@@ -1532,43 +1865,44 @@ else = {
 		subtract_from_variable = { APDC_cabinet_remaining_seats = APDC_cabinet_guaranteed_seat_count }
 	}
 clamp_variable = { var = APDC_cabinet_remaining_seats min = 0 max = 6 }
+# The second round includes the ruling party and coalition partners above the average.
 set_variable = { APDC_cabinet_above_average_count = 0 }
 set_variable = { APDC_cabinet_above_average_communism = 0 }
 set_variable = { APDC_cabinet_above_average_test_communism = APDC_cabinet_raw_influence_communism }
 multiply_variable = { APDC_cabinet_above_average_test_communism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_communism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_communism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_communism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = communism AND = { APDC_is_communism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_communism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_communism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_socialism = 0 }
 set_variable = { APDC_cabinet_above_average_test_socialism = APDC_cabinet_raw_influence_socialism }
 multiply_variable = { APDC_cabinet_above_average_test_socialism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_socialism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_socialism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_socialism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = socialism AND = { APDC_is_socialism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_socialism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_socialism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_social_democracy = 0 }
 set_variable = { APDC_cabinet_above_average_test_social_democracy = APDC_cabinet_raw_influence_social_democracy }
 multiply_variable = { APDC_cabinet_above_average_test_social_democracy = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_social_democracy_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_social_democracy > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_social_democracy = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = social_democracy AND = { APDC_is_social_democracy_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_social_democracy > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_social_democracy = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_conservatism = 0 }
 set_variable = { APDC_cabinet_above_average_test_conservatism = APDC_cabinet_raw_influence_conservatism }
 multiply_variable = { APDC_cabinet_above_average_test_conservatism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_conservatism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_conservatism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_conservatism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = conservatism AND = { APDC_is_conservatism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_conservatism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_conservatism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_liberalism = 0 }
 set_variable = { APDC_cabinet_above_average_test_liberalism = APDC_cabinet_raw_influence_liberalism }
 multiply_variable = { APDC_cabinet_above_average_test_liberalism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_liberalism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_liberalism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_liberalism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = liberalism AND = { APDC_is_liberalism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_liberalism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_liberalism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_authoritarianism = 0 }
 set_variable = { APDC_cabinet_above_average_test_authoritarianism = APDC_cabinet_raw_influence_authoritarianism }
 multiply_variable = { APDC_cabinet_above_average_test_authoritarianism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_authoritarianism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_authoritarianism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_authoritarianism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = authoritarianism AND = { APDC_is_authoritarianism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_authoritarianism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_authoritarianism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_dictatorship = 0 }
 set_variable = { APDC_cabinet_above_average_test_dictatorship = APDC_cabinet_raw_influence_dictatorship }
 multiply_variable = { APDC_cabinet_above_average_test_dictatorship = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_dictatorship_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_dictatorship > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_dictatorship = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = dictatorship AND = { APDC_is_dictatorship_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_dictatorship > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_dictatorship = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_fascism = 0 }
 set_variable = { APDC_cabinet_above_average_test_fascism = APDC_cabinet_raw_influence_fascism }
 multiply_variable = { APDC_cabinet_above_average_test_fascism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_fascism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_fascism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_fascism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = fascism AND = { APDC_is_fascism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_fascism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_fascism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_above_average_fundamentalism = 0 }
 set_variable = { APDC_cabinet_above_average_test_fundamentalism = APDC_cabinet_raw_influence_fundamentalism }
 multiply_variable = { APDC_cabinet_above_average_test_fundamentalism = APDC_cabinet_coalition_party_count }
-if = { limit = { APDC_is_fundamentalism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_fundamentalism > APDC_cabinet_coalition_total } } set_variable = { APDC_cabinet_above_average_fundamentalism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
+if = { limit = { OR = { has_government = fundamentalism AND = { APDC_is_fundamentalism_in_governing_coalition = yes check_variable = { APDC_cabinet_above_average_test_fundamentalism > APDC_cabinet_coalition_total } } } } set_variable = { APDC_cabinet_above_average_fundamentalism = 1 } add_to_variable = { APDC_cabinet_above_average_count = 1 } }
 set_variable = { APDC_cabinet_extra_per_above_average_party = 0 }
 if = {
 		limit = { check_variable = { APDC_cabinet_above_average_count > 0 } }
@@ -1609,4 +1943,6 @@ if = { limit = { has_government = fascism } add_to_variable = { APDC_cabinet_ava
 if = { limit = { has_government = fundamentalism } add_to_variable = { APDC_cabinet_available_fundamentalism = APDC_cabinet_remaining_seats } }
 APDC_cabinet_refresh_selected_candidate = yes
 APDC_rebuild_cabinet_pie = yes
+
+}
 }

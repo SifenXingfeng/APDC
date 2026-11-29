@@ -1,0 +1,85 @@
+APDC_pollution_update_color = {
+if = { limit = { NOT = { check_variable = { APDC_pollution > 4.87106 } } }
+set_variable = { APDC_pollution_r = APDC_pollution }
+subtract_from_variable = { APDC_pollution_r = 0.00000 }
+divide_variable = { APDC_pollution_r = 4.87106 }
+multiply_variable = { APDC_pollution_r = -255 }
+add_to_variable = { APDC_pollution_r = 255 }
+divide_variable = { APDC_pollution_r = 255 }
+set_variable = { APDC_pollution_g = APDC_pollution }
+subtract_from_variable = { APDC_pollution_g = 0.00000 }
+divide_variable = { APDC_pollution_g = 4.87106 }
+multiply_variable = { APDC_pollution_g = 0 }
+add_to_variable = { APDC_pollution_g = 255 }
+divide_variable = { APDC_pollution_g = 255 }
+set_variable = { APDC_pollution_b = APDC_pollution }
+subtract_from_variable = { APDC_pollution_b = 0.00000 }
+divide_variable = { APDC_pollution_b = 4.87106 }
+multiply_variable = { APDC_pollution_b = -255 }
+add_to_variable = { APDC_pollution_b = 255 }
+divide_variable = { APDC_pollution_b = 255 }
+}
+else_if = { limit = { NOT = { check_variable = { APDC_pollution > 15.18625 } } }
+set_variable = { APDC_pollution_r = APDC_pollution }
+subtract_from_variable = { APDC_pollution_r = 4.87106 }
+divide_variable = { APDC_pollution_r = 10.31519 }
+multiply_variable = { APDC_pollution_r = 255 }
+add_to_variable = { APDC_pollution_r = 0 }
+divide_variable = { APDC_pollution_r = 255 }
+set_variable = { APDC_pollution_g = APDC_pollution }
+subtract_from_variable = { APDC_pollution_g = 4.87106 }
+divide_variable = { APDC_pollution_g = 10.31519 }
+multiply_variable = { APDC_pollution_g = 0 }
+add_to_variable = { APDC_pollution_g = 255 }
+divide_variable = { APDC_pollution_g = 255 }
+set_variable = { APDC_pollution_b = APDC_pollution }
+subtract_from_variable = { APDC_pollution_b = 4.87106 }
+divide_variable = { APDC_pollution_b = 10.31519 }
+multiply_variable = { APDC_pollution_b = 0 }
+add_to_variable = { APDC_pollution_b = 0 }
+divide_variable = { APDC_pollution_b = 255 }
+}
+else_if = { limit = { NOT = { check_variable = { APDC_pollution > 65.04298 } } }
+set_variable = { APDC_pollution_r = APDC_pollution }
+subtract_from_variable = { APDC_pollution_r = 15.18625 }
+divide_variable = { APDC_pollution_r = 49.85673 }
+multiply_variable = { APDC_pollution_r = 0 }
+add_to_variable = { APDC_pollution_r = 255 }
+divide_variable = { APDC_pollution_r = 255 }
+set_variable = { APDC_pollution_g = APDC_pollution }
+subtract_from_variable = { APDC_pollution_g = 15.18625 }
+divide_variable = { APDC_pollution_g = 49.85673 }
+multiply_variable = { APDC_pollution_g = -255 }
+add_to_variable = { APDC_pollution_g = 255 }
+divide_variable = { APDC_pollution_g = 255 }
+set_variable = { APDC_pollution_b = APDC_pollution }
+subtract_from_variable = { APDC_pollution_b = 15.18625 }
+divide_variable = { APDC_pollution_b = 49.85673 }
+multiply_variable = { APDC_pollution_b = 0 }
+add_to_variable = { APDC_pollution_b = 0 }
+divide_variable = { APDC_pollution_b = 255 }
+}
+else_if = { limit = { NOT = { check_variable = { APDC_pollution > 100.00000 } } }
+set_variable = { APDC_pollution_r = APDC_pollution }
+subtract_from_variable = { APDC_pollution_r = 65.04298 }
+divide_variable = { APDC_pollution_r = 34.95702 }
+multiply_variable = { APDC_pollution_r = -203 }
+add_to_variable = { APDC_pollution_r = 255 }
+divide_variable = { APDC_pollution_r = 255 }
+set_variable = { APDC_pollution_g = APDC_pollution }
+subtract_from_variable = { APDC_pollution_g = 65.04298 }
+divide_variable = { APDC_pollution_g = 34.95702 }
+multiply_variable = { APDC_pollution_g = 0 }
+add_to_variable = { APDC_pollution_g = 0 }
+divide_variable = { APDC_pollution_g = 255 }
+set_variable = { APDC_pollution_b = APDC_pollution }
+subtract_from_variable = { APDC_pollution_b = 65.04298 }
+divide_variable = { APDC_pollution_b = 34.95702 }
+multiply_variable = { APDC_pollution_b = 0 }
+add_to_variable = { APDC_pollution_b = 0 }
+divide_variable = { APDC_pollution_b = 255 }
+}
+if = { limit = { has_state_flag = APDC_pollution_black }
+set_variable = { APDC_pollution_r = 0 } set_variable = { APDC_pollution_g = 0 } set_variable = { APDC_pollution_b = 0 }
+}
+}

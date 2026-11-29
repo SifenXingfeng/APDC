@@ -1,9 +1,10 @@
 state = {
 	id = 53
 	name = "STATE_53"
-	manpower = 1453365
-	state_category = city
+	manpower = 3349955
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = GER
 		controller = GER
 		add_core_of = GER
@@ -17,9 +18,12 @@ state = {
 		}
 		buildings = {
 			infrastructure = 3
-			industrial_complex = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 7.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		532
 		571

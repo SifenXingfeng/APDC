@@ -1,15 +1,16 @@
 state = {
 	id = 47
 	name = "STATE_47"
-	manpower = 2312500
+	manpower = 1425187
 	resources = {
 		steel = 3
 		chromium = 12
 		aluminium = 30
 		tungsten = 10
 	}
-	state_category = city
+	state_category = metropolis
 	history = {
+		add_extra_state_shared_building_slots = 38
 		owner = GRE
 		controller = GRE
 		add_core_of = GRE
@@ -26,15 +27,27 @@ state = {
 			20
 		}
 		buildings = {
+			APDC_administrative_hub = 2
+			APDC_government_building = 1
+			energy_infrastructure = 1
+			APDC_basic_education_school = 2
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 2
+			APDC_purification_tower = 1
+			APDC_research_center = 2
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 3
-			dockyard = 1
 			air_base = 4
 			4109 = {
 				naval_base = 9
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 2.50 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		863
 		976

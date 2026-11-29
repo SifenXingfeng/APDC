@@ -1,46 +1,33 @@
-state = {
-	id = 762
-	name = "STATE_762"
-	resources = {
-		steel = 21
-		aluminium = 7
-		coal = 32
+state={
+	id=762
+	name="STATE_762"
+	resources={ aluminium = 7 coal = 32 steel = 21 }
+	provinces={
+		506 3586 6464 9412 13205 15609 15840 
 	}
-	provinces = {
-		506
-		3586
-		6464
-		9412
-		13205
-		19180
-	}
-	manpower = 1643565
-	buildings_max_level_factor = 1
-	state_category = city
-	local_supplies = 0
+	manpower=548642
+	buildings_max_level_factor=1
+	state_category=megalopolis
+	local_supplies=0
 	history = {
 		owner = POL
 		controller = POL
 		add_core_of = POL
-		victory_points = {
-			3586
-			2
-		}
-		victory_points = {
-			6464
-			5
-		}
-		victory_points = {
-			9412
-			2
-		}
-		victory_points = {
-			13205
-			3
-		}
+		add_extra_state_shared_building_slots = 43
+		victory_points = { 3586 2 }
+		victory_points = { 6464 5 }
+		victory_points = { 9412 2 }
+		victory_points = { 13205 3 }
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 2
+			APDC_office_park = 2
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 3
-			industrial_complex = 1
 		}
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 20.83 }
+        # APDC_POLLUTION_END
 	}
 }

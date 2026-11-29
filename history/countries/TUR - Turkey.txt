@@ -14,22 +14,9 @@ set_politics = {
 	elections_allowed = yes
 }
 
-promote_character = {
-	character = TUR_alparslan_yilmaz
-	ideology = left_populism
-}
 
-set_popularities = {
-	communism = 0
-	socialism = 0
-	social_democracy = 100
-	conservatism = 0
-	liberalism = 0
-	authoritarianism = 0
-	dictatorship = 0
-	fascism = 0
-	fundamentalism = 0
-}
+
+
 
 set_convoys = 20
 set_stability = 0.5
@@ -37,7 +24,32 @@ set_war_support = 0.3
 
 # Document synchronization 2026-10-28; unresolved fields retain previous values.
 APDC_set_economic_system_market_socialism = yes
+
+# APDC political reference 2026-11-11 BEGIN
+set_politics = { ruling_party = social_democracy }
+set_popularities = { communism = 0 socialism = 0 social_democracy = 70 conservatism = 30 liberalism = 0 authoritarianism = 0 dictatorship = 0 fascism = 0 fundamentalism = 0 }
+clr_country_flag = APDC_governing_coalition_communism
+clr_country_flag = APDC_governing_coalition_socialism
+clr_country_flag = APDC_governing_coalition_social_democracy
+clr_country_flag = APDC_governing_coalition_liberalism
+clr_country_flag = APDC_governing_coalition_conservatism
+clr_country_flag = APDC_governing_coalition_authoritarianism
+clr_country_flag = APDC_governing_coalition_dictatorship
+clr_country_flag = APDC_governing_coalition_fascism
+clr_country_flag = APDC_governing_coalition_fundamentalism
 APDC_add_social_democracy_to_governing_coalition = yes
+APDC_set_economic_system_free_market = yes
+promote_character = { character = TUR_alparslan_yilmaz ideology = left_populism }
+set_variable = { APDC_document_party_leader_social_democracy = token:TUR_alparslan_yilmaz }
+recruit_character = TUR_APDC_2060_222dbb956d5c
+promote_character = { character = TUR_APDC_2060_222dbb956d5c ideology = populist_conservatism }
+set_variable = { APDC_document_party_leader_conservatism = token:TUR_APDC_2060_222dbb956d5c }
+promote_character = { character = TUR_alparslan_yilmaz ideology = left_populism }
+clear_variable = APDC_prime_minister_character
+clear_variable = apdc_parl_role_7
+clear_variable = APDC_deputy_prime_minister_character
+clear_variable = apdc_parl_role_8
+# APDC political reference 2026-11-11 END
 
 # APDC parliament election calendar schema 1
 if = {

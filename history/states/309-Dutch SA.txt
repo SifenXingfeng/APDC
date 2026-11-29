@@ -1,27 +1,36 @@
 state = {
 	id = 309
 	name = "STATE_309"
-	manpower = 152000
+	manpower = 323598
 	resources = {
 		aluminium = 60
 	}
 	state_category = rural
 	history = {
-		owner = SUR
-		controller = SUR
+		add_extra_state_shared_building_slots = 8
+		owner = AGM
+		controller = AGM
 		add_core_of = SUR
 		victory_points = {
 			17376
 			5
 		}
 		buildings = {
+			APDC_basic_education_school = 1
+			APDC_medical_center = 1
+			APDC_office_park = 1
+			APDC_officer_school = 1
+			APDC_social_sciences_school = 1
 			infrastructure = 2
-			industrial_complex = 1
 			12828 = {
 				naval_base = 1
 			}
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	provinces = {
 		1928
 		10906

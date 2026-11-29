@@ -6,11 +6,12 @@ state = {
 		13234
 		13235
 	}
-	manpower = 262200
+	manpower = 572538
 	resources = {
 	}
-	state_category = pastoral
+	state_category = large_town
 	history = {
+		add_extra_state_shared_building_slots = 23
 		owner = ALB
 		controller = ALB
 		add_core_of = ALB
@@ -19,6 +20,10 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-	}
+
+        # APDC_POLLUTION_BEGIN
+        set_variable = { APDC_pollution = 0.00 }
+        # APDC_POLLUTION_END
+}
 	local_supplies = 0.0
 }
