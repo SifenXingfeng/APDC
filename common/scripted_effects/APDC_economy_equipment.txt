@@ -601,12 +601,12 @@ if = { limit = { APDC_country_is_active = yes  }
 
 APDC_eco_initialize_equipment_constants = yes
 APDC_eco_initialize_stock_arrays = yes
-clear_array = APDC_eco_equipment_rows
 clear_array = APDC_eco_equipment_active
 set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = amphibious_mechanized2 has_tech = amphibious_mechanized3 has_tech = amphibious_mechanized }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_1 } }
 set_country_flag = APDC_eco_eq_1
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -620,6 +620,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = amphibious_tank3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_4 } }
 set_country_flag = APDC_eco_eq_4
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -632,6 +633,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = amphibious_tank2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_3 } }
 set_country_flag = APDC_eco_eq_3
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -644,6 +646,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = amphibious_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_2 } }
 set_country_flag = APDC_eco_eq_2
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -657,6 +660,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_6 } }
 set_country_flag = APDC_eco_eq_6
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -670,6 +674,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_7 } }
 set_country_flag = APDC_eco_eq_7
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -683,6 +688,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_8 } }
 set_country_flag = APDC_eco_eq_8
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -696,6 +702,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_9 } }
 set_country_flag = APDC_eco_eq_9
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -709,6 +716,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_10 } }
 set_country_flag = APDC_eco_eq_10
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -722,6 +730,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_11 } }
 set_country_flag = APDC_eco_eq_11
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -735,6 +744,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_12 } }
 set_country_flag = APDC_eco_eq_12
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -748,6 +758,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_13 } }
 set_country_flag = APDC_eco_eq_13
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -761,6 +772,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_14 } }
 set_country_flag = APDC_eco_eq_14
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -774,6 +786,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_15 } }
 set_country_flag = APDC_eco_eq_15
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -787,6 +800,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_16 } }
 set_country_flag = APDC_eco_eq_16
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -800,6 +814,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_17 } }
 set_country_flag = APDC_eco_eq_17
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -813,6 +828,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_18 } }
 set_country_flag = APDC_eco_eq_18
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -826,6 +842,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_19 } }
 set_country_flag = APDC_eco_eq_19
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -839,6 +856,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_20 } }
 set_country_flag = APDC_eco_eq_20
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -852,6 +870,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_21 } }
 set_country_flag = APDC_eco_eq_21
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -865,6 +884,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_22 } }
 set_country_flag = APDC_eco_eq_22
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -878,6 +898,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_23 } }
 set_country_flag = APDC_eco_eq_23
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -891,6 +912,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_24 } }
 set_country_flag = APDC_eco_eq_24
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -904,6 +926,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_25 } }
 set_country_flag = APDC_eco_eq_25
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -917,6 +940,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_26 } }
 set_country_flag = APDC_eco_eq_26
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -930,6 +954,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_27 } }
 set_country_flag = APDC_eco_eq_27
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -943,6 +968,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_28 } }
 set_country_flag = APDC_eco_eq_28
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -956,6 +982,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_29 } }
 set_country_flag = APDC_eco_eq_29
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -969,6 +996,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_30 } }
 set_country_flag = APDC_eco_eq_30
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -982,6 +1010,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_31 } }
 set_country_flag = APDC_eco_eq_31
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -995,6 +1024,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_32 } }
 set_country_flag = APDC_eco_eq_32
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1008,6 +1038,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_33 } }
 set_country_flag = APDC_eco_eq_33
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1021,6 +1052,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_34 } }
 set_country_flag = APDC_eco_eq_34
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1034,6 +1066,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_35 } }
 set_country_flag = APDC_eco_eq_35
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1047,6 +1080,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_36 } }
 set_country_flag = APDC_eco_eq_36
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1060,6 +1094,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = armored_car6 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_43 } }
 set_country_flag = APDC_eco_eq_43
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1072,6 +1107,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = armored_car5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_42 } }
 set_country_flag = APDC_eco_eq_42
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1084,6 +1120,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = armored_car4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_41 } }
 set_country_flag = APDC_eco_eq_41
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1096,6 +1133,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_40 } }
 set_country_flag = APDC_eco_eq_40
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1108,6 +1146,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = armored_car3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_39 } }
 set_country_flag = APDC_eco_eq_39
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1120,6 +1159,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = armored_car2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_38 } }
 set_country_flag = APDC_eco_eq_38
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1132,6 +1172,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = armored_car1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_37 } }
 set_country_flag = APDC_eco_eq_37
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1145,6 +1186,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = artillery5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_48 } }
 set_country_flag = APDC_eco_eq_48
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1157,6 +1199,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = artillery4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_47 } }
 set_country_flag = APDC_eco_eq_47
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1169,6 +1212,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = artillery3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_46 } }
 set_country_flag = APDC_eco_eq_46
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1181,6 +1225,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = artillery2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_45 } }
 set_country_flag = APDC_eco_eq_45
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1193,6 +1238,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = artillery1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_44 } }
 set_country_flag = APDC_eco_eq_44
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1206,6 +1252,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = cv_fighter4 has_tech = cv_fighter5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_63 } }
 set_country_flag = APDC_eco_eq_63
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1218,6 +1265,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_fighter3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_62 } }
 set_country_flag = APDC_eco_eq_62
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1230,6 +1278,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_fighter2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_61 } }
 set_country_flag = APDC_eco_eq_61
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1242,6 +1291,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_fighter1 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_60 } }
 set_country_flag = APDC_eco_eq_60
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1254,6 +1304,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_early_fighter } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_59 } }
 set_country_flag = APDC_eco_eq_59
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1266,6 +1317,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_MP_fighter5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_58 } }
 set_country_flag = APDC_eco_eq_58
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1278,6 +1330,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_MP_fighter4 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_57 } }
 set_country_flag = APDC_eco_eq_57
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1290,6 +1343,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_MP_fighter3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_56 } }
 set_country_flag = APDC_eco_eq_56
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1302,6 +1356,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_MP_fighter2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_55 } }
 set_country_flag = APDC_eco_eq_55
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1314,6 +1369,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_early_fighter } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_54 } }
 set_country_flag = APDC_eco_eq_54
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1327,6 +1383,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = cv_CAS3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_67 } }
 set_country_flag = APDC_eco_eq_67
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1339,6 +1396,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_CAS2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_66 } }
 set_country_flag = APDC_eco_eq_66
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1351,6 +1409,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_CAS1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_65 } }
 set_country_flag = APDC_eco_eq_65
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1363,6 +1422,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_early_fighter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_64 } }
 set_country_flag = APDC_eco_eq_64
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1376,6 +1436,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = mtg_landing_craft } has_dlc = "No Step Back" }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_68 } }
 set_country_flag = APDC_eco_eq_68
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1389,6 +1450,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = early_helicopter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_73 } }
 set_country_flag = APDC_eco_eq_73
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1402,6 +1464,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = helicopter_gunship }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_74 } }
 set_country_flag = APDC_eco_eq_74
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1415,6 +1478,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = helicopter_gunship2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_75 } }
 set_country_flag = APDC_eco_eq_75
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1428,6 +1492,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = helicopter_gunship3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_76 } }
 set_country_flag = APDC_eco_eq_76
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1441,6 +1506,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = helicopter_gunship4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_77 } }
 set_country_flag = APDC_eco_eq_77
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1454,6 +1520,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = helicopter_gunship5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_78 } }
 set_country_flag = APDC_eco_eq_78
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1467,6 +1534,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = future_infantry_weapons }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_84 } }
 set_country_flag = APDC_eco_eq_84
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1479,6 +1547,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = advanced_infantry_weapons3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_83 } }
 set_country_flag = APDC_eco_eq_83
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1491,6 +1560,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = advanced_infantry_weapons }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_82 } }
 set_country_flag = APDC_eco_eq_82
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1503,6 +1573,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap has_tech = improved_infantry_weapons }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_81 } }
 set_country_flag = APDC_eco_eq_81
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1515,6 +1586,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_weapons1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_80 } }
 set_country_flag = APDC_eco_eq_80
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1527,6 +1599,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_weapons }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_79 } }
 set_country_flag = APDC_eco_eq_79
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1540,6 +1613,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle6 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_89 } }
 set_country_flag = APDC_eco_eq_89
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1552,6 +1626,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_88 } }
 set_country_flag = APDC_eco_eq_88
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1564,6 +1639,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_87 } }
 set_country_flag = APDC_eco_eq_87
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1576,6 +1652,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_86 } }
 set_country_flag = APDC_eco_eq_86
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1588,6 +1665,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = infantry_fighting_vehicle }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_85 } }
 set_country_flag = APDC_eco_eq_85
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1601,6 +1679,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = strategic_bomber5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_100 } }
 set_country_flag = APDC_eco_eq_100
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1613,6 +1692,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = strategic_bomber4 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_99 } }
 set_country_flag = APDC_eco_eq_99
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1625,6 +1705,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = strategic_bomber3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_98 } }
 set_country_flag = APDC_eco_eq_98
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1637,6 +1718,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = strategic_bomber2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_97 } }
 set_country_flag = APDC_eco_eq_97
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1649,6 +1731,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = strategic_bomber1 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_96 } }
 set_country_flag = APDC_eco_eq_96
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1661,6 +1744,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_bomber } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_95 } }
 set_country_flag = APDC_eco_eq_95
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1674,6 +1758,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = future_light_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_106 } }
 set_country_flag = APDC_eco_eq_106
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1686,6 +1771,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = advanced_light_tank_2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_105 } }
 set_country_flag = APDC_eco_eq_105
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1698,6 +1784,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = advanced_light_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_104 } }
 set_country_flag = APDC_eco_eq_104
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1710,6 +1797,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = improved_light_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_103 } }
 set_country_flag = APDC_eco_eq_103
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1722,6 +1810,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = basic_light_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_102 } }
 set_country_flag = APDC_eco_eq_102
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1734,6 +1823,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = gwtank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_101 } }
 set_country_flag = APDC_eco_eq_101
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1747,6 +1837,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = mechanised_infantry6 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_116 } }
 set_country_flag = APDC_eco_eq_116
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1759,6 +1850,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = mechanised_infantry5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_115 } }
 set_country_flag = APDC_eco_eq_115
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1771,6 +1863,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = mechanised_infantry4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_114 } }
 set_country_flag = APDC_eco_eq_114
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1783,6 +1876,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = mechanised_infantry3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_113 } }
 set_country_flag = APDC_eco_eq_113
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1795,6 +1889,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = mechanised_infantry2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_112 } }
 set_country_flag = APDC_eco_eq_112
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1807,6 +1902,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = mechanised_infantry }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_111 } }
 set_country_flag = APDC_eco_eq_111
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1820,6 +1916,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = scout_plane4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_125 } }
 set_country_flag = APDC_eco_eq_125
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1832,6 +1929,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = scout_plane3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_124 } }
 set_country_flag = APDC_eco_eq_124
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1844,6 +1942,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = scout_plane2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_123 } }
 set_country_flag = APDC_eco_eq_123
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1856,6 +1955,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = scout_plane1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_122 } }
 set_country_flag = APDC_eco_eq_122
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1869,6 +1969,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = main_battle_tank6 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_135 } }
 set_country_flag = APDC_eco_eq_135
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1881,6 +1982,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = main_battle_tank5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_134 } }
 set_country_flag = APDC_eco_eq_134
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1893,6 +1995,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = main_battle_tank4 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_133 } }
 set_country_flag = APDC_eco_eq_133
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1905,6 +2008,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = main_battle_tank3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_132 } }
 set_country_flag = APDC_eco_eq_132
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1917,6 +2021,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = main_battle_tank2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_131 } }
 set_country_flag = APDC_eco_eq_131
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1929,6 +2034,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = main_battle_tank } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_130 } }
 set_country_flag = APDC_eco_eq_130
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1942,6 +2048,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = motorised_infantry2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_139 } }
 set_country_flag = APDC_eco_eq_139
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1954,6 +2061,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap has_tech = motorised_infantry }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_138 } }
 set_country_flag = APDC_eco_eq_138
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1966,6 +2074,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = tech_trucks }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_137 } }
 set_country_flag = APDC_eco_eq_137
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1979,6 +2088,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = railway_gun }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_140 } }
 set_country_flag = APDC_eco_eq_140
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -1992,6 +2102,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = rocket_artillery5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_145 } }
 set_country_flag = APDC_eco_eq_145
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2004,6 +2115,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = rocket_artillery4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_144 } }
 set_country_flag = APDC_eco_eq_144
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2016,6 +2128,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = rocket_artillery3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_143 } }
 set_country_flag = APDC_eco_eq_143
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2028,6 +2141,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = rocket_artillery2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_142 } }
 set_country_flag = APDC_eco_eq_142
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2040,6 +2154,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = rocket_artillery }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_141 } }
 set_country_flag = APDC_eco_eq_141
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2053,6 +2168,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = fighter5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_164 } }
 set_country_flag = APDC_eco_eq_164
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2065,6 +2181,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = MP_fighter5 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_163 } }
 set_country_flag = APDC_eco_eq_163
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2077,6 +2194,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = fighter4 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_162 } }
 set_country_flag = APDC_eco_eq_162
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2089,6 +2207,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = MP_fighter4 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_161 } }
 set_country_flag = APDC_eco_eq_161
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2101,6 +2220,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = fighter3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_160 } }
 set_country_flag = APDC_eco_eq_160
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2113,6 +2233,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = MP_fighter3 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_159 } }
 set_country_flag = APDC_eco_eq_159
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2125,6 +2246,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = fighter2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_158 } }
 set_country_flag = APDC_eco_eq_158
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2137,6 +2259,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = MP_fighter2 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_157 } }
 set_country_flag = APDC_eco_eq_157
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2149,6 +2272,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = fighter1 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_156 } }
 set_country_flag = APDC_eco_eq_156
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2161,6 +2285,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_MP_fighter1 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_155 } }
 set_country_flag = APDC_eco_eq_155
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2173,6 +2298,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = MP_fighter1 } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_154 } }
 set_country_flag = APDC_eco_eq_154
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2185,6 +2311,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_fighter } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_153 } }
 set_country_flag = APDC_eco_eq_153
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2197,6 +2324,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_fighter } if = { limit = { has_dlc = "Arms Against Tyranny" } NOT = { always = no } } else = { NOT = { always = no } } }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_152 } }
 set_country_flag = APDC_eco_eq_152
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2210,6 +2338,7 @@ if = { limit = { OR = { has_tech = supersonic_small_airframe } has_dlc = "By Blo
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_151 } }
 create_equipment_variant = { name = "APDC small_plane_airframe_5" type = small_plane_airframe_5 modules = { fixed_main_weapon_slot = light_mg_2x engine_type_slot = jet_engine_1x } }
 set_country_flag = APDC_eco_eq_151
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2223,6 +2352,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = cv_CAS5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_172 } }
 set_country_flag = APDC_eco_eq_172
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2235,6 +2365,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = CAS5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_171 } }
 set_country_flag = APDC_eco_eq_171
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2247,6 +2378,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = cv_CAS4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_170 } }
 set_country_flag = APDC_eco_eq_170
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2259,6 +2391,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = CAS4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_169 } }
 set_country_flag = APDC_eco_eq_169
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2271,6 +2404,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = CAS3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_168 } }
 set_country_flag = APDC_eco_eq_168
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2283,6 +2417,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = CAS2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_167 } }
 set_country_flag = APDC_eco_eq_167
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2295,6 +2430,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = CAS1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_166 } }
 set_country_flag = APDC_eco_eq_166
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2307,6 +2443,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_fighter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_165 } }
 set_country_flag = APDC_eco_eq_165
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2320,6 +2457,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = sp_antiair5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_177 } }
 set_country_flag = APDC_eco_eq_177
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2332,6 +2470,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_antiair4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_176 } }
 set_country_flag = APDC_eco_eq_176
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2344,6 +2483,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_antiair3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_175 } }
 set_country_flag = APDC_eco_eq_175
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2356,6 +2496,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_antiair2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_174 } }
 set_country_flag = APDC_eco_eq_174
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2368,6 +2509,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_antiair1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_173 } }
 set_country_flag = APDC_eco_eq_173
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2381,6 +2523,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = sp_artillery4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_181 } }
 set_country_flag = APDC_eco_eq_181
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2393,6 +2536,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_artillery3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_180 } }
 set_country_flag = APDC_eco_eq_180
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2405,6 +2549,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_artillery2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_179 } }
 set_country_flag = APDC_eco_eq_179
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2417,6 +2562,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = sp_artillery1 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_178 } }
 set_country_flag = APDC_eco_eq_178
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2430,6 +2576,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = APDC_land_units_bootstrap has_tech = tech_support }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_183 } }
 set_country_flag = APDC_eco_eq_183
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2443,6 +2590,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = armored_train }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_186 } }
 set_country_flag = APDC_eco_eq_186
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2455,6 +2603,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = wartime_train }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_185 } }
 set_country_flag = APDC_eco_eq_185
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2467,6 +2616,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = basic_train }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_184 } }
 set_country_flag = APDC_eco_eq_184
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2480,6 +2630,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = transport_helicopter5 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_192 } }
 set_country_flag = APDC_eco_eq_192
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2492,6 +2643,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = transport_helicopter4 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_191 } }
 set_country_flag = APDC_eco_eq_191
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2504,6 +2656,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = transport_helicopter3 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_190 } }
 set_country_flag = APDC_eco_eq_190
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2516,6 +2669,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = transport_helicopter2 }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_189 } }
 set_country_flag = APDC_eco_eq_189
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2528,6 +2682,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = transport_helicopter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_188 } }
 set_country_flag = APDC_eco_eq_188
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2540,6 +2695,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_helicopter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_187 } }
 set_country_flag = APDC_eco_eq_187
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2553,6 +2709,7 @@ set_temp_variable = { APDC_eco_family_selected = 0 }
 if = { limit = { OR = { has_tech = strategic_airlifter }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_195 } }
 set_country_flag = APDC_eco_eq_195
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2565,6 +2722,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = improved_transport_plane }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_194 } }
 set_country_flag = APDC_eco_eq_194
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2577,6 +2735,7 @@ set_temp_variable = { APDC_eco_family_selected = 1 }
 if = { limit = { OR = { has_tech = early_transport_plane }  }
 if = { limit = { NOT = { has_country_flag = APDC_eco_eq_193 } }
 set_country_flag = APDC_eco_eq_193
+set_country_flag = APDC_eco_equipment_rows_dirty
 
 }
 if = { limit = { check_variable = { APDC_eco_family_selected = 0 } }
@@ -2584,646 +2743,6 @@ add_to_array = { array = APDC_eco_equipment_active value = 193 }
 set_temp_variable = { APDC_eco_family_selected = 1 }
 
 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_1 }
-add_to_array = { array = APDC_eco_equipment_rows value = 1 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_2 }
-add_to_array = { array = APDC_eco_equipment_rows value = 2 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_3 }
-add_to_array = { array = APDC_eco_equipment_rows value = 3 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_4 }
-add_to_array = { array = APDC_eco_equipment_rows value = 4 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_6 }
-add_to_array = { array = APDC_eco_equipment_rows value = 6 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_7 }
-add_to_array = { array = APDC_eco_equipment_rows value = 7 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_8 }
-add_to_array = { array = APDC_eco_equipment_rows value = 8 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_9 }
-add_to_array = { array = APDC_eco_equipment_rows value = 9 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_10 }
-add_to_array = { array = APDC_eco_equipment_rows value = 10 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_11 }
-add_to_array = { array = APDC_eco_equipment_rows value = 11 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_12 }
-add_to_array = { array = APDC_eco_equipment_rows value = 12 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_13 }
-add_to_array = { array = APDC_eco_equipment_rows value = 13 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_14 }
-add_to_array = { array = APDC_eco_equipment_rows value = 14 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_15 }
-add_to_array = { array = APDC_eco_equipment_rows value = 15 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_16 }
-add_to_array = { array = APDC_eco_equipment_rows value = 16 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_17 }
-add_to_array = { array = APDC_eco_equipment_rows value = 17 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_18 }
-add_to_array = { array = APDC_eco_equipment_rows value = 18 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_19 }
-add_to_array = { array = APDC_eco_equipment_rows value = 19 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_20 }
-add_to_array = { array = APDC_eco_equipment_rows value = 20 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_21 }
-add_to_array = { array = APDC_eco_equipment_rows value = 21 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_22 }
-add_to_array = { array = APDC_eco_equipment_rows value = 22 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_23 }
-add_to_array = { array = APDC_eco_equipment_rows value = 23 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_24 }
-add_to_array = { array = APDC_eco_equipment_rows value = 24 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_25 }
-add_to_array = { array = APDC_eco_equipment_rows value = 25 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_26 }
-add_to_array = { array = APDC_eco_equipment_rows value = 26 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_27 }
-add_to_array = { array = APDC_eco_equipment_rows value = 27 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_28 }
-add_to_array = { array = APDC_eco_equipment_rows value = 28 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_29 }
-add_to_array = { array = APDC_eco_equipment_rows value = 29 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_30 }
-add_to_array = { array = APDC_eco_equipment_rows value = 30 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_31 }
-add_to_array = { array = APDC_eco_equipment_rows value = 31 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_32 }
-add_to_array = { array = APDC_eco_equipment_rows value = 32 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_33 }
-add_to_array = { array = APDC_eco_equipment_rows value = 33 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_34 }
-add_to_array = { array = APDC_eco_equipment_rows value = 34 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_35 }
-add_to_array = { array = APDC_eco_equipment_rows value = 35 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_36 }
-add_to_array = { array = APDC_eco_equipment_rows value = 36 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_37 }
-add_to_array = { array = APDC_eco_equipment_rows value = 37 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_38 }
-add_to_array = { array = APDC_eco_equipment_rows value = 38 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_39 }
-add_to_array = { array = APDC_eco_equipment_rows value = 39 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_40 }
-add_to_array = { array = APDC_eco_equipment_rows value = 40 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_41 }
-add_to_array = { array = APDC_eco_equipment_rows value = 41 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_42 }
-add_to_array = { array = APDC_eco_equipment_rows value = 42 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_43 }
-add_to_array = { array = APDC_eco_equipment_rows value = 43 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_44 }
-add_to_array = { array = APDC_eco_equipment_rows value = 44 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_45 }
-add_to_array = { array = APDC_eco_equipment_rows value = 45 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_46 }
-add_to_array = { array = APDC_eco_equipment_rows value = 46 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_47 }
-add_to_array = { array = APDC_eco_equipment_rows value = 47 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_48 }
-add_to_array = { array = APDC_eco_equipment_rows value = 48 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_54 }
-add_to_array = { array = APDC_eco_equipment_rows value = 54 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_55 }
-add_to_array = { array = APDC_eco_equipment_rows value = 55 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_56 }
-add_to_array = { array = APDC_eco_equipment_rows value = 56 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_57 }
-add_to_array = { array = APDC_eco_equipment_rows value = 57 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_58 }
-add_to_array = { array = APDC_eco_equipment_rows value = 58 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_59 }
-add_to_array = { array = APDC_eco_equipment_rows value = 59 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_60 }
-add_to_array = { array = APDC_eco_equipment_rows value = 60 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_61 }
-add_to_array = { array = APDC_eco_equipment_rows value = 61 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_62 }
-add_to_array = { array = APDC_eco_equipment_rows value = 62 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_63 }
-add_to_array = { array = APDC_eco_equipment_rows value = 63 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_64 }
-add_to_array = { array = APDC_eco_equipment_rows value = 64 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_65 }
-add_to_array = { array = APDC_eco_equipment_rows value = 65 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_66 }
-add_to_array = { array = APDC_eco_equipment_rows value = 66 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_67 }
-add_to_array = { array = APDC_eco_equipment_rows value = 67 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_68 }
-add_to_array = { array = APDC_eco_equipment_rows value = 68 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_73 }
-add_to_array = { array = APDC_eco_equipment_rows value = 73 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_74 }
-add_to_array = { array = APDC_eco_equipment_rows value = 74 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_75 }
-add_to_array = { array = APDC_eco_equipment_rows value = 75 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_76 }
-add_to_array = { array = APDC_eco_equipment_rows value = 76 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_77 }
-add_to_array = { array = APDC_eco_equipment_rows value = 77 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_78 }
-add_to_array = { array = APDC_eco_equipment_rows value = 78 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_79 }
-add_to_array = { array = APDC_eco_equipment_rows value = 79 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_80 }
-add_to_array = { array = APDC_eco_equipment_rows value = 80 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_81 }
-add_to_array = { array = APDC_eco_equipment_rows value = 81 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_82 }
-add_to_array = { array = APDC_eco_equipment_rows value = 82 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_83 }
-add_to_array = { array = APDC_eco_equipment_rows value = 83 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_84 }
-add_to_array = { array = APDC_eco_equipment_rows value = 84 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_85 }
-add_to_array = { array = APDC_eco_equipment_rows value = 85 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_86 }
-add_to_array = { array = APDC_eco_equipment_rows value = 86 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_87 }
-add_to_array = { array = APDC_eco_equipment_rows value = 87 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_88 }
-add_to_array = { array = APDC_eco_equipment_rows value = 88 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_89 }
-add_to_array = { array = APDC_eco_equipment_rows value = 89 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_95 }
-add_to_array = { array = APDC_eco_equipment_rows value = 95 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_96 }
-add_to_array = { array = APDC_eco_equipment_rows value = 96 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_97 }
-add_to_array = { array = APDC_eco_equipment_rows value = 97 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_98 }
-add_to_array = { array = APDC_eco_equipment_rows value = 98 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_99 }
-add_to_array = { array = APDC_eco_equipment_rows value = 99 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_100 }
-add_to_array = { array = APDC_eco_equipment_rows value = 100 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_101 }
-add_to_array = { array = APDC_eco_equipment_rows value = 101 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_102 }
-add_to_array = { array = APDC_eco_equipment_rows value = 102 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_103 }
-add_to_array = { array = APDC_eco_equipment_rows value = 103 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_104 }
-add_to_array = { array = APDC_eco_equipment_rows value = 104 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_105 }
-add_to_array = { array = APDC_eco_equipment_rows value = 105 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_106 }
-add_to_array = { array = APDC_eco_equipment_rows value = 106 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_111 }
-add_to_array = { array = APDC_eco_equipment_rows value = 111 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_112 }
-add_to_array = { array = APDC_eco_equipment_rows value = 112 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_113 }
-add_to_array = { array = APDC_eco_equipment_rows value = 113 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_114 }
-add_to_array = { array = APDC_eco_equipment_rows value = 114 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_115 }
-add_to_array = { array = APDC_eco_equipment_rows value = 115 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_116 }
-add_to_array = { array = APDC_eco_equipment_rows value = 116 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_122 }
-add_to_array = { array = APDC_eco_equipment_rows value = 122 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_123 }
-add_to_array = { array = APDC_eco_equipment_rows value = 123 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_124 }
-add_to_array = { array = APDC_eco_equipment_rows value = 124 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_125 }
-add_to_array = { array = APDC_eco_equipment_rows value = 125 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_130 }
-add_to_array = { array = APDC_eco_equipment_rows value = 130 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_131 }
-add_to_array = { array = APDC_eco_equipment_rows value = 131 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_132 }
-add_to_array = { array = APDC_eco_equipment_rows value = 132 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_133 }
-add_to_array = { array = APDC_eco_equipment_rows value = 133 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_134 }
-add_to_array = { array = APDC_eco_equipment_rows value = 134 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_135 }
-add_to_array = { array = APDC_eco_equipment_rows value = 135 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_137 }
-add_to_array = { array = APDC_eco_equipment_rows value = 137 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_138 }
-add_to_array = { array = APDC_eco_equipment_rows value = 138 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_139 }
-add_to_array = { array = APDC_eco_equipment_rows value = 139 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_140 }
-add_to_array = { array = APDC_eco_equipment_rows value = 140 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_141 }
-add_to_array = { array = APDC_eco_equipment_rows value = 141 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_142 }
-add_to_array = { array = APDC_eco_equipment_rows value = 142 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_143 }
-add_to_array = { array = APDC_eco_equipment_rows value = 143 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_144 }
-add_to_array = { array = APDC_eco_equipment_rows value = 144 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_145 }
-add_to_array = { array = APDC_eco_equipment_rows value = 145 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_151 }
-add_to_array = { array = APDC_eco_equipment_rows value = 151 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_152 }
-add_to_array = { array = APDC_eco_equipment_rows value = 152 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_153 }
-add_to_array = { array = APDC_eco_equipment_rows value = 153 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_154 }
-add_to_array = { array = APDC_eco_equipment_rows value = 154 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_155 }
-add_to_array = { array = APDC_eco_equipment_rows value = 155 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_156 }
-add_to_array = { array = APDC_eco_equipment_rows value = 156 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_157 }
-add_to_array = { array = APDC_eco_equipment_rows value = 157 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_158 }
-add_to_array = { array = APDC_eco_equipment_rows value = 158 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_159 }
-add_to_array = { array = APDC_eco_equipment_rows value = 159 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_160 }
-add_to_array = { array = APDC_eco_equipment_rows value = 160 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_161 }
-add_to_array = { array = APDC_eco_equipment_rows value = 161 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_162 }
-add_to_array = { array = APDC_eco_equipment_rows value = 162 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_163 }
-add_to_array = { array = APDC_eco_equipment_rows value = 163 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_164 }
-add_to_array = { array = APDC_eco_equipment_rows value = 164 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_165 }
-add_to_array = { array = APDC_eco_equipment_rows value = 165 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_166 }
-add_to_array = { array = APDC_eco_equipment_rows value = 166 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_167 }
-add_to_array = { array = APDC_eco_equipment_rows value = 167 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_168 }
-add_to_array = { array = APDC_eco_equipment_rows value = 168 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_169 }
-add_to_array = { array = APDC_eco_equipment_rows value = 169 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_170 }
-add_to_array = { array = APDC_eco_equipment_rows value = 170 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_171 }
-add_to_array = { array = APDC_eco_equipment_rows value = 171 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_172 }
-add_to_array = { array = APDC_eco_equipment_rows value = 172 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_173 }
-add_to_array = { array = APDC_eco_equipment_rows value = 173 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_174 }
-add_to_array = { array = APDC_eco_equipment_rows value = 174 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_175 }
-add_to_array = { array = APDC_eco_equipment_rows value = 175 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_176 }
-add_to_array = { array = APDC_eco_equipment_rows value = 176 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_177 }
-add_to_array = { array = APDC_eco_equipment_rows value = 177 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_178 }
-add_to_array = { array = APDC_eco_equipment_rows value = 178 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_179 }
-add_to_array = { array = APDC_eco_equipment_rows value = 179 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_180 }
-add_to_array = { array = APDC_eco_equipment_rows value = 180 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_181 }
-add_to_array = { array = APDC_eco_equipment_rows value = 181 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_183 }
-add_to_array = { array = APDC_eco_equipment_rows value = 183 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_184 }
-add_to_array = { array = APDC_eco_equipment_rows value = 184 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_185 }
-add_to_array = { array = APDC_eco_equipment_rows value = 185 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_186 }
-add_to_array = { array = APDC_eco_equipment_rows value = 186 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_187 }
-add_to_array = { array = APDC_eco_equipment_rows value = 187 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_188 }
-add_to_array = { array = APDC_eco_equipment_rows value = 188 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_189 }
-add_to_array = { array = APDC_eco_equipment_rows value = 189 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_190 }
-add_to_array = { array = APDC_eco_equipment_rows value = 190 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_191 }
-add_to_array = { array = APDC_eco_equipment_rows value = 191 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_192 }
-add_to_array = { array = APDC_eco_equipment_rows value = 192 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_193 }
-add_to_array = { array = APDC_eco_equipment_rows value = 193 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_194 }
-add_to_array = { array = APDC_eco_equipment_rows value = 194 }
-
-}
-if = { limit = { has_country_flag = APDC_eco_eq_195 }
-add_to_array = { array = APDC_eco_equipment_rows value = 195 }
 
 }
 clr_country_flag = APDC_eco_equipment_dirty
@@ -3279,6 +2798,7 @@ set_variable = { APDC_eco_eq_complete = APDC_eco_math_5 }
 set_variable = { APDC_eco_round_original = APDC_eco_eq_complete }
 round_variable = APDC_eco_eq_complete
 if = { limit = { check_variable = { APDC_eco_eq_complete > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_eq_complete = 1 } }
+if = { limit = { NOT = { check_variable = { APDC_eco_eq_complete = 0 } } }
 add_to_variable = { APDC_eco_stocks^APDC_eco_production_id = APDC_eco_eq_complete }
 set_temp_variable = { APDC_eco_math_6 = APDC_eco_eq_complete }
 multiply_temp_variable = { APDC_eco_math_6 = APDC_eco_production_cost }
@@ -3288,6 +2808,8 @@ set_variable = { APDC_eco_production_remainder = APDC_eco_math_6 }
 set_variable = { APDC_eco_production_progress^APDC_eco_production_id = APDC_eco_production_remainder }
 if = { limit = { check_variable = { APDC_eco_eq_complete > 0 } }
 set_country_flag = APDC_eco_private_stock_dirty
+
+}
 
 }
 
@@ -5933,6 +5455,661 @@ set_variable = { APDC_eco_stocks^195 = 0 }
 
 }
 clr_country_flag = APDC_eco_private_stock_dirty
+
+
+}
+}
+
+APDC_eco_ensure_equipment_rows = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+if = { limit = { OR = { has_country_flag = APDC_eco_equipment_rows_dirty NOT = { has_country_flag = APDC_eco_equipment_rows_61b25c733e4e } } }
+clear_array = APDC_eco_equipment_rows
+if = { limit = { has_country_flag = APDC_eco_eq_1 }
+add_to_array = { array = APDC_eco_equipment_rows value = 1 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_2 }
+add_to_array = { array = APDC_eco_equipment_rows value = 2 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_3 }
+add_to_array = { array = APDC_eco_equipment_rows value = 3 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_4 }
+add_to_array = { array = APDC_eco_equipment_rows value = 4 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_6 }
+add_to_array = { array = APDC_eco_equipment_rows value = 6 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_7 }
+add_to_array = { array = APDC_eco_equipment_rows value = 7 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_8 }
+add_to_array = { array = APDC_eco_equipment_rows value = 8 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_9 }
+add_to_array = { array = APDC_eco_equipment_rows value = 9 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_10 }
+add_to_array = { array = APDC_eco_equipment_rows value = 10 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_11 }
+add_to_array = { array = APDC_eco_equipment_rows value = 11 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_12 }
+add_to_array = { array = APDC_eco_equipment_rows value = 12 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_13 }
+add_to_array = { array = APDC_eco_equipment_rows value = 13 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_14 }
+add_to_array = { array = APDC_eco_equipment_rows value = 14 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_15 }
+add_to_array = { array = APDC_eco_equipment_rows value = 15 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_16 }
+add_to_array = { array = APDC_eco_equipment_rows value = 16 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_17 }
+add_to_array = { array = APDC_eco_equipment_rows value = 17 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_18 }
+add_to_array = { array = APDC_eco_equipment_rows value = 18 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_19 }
+add_to_array = { array = APDC_eco_equipment_rows value = 19 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_20 }
+add_to_array = { array = APDC_eco_equipment_rows value = 20 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_21 }
+add_to_array = { array = APDC_eco_equipment_rows value = 21 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_22 }
+add_to_array = { array = APDC_eco_equipment_rows value = 22 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_23 }
+add_to_array = { array = APDC_eco_equipment_rows value = 23 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_24 }
+add_to_array = { array = APDC_eco_equipment_rows value = 24 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_25 }
+add_to_array = { array = APDC_eco_equipment_rows value = 25 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_26 }
+add_to_array = { array = APDC_eco_equipment_rows value = 26 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_27 }
+add_to_array = { array = APDC_eco_equipment_rows value = 27 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_28 }
+add_to_array = { array = APDC_eco_equipment_rows value = 28 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_29 }
+add_to_array = { array = APDC_eco_equipment_rows value = 29 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_30 }
+add_to_array = { array = APDC_eco_equipment_rows value = 30 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_31 }
+add_to_array = { array = APDC_eco_equipment_rows value = 31 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_32 }
+add_to_array = { array = APDC_eco_equipment_rows value = 32 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_33 }
+add_to_array = { array = APDC_eco_equipment_rows value = 33 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_34 }
+add_to_array = { array = APDC_eco_equipment_rows value = 34 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_35 }
+add_to_array = { array = APDC_eco_equipment_rows value = 35 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_36 }
+add_to_array = { array = APDC_eco_equipment_rows value = 36 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_37 }
+add_to_array = { array = APDC_eco_equipment_rows value = 37 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_38 }
+add_to_array = { array = APDC_eco_equipment_rows value = 38 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_39 }
+add_to_array = { array = APDC_eco_equipment_rows value = 39 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_40 }
+add_to_array = { array = APDC_eco_equipment_rows value = 40 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_41 }
+add_to_array = { array = APDC_eco_equipment_rows value = 41 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_42 }
+add_to_array = { array = APDC_eco_equipment_rows value = 42 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_43 }
+add_to_array = { array = APDC_eco_equipment_rows value = 43 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_44 }
+add_to_array = { array = APDC_eco_equipment_rows value = 44 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_45 }
+add_to_array = { array = APDC_eco_equipment_rows value = 45 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_46 }
+add_to_array = { array = APDC_eco_equipment_rows value = 46 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_47 }
+add_to_array = { array = APDC_eco_equipment_rows value = 47 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_48 }
+add_to_array = { array = APDC_eco_equipment_rows value = 48 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_54 }
+add_to_array = { array = APDC_eco_equipment_rows value = 54 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_55 }
+add_to_array = { array = APDC_eco_equipment_rows value = 55 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_56 }
+add_to_array = { array = APDC_eco_equipment_rows value = 56 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_57 }
+add_to_array = { array = APDC_eco_equipment_rows value = 57 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_58 }
+add_to_array = { array = APDC_eco_equipment_rows value = 58 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_59 }
+add_to_array = { array = APDC_eco_equipment_rows value = 59 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_60 }
+add_to_array = { array = APDC_eco_equipment_rows value = 60 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_61 }
+add_to_array = { array = APDC_eco_equipment_rows value = 61 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_62 }
+add_to_array = { array = APDC_eco_equipment_rows value = 62 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_63 }
+add_to_array = { array = APDC_eco_equipment_rows value = 63 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_64 }
+add_to_array = { array = APDC_eco_equipment_rows value = 64 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_65 }
+add_to_array = { array = APDC_eco_equipment_rows value = 65 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_66 }
+add_to_array = { array = APDC_eco_equipment_rows value = 66 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_67 }
+add_to_array = { array = APDC_eco_equipment_rows value = 67 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_68 }
+add_to_array = { array = APDC_eco_equipment_rows value = 68 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_73 }
+add_to_array = { array = APDC_eco_equipment_rows value = 73 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_74 }
+add_to_array = { array = APDC_eco_equipment_rows value = 74 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_75 }
+add_to_array = { array = APDC_eco_equipment_rows value = 75 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_76 }
+add_to_array = { array = APDC_eco_equipment_rows value = 76 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_77 }
+add_to_array = { array = APDC_eco_equipment_rows value = 77 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_78 }
+add_to_array = { array = APDC_eco_equipment_rows value = 78 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_79 }
+add_to_array = { array = APDC_eco_equipment_rows value = 79 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_80 }
+add_to_array = { array = APDC_eco_equipment_rows value = 80 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_81 }
+add_to_array = { array = APDC_eco_equipment_rows value = 81 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_82 }
+add_to_array = { array = APDC_eco_equipment_rows value = 82 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_83 }
+add_to_array = { array = APDC_eco_equipment_rows value = 83 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_84 }
+add_to_array = { array = APDC_eco_equipment_rows value = 84 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_85 }
+add_to_array = { array = APDC_eco_equipment_rows value = 85 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_86 }
+add_to_array = { array = APDC_eco_equipment_rows value = 86 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_87 }
+add_to_array = { array = APDC_eco_equipment_rows value = 87 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_88 }
+add_to_array = { array = APDC_eco_equipment_rows value = 88 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_89 }
+add_to_array = { array = APDC_eco_equipment_rows value = 89 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_95 }
+add_to_array = { array = APDC_eco_equipment_rows value = 95 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_96 }
+add_to_array = { array = APDC_eco_equipment_rows value = 96 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_97 }
+add_to_array = { array = APDC_eco_equipment_rows value = 97 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_98 }
+add_to_array = { array = APDC_eco_equipment_rows value = 98 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_99 }
+add_to_array = { array = APDC_eco_equipment_rows value = 99 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_100 }
+add_to_array = { array = APDC_eco_equipment_rows value = 100 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_101 }
+add_to_array = { array = APDC_eco_equipment_rows value = 101 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_102 }
+add_to_array = { array = APDC_eco_equipment_rows value = 102 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_103 }
+add_to_array = { array = APDC_eco_equipment_rows value = 103 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_104 }
+add_to_array = { array = APDC_eco_equipment_rows value = 104 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_105 }
+add_to_array = { array = APDC_eco_equipment_rows value = 105 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_106 }
+add_to_array = { array = APDC_eco_equipment_rows value = 106 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_111 }
+add_to_array = { array = APDC_eco_equipment_rows value = 111 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_112 }
+add_to_array = { array = APDC_eco_equipment_rows value = 112 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_113 }
+add_to_array = { array = APDC_eco_equipment_rows value = 113 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_114 }
+add_to_array = { array = APDC_eco_equipment_rows value = 114 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_115 }
+add_to_array = { array = APDC_eco_equipment_rows value = 115 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_116 }
+add_to_array = { array = APDC_eco_equipment_rows value = 116 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_122 }
+add_to_array = { array = APDC_eco_equipment_rows value = 122 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_123 }
+add_to_array = { array = APDC_eco_equipment_rows value = 123 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_124 }
+add_to_array = { array = APDC_eco_equipment_rows value = 124 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_125 }
+add_to_array = { array = APDC_eco_equipment_rows value = 125 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_130 }
+add_to_array = { array = APDC_eco_equipment_rows value = 130 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_131 }
+add_to_array = { array = APDC_eco_equipment_rows value = 131 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_132 }
+add_to_array = { array = APDC_eco_equipment_rows value = 132 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_133 }
+add_to_array = { array = APDC_eco_equipment_rows value = 133 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_134 }
+add_to_array = { array = APDC_eco_equipment_rows value = 134 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_135 }
+add_to_array = { array = APDC_eco_equipment_rows value = 135 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_137 }
+add_to_array = { array = APDC_eco_equipment_rows value = 137 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_138 }
+add_to_array = { array = APDC_eco_equipment_rows value = 138 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_139 }
+add_to_array = { array = APDC_eco_equipment_rows value = 139 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_140 }
+add_to_array = { array = APDC_eco_equipment_rows value = 140 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_141 }
+add_to_array = { array = APDC_eco_equipment_rows value = 141 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_142 }
+add_to_array = { array = APDC_eco_equipment_rows value = 142 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_143 }
+add_to_array = { array = APDC_eco_equipment_rows value = 143 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_144 }
+add_to_array = { array = APDC_eco_equipment_rows value = 144 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_145 }
+add_to_array = { array = APDC_eco_equipment_rows value = 145 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_151 }
+add_to_array = { array = APDC_eco_equipment_rows value = 151 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_152 }
+add_to_array = { array = APDC_eco_equipment_rows value = 152 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_153 }
+add_to_array = { array = APDC_eco_equipment_rows value = 153 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_154 }
+add_to_array = { array = APDC_eco_equipment_rows value = 154 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_155 }
+add_to_array = { array = APDC_eco_equipment_rows value = 155 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_156 }
+add_to_array = { array = APDC_eco_equipment_rows value = 156 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_157 }
+add_to_array = { array = APDC_eco_equipment_rows value = 157 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_158 }
+add_to_array = { array = APDC_eco_equipment_rows value = 158 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_159 }
+add_to_array = { array = APDC_eco_equipment_rows value = 159 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_160 }
+add_to_array = { array = APDC_eco_equipment_rows value = 160 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_161 }
+add_to_array = { array = APDC_eco_equipment_rows value = 161 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_162 }
+add_to_array = { array = APDC_eco_equipment_rows value = 162 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_163 }
+add_to_array = { array = APDC_eco_equipment_rows value = 163 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_164 }
+add_to_array = { array = APDC_eco_equipment_rows value = 164 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_165 }
+add_to_array = { array = APDC_eco_equipment_rows value = 165 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_166 }
+add_to_array = { array = APDC_eco_equipment_rows value = 166 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_167 }
+add_to_array = { array = APDC_eco_equipment_rows value = 167 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_168 }
+add_to_array = { array = APDC_eco_equipment_rows value = 168 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_169 }
+add_to_array = { array = APDC_eco_equipment_rows value = 169 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_170 }
+add_to_array = { array = APDC_eco_equipment_rows value = 170 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_171 }
+add_to_array = { array = APDC_eco_equipment_rows value = 171 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_172 }
+add_to_array = { array = APDC_eco_equipment_rows value = 172 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_173 }
+add_to_array = { array = APDC_eco_equipment_rows value = 173 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_174 }
+add_to_array = { array = APDC_eco_equipment_rows value = 174 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_175 }
+add_to_array = { array = APDC_eco_equipment_rows value = 175 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_176 }
+add_to_array = { array = APDC_eco_equipment_rows value = 176 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_177 }
+add_to_array = { array = APDC_eco_equipment_rows value = 177 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_178 }
+add_to_array = { array = APDC_eco_equipment_rows value = 178 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_179 }
+add_to_array = { array = APDC_eco_equipment_rows value = 179 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_180 }
+add_to_array = { array = APDC_eco_equipment_rows value = 180 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_181 }
+add_to_array = { array = APDC_eco_equipment_rows value = 181 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_183 }
+add_to_array = { array = APDC_eco_equipment_rows value = 183 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_184 }
+add_to_array = { array = APDC_eco_equipment_rows value = 184 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_185 }
+add_to_array = { array = APDC_eco_equipment_rows value = 185 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_186 }
+add_to_array = { array = APDC_eco_equipment_rows value = 186 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_187 }
+add_to_array = { array = APDC_eco_equipment_rows value = 187 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_188 }
+add_to_array = { array = APDC_eco_equipment_rows value = 188 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_189 }
+add_to_array = { array = APDC_eco_equipment_rows value = 189 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_190 }
+add_to_array = { array = APDC_eco_equipment_rows value = 190 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_191 }
+add_to_array = { array = APDC_eco_equipment_rows value = 191 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_192 }
+add_to_array = { array = APDC_eco_equipment_rows value = 192 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_193 }
+add_to_array = { array = APDC_eco_equipment_rows value = 193 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_194 }
+add_to_array = { array = APDC_eco_equipment_rows value = 194 }
+
+}
+if = { limit = { has_country_flag = APDC_eco_eq_195 }
+add_to_array = { array = APDC_eco_equipment_rows value = 195 }
+
+}
+set_country_flag = APDC_eco_equipment_rows_61b25c733e4e
+clr_country_flag = APDC_eco_equipment_rows_dirty
+
+}
 
 
 }

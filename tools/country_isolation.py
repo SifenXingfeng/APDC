@@ -47,7 +47,10 @@ CLEANUP_APIS = ('APDC_clear_cooperation_', 'APDC_leave_cooperation_', 'APDC_remo
                 'APDC_clear_', 'apdc_parl_remove_', 'apdc_parl_clear_')
 GLOBAL_APIS = {'apdc_cw_invalidate_maps','apdc_cw_bootstrap','apdc_cw_daily','apdc_cw_notify_controls',
                'APDC_update_cooperation_map_colors'}
-STATE_APIS = {'APDC_eco_demolish_civ_in_state','APDC_eco_demolish_mil_in_state'}
+STATE_APIS = {
+    'APDC_eco_demolish_civ_in_state', 'APDC_eco_demolish_mil_in_state',
+    'APDC_eco_snapshot_state_statistics', 'APDC_eco_update_state_statistics',
+}
 TARGET_API_GUARDS = {
  'APDC_join_cooperation_organization': 'var:APDC_cooperation_organization_join_target = { APDC_country_is_active = yes }',
  'APDC_resource_blockade_ensure_from': 'FROM = { APDC_country_is_active = yes }',

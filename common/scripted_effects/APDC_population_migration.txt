@@ -2,8 +2,23 @@
 # neighbour arrays contain physical land borders and are shared read-only.
 APDC_population_migration_settle_month = {
     every_country = { APDC_population_migration_clear_country = yes }
+    set_temp_variable = { APDC_migration_sea_ready = 0 }
+    if = { limit = { has_global_flag = APDC_sea_pollution_ready_v1 }
+        set_temp_variable = { APDC_migration_sea_ready = 1 }
+    }
+    if = { limit = { NOT = { check_variable = { global.APDC_migration_previous_sea_ready = APDC_migration_sea_ready } } }
+        set_variable = { global.APDC_migration_previous_sea_ready = APDC_migration_sea_ready }
+        set_global_flag = APDC_migration_routes_dirty
+    }
     every_state = {
         APDC_population_migration_snapshot = yes
+    }
+    if = { limit = { OR = {
+        NOT = { has_variable = global.APDC_migration_routes_revision }
+        has_global_flag = APDC_migration_routes_dirty
+    } }
+        add_to_variable = { global.APDC_migration_routes_revision = 1 }
+        clr_global_flag = APDC_migration_routes_dirty
     }
     every_state = {
         limit = {
@@ -20,19 +35,25 @@ APDC_population_migration_settle_month = {
             APDC_population_migration_plan_source = yes
         }
     }
-    every_state = { APDC_population_migration_size_limits = yes }
+    every_state = {
+        limit = { OR = {
+            check_variable = { APDC_migration_planned_out > 0 }
+            check_variable = { APDC_migration_planned_in > 0 }
+        } }
+        APDC_population_migration_size_limits = yes
+    }
     every_state = {
         limit = { check_variable = { APDC_migration_planned_out > 0 } }
         APDC_population_migration_settle_source = yes
     }
     every_state = {
+        limit = { OR = { has_variable = APDC_migration_supply has_variable = APDC_migration_room } }
         if = { limit = { NOT = { check_variable = { APDC_migration_net = 0 } } }
             set_variable = { APDC_population_delta = APDC_migration_net }
             # The staged ledger has already enforced the cap and donor budget.
             APDC_population_apply_native_delta = yes
             APDC_population_density_update_meter = yes
         }
-        clear_array = APDC_migration_neighbors
         clear_array = APDC_migration_destinations
         clear_variable = APDC_migration_supply
         clear_variable = APDC_migration_room
@@ -53,13 +74,14 @@ APDC_population_migration_clear_country = {
 }
 
 APDC_population_migration_snapshot = {
-    set_variable = { APDC_migration_supply = 0 }
-    set_variable = { APDC_migration_room = 0 }
-    set_variable = { APDC_migration_out_k = 0 }
-    set_variable = { APDC_migration_siphon_k = 0 }
-    set_variable = { APDC_migration_weight = 0 }
-    set_variable = { APDC_migration_planned_out = 0 }
-    set_variable = { APDC_migration_planned_in = 0 }
+    # Any owner's change can alter which shore is first reachable. Compare
+    # actual owners before reusing any route, including routes from other states.
+    set_temp_variable = { APDC_migration_current_owner = 0 }
+    owner = { set_temp_variable = { APDC_migration_current_owner = THIS } }
+    if = { limit = { NOT = { check_variable = { APDC_migration_previous_owner = APDC_migration_current_owner } } }
+        set_variable = { APDC_migration_previous_owner = APDC_migration_current_owner }
+        set_global_flag = APDC_migration_routes_dirty
+    }
     set_variable = { APDC_migration_net = 0 }
     if = { limit = { check_variable = { APDC_pollution_sea_neighbors^num > 0 } }
         owner = { add_to_variable = { APDC_migration_coastal_count = 1 } }
@@ -99,7 +121,10 @@ APDC_population_migration_snapshot = {
 
 APDC_population_migration_count_weights = {
     owner = { save_event_target_as = APDC_migration_owner }
-    APDC_population_migration_collect_neighbors = yes
+    if = { limit = { NOT = { check_variable = { APDC_migration_route_revision = global.APDC_migration_routes_revision } } }
+        APDC_population_migration_collect_neighbors = yes
+        set_variable = { APDC_migration_route_revision = global.APDC_migration_routes_revision }
+    }
     if = { limit = { check_variable = { APDC_migration_out_k > 0 } }
         for_each_scope_loop = { array = APDC_migration_neighbors
             if = { limit = {

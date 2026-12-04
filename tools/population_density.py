@@ -86,13 +86,67 @@ def free_slots(low, high, var, include_locked, indent='    '):
             f'{free_slots(low, mid, var, include_locked, indent + "    ")}{indent}}}\n')
 
 
+def check_saved_slots(low, high, var, include_locked, physical_limit, indent='    '):
+    if low == high:
+        locked = 'yes' if include_locked else 'no'
+        def more_than(bound):
+            return (f'free_building_slots = {{ building = {SLOT_PROBE} size > {bound} '
+                    f'include_locked = {locked} include_constructions = no }}')
+        bounds = [more_than(low)] if low < physical_limit else []
+        if low:
+            bounds.append(f'NOT = {{ {more_than(low - 1)} }}')
+        return (f'{indent}if = {{ limit = {{ OR = {{ {" ".join(bounds)} }} }} '
+                'set_temp_variable = { APDC_density_slots_match = 0 } }\n')
+    if include_locked and low == 0 and high == physical_limit:
+        # Empty states report the full physical grid. Most occupied states
+        # still have more locked vacancies than the midpoint.
+        mid = physical_limit - 1
+    elif include_locked and low == 0 and high == physical_limit - 1:
+        mid = min(high - 1, (physical_limit * 5) // 6)
+    else:
+        mid = (low + high) // 2
+    return (f'{indent}if = {{ limit = {{ check_variable = {{ {var} > {mid} }} }}\n'
+            f'{check_saved_slots(mid + 1, high, var, include_locked, physical_limit, indent + "    ")}'
+            f'{indent}}}\n{indent}else = {{\n'
+            f'{check_saved_slots(low, mid, var, include_locked, physical_limit, indent + "    ")}{indent}}}\n')
+
+
 def slot_reader():
     define = (ROOT / 'common/defines/zzzz_APDC_state_panel.lua').read_text('utf-8')
     limit = int(re.search(r'NDefines\.NBuildings\.MAX_SHARED_SLOTS\s*=\s*(\d+)', define)[1])
     open_slot = (f'free_building_slots = {{ building = {SLOT_PROBE} size > 0 '
                  'include_locked = no include_constructions = no }')
-    return (HEADER + '# The locked query includes the full native grid, so its complement is occupancy.\n'
-            'APDC_population_density_read_slots = {\n'
+    return (HEADER + f'''# A positive saved open count and its matching locked count determine capacity.
+# A zero open count can also mean overbuilding, so use the original probe.
+APDC_population_density_read_slots = {{
+    set_temp_variable = {{ APDC_density_slots_match = 0 }}
+    if = {{ limit = {{
+        has_variable = APDC_density_slots
+        has_variable = APDC_density_saved_locked
+        check_variable = {{ APDC_density_saved_open > 0 }}
+    }}
+        set_temp_variable = {{ APDC_density_slots_match = 1 }}
+        APDC_population_density_check_locked = yes
+        if = {{ limit = {{ check_variable = {{ APDC_density_slots_match = 1 }} }}
+            APDC_population_density_check_open = yes
+        }}
+    }}
+    if = {{ limit = {{ check_variable = {{ APDC_density_slots_match = 1 }} }}
+        set_temp_variable = {{ APDC_density_new_slots = APDC_density_slots }}
+    }}
+    else = {{ APDC_population_density_measure_slots = yes }}
+}}
+
+APDC_population_density_check_locked = {{
+{check_saved_slots(0, limit, 'APDC_density_saved_locked', True, limit)}}}
+
+APDC_population_density_check_open = {{
+{check_saved_slots(1, limit, 'APDC_density_saved_open', False, limit)}}}
+
+# The locked query includes the full native grid, so its complement is occupancy.
+APDC_population_density_measure_slots = {{
+    set_temp_variable = {{ APDC_density_free_open = 0 }}
+'''
             + free_slots(0, limit, 'APDC_density_free_locked', True)
             + f'''    set_temp_variable = {{ APDC_density_occupied = {limit} }}
     subtract_from_temp_variable = {{ APDC_density_occupied = APDC_density_free_locked }}
@@ -139,6 +193,8 @@ def slot_reader():
         # slot. Keep the last observed capacity until a slot becomes free.
         set_temp_variable = {{ APDC_density_new_slots = APDC_density_slots }}
     }}
+    set_variable = {{ APDC_density_saved_locked = APDC_density_free_locked }}
+    set_variable = {{ APDC_density_saved_open = APDC_density_free_open }}
 }}
 
 APDC_population_density_test_bonus = {{

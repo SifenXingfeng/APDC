@@ -110,7 +110,9 @@ set_variable = { global.APDC_eco_market_supply = APDC_eco_market_remaining_expor
 
 # The weekly buyer order is reused by every seller. Fill one buyer's entire
 # remaining import quota before offering any supply to the next eligible one.
+set_temp_variable = { APDC_eco_market_seller_finished = 0 }
 for_each_scope_loop = { array = global.APDC_eco_market_sorted_buyers
+break = APDC_eco_market_seller_finished
 if = { limit = {
 check_variable = { global.APDC_eco_market_supply > 0 }
 exists = yes
@@ -144,6 +146,9 @@ subtract_from_variable = { APDC_eco_market_remaining_export_0 = global.APDC_eco_
 }
 subtract_from_variable = { global.APDC_eco_market_supply = global.APDC_eco_market_deal }
  }
+}
+if = { limit = { NOT = { check_variable = { global.APDC_eco_market_supply > 0 } } }
+set_temp_variable = { APDC_eco_market_seller_finished = 1 }
 }
 }
 
@@ -221,9 +226,11 @@ set_variable = { global.APDC_eco_market_scale = APDC_eco_math_8 }
 } else = { set_variable = { global.APDC_eco_market_scale = 0 }
  }
 }
+if = { limit = { NOT = { check_variable = { global.APDC_eco_market_scale = 1 } } }
 multiply_variable = { global.APDC_eco_market_checked_deal = global.APDC_eco_market_scale }
 set_variable = { global.APDC_eco_market_quantity_0^global.APDC_eco_market_validation_edge = global.APDC_eco_market_checked_deal }
 
+}
 var:global.APDC_eco_market_seller = { add_to_variable = { APDC_eco_market_exports_0 = global.APDC_eco_market_checked_deal } }
 var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports_0 = global.APDC_eco_market_checked_deal } }
 }
@@ -231,6 +238,16 @@ var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports
 every_country = {
 limit = { APDC_country_is_active = yes }
 
+if = { limit = { OR = {
+check_variable = { APDC_eco_market_imports_0 > 0 }
+check_variable = { APDC_eco_market_exports_0 > 0 }
+check_variable = { APDC_eco_imports_m > 0 }
+check_variable = { APDC_eco_exports_m > 0 }
+NOT = { check_variable = { APDC_eco_tariffs_m = 0 } }
+NOT = { has_variable = APDC_eco_imports_m }
+NOT = { has_variable = APDC_eco_exports_m }
+NOT = { has_variable = APDC_eco_tariffs_m }
+} }
 set_variable = { APDC_eco_imports_m = APDC_eco_market_imports_0 }
 set_variable = { APDC_eco_exports_m = APDC_eco_market_exports_0 }
 
@@ -239,6 +256,7 @@ add_to_temp_variable = { APDC_eco_math_9 = APDC_eco_exports_m }
 multiply_temp_variable = { APDC_eco_math_9 = APDC_eco_tariff }
 set_variable = { APDC_eco_tariffs_m = APDC_eco_math_9 }
 
+}
 APDC_eco_apply_current_trade = yes
 }
 
@@ -373,7 +391,9 @@ set_variable = { global.APDC_eco_market_supply = APDC_eco_market_remaining_expor
 
 # The weekly buyer order is reused by every seller. Fill one buyer's entire
 # remaining import quota before offering any supply to the next eligible one.
+set_temp_variable = { APDC_eco_market_seller_finished = 0 }
 for_each_scope_loop = { array = global.APDC_eco_market_sorted_buyers
+break = APDC_eco_market_seller_finished
 if = { limit = {
 check_variable = { global.APDC_eco_market_supply > 0 }
 exists = yes
@@ -407,6 +427,9 @@ subtract_from_variable = { APDC_eco_market_remaining_export_1 = global.APDC_eco_
 }
 subtract_from_variable = { global.APDC_eco_market_supply = global.APDC_eco_market_deal }
  }
+}
+if = { limit = { NOT = { check_variable = { global.APDC_eco_market_supply > 0 } } }
+set_temp_variable = { APDC_eco_market_seller_finished = 1 }
 }
 }
 
@@ -484,9 +507,11 @@ set_variable = { global.APDC_eco_market_scale = APDC_eco_math_17 }
 } else = { set_variable = { global.APDC_eco_market_scale = 0 }
  }
 }
+if = { limit = { NOT = { check_variable = { global.APDC_eco_market_scale = 1 } } }
 multiply_variable = { global.APDC_eco_market_checked_deal = global.APDC_eco_market_scale }
 set_variable = { global.APDC_eco_market_quantity_1^global.APDC_eco_market_validation_edge = global.APDC_eco_market_checked_deal }
 
+}
 var:global.APDC_eco_market_seller = { add_to_variable = { APDC_eco_market_exports_1 = global.APDC_eco_market_checked_deal } }
 var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports_1 = global.APDC_eco_market_checked_deal } }
 }
@@ -494,6 +519,16 @@ var:global.APDC_eco_market_buyer = { add_to_variable = { APDC_eco_market_imports
 every_country = {
 limit = { APDC_country_is_active = yes }
 
+if = { limit = { OR = {
+check_variable = { APDC_eco_market_imports_1 > 0 }
+check_variable = { APDC_eco_market_exports_1 > 0 }
+check_variable = { APDC_eco_imports_m > 0 }
+check_variable = { APDC_eco_exports_m > 0 }
+NOT = { check_variable = { APDC_eco_tariffs_m = 0 } }
+NOT = { has_variable = APDC_eco_imports_m }
+NOT = { has_variable = APDC_eco_exports_m }
+NOT = { has_variable = APDC_eco_tariffs_m }
+} }
 set_variable = { APDC_eco_imports_m = APDC_eco_market_imports_1 }
 set_variable = { APDC_eco_exports_m = APDC_eco_market_exports_1 }
 
@@ -502,6 +537,7 @@ add_to_temp_variable = { APDC_eco_math_18 = APDC_eco_exports_m }
 multiply_temp_variable = { APDC_eco_math_18 = APDC_eco_tariff }
 set_variable = { APDC_eco_tariffs_m = APDC_eco_math_18 }
 
+}
 APDC_eco_apply_current_trade = yes
 }
 
