@@ -74,6 +74,34 @@ def welfare_progress_ui():
  return ui
 
 
+def equipment_rows_ui(size):
+ size=str(size)
+ ui='APDC_eco_ensure_equipment_rows = yes\n'
+ for k in ['stock','row_progress','row_price','row_ready']+['eqp_'+str(i) for i in range(7)]:
+  ui+=cond('NOT = { check_variable = { APDC_eco_ui_'+k+'^num = '+size+' } }','resize_array = { array = APDC_eco_ui_'+k+' size = '+size+' value = 0 }\n')
+ row='set_variable = { APDC_eco_ui_row_progress^APDC_eco_ui_equipment_index = APDC_eco_production_progress^APDC_eco_ui_equipment_index }\n'
+ row+='set_variable = { APDC_eco_ui_row_price^APDC_eco_ui_equipment_index = APDC_eco_ui_equipment_cost }\n'
+ row+='set_variable = { APDC_eco_ui_row_ready^APDC_eco_ui_equipment_index = 1 }\n'
+ for part in range(7):
+  fill=calc('ui_fill','APDC_eco_production_progress^APDC_eco_ui_equipment_index',('divide',var('ui_equipment_cost')),('multiply',259),('subtract',part*37),('clamp','{ min = 0 max = 37 }'),('add',1),('round','yes'))
+  row+=cond(check('ui_equipment_cost','>',0),fill)
+  row+=f'set_variable = {{ APDC_eco_ui_eqp_{part}^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }}\n'
+ index='^APDC_eco_ui_equipment_index'
+ row_inputs=(
+   ('ui_row_ready','1'),
+   ('ui_row_progress',var('production_progress')+index),
+   ('ui_row_price',var('ui_equipment_cost')),
+ )
+ # Refresh rows only when the catalogue or their measured inputs
+ # change. Revision signals for the rest of the panel stay synchronous.
+ ui+='for_each_loop = { array = APDC_eco_equipment_rows\nset_temp_variable = { APDC_eco_ui_equipment_index = v }\n'
+ ui+='set_variable = { global.APDC_eco_equipment_lookup_id = APDC_eco_ui_equipment_index }\n'
+ ui+=setv('ui_equipment_cost','global.APDC_eco_equipment_costs^global.APDC_eco_equipment_lookup_id')
+ ui+=cond(check('ui_stock'+index,'!=',var('stocks')+index), 'set_variable = { APDC_eco_ui_stock^APDC_eco_ui_equipment_index = APDC_eco_stocks^APDC_eco_ui_equipment_index }\n')
+ ui+=cond('OR = { '+' '.join(check(key+index,'!=',value) for key,value in row_inputs)+' }',row)+'}\n'
+ return effect('sync_equipment_rows',ui)
+
+
 def build():
  data=json.loads((WORK/'design_data.json').read_text('utf-8')); items=json.loads((WORK/'equipment_catalogue.json').read_text('utf-8'))
  law_summaries=json.loads((WORK/'law_summaries.json').read_text('utf-8'))
@@ -508,17 +536,7 @@ def build():
  # Derived UI values have no treasury, construction or production side effects.
  ui=ensure_development_scale()+'APDC_eco_ensure_equipment = yes\nAPDC_eco_render_trade = yes\n'
  ui+=cond('NOT = { check_variable = { APDC_eco_law_levels^num = 5 } }','clear_array = APDC_eco_law_levels\n'+''.join('add_to_array = { array = APDC_eco_law_levels value = '+str(i)+' }\n' for i in range(1,6)))
- for k in ['stock']+['eqp_'+str(i) for i in range(7)]:
-  size=str(max((e['index'] for e in items),default=0)+1)
-  ui+=cond('NOT = { check_variable = { APDC_eco_ui_'+k+'^num = '+size+' } }','resize_array = { array = APDC_eco_ui_'+k+' size = '+size+' value = 0 }\n')
- row='set_variable = { APDC_eco_ui_stock^APDC_eco_ui_equipment_index = APDC_eco_stocks^APDC_eco_ui_equipment_index }\n'
- row+='set_variable = { global.APDC_eco_equipment_lookup_id = APDC_eco_ui_equipment_index }\n'
- row+=setv('ui_equipment_cost','global.APDC_eco_equipment_costs^global.APDC_eco_equipment_lookup_id')
- for part in range(7):
-  fill=calc('ui_fill','APDC_eco_production_progress^APDC_eco_ui_equipment_index',('divide',var('ui_equipment_cost')),('multiply',259),('subtract',part*37),('clamp','{ min = 0 max = 37 }'),('add',1),('round','yes'))
-  row+=cond(check('ui_equipment_cost','>',0),fill)
-  row+=f'set_variable = {{ APDC_eco_ui_eqp_{part}^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }}\n'
- ui+='for_each_loop = { array = APDC_eco_equipment_rows\nset_temp_variable = { APDC_eco_ui_equipment_index = v }\n'+row+'}\n'
+ ui+='APDC_eco_sync_equipment_rows = yes\n'
  ui+=REFRESH_LIVING_GROWTH+welfare_progress_ui()
  for kind,cost in [('civ',10800),('mil',7200)]:
   for part in range(9):
@@ -537,7 +555,7 @@ def build():
  ui+='add_to_variable = { APDC_eco_ui_revision = 1 }\n'
  number_inputs=calc('extra_input_display_m',var('extra_input'),('add',var('plunder_input_m')))
  number_inputs+=calc('domestic_display_m',var('domestic_m'),('add',var('plunder_input_m')))
- write('common/scripted_effects/APDC_economy_ui.txt',effect('sync_ui',ui)+effect('refresh_number_ui',number_inputs+panel_number_effects)+effect('refresh_purchase_number_ui',purchase_number_effects))
+ write('common/scripted_effects/APDC_economy_ui.txt',effect('sync_ui',ui)+equipment_rows_ui(max((e['index'] for e in items),default=0)+1)+effect('refresh_number_ui',number_inputs+panel_number_effects)+effect('refresh_purchase_number_ui',purchase_number_effects))
  # Every existing economic-system icon enters through this one display API.
  p=ROOT/'common/scripted_guis/APDC_economic_system_scripted_gui.txt';s=p.read_text('utf-8-sig')
  s=s.replace('set_variable = { APDC_eco_panel_open = 1 }','set_variable = { APDC_eco_panel_open = 1 } APDC_eco_sync_ui = yes APDC_eco_calculate_budget = yes') if 'APDC_eco_sync_ui' not in s else s

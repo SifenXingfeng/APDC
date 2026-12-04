@@ -28,6 +28,14 @@ def lim(n,minimum=0,maximum=None):
 def add(n,v): return f'add_to_variable = {{ {var(n)} = {v} }}\n'
 def mcalc(n,base,m): return calc(n,base,('multiply','{ value = '+mod(m)+' add = 1 max = 0 }'))
 
+def reuse_calculation(name, inputs, body):
+ cached=[(name+'_input_'+str(i), value) for i,value in enumerate(inputs)]
+ snapshot=''.join(setv(key,value) for key,value in cached)
+ changes=' '.join(check(key,'!=',value) for key,value in cached)
+ ready=P+name+'_ready'
+ return cond('OR = { NOT = { has_country_flag = '+ready+' } '+changes+' }',
+             body+snapshot+'set_country_flag = '+ready+'\n')
+
 
 def development_scale_upgrade():
  progress = ''
@@ -148,7 +156,9 @@ def build_laws(data):
  body+=setv('research_slot_target','modifier@APDC_eco_research_slots')
  body+=calc('research_slot_change',var('research_slot_target'),('subtract',var('research_slot_applied')))
  body+=cond(check('research_slot_change','!=',0),'add_research_slot = '+var('research_slot_change')+'\n'+setv('research_slot_applied',var('research_slot_target')))
- s+=effect('refresh_policies',body)
+ s+=effect('refresh_policies',
+           reuse_calculation('policy', (mod('population_base'),mod('consumer_trade_freedom'),
+                                        mod('consumer_tariff'),mod('research_slots'),var('research_slot_applied')),body))
  s+=effect('bankruptcy',cond(check('cash_m','<',0),
   ''.join(cond('OR = { '+ ' '.join('has_idea = '+P+key+'_'+str(j) for j in range(first,6))+' }',
    ''.join('remove_ideas = '+P+key+'_'+str(j)+'\n' for j in range(1,6))+'add_ideas = '+P+key+'_1\n')
@@ -279,14 +289,27 @@ def build_country():
  # Daily totals remain exact, including damage and population changes; local
  # UI actions reuse today's rollup. Construction/control changes invalidate it.
  b='APDC_eco_ensure_country_statistics = yes\nAPDC_eco_sync_public_allocation = yes\n'
- b+=calc('demand_m',mod('population_factor'),('add',1),('max',0),('multiply',var('population_base')),('multiply',var('population_m')))
- b+=calc('goods_per_civ_m',mod('civ_goods'),('multiply','{ value = modifier@industrial_capacity_factory add = 1 max = 0 }'),('multiply','{ value = '+mod('goods_output_factor')+' add = 1 max = 0 }'))
- b+=calc('domestic_m',var('public_civ'),('add',var('private_civ')),('multiply',var('goods_per_civ_m')))
+ b+=reuse_calculation('demand', (mod('population_factor'),var('population_base'),var('population_m')),
+                     calc('demand_m',mod('population_factor'),('add',1),('max',0),
+                          ('multiply',var('population_base')),('multiply',var('population_m'))))
+ b+=reuse_calculation('goods_output', (mod('civ_goods'),'modifier@industrial_capacity_factory',mod('goods_output_factor')),
+                     calc('goods_per_civ_m',mod('civ_goods'),
+                          ('multiply','{ value = modifier@industrial_capacity_factory add = 1 max = 0 }'),
+                          ('multiply','{ value = '+mod('goods_output_factor')+' add = 1 max = 0 }')))
+ b+=reuse_calculation('domestic_output',(var('public_civ'),var('private_civ'),var('goods_per_civ_m')),
+                     calc('domestic_m',var('public_civ'),('add',var('private_civ')),('multiply',var('goods_per_civ_m'))))
  # The subsequent gap calculation replaces last_civ_capacity. Preserve the
  # operand consumed here for the UI; this snapshot never feeds settlement.
  b+=setv('distribution_capacity_input',var('last_civ_capacity'))
- b+=calc('distribution',var('last_civ_capacity'),('max',0),('min',50),('multiply',-.004),('add',.8),('add',mod('distribution_bonus')),('clamp','{ min = 0 max = 1 }'))
- b+=cond(P+'is_planned = yes',calc('distribution','political_power_daily',('multiply',.15),('add',.6),('clamp','{ min = 0 max = 1 }')))
+ b+=cond(P+'is_planned = yes',
+         reuse_calculation('planned_distribution',('political_power_daily',),
+                           calc('distribution','political_power_daily',('multiply',.15),('add',.6),
+                                ('clamp','{ min = 0 max = 1 }'))
+                           +'clr_country_flag = APDC_eco_market_distribution_ready\n'),
+         reuse_calculation('market_distribution',(var('last_civ_capacity'),mod('distribution_bonus')),
+                           calc('distribution',var('last_civ_capacity'),('max',0),('min',50),('multiply',-.004),
+                                ('add',.8),('add',mod('distribution_bonus')),('clamp','{ min = 0 max = 1 }'))
+                           +'clr_country_flag = APDC_eco_planned_distribution_ready\n'))
  b+=calc('supply_m',var('domestic_m'),('add',var('extra_input')),('subtract',var('extra_output')),('max',0),('multiply',var('distribution')))
  b+=setv('import_target_m',0)+setv('export_target_m',0)
  b+=cond(check('demand_m','>',var('supply_m')),calc('import_target_m',var('demand_m'),('subtract',var('supply_m')),('multiply',var('trade_freedom'))),
@@ -335,20 +358,35 @@ def private_factory_completion(kind):
 
 def build_growth():
  s=''
- b=setv('shortage',0)+setv('surplus',0)+setv('food_penalty',0)
- b+=cond(check('demand_m','>',0),calc('shortage',var('demand_m'),('subtract',var('supply_m')),('divide',var('demand_m')),('max',0))+calc('surplus',var('supply_m'),('subtract',var('demand_m')),('divide',var('demand_m')),('max',0)))
+ gap=setv('shortage',0)+setv('surplus',0)
+ gap+=cond(check('demand_m','>',0),calc('shortage',var('demand_m'),('subtract',var('supply_m')),('divide',var('demand_m')),('max',0))+calc('surplus',var('supply_m'),('subtract',var('demand_m')),('divide',var('demand_m')),('max',0)))
+ b=reuse_calculation('market_gap',(var('demand_m'),var('supply_m')),gap)
  b+=calc('food_penalty',var('shortage'),('min',1),('multiply',-.1))
  for kind in ['civ','mil']:
-  c=calc(kind+'_capacity_target',mod(kind+'_expansion_base'),('multiply','{ value = modifier@production_speed_buildings_factor add = modifier@production_speed_'+('industrial_complex' if kind=='civ' else 'arms_factory')+'_factor add = 1 max = 0 }'),
+  capacity=kind+'_capacity_from_market'
+  factory='industrial_complex' if kind=='civ' else 'arms_factory'
+  speed='modifier@production_speed_'+factory+'_factor'
+  b+=f'set_temp_variable = {{ APDC_eco_{kind}_space_checked = 0 }}\n'
+  s+=effect('check_'+kind+'_factory_space',
+            f'set_temp_variable = {{ APDC_eco_{kind}_space_checked = 1 }}\n'
+            f'set_temp_variable = {{ APDC_eco_{kind}_space = 0 }}\n'
+            +cond('any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } }',
+                  f'set_temp_variable = {{ APDC_eco_{kind}_space = 1 }}\n'))
+  c=calc(capacity,mod(kind+'_expansion_base'),('multiply','{ value = modifier@production_speed_buildings_factor add = '+speed+' add = 1 max = 0 }'),
    ('multiply','{ value = '+mod('private_'+kind+'_expansion_factor')+' add = 1 max = 0 }'),
    ('multiply','{ value = APDC_eco_shortage add = 1 }'),('multiply',var('private_civ')),
    ('add',5),('multiply',.5))
-  c+=cond(check('shortage','<=',.1)+' '+check('surplus','<=',.1),setv(kind+'_capacity_target',0))
+  c+=cond(check('shortage','<=',.1)+' '+check('surplus','<=',.1),setv(capacity,0))
   c+=cond(check('surplus','>',.1),
-          calc(kind+'_capacity_target',var('surplus'),('multiply',var('private_civ')),('multiply',-2.5)))
-  c+=cond(P+'disallows_private = yes',setv(kind+'_capacity_target',0))
-  c+=cond(check(kind+'_capacity_target','>',0)+' NOT = { any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } } }',setv(kind+'_capacity_target',0))
-  b+=c
+          calc(capacity,var('surplus'),('multiply',var('private_civ')),('multiply',-2.5)))
+  b+=reuse_calculation(capacity,(mod(kind+'_expansion_base'),'modifier@production_speed_buildings_factor',
+                                  speed,mod('private_'+kind+'_expansion_factor'),var('shortage'),
+                                  var('surplus'),var('private_civ')),c)
+  b+=setv(kind+'_capacity_target',var(capacity))
+  b+=cond(P+'disallows_private = yes',setv(kind+'_capacity_target',0))
+  b+=cond(check(kind+'_capacity_target','>',0),
+          f'APDC_eco_check_{kind}_factory_space = yes\n'
+          +cond(check(kind+'_space','=',0),setv(kind+'_capacity_target',0)))
  s+=effect('calculate_gap',b)
  # Supply entering this effect already includes trade, but never the last
  # plunder. Normal construction is determined before deducting the new haul.
@@ -383,8 +421,9 @@ def build_growth():
  for kind in ['civ','mil']:
   velocity+=setv(kind+'_velocity',var(kind+'_capacity'))
   velocity+=cond(P+'disallows_private = yes',setv(kind+'_velocity',0))
-  velocity+=cond(check(kind+'_velocity','>',0)+' NOT = { any_controlled_state = { free_building_slots = { building = '+P+'private_'+kind+' size > 0 } } }',
-                 setv(kind+'_velocity',0))
+  velocity+=cond(check(kind+'_velocity','>',0),
+                 cond(check(kind+'_space_checked','!=',1),f'APDC_eco_check_{kind}_factory_space = yes\n')
+                 +cond(check(kind+'_space','=',0),setv(kind+'_velocity',0)))
  velocity+=setv('last_civ_capacity',var('civ_capacity'))
  s+=effect('sync_construction_velocity',velocity)
  step=''
@@ -419,10 +458,11 @@ def build_growth():
   s+=effect('demolish_'+kind+'_in_state',state_remove)
   s+=effect('demolish_'+kind,setv('demolish_done',0)+'random_controlled_state = { limit = { check_variable = { building_level@'+P+'private_'+kind+' > 0 } } APDC_eco_demolish_'+kind+'_in_state = yes }\n')
   b=add(kind+'_progress',var(kind+'_velocity'))
-  b+=setv('construction_continue',1)+'while_loop_effect = { limit = { '+check('construction_continue','=',1)+' '+check(kind+'_progress','>=',cost)+' }\nAPDC_eco_complete_'+kind+' = yes\n'+cond(check('build_done','=',1),add(kind+'_progress',-cost),setv(kind+'_progress',cost)+setv('construction_continue',0))+'}\n'
+  b+=cond(check(kind+'_progress','>=',cost),
+          setv('construction_continue',1)+'while_loop_effect = { limit = { '+check('construction_continue','=',1)+' '+check(kind+'_progress','>=',cost)+' }\nAPDC_eco_complete_'+kind+' = yes\n'+cond(check('build_done','=',1),add(kind+'_progress',-cost),setv(kind+'_progress',cost)+setv('construction_continue',0))+'}\n')
   # A zero crossing removes one factory immediately, then carries a reverse
   # construction-cost remainder until the following removal, as specified.
-  b+=cond(check(kind+'_velocity','<',0),
+  b+=cond(check(kind+'_velocity','<',0)+' '+check(kind+'_progress','<=',0),
    setv('construction_continue',1)+'while_loop_effect = { limit = { '+check('construction_continue','=',1)+' '+check(kind+'_progress','<=',0)+' }\nAPDC_eco_demolish_'+kind+' = yes\n'+cond(check('demolish_done','=',1),add(kind+'_progress',cost),setv(kind+'_progress',0)+setv('construction_continue',0))+'}\n')
   s+=effect('advance_'+kind,b)
  return s

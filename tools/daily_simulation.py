@@ -133,23 +133,19 @@ if = { limit = { is_ai = no has_country_flag = apdc_parl_open }
 
 
 def economy_statistics():
-    gather = '''
-add_to_variable = { global.APDC_eco_statistics_serial = 1 }
-set_variable = { APDC_eco_statistics_stamp = global.APDC_eco_statistics_serial }
-set_variable = { APDC_eco_statistics_controlled_count = num_of_controlled_states }
-set_variable = { APDC_eco_population_m = 0 }
-set_variable = { APDC_eco_private_civ = 0 }
-set_variable = { APDC_eco_private_mil = 0 }
-set_variable = { APDC_eco_private_civ_raw = 0 }
-set_variable = { APDC_eco_private_mil_raw = 0 }
-every_controlled_state = {
-    set_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp }
+    fields = (
+        ('population_m', 'population_m'), ('private_civ_raw', 'civ'),
+        ('private_mil_raw', 'mil'), ('private_civ', 'civ_effective'),
+        ('private_mil', 'mil_effective'),
+    )
+    snapshot = '''APDC_eco_snapshot_state_statistics = {
     set_variable = { APDC_eco_stats_state_population_k = state_population_k }
-    set_temp_variable = { APDC_eco_state_pop = APDC_eco_stats_state_population_k }
-    divide_temp_variable = { APDC_eco_state_pop = 1000 }
-    add_to_variable = { PREV.APDC_eco_population_m = APDC_eco_state_pop }
+    set_variable = { APDC_eco_stats_state_population_m = APDC_eco_stats_state_population_k }
+    divide_variable = { APDC_eco_stats_state_population_m = 1000 }
     set_variable = { APDC_eco_stats_state_civ = building_level@APDC_eco_private_civ }
     set_variable = { APDC_eco_stats_state_mil = building_level@APDC_eco_private_mil }
+    set_variable = { APDC_eco_stats_state_civ_effective = 0 }
+    set_variable = { APDC_eco_stats_state_mil_effective = 0 }
     if = { limit = { OR = {
         check_variable = { APDC_eco_stats_state_civ > 0 }
         check_variable = { APDC_eco_stats_state_mil > 0 }
@@ -160,24 +156,50 @@ every_controlled_state = {
         clamp_temp_variable = { var = APDC_eco_local_multiplier min = 0 }
 '''
     for kind in ('civ', 'mil'):
-        gather += f'''        if = {{ limit = {{ check_variable = {{ APDC_eco_stats_state_{kind} > 0 }} }}
-            add_to_variable = {{ PREV.APDC_eco_private_{kind}_raw = APDC_eco_stats_state_{kind} }}
+        snapshot += f'''        if = {{ limit = {{ check_variable = {{ APDC_eco_stats_state_{kind} > 0 }} }}
             set_variable = {{ APDC_eco_stats_state_{kind}_intact = non_damaged_building_level@APDC_eco_private_{kind} }}
-            set_temp_variable = {{ APDC_eco_state_private = APDC_eco_stats_state_{kind}_intact }}
-            multiply_temp_variable = {{ APDC_eco_state_private = APDC_eco_local_multiplier }}
-            add_to_variable = {{ PREV.APDC_eco_private_{kind} = APDC_eco_state_private }}
+            set_variable = {{ APDC_eco_stats_state_{kind}_effective = APDC_eco_stats_state_{kind}_intact }}
+            multiply_variable = {{ APDC_eco_stats_state_{kind}_effective = APDC_eco_local_multiplier }}
         }}
 '''
-    gather += '''    }
-}
-set_country_flag = APDC_eco_statistics_cache_v1
+    snapshot += '    }\n}\n'
+
+    delta = 'APDC_eco_update_state_statistics = {\n'
+    for _, state in fields:
+        delta += f'    set_temp_variable = {{ APDC_eco_last_{state} = APDC_eco_stats_state_{state} }}\n'
+    delta += '    APDC_eco_snapshot_state_statistics = yes\n'
+    for country, state in fields:
+        changed = variable_changed('APDC_eco_last_' + state, 'APDC_eco_stats_state_' + state)
+        delta += (
+            f'    if = {{ limit = {{ {changed} }}\n'
+            f'        set_temp_variable = {{ APDC_eco_state_delta = APDC_eco_stats_state_{state} }}\n'
+            f'        subtract_from_temp_variable = {{ APDC_eco_state_delta = APDC_eco_last_{state} }}\n'
+            f'        add_to_variable = {{ PREV.APDC_eco_{country} = APDC_eco_state_delta }}\n'
+            '    }\n'
+        )
+    delta += '}\n'
+
+    gather = '''
+add_to_variable = { global.APDC_eco_statistics_serial = 1 }
+set_variable = { APDC_eco_statistics_stamp = global.APDC_eco_statistics_serial }
+set_variable = { APDC_eco_statistics_controlled_count = num_of_controlled_states }
+'''
+    gather += ''.join(f'set_variable = {{ APDC_eco_{country} = 0 }}\n' for country, _ in fields)
+    gather += '''every_controlled_state = {
+    set_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp }
+    APDC_eco_snapshot_state_statistics = yes
+'''
+    for country, state in fields:
+        gather += f'    add_to_variable = {{ PREV.APDC_eco_{country} = APDC_eco_stats_state_{state} }}\n'
+    gather += '''}
+set_country_flag = APDC_eco_statistics_cache_v2
 clr_country_flag = APDC_eco_statistics_rebuild
 '''
-    # Native population, damage and repairs do not all have an on_action.
-    # Keep a read-only poll and stop comparing once the country needs a rebuild.
+    # Native population, damage and repair still need a poll. Ownership
+    # changes and old saves use the full rollup before deltas are trusted.
     collect = '''
 if = { limit = { OR = {
-    NOT = { has_country_flag = APDC_eco_statistics_cache_v1 }
+    NOT = { has_country_flag = APDC_eco_statistics_cache_v2 }
     NOT = { check_variable = { APDC_eco_statistics_controlled_count = num_of_controlled_states } }
 } }
     set_country_flag = APDC_eco_statistics_rebuild
@@ -185,8 +207,10 @@ if = { limit = { OR = {
 if = { limit = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } }
     every_controlled_state = {
         limit = { PREV = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } } }
-        if = { limit = { OR = {
-            NOT = { check_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp } }
+        if = { limit = { NOT = { check_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp } } }
+            PREV = { set_country_flag = APDC_eco_statistics_rebuild }
+        }
+        else_if = { limit = { OR = {
             NOT = { check_variable = { APDC_eco_stats_state_population_k = state_population_k } }
             NOT = { check_variable = { APDC_eco_stats_state_civ = building_level@APDC_eco_private_civ } }
             NOT = { check_variable = { APDC_eco_stats_state_mil = building_level@APDC_eco_private_mil } }
@@ -203,7 +227,7 @@ if = { limit = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } }
                 NOT = { check_variable = { APDC_eco_stats_state_mil_intact = non_damaged_building_level@APDC_eco_private_mil } }
             }
         } }
-            PREV = { set_country_flag = APDC_eco_statistics_rebuild }
+            APDC_eco_update_state_statistics = yes
         }
     }
 }
@@ -212,15 +236,18 @@ if = { limit = { has_country_flag = APDC_eco_statistics_rebuild }
 }
 set_country_flag = { flag = APDC_eco_statistics_today value = 1 days = 1 }
 '''
-    return '\n'.join([guarded('APDC_eco_rebuild_country_statistics', gather),
-                      guarded('APDC_eco_collect_country_statistics', collect)])
+    return snapshot + delta + '\n'.join([guarded('APDC_eco_rebuild_country_statistics', gather),
+                                         guarded('APDC_eco_collect_country_statistics', collect)])
 
 
 def economy_backend(text):
-    if 'APDC_eco_rebuild_country_statistics = {' in text:
+    if 'APDC_eco_snapshot_state_statistics = {' in text:
         return text
-    old = next(n for n in parse(text) if n.key == 'APDC_eco_collect_country_statistics')
-    return patches(text, [(old.start, old.end, economy_statistics())])
+    effects = {n.key: n for n in parse(text)}
+    collect = effects['APDC_eco_collect_country_statistics']
+    old = effects.get('APDC_eco_rebuild_country_statistics', collect)
+    return patches(text, [(old.start, collect.end, economy_statistics())])
+
 
 
 def economy_actions(text):

@@ -1359,43 +1359,79 @@ APDC_spec_publish = yes
 }
 
 }
+APDC_spec_update_watch = yes
+}
 
+APDC_spec_reset_watch = {
+clear_array = global.APDC_spec_watched_states
+clear_array = global.APDC_spec_pending_watch_updates
+clr_global_flag = APDC_spec_polling_watched_states
+}
+
+APDC_spec_initialize_watched_state = {
+clr_state_flag = APDC_spec_watched
+APDC_spec_refresh = yes
+}
+
+APDC_spec_sync_watch = {
+if = {
+limit = {
+OR = { check_variable = { APDC_spec_mode = 1 } check_variable = { APDC_spec_mode = 5 } AND = { check_variable = { APDC_spec_mode = 0 } OR = { NOT = { is_core_of = OWNER } OR = { has_state_category = large_island has_state_category = town has_state_category = city has_state_category = large_city } } } }
+}
+if = {
+limit = {
+NOT = { has_state_flag = APDC_spec_watched }
+}
+add_to_array = { array = global.APDC_spec_watched_states value = THIS }
+set_state_flag = APDC_spec_watched
+}
+
+}
+else_if = {
+limit = {
+has_state_flag = APDC_spec_watched
+}
+remove_from_array = { array = global.APDC_spec_watched_states value = THIS }
+clr_state_flag = APDC_spec_watched
+}
+
+}
+
+APDC_spec_update_watch = {
+if = {
+limit = {
+has_global_flag = APDC_spec_polling_watched_states
+}
+add_to_array = { array = global.APDC_spec_pending_watch_updates value = THIS }
+}
+else = {
+APDC_spec_sync_watch = yes
+}
+
+}
+
+APDC_spec_poll_watched_states = {
+set_global_flag = APDC_spec_polling_watched_states
+for_each_scope_loop = { array = global.APDC_spec_watched_states APDC_spec_poll_state = yes }
+clr_global_flag = APDC_spec_polling_watched_states
+for_each_scope_loop = { array = global.APDC_spec_pending_watch_updates APDC_spec_sync_watch = yes }
+clear_array = global.APDC_spec_pending_watch_updates
 }
 
 APDC_spec_poll_state = {
 if = {
 limit = {
-is_owned_by = ZZZ
-}
-if = {
-limit = {
-OR = { NOT = { check_variable = { APDC_spec_mode = 7 } } NOT = { check_variable = { APDC_spec_result = 7 } } }
-}
-set_variable = { APDC_spec_mode = 7 }
-set_temp_variable = { APDC_spec_wanted = 7 }
-APDC_spec_publish = yes
-}
-
-}
-else_if = {
-limit = {
-OR = { NOT = { has_variable = APDC_spec_mode } NOT = { has_variable = APDC_spec_result } check_variable = { APDC_spec_mode = 7 } }
-}
-APDC_spec_refresh = yes
-}
-else_if = {
-limit = {
 check_variable = { APDC_spec_mode = 0 }
 }
 if = {
 limit = {
-OR = { NOT = { check_variable = { APDC_state_category_id = APDC_spec_last_category } } AND = { check_variable = { APDC_spec_last_core = 1 } NOT = { is_core_of = OWNER } } AND = { check_variable = { APDC_spec_last_core = 0 } is_core_of = OWNER } AND = { check_variable = { APDC_spec_last_core = 0 } APDC_spec_auto_military_changed = yes } }
+OR = { AND = { check_variable = { APDC_spec_last_core = 1 } NOT = { is_core_of = OWNER } } AND = { check_variable = { APDC_spec_last_core = 0 } OR = { is_core_of = OWNER APDC_spec_auto_military_changed = yes } } }
 }
 APDC_spec_refresh = yes
 }
 else_if = {
 limit = {
-OR = { check_variable = { APDC_state_category_id = 7 } check_variable = { APDC_state_category_id = 8 } check_variable = { APDC_state_category_id = 10 } check_variable = { APDC_state_category_id = 11 } } NOT = { check_variable = { APDC_spec_result = 5 } }
+OR = { has_state_category = large_island has_state_category = town has_state_category = city has_state_category = large_city } NOT = { check_variable = { APDC_spec_result = 5 } }
 }
 set_temp_variable = { APDC_spec_dirty = 0 }
 APDC_spec_watch_construction = yes
@@ -1409,7 +1445,7 @@ check_variable = { APDC_spec_mode = 1 }
 }
 if = {
 limit = {
-OR = { APDC_spec_is_capital = no NOT = { check_variable = { APDC_spec_mode = APDC_spec_result } } }
+APDC_spec_is_capital = no
 }
 APDC_spec_refresh = yes
 }
@@ -1417,21 +1453,7 @@ APDC_spec_refresh = yes
 }
 else_if = {
 limit = {
-check_variable = { APDC_spec_mode = 6 }
-}
-if = {
-limit = {
-OR = { NOT = { check_variable = { APDC_spec_mode = 6 } } NOT = { check_variable = { APDC_spec_result = 6 } } }
-}
-set_variable = { APDC_spec_mode = 6 }
-set_temp_variable = { APDC_spec_wanted = 6 }
-APDC_spec_publish = yes
-}
-
-}
-else_if = {
-limit = {
-OR = { APDC_spec_manual_valid = no NOT = { check_variable = { APDC_spec_mode = APDC_spec_result } } }
+check_variable = { APDC_spec_mode = 5 } is_core_of = OWNER
 }
 APDC_spec_refresh = yes
 }
@@ -1459,6 +1481,7 @@ NOT = { is_owned_by = ZZZ } APDC_spec_is_capital = no
 set_variable = { APDC_spec_mode = 6 }
 set_temp_variable = { APDC_spec_wanted = 6 }
 APDC_spec_publish = yes
+APDC_spec_update_watch = yes
 }
 
 }
@@ -1516,6 +1539,7 @@ ROOT = { add_political_power = -50 }
 set_variable = { APDC_spec_mode = 2 }
 set_temp_variable = { APDC_spec_wanted = 2 }
 APDC_spec_publish = yes
+APDC_spec_update_watch = yes
 }
 
 }
@@ -1529,6 +1553,7 @@ ROOT = { add_political_power = -50 }
 set_variable = { APDC_spec_mode = 3 }
 set_temp_variable = { APDC_spec_wanted = 3 }
 APDC_spec_publish = yes
+APDC_spec_update_watch = yes
 }
 
 }
@@ -1542,6 +1567,7 @@ ROOT = { add_political_power = -50 }
 set_variable = { APDC_spec_mode = 4 }
 set_temp_variable = { APDC_spec_wanted = 4 }
 APDC_spec_publish = yes
+APDC_spec_update_watch = yes
 }
 
 }
@@ -1555,6 +1581,7 @@ ROOT = { add_political_power = -50 }
 set_variable = { APDC_spec_mode = 5 }
 set_temp_variable = { APDC_spec_wanted = 5 }
 APDC_spec_publish = yes
+APDC_spec_update_watch = yes
 }
 
 }

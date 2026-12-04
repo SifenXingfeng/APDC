@@ -151,6 +151,7 @@ set_variable = { APDC_eco_native_mil_cached = num_of_military_factories }
 set_variable = { APDC_eco_native_projects_cached = modifier@civilian_factory_use }
 set_variable = { APDC_eco_native_expected_cached = modifier@consumer_goods_expected_value }
 set_variable = { APDC_eco_native_factor_cached = modifier@consumer_goods_factor }
+set_variable = { APDC_eco_native_available_cached = num_of_civilian_factories_available_for_projects }
 set_country_flag = APDC_eco_native_allocation_v1
 clr_country_flag = APDC_eco_native_allocation_dirty
 set_country_flag = { flag = APDC_eco_native_allocation_checked_today days = 1 }
@@ -181,7 +182,7 @@ set_variable = { APDC_eco_public_available = APDC_eco_math_13 }
 set_variable = { APDC_eco_round_original = APDC_eco_public_available }
 round_variable = APDC_eco_public_available
 if = { limit = { check_variable = { APDC_eco_public_available > APDC_eco_round_original } } subtract_from_variable = { APDC_eco_public_available = 1 } }
-if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_native_allocation_v1 } has_country_flag = APDC_eco_native_allocation_dirty NOT = { check_variable = { APDC_eco_public_civ = APDC_eco_native_request_cached } } check_variable = { APDC_eco_public_civ > APDC_eco_public_available } AND = { check_variable = { APDC_eco_public_civ > 0 } NOT = { has_country_flag = APDC_eco_native_allocation_checked_today } } NOT = { check_variable = { APDC_eco_native_civ_cached = num_of_civilian_factories } } NOT = { check_variable = { APDC_eco_native_mil_cached = num_of_military_factories } } NOT = { check_variable = { APDC_eco_native_projects_cached = modifier@civilian_factory_use } } NOT = { check_variable = { APDC_eco_native_expected_cached = modifier@consumer_goods_expected_value } } NOT = { check_variable = { APDC_eco_native_factor_cached = modifier@consumer_goods_factor } } } }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_native_allocation_v1 } NOT = { has_variable = APDC_eco_native_available_cached } has_country_flag = APDC_eco_native_allocation_dirty NOT = { check_variable = { APDC_eco_public_civ = APDC_eco_native_request_cached } } check_variable = { APDC_eco_public_civ > APDC_eco_public_available } AND = { check_variable = { APDC_eco_public_civ > 0 } check_variable = { APDC_eco_native_available_cached = 0 } NOT = { has_country_flag = APDC_eco_native_allocation_checked_today } } NOT = { check_variable = { APDC_eco_native_civ_cached = num_of_civilian_factories } } NOT = { check_variable = { APDC_eco_native_mil_cached = num_of_military_factories } } NOT = { check_variable = { APDC_eco_native_projects_cached = modifier@civilian_factory_use } } NOT = { check_variable = { APDC_eco_native_expected_cached = modifier@consumer_goods_expected_value } } NOT = { check_variable = { APDC_eco_native_factor_cached = modifier@consumer_goods_factor } } NOT = { check_variable = { APDC_eco_native_available_cached = num_of_civilian_factories_available_for_projects } } } }
 APDC_eco_recalculate_native_allocation = yes
 
 }

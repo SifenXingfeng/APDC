@@ -30,12 +30,18 @@ APDC_population_apply_native_delta = {
     if = { limit = { check_variable = { APDC_population_delta < APDC_population_min_delta } }
         set_variable = { APDC_population_delta = APDC_population_min_delta }
     }
+    set_temp_variable = { APDC_population_separate_controller = 0 }
+    if = { limit = { NOT = { is_controlled_by = OWNER } }
+        set_temp_variable = { APDC_population_separate_controller = 1 }
+    }
     while_loop_effect = {
         limit = { NOT = { check_variable = { APDC_population_delta = 0 } } }
         set_variable = { APDC_population_chunk = APDC_population_delta }
         clamp_variable = { var = APDC_population_chunk min = -1000000 max = 1000000 }
         owner = { set_variable = { global.APDC_population_owner_mp_k = manpower_k } }
-        controller = { set_variable = { global.APDC_population_controller_mp_k = manpower_k } }
+        if = { limit = { check_variable = { APDC_population_separate_controller = 1 } }
+            controller = { set_variable = { global.APDC_population_controller_mp_k = manpower_k } }
+        }
         add_manpower = var:APDC_population_chunk
         owner = {
             set_variable = { global.APDC_population_restore_mp = global.APDC_population_owner_mp_k }
@@ -46,14 +52,15 @@ APDC_population_apply_native_delta = {
                 add_manpower = var:global.APDC_population_restore_mp
             }
         }
-        # When owner and controller are identical this difference is already 0.
-        controller = {
-            set_variable = { global.APDC_population_restore_mp = global.APDC_population_controller_mp_k }
-            subtract_from_variable = { global.APDC_population_restore_mp = manpower_k }
-            multiply_variable = { global.APDC_population_restore_mp = 1000 }
-            round_variable = global.APDC_population_restore_mp
-            if = { limit = { NOT = { check_variable = { global.APDC_population_restore_mp = 0 } } }
-                add_manpower = var:global.APDC_population_restore_mp
+        if = { limit = { check_variable = { APDC_population_separate_controller = 1 } }
+            controller = {
+                set_variable = { global.APDC_population_restore_mp = global.APDC_population_controller_mp_k }
+                subtract_from_variable = { global.APDC_population_restore_mp = manpower_k }
+                multiply_variable = { global.APDC_population_restore_mp = 1000 }
+                round_variable = global.APDC_population_restore_mp
+                if = { limit = { NOT = { check_variable = { global.APDC_population_restore_mp = 0 } } }
+                    add_manpower = var:global.APDC_population_restore_mp
+                }
             }
         }
         subtract_from_variable = { APDC_population_delta = APDC_population_chunk }
@@ -103,7 +110,14 @@ APDC_population_weekly_state = {
         APDC_population_clear_black = yes
     }
     else = {
-        force_update_dynamic_modifier = yes
+        # Red pollution is the project's only weekly rate source. Status
+        # transitions already flush its installation or removal.
+        if = { limit = { OR = {
+            has_dynamic_modifier = { modifier = APDC_pollution_red }
+            NOT = { check_variable = { modifier@APDC_weekly_population_change = 0 } }
+        } }
+            force_update_dynamic_modifier = yes
+        }
         set_variable = { APDC_population_rate = modifier@APDC_weekly_population_change }
         if = { limit = {
             NOT = { check_variable = { APDC_population_rate = 0 } }

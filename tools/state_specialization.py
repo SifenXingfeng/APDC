@@ -204,6 +204,7 @@ def runtime():
     def enforce_once(mode):
         return branch('if', either((negated(option(mode)), negated(option(mode,'APDC_spec_result')))), enforce(mode))
 
+    update_watch = 'APDC_spec_update_watch = yes'
     # Ownership priority takes precedence over capital status, then script locks.
     effects.append(block('APDC_spec_refresh',
         branch('if', 'is_owned_by = ZZZ', enforce_once('uninhabited')) +
@@ -214,37 +215,69 @@ def runtime():
                                   f'AND = {{ {negated(option("auto"))} APDC_spec_manual_valid = no }}')),
                      assign('APDC_spec_mode', 0)+'\n'+assign('APDC_spec_dirty', 1, True))+
               branch('if', option('auto'), 'APDC_spec_refresh_auto = yes')+
-              block('else', assign('APDC_spec_wanted','APDC_spec_mode',True)+'\nAPDC_spec_publish = yes'))))
+              block('else', assign('APDC_spec_wanted','APDC_spec_mode',True)+'\nAPDC_spec_publish = yes')) +
+        update_watch))
 
     refresh = 'APDC_spec_refresh = yes'
-    result_and_mode_match = check('APDC_spec_mode', 'APDC_spec_result')
-    auto_inputs_changed = either((
-        negated(check('APDC_state_category_id', 'APDC_spec_last_category')),
-        f'AND = {{ {check("APDC_spec_last_core", 1)} {negated(core)} }}',
-        f'AND = {{ {check("APDC_spec_last_core", 0)} {core} }}',
-        f'AND = {{ {check("APDC_spec_last_core", 0)} APDC_spec_auto_military_changed = yes }}',
+    mixed_category = category_trigger(RURAL_SPLIT + URBAN_SPLIT)
+    automatic_watch = either((negated(core), mixed_category))
+    watched = either((
+        option('capital'),
+        option('military'),
+        f'AND = {{ {option("auto")} {automatic_watch} }}',
     ))
-    mixed_category = either(check('APDC_state_category_id', CATEGORY_IDS[category]) for category in RURAL_SPLIT+URBAN_SPLIT)
+    watch_index = 'global.APDC_spec_watched_states'
+    pending_index = 'global.APDC_spec_pending_watch_updates'
+    watch_flag = 'APDC_spec_watched'
+    polling_flag = 'APDC_spec_polling_watched_states'
+    sync_watch = 'APDC_spec_sync_watch = yes'
+
+    effects.append(block('APDC_spec_reset_watch', [
+        f'clear_array = {watch_index}',
+        f'clear_array = {pending_index}',
+        f'clr_global_flag = {polling_flag}',
+    ]))
+    effects.append(block('APDC_spec_initialize_watched_state',
+        f'clr_state_flag = {watch_flag}\n{refresh}'))
+    effects.append(block('APDC_spec_sync_watch',
+        branch('if', watched, branch('if', negated(f'has_state_flag = {watch_flag}'),
+            f'add_to_array = {{ array = {watch_index} value = THIS }}\nset_state_flag = {watch_flag}')) +
+        branch('else_if', f'has_state_flag = {watch_flag}',
+            f'remove_from_array = {{ array = {watch_index} value = THIS }}\nclr_state_flag = {watch_flag}')))
+    # Apply index mutations after iteration so removing a state cannot skip its neighbor.
+    effects.append(block('APDC_spec_update_watch',
+        branch('if', f'has_global_flag = {polling_flag}',
+               f'add_to_array = {{ array = {pending_index} value = THIS }}') +
+        block('else', sync_watch)))
+    effects.append(block('APDC_spec_poll_watched_states', [
+        f'set_global_flag = {polling_flag}',
+        f'for_each_scope_loop = {{ array = {watch_index} APDC_spec_poll_state = yes }}',
+        f'clr_global_flag = {polling_flag}',
+        f'for_each_scope_loop = {{ array = {pending_index} {sync_watch} }}',
+        f'clear_array = {pending_index}',
+    ]))
+
+    auto_inputs_changed = either((
+        f'AND = {{ {check("APDC_spec_last_core", 1)} {negated(core)} }}',
+        f'AND = {{ {check("APDC_spec_last_core", 0)} {either((core, "APDC_spec_auto_military_changed = yes"))} }}',
+    ))
     effects.append(block('APDC_spec_poll_state',
-        branch('if', 'is_owned_by = ZZZ', enforce_once('uninhabited')) +
-        branch('else_if', either((negated('has_variable = APDC_spec_mode'),
-                                  negated('has_variable = APDC_spec_result'), option('uninhabited'))), refresh) +
-        branch('else_if', option('auto'),
+        branch('if', option('auto'),
                branch('if', auto_inputs_changed, refresh) +
                branch('else_if', mixed_category+' '+negated(military_result),
                       assign('APDC_spec_dirty', 0, True)+'\nAPDC_spec_watch_construction = yes\nAPDC_spec_publish_dirty_auto = yes')) +
         branch('else_if', option('capital'),
-               branch('if', either(('APDC_spec_is_capital = no', negated(result_and_mode_match))), refresh)) +
-        branch('else_if', option('contract'), enforce_once('contract')) +
-        branch('else_if', either(('APDC_spec_manual_valid = no', negated(result_and_mode_match))), refresh)))
+               branch('if', 'APDC_spec_is_capital = no', refresh)) +
+        branch('else_if', option('military')+' '+core, refresh)))
 
-    # Visit the native capital scope once per country. Former capitals are
-    # released in the state pass, including those under their original owner.
+    # The native capital scope finds new capitals; the watch also keeps the old
+    # capital until it has been released, even if its former country disappeared.
     effects.append(block('APDC_spec_poll_capital', block('capital_scope',
         branch('if', negated(option('capital'))+' APDC_spec_is_capital = yes NOT = { is_owned_by = ZZZ }', refresh))))
     effects += [
         block('APDC_spec_set_private_contract', branch('if',
-              'NOT = { is_owned_by = ZZZ } APDC_spec_is_capital = no', enforce('contract'))),
+              'NOT = { is_owned_by = ZZZ } APDC_spec_is_capital = no',
+              enforce('contract')+'\n'+update_watch)),
         block('APDC_spec_release_private_contract', branch('if', option('contract'),
               'clear_variable = APDC_spec_mode\nAPDC_spec_refresh = yes')),
         block('APDC_spec_toggle_drawer', branch('if','APDC_spec_owned = yes','APDC_spec_refresh = yes\n'+
@@ -258,7 +291,7 @@ def runtime():
         triggers.append(block('APDC_spec_can_choose_'+mode, guard))
         effects.append(block('APDC_spec_choose_'+mode, branch('if', f'APDC_spec_can_choose_{mode} = yes',
             'clear_variable = APDC_spec_mode\nAPDC_spec_refresh = yes' if mode == 'auto' else
-            'ROOT = { add_political_power = -50 }\n'+enforce(mode))))
+            'ROOT = { add_political_power = -50 }\n'+enforce(mode)+'\n'+update_watch)))
     # FROM.FROM is the transferred state. Daily reconciliation covers changes
     # without a dedicated callback, such as construction and capital moves.
     actions = block('on_actions', 'on_state_owner_changed = { effect = { FROM.FROM = { APDC_spec_refresh = yes } } }')

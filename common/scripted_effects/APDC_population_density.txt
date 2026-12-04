@@ -1,14 +1,32 @@
 # State scoped. Population is read in thousands for the full native range.
 APDC_population_density_sync_slots = {
     APDC_population_density_read_slots = yes
-    set_variable = { APDC_density_slots = APDC_density_new_slots }
+    if = { limit = { OR = {
+        NOT = { has_variable = APDC_density_slots }
+        NOT = { check_variable = { APDC_density_slots = APDC_density_new_slots } }
+    } }
+        set_variable = { APDC_density_slots = APDC_density_new_slots }
+    }
     APDC_population_density_sync_capacity = yes
 }
 
 APDC_population_density_sync_capacity = {
+    if = { limit = { OR = {
+        NOT = { has_variable = APDC_density_capacity_slots }
+        NOT = { has_variable = APDC_density_cap_k }
+        NOT = { check_variable = { APDC_density_capacity_slots = APDC_density_slots } }
+        NOT = { check_variable = { APDC_density_capacity_factor = modifier@APDC_local_population_cap_factor } }
+    } }
+        set_variable = { APDC_density_capacity_slots = APDC_density_slots }
+        set_variable = { APDC_density_capacity_factor = modifier@APDC_local_population_cap_factor }
+        APDC_population_density_recalculate_capacity = yes
+    }
+}
+
+APDC_population_density_recalculate_capacity = {
     set_temp_variable = { APDC_density_new_cap_k = { value = APDC_density_slots multiply = 300 } }
     set_temp_variable = { APDC_density_capacity_multiplier = 1 }
-    add_to_temp_variable = { APDC_density_capacity_multiplier = modifier@APDC_local_population_cap_factor }
+    add_to_temp_variable = { APDC_density_capacity_multiplier = APDC_density_capacity_factor }
     if = { limit = { check_variable = { APDC_density_capacity_multiplier < 0 } }
         set_temp_variable = { APDC_density_capacity_multiplier = 0 }
     }
@@ -156,10 +174,19 @@ APDC_population_density_startup = {
     APDC_population_density_update_meter = yes
 }
 
-# Keep existing over-cap populations. A later loss lowers the grandfathered
-# ceiling. The native monthly change is observed in the existing daily pass.
 APDC_population_density_daily = {
     APDC_population_density_sync_slots = yes
+    if = { limit = { has_global_flag = APDC_population_native_growth_pending }
+        APDC_population_density_apply_native_growth = yes
+    }
+    else_if = { limit = { NOT = { check_variable = { APDC_density_last_cap_k = APDC_density_cap_k } } }
+        APDC_population_density_update_meter = yes
+    }
+}
+
+# Run after the engine's monthly growth and before APDC's monthly migration.
+# Existing over-cap population is grandfathered. Losses lower that ceiling.
+APDC_population_density_apply_native_growth = {
     if = { limit = {
         has_variable = APDC_density_last_population_k
         check_variable = { state_population_k > APDC_density_cap_k }

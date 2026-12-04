@@ -170,8 +170,6 @@ def scaled_specialization_effects():
     # the base effects in its construction tooltip and leaves other sources alone.
     effects = [
         '# State scope. A zero factor cancels only the affected building bonuses.',
-        'set_temp_variable = { APDC_shared_factory_delta = modifier@local_factories }',
-        'clamp_temp_variable = { var = APDC_shared_factory_delta min = -1 }',
         'set_temp_variable = { APDC_shared_effects_changed = 0 }',
     ]
     dynamic_modifiers = []
@@ -210,7 +208,21 @@ def scaled_specialization_effects():
         ]
         dynamic_modifiers.append(block(name, rows))
     effects.append('if = { limit = { check_variable = { APDC_shared_effects_changed = 1 } } force_update_dynamic_modifier = yes }')
-    return block('APDC_shared_refresh_building_effects', effects), '\n'.join(dynamic_modifiers)
+    refresh = block('APDC_shared_refresh_building_effects', [
+        'set_temp_variable = { APDC_shared_factory_delta = modifier@local_factories }',
+        'clamp_temp_variable = { var = APDC_shared_factory_delta min = -1 }',
+        'if = { limit = { check_variable = { APDC_shared_factory_delta = 0 } }',
+        '    if = { limit = { NOT = { has_state_flag = APDC_shared_zero_scaling_checked } }',
+        '        APDC_shared_apply_building_efficiency = yes',
+        '        set_state_flag = APDC_shared_zero_scaling_checked',
+        '    }',
+        '}',
+        'else = {',
+        '    clr_state_flag = APDC_shared_zero_scaling_checked',
+        '    APDC_shared_apply_building_efficiency = yes',
+        '}',
+    ]) + block('APDC_shared_apply_building_efficiency', effects)
+    return refresh, '\n'.join(dynamic_modifiers)
 
 
 def economic_output():
@@ -228,14 +240,25 @@ def economic_output():
         # Work in fixed-point ticks until the state's output multiplier is applied.
         # Apply the state's percentage bonus before converting levels to output.
         level = f'non_damaged_building_level@{b.key}'
+        cache = f'APDC_shared_{track}_output'
+        modifier = f'modifier@APDC_building_output_{track}_factor'
         body.extend([
             f'    if = {{ limit = {{ check_variable = {{ {level} > 0 }} }}',
-            f'        set_temp_variable = {{ APDC_building_output = {level} }}',
-            '        multiply_temp_variable = { APDC_building_output = APDC_shared_output_efficiency }',
-            f'        set_temp_variable = {{ APDC_building_multiplier = modifier@APDC_building_output_{track}_factor }}',
-            '        add_to_temp_variable = { APDC_building_multiplier = 1 }',
-            '        multiply_temp_variable = { APDC_building_output = APDC_building_multiplier }',
-            f'        add_to_variable = {{ PREV.{fields[track]} = APDC_building_output }}',
+            '        if = { limit = { OR = {',
+            f'            NOT = {{ check_variable = {{ {cache}_level = {level} }} }}',
+            f'            NOT = {{ check_variable = {{ {cache}_efficiency = APDC_shared_output_efficiency }} }}',
+            f'            NOT = {{ check_variable = {{ {cache}_factor = {modifier} }} }}',
+            '        } }',
+            f'            set_variable = {{ {cache}_level = {level} }}',
+            f'            set_variable = {{ {cache}_efficiency = APDC_shared_output_efficiency }}',
+            f'            set_variable = {{ {cache}_factor = {modifier} }}',
+            f'            set_variable = {{ {cache} = {cache}_level }}',
+            f'            multiply_variable = {{ {cache} = APDC_shared_output_efficiency }}',
+            f'            set_temp_variable = {{ APDC_building_multiplier = {cache}_factor }}',
+            '            add_to_temp_variable = { APDC_building_multiplier = 1 }',
+            f'            multiply_variable = {{ {cache} = APDC_building_multiplier }}',
+            '        }',
+            f'        add_to_variable = {{ PREV.{fields[track]} = {cache} }}',
             '    }',
         ])
     body.append('}')
@@ -250,18 +273,43 @@ def economic_output():
 
 
 def administrative_output():
-    return block('APDC_collect_administrative_output', [
-        'if = { limit = { check_variable = { non_damaged_building_level@APDC_administrative_hub > 0 } }',
-        '    set_temp_variable = { APDC_admin_output = modifier@local_factories }',
-        '    add_to_temp_variable = { APDC_admin_output = 1 }',
-        '    clamp_temp_variable = { var = APDC_admin_output min = 0 }',
-        '    set_temp_variable = { APDC_admin_bonus = modifier@APDC_building_output_political_power_factor }',
-        '    add_to_temp_variable = { APDC_admin_bonus = 1 }',
-        '    multiply_temp_variable = { APDC_admin_output = APDC_admin_bonus }',
-        '    multiply_temp_variable = { APDC_admin_output = non_damaged_building_level@APDC_administrative_hub }',
-        f'    multiply_temp_variable = {{ APDC_admin_output = {POLITICAL_POWER_PER_HUB} }}',
-        '    controller = { add_to_variable = { APDC_admin_pp_next = APDC_admin_output } }',
+    return block('APDC_remove_administrative_contribution', [
+        'if = { limit = { has_variable = APDC_admin_state_controller }',
+        '    set_temp_variable = { APDC_admin_previous_output = APDC_admin_state_output }',
+        '    var:APDC_admin_state_controller = { subtract_from_variable = { APDC_admin_pp_next = APDC_admin_previous_output } }',
+        '    clear_variable = APDC_admin_state_controller',
         '}',
+    ]) + block('APDC_collect_administrative_output', [
+        'if = { limit = { NOT = { has_global_flag = APDC_admin_contributions_ready } }',
+        '    clear_variable = APDC_admin_state_controller',
+        '}',
+        'if = { limit = { check_variable = { non_damaged_building_level@APDC_administrative_hub > 0 } controller = { exists = yes } }',
+        '    set_temp_variable = { APDC_admin_current_controller = 0 }',
+        '    controller = { set_temp_variable = { APDC_admin_current_controller = THIS } }',
+        '    if = { limit = { OR = {',
+        '        NOT = { check_variable = { APDC_admin_state_controller = APDC_admin_current_controller } }',
+        '        NOT = { check_variable = { APDC_admin_state_intact = non_damaged_building_level@APDC_administrative_hub } }',
+        '        NOT = { check_variable = { APDC_admin_state_efficiency = modifier@local_factories } }',
+        '        NOT = { check_variable = { APDC_admin_state_bonus = modifier@APDC_building_output_political_power_factor } }',
+        '    } }',
+        '        APDC_remove_administrative_contribution = yes',
+        '        set_variable = { APDC_admin_state_controller = APDC_admin_current_controller }',
+        '        set_variable = { APDC_admin_state_intact = non_damaged_building_level@APDC_administrative_hub }',
+        '        set_variable = { APDC_admin_state_efficiency = modifier@local_factories }',
+        '        set_variable = { APDC_admin_state_bonus = modifier@APDC_building_output_political_power_factor }',
+        '        set_temp_variable = { APDC_admin_output = APDC_admin_state_efficiency }',
+        '        add_to_temp_variable = { APDC_admin_output = 1 }',
+        '        clamp_temp_variable = { var = APDC_admin_output min = 0 }',
+        '        set_temp_variable = { APDC_admin_bonus = APDC_admin_state_bonus }',
+        '        add_to_temp_variable = { APDC_admin_bonus = 1 }',
+        '        multiply_temp_variable = { APDC_admin_output = APDC_admin_bonus }',
+        '        multiply_temp_variable = { APDC_admin_output = APDC_admin_state_intact }',
+        f'        multiply_temp_variable = {{ APDC_admin_output = {POLITICAL_POWER_PER_HUB} }}',
+        '        set_variable = { APDC_admin_state_output = APDC_admin_output }',
+        '        controller = { add_to_variable = { APDC_admin_pp_next = APDC_admin_output } }',
+        '    }',
+        '}',
+        'else_if = { limit = { has_variable = APDC_admin_state_controller } APDC_remove_administrative_contribution = yes }',
     ]) + block('APDC_update_administrative_output', [
         'if = { limit = { NOT = { check_variable = { APDC_admin_pp = APDC_admin_pp_next } } }',
         '    set_variable = { APDC_admin_pp = APDC_admin_pp_next }',
@@ -373,33 +421,68 @@ def grid_rules():
               'set_technology = { stronghold_network_tech = 1 popup = no }')
     specialization = (ROOT/'common/scripted_effects/APDC_state_specialization.txt').is_file()
     state_pass = ('every_state = {{ APDC_update_specialization_grid_gate = yes '
-                  'APDC_sync_state_category_modifier = yes {}{} APDC_shared_refresh_building_effects = yes '
-                  'APDC_collect_administrative_output = yes {} }}')
-    startup = state_pass.format('APDC_spec_refresh = yes ' if specialization else '', 'APDC_population_density_startup = yes',
-                                'clr_state_flag = APDC_roof_flag_present APDC_poll_roof_flag = yes')
-    daily = state_pass.format('APDC_spec_poll_state = yes ' if specialization else '', 'APDC_population_density_daily = yes',
-                              'APDC_poll_roof_flag = yes')
-    reset_output = 'every_country = { limit = { num_of_controlled_states > 0 } set_variable = { APDC_admin_pp_next = 0 } }'
-    update_output = 'every_country = { if = { limit = { num_of_controlled_states = 0 has_variable = APDC_admin_pp } set_variable = { APDC_admin_pp_next = 0 } } APDC_update_administrative_output = yes }'
+                  '{} APDC_shared_refresh_building_effects = yes APDC_collect_administrative_output = yes {} }}')
+    category_sync = 'APDC_sync_state_category_modifier = yes'
+    spec_init = 'APDC_spec_initialize_watched_state = yes'
+    spec_index_ready = 'APDC_spec_watch_index_ready'
+    startup_spec = f'{spec_init} ' if specialization else ''
+    startup = state_pass.format(
+        f'{category_sync} {startup_spec}APDC_population_density_startup = yes',
+        'clr_state_flag = APDC_roof_flag_present APDC_poll_roof_flag = yes',
+    )
+    daily = state_pass.format('APDC_population_density_daily = yes', 'APDC_poll_roof_flag = yes')
+    native_growth_pending = 'APDC_population_native_growth_pending'
+    reset_output = 'every_country = { set_variable = { APDC_admin_pp_next = 0 } }'
+    ready = 'APDC_admin_contributions_ready'
+    update_output = 'every_country = { APDC_update_administrative_output = yes }'
     actions = block('on_actions', [
         'on_startup = { effect = {',
         f'    every_country = {{ {unlock} }}',
+        f'    clr_global_flag = {ready}',
         '    '+reset_output,
+        *(['    APDC_spec_reset_watch = yes'] if specialization else []),
         '    '+startup,
+        *([f'    set_global_flag = {spec_index_ready}'] if specialization else []),
+        f'    set_global_flag = {ready}',
         '    '+update_output,
+        '} }',
+        'on_monthly = { effect = {',
+        '    if = { limit = { NOT = { has_global_flag = APDC_population_native_growth_month_lock } }',
+        '        set_global_flag = { flag = APDC_population_native_growth_month_lock value = 1 days = 7 }',
+        f'        set_global_flag = {native_growth_pending}',
+        '    }',
         '} }',
         'on_daily = { effect = {',
         f'    if = {{ {unlock} }}',
         '    if = { limit = { NOT = { has_global_flag = APDC_specialization_daily_lock } }',
         '        set_global_flag = { flag = APDC_specialization_daily_lock value = 1 days = 1 }',
-        *(['        every_country = { APDC_spec_poll_capital = yes }'] if specialization else []),
-        '        '+reset_output,
+        *([
+            f'        if = {{ limit = {{ NOT = {{ has_global_flag = {spec_index_ready} }} }}',
+            '            APDC_spec_reset_watch = yes',
+            f'            every_state = {{ {category_sync} {spec_init} }}',
+            f'            set_global_flag = {spec_index_ready}',
+            '        }',
+            '        every_country = { APDC_spec_poll_capital = yes }',
+            '        APDC_spec_poll_watched_states = yes',
+        ] if specialization else []),
+        f'        if = {{ limit = {{ NOT = {{ has_global_flag = {ready} }} }} {reset_output} }}',
+        # A legacy save made in the month-start hour has the migration flag already set.
+        f'        if = {{ limit = {{ has_global_flag = APDC_population_migration_pending }} set_global_flag = {native_growth_pending} }}',
         '        '+daily,
+        f'        if = {{ limit = {{ has_global_flag = {native_growth_pending} }} clr_global_flag = {native_growth_pending} }}',
+        f'        if = {{ limit = {{ NOT = {{ has_global_flag = {ready} }} }} set_global_flag = {ready} }}',
         '        '+update_output,
         '        if = { limit = { has_global_flag = APDC_population_migration_pending }',
         '            APDC_population_migration_settle_month = yes',
         '            clr_global_flag = APDC_population_migration_pending',
         '        }',
+        '    }',
+        '} }',
+        'on_state_control_changed = { effect = {',
+        f'    if = {{ limit = {{ has_global_flag = {ready} }}',
+        '        FROM.FROM = { APDC_collect_administrative_output = yes }',
+        '        ROOT = { APDC_update_administrative_output = yes }',
+        '        FROM = { APDC_update_administrative_output = yes }',
         '    }',
         '} }',
     ])

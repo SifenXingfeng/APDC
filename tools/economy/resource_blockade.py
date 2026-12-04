@@ -26,6 +26,11 @@ def check():
         assert not (ROOT / p).read_bytes().startswith(b'\xef\xbb\xbf'), p
         assert text.count('{') == text.count('}'), p
         parse(text)
+    daily = parse(scripts[RUNTIME[2]])[0].get('on_daily').get('effect').get('if')
+    lock = daily.get('set_global_flag')
+    assert (lock.val('flag'), lock.val('value'), lock.val('days')) == (
+        'APDC_resource_blockade_daily_lock', '1', '1',
+    ), 'The world poll needs a nonzero one-day lock across country pulses'
     effects = {n.key: n for n in parse(scripts[RUNTIME[0]])}
     request = effects['APDC_resource_blockade_request_sync']
     assert request.get('hidden_effect').get('country_event'), 'Internal event must not be displayed in law tooltips'

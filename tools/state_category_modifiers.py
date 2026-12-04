@@ -109,9 +109,40 @@ def render_modifiers(repairs):
 
 
 def render_effects():
-    lines = [HEADER.rstrip(), '# State scope. Keep exactly one category modifier attached.',
-             '# Publish the live category to the shared regional daily pass.',
-             'APDC_sync_state_category_modifier = {']
+    lines = [HEADER.rstrip(), '# State scope. Initialize at load and sync when the category changes.',
+             'APDC_sync_state_category_modifier = {',
+             '    set_temp_variable = { APDC_state_category_id = 0 }',
+             '    if = { limit = { check_variable = { APDC_state_category_cached > 0 } }',
+             '        APDC_check_state_category_modifier = yes',
+             '    }',
+             '    if = { limit = { check_variable = { APDC_state_category_id = 0 } }',
+             '        APDC_rebuild_state_category_modifier = yes',
+             '        set_variable = { APDC_state_category_cached = APDC_state_category_id }',
+             '    }',
+             '}', '',
+             'APDC_check_state_category_modifier = {']
+
+    def check(categories, indent='    '):
+        if len(categories) == 1:
+            category, identity = categories[0]
+            return [
+                f'{indent}if = {{ limit = {{ has_state_category = {category} '
+                f'has_dynamic_modifier = {{ modifier = {modifier_id(category)} }} }}',
+                f'{indent}    set_temp_variable = {{ APDC_state_category_id = {identity} }}',
+                f'{indent}}}',
+            ]
+        middle = len(categories) // 2
+        next_indent = indent + '    '
+        return [
+            f'{indent}if = {{ limit = {{ check_variable = {{ APDC_state_category_cached < {categories[middle][1]} }} }}',
+            *check(categories[:middle], next_indent),
+            f'{indent}}}',
+            f'{indent}else = {{',
+            *check(categories[middle:], next_indent),
+            f'{indent}}}',
+        ]
+
+    lines.extend(check(list(CATEGORY_IDS.items())) + ['}', '', 'APDC_rebuild_state_category_modifier = {'])
     for index, category in enumerate(CATEGORIES):
         branch = 'if' if index == 0 else 'else_if'
         modifier = modifier_id(category)

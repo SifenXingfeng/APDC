@@ -120,7 +120,9 @@ subtract_from_variable = {{ {G}supply = {G}deal }}
         match = f'''{assign(G+'supply', local('remaining_export'))}
 # The weekly buyer order is reused by every seller. Fill one buyer's entire
 # remaining import quota before offering any supply to the next eligible one.
+set_temp_variable = {{ APDC_eco_market_seller_finished = 0 }}
 for_each_scope_loop = {{ array = {G}sorted_buyers
+break = APDC_eco_market_seller_finished
 if = {{ limit = {{
 check_variable = {{ {G}supply > 0 }}
 exists = yes
@@ -132,6 +134,9 @@ NOT = {{ tag = var:{G}seller }}
 }}
 {assign(G+'deal', '{ value = '+G+'supply min = '+local('remaining_import')+' max = 0 }')}
 if = {{ limit = {{ check_variable = {{ {G}deal > 0 }} }} {deal} }}
+}}
+if = {{ limit = {{ NOT = {{ check_variable = {{ {G}supply > 0 }} }} }}
+set_temp_variable = {{ APDC_eco_market_seller_finished = 1 }}
 }}
 }}
 '''
@@ -182,15 +187,28 @@ NOT = {{ is_embargoing = var:{G}seller }}
 {assign(G+'scale', '{ value = '+G+'scale min = '+local('import_scale')+' }')}
 }} else = {{ {assign(G+'scale', 0)} }}
 }}
+if = {{ limit = {{ NOT = {{ check_variable = {{ {G}scale = 1 }} }} }}
 multiply_variable = {{ {G}checked_deal = {G}scale }}
 {assign(q+'^'+G+'validation_edge', G+'checked_deal')}
+}}
 var:{G}seller = {{ add_to_variable = {{ {local('exports')} = {G}checked_deal }} }}
 var:{G}buyer = {{ add_to_variable = {{ {local('imports')} = {G}checked_deal }} }}
 }}
 }}
 every_country = {{
+if = {{ limit = {{ OR = {{
+check_variable = {{ {local('imports')} > 0 }}
+check_variable = {{ {local('exports')} > 0 }}
+check_variable = {{ {P}imports_m > 0 }}
+check_variable = {{ {P}exports_m > 0 }}
+NOT = {{ check_variable = {{ {P}tariffs_m = 0 }} }}
+NOT = {{ has_variable = {P}imports_m }}
+NOT = {{ has_variable = {P}exports_m }}
+NOT = {{ has_variable = {P}tariffs_m }}
+}} }}
 {assign(P+'imports_m', local('imports'))}{assign(P+'exports_m', local('exports'))}
 {assign(P+'tariffs_m', '{ value = '+P+'imports_m add = '+P+'exports_m multiply = '+P+'tariff }')}
+}}
 APDC_eco_apply_current_trade = yes
 }}
 '''

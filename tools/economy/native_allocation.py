@@ -2,6 +2,14 @@
 from common import block, calc, check, cond, setv, write
 
 P = 'APDC_eco_'
+ALLOCATION_READINGS = (
+    ('civ_cached', 'num_of_civilian_factories'),
+    ('mil_cached', 'num_of_military_factories'),
+    ('projects_cached', 'modifier@civilian_factory_use'),
+    ('expected_cached', 'modifier@consumer_goods_expected_value'),
+    ('factor_cached', 'modifier@consumer_goods_factor'),
+    ('available_cached', 'num_of_civilian_factories_available_for_projects'),
+)
 
 
 def v(key):
@@ -91,10 +99,7 @@ def build():
     sync += 'clr_country_flag = APDC_eco_native_allocation_unrepresentable\n'
     sync += cond(check('native_public_actual', '!=', v('public_civ')), search)
     sync += setv('native_request_cached', v('public_civ'))
-    for key, source in [('civ_cached', 'num_of_civilian_factories'), ('mil_cached', 'num_of_military_factories'),
-                        ('projects_cached', 'modifier@civilian_factory_use'),
-                        ('expected_cached', 'modifier@consumer_goods_expected_value'),
-                        ('factor_cached', 'modifier@consumer_goods_factor')]:
+    for key, source in ALLOCATION_READINGS:
         sync += setv('native_' + key, source)
     sync += ('set_country_flag = APDC_eco_native_allocation_v1\n'
              'clr_country_flag = APDC_eco_native_allocation_dirty\n'
@@ -107,16 +112,20 @@ def build():
     body += calc('public_civ', v('public_civ'), ('max', 0), ('round', 'down'))
     body += calc('public_available', 'num_of_civilian_factories_available_for_projects',
                  ('add', v('native_public_actual')), ('min', 'num_of_civilian_factories'), ('max', 0), ('round', 'down'))
+    # The observed count catches changed native reservations even when the
+    # individual modifier totals are identical. A changed request always uses
+    # the synchronous solver, including several GUI clicks while paused.
+    # At zero free factories the engine clamps the reading. Keep the daily
+    # calibration there because the reading cannot reveal excess reservation.
     dirty = ('OR = { NOT = { has_country_flag = APDC_eco_native_allocation_v1 } '
+             'NOT = { has_variable = APDC_eco_native_available_cached } '
              'has_country_flag = APDC_eco_native_allocation_dirty '
              + check('public_civ', '!=', v('native_request_cached')) + ' '
              + check('public_civ', '>', v('public_available')) + ' '
-             'AND = { ' + check('public_civ', '>', 0)
-             + ' NOT = { has_country_flag = APDC_eco_native_allocation_checked_today } } ')
-    for key, source in [('civ_cached', 'num_of_civilian_factories'), ('mil_cached', 'num_of_military_factories'),
-                        ('projects_cached', 'modifier@civilian_factory_use'),
-                        ('expected_cached', 'modifier@consumer_goods_expected_value'),
-                        ('factor_cached', 'modifier@consumer_goods_factor')]:
+             'AND = { ' + check('public_civ', '>', 0) + ' '
+             + check('native_available_cached', '=', 0) + ' '
+             'NOT = { has_country_flag = APDC_eco_native_allocation_checked_today } } ')
+    for key, source in ALLOCATION_READINGS:
         dirty += check('native_' + key, '!=', source) + ' '
     dirty += '}'
     body += cond(dirty, 'APDC_eco_recalculate_native_allocation = yes\n')

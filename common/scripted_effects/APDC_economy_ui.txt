@@ -17,128 +17,7 @@ add_to_array = { array = APDC_eco_law_levels value = 4 }
 add_to_array = { array = APDC_eco_law_levels value = 5 }
 
 }
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_stock^num = 196 } } }
-resize_array = { array = APDC_eco_ui_stock size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_0^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_0 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_1^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_1 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_2^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_2 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_3^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_3 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_4^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_4 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_5^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_5 size = 196 value = 0 }
-
-}
-if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_6^num = 196 } } }
-resize_array = { array = APDC_eco_ui_eqp_6 size = 196 value = 0 }
-
-}
-for_each_loop = { array = APDC_eco_equipment_rows
-set_temp_variable = { APDC_eco_ui_equipment_index = v }
-set_variable = { APDC_eco_ui_stock^APDC_eco_ui_equipment_index = APDC_eco_stocks^APDC_eco_ui_equipment_index }
-set_variable = { global.APDC_eco_equipment_lookup_id = APDC_eco_ui_equipment_index }
-set_variable = { APDC_eco_ui_equipment_cost = global.APDC_eco_equipment_costs^global.APDC_eco_equipment_lookup_id }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_1 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_1 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_1 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_1 = 0 }
-clamp_temp_variable = { var = APDC_eco_math_1 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_1 = 1 }
-round_temp_variable = APDC_eco_math_1
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_1 }
-
-}
-set_variable = { APDC_eco_ui_eqp_0^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_2 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_2 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_2 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_2 = 37 }
-clamp_temp_variable = { var = APDC_eco_math_2 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_2 = 1 }
-round_temp_variable = APDC_eco_math_2
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_2 }
-
-}
-set_variable = { APDC_eco_ui_eqp_1^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_3 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_3 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_3 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_3 = 74 }
-clamp_temp_variable = { var = APDC_eco_math_3 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_3 = 1 }
-round_temp_variable = APDC_eco_math_3
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_3 }
-
-}
-set_variable = { APDC_eco_ui_eqp_2^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_4 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_4 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_4 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_4 = 111 }
-clamp_temp_variable = { var = APDC_eco_math_4 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_4 = 1 }
-round_temp_variable = APDC_eco_math_4
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_4 }
-
-}
-set_variable = { APDC_eco_ui_eqp_3^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_5 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_5 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_5 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_5 = 148 }
-clamp_temp_variable = { var = APDC_eco_math_5 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_5 = 1 }
-round_temp_variable = APDC_eco_math_5
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_5 }
-
-}
-set_variable = { APDC_eco_ui_eqp_4^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_6 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_6 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_6 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_6 = 185 }
-clamp_temp_variable = { var = APDC_eco_math_6 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_6 = 1 }
-round_temp_variable = APDC_eco_math_6
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_6 }
-
-}
-set_variable = { APDC_eco_ui_eqp_5^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
-set_temp_variable = { APDC_eco_math_7 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
-divide_temp_variable = { APDC_eco_math_7 = APDC_eco_ui_equipment_cost }
-multiply_temp_variable = { APDC_eco_math_7 = 259 }
-subtract_from_temp_variable = { APDC_eco_math_7 = 222 }
-clamp_temp_variable = { var = APDC_eco_math_7 min = 0 max = 37 }
-add_to_temp_variable = { APDC_eco_math_7 = 1 }
-round_temp_variable = APDC_eco_math_7
-set_variable = { APDC_eco_ui_fill = APDC_eco_math_7 }
-
-}
-set_variable = { APDC_eco_ui_eqp_6^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
-}
+APDC_eco_sync_equipment_rows = yes
 APDC_eco_update_living_growth = yes
 set_variable = { APDC_eco_food_tier_1_frame = 1 }
 if = { limit = { NOT = { check_variable = { APDC_eco_food < 0 } } }
@@ -2534,6 +2413,159 @@ subtract_from_variable = { APDC_eco_ui_number_28_unit = 1 }
 }
 if = { limit = { check_variable = { APDC_eco_ui_number_28 = 0 } }
 set_variable = { APDC_eco_ui_number_28_unit = 0 }
+}
+
+
+}
+}
+
+APDC_eco_sync_equipment_rows = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+APDC_eco_ensure_equipment_rows = yes
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_stock^num = 196 } } }
+resize_array = { array = APDC_eco_ui_stock size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_row_progress^num = 196 } } }
+resize_array = { array = APDC_eco_ui_row_progress size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_row_price^num = 196 } } }
+resize_array = { array = APDC_eco_ui_row_price size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_row_ready^num = 196 } } }
+resize_array = { array = APDC_eco_ui_row_ready size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_0^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_0 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_1^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_1 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_2^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_2 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_3^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_3 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_4^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_4 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_5^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_5 size = 196 value = 0 }
+
+}
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_eqp_6^num = 196 } } }
+resize_array = { array = APDC_eco_ui_eqp_6 size = 196 value = 0 }
+
+}
+for_each_loop = { array = APDC_eco_equipment_rows
+set_temp_variable = { APDC_eco_ui_equipment_index = v }
+set_variable = { global.APDC_eco_equipment_lookup_id = APDC_eco_ui_equipment_index }
+set_variable = { APDC_eco_ui_equipment_cost = global.APDC_eco_equipment_costs^global.APDC_eco_equipment_lookup_id }
+if = { limit = { NOT = { check_variable = { APDC_eco_ui_stock^APDC_eco_ui_equipment_index = APDC_eco_stocks^APDC_eco_ui_equipment_index } } }
+set_variable = { APDC_eco_ui_stock^APDC_eco_ui_equipment_index = APDC_eco_stocks^APDC_eco_ui_equipment_index }
+
+}
+if = { limit = { OR = { NOT = { check_variable = { APDC_eco_ui_row_ready^APDC_eco_ui_equipment_index = 1 } } NOT = { check_variable = { APDC_eco_ui_row_progress^APDC_eco_ui_equipment_index = APDC_eco_production_progress^APDC_eco_ui_equipment_index } } NOT = { check_variable = { APDC_eco_ui_row_price^APDC_eco_ui_equipment_index = APDC_eco_ui_equipment_cost } } } }
+set_variable = { APDC_eco_ui_row_progress^APDC_eco_ui_equipment_index = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+set_variable = { APDC_eco_ui_row_price^APDC_eco_ui_equipment_index = APDC_eco_ui_equipment_cost }
+set_variable = { APDC_eco_ui_row_ready^APDC_eco_ui_equipment_index = 1 }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_1 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_1 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_1 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_1 = 0 }
+clamp_temp_variable = { var = APDC_eco_math_1 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_1 = 1 }
+round_temp_variable = APDC_eco_math_1
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_1 }
+
+}
+set_variable = { APDC_eco_ui_eqp_0^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_2 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_2 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_2 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_2 = 37 }
+clamp_temp_variable = { var = APDC_eco_math_2 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_2 = 1 }
+round_temp_variable = APDC_eco_math_2
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_2 }
+
+}
+set_variable = { APDC_eco_ui_eqp_1^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_3 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_3 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_3 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_3 = 74 }
+clamp_temp_variable = { var = APDC_eco_math_3 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_3 = 1 }
+round_temp_variable = APDC_eco_math_3
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_3 }
+
+}
+set_variable = { APDC_eco_ui_eqp_2^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_4 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_4 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_4 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_4 = 111 }
+clamp_temp_variable = { var = APDC_eco_math_4 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_4 = 1 }
+round_temp_variable = APDC_eco_math_4
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_4 }
+
+}
+set_variable = { APDC_eco_ui_eqp_3^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_5 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_5 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_5 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_5 = 148 }
+clamp_temp_variable = { var = APDC_eco_math_5 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_5 = 1 }
+round_temp_variable = APDC_eco_math_5
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_5 }
+
+}
+set_variable = { APDC_eco_ui_eqp_4^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_6 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_6 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_6 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_6 = 185 }
+clamp_temp_variable = { var = APDC_eco_math_6 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_6 = 1 }
+round_temp_variable = APDC_eco_math_6
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_6 }
+
+}
+set_variable = { APDC_eco_ui_eqp_5^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+if = { limit = { check_variable = { APDC_eco_ui_equipment_cost > 0 } }
+set_temp_variable = { APDC_eco_math_7 = APDC_eco_production_progress^APDC_eco_ui_equipment_index }
+divide_temp_variable = { APDC_eco_math_7 = APDC_eco_ui_equipment_cost }
+multiply_temp_variable = { APDC_eco_math_7 = 259 }
+subtract_from_temp_variable = { APDC_eco_math_7 = 222 }
+clamp_temp_variable = { var = APDC_eco_math_7 min = 0 max = 37 }
+add_to_temp_variable = { APDC_eco_math_7 = 1 }
+round_temp_variable = APDC_eco_math_7
+set_variable = { APDC_eco_ui_fill = APDC_eco_math_7 }
+
+}
+set_variable = { APDC_eco_ui_eqp_6^APDC_eco_ui_equipment_index = APDC_eco_ui_fill }
+
+}
 }
 
 

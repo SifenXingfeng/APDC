@@ -7,8 +7,15 @@ if = { limit = { APDC_eco_disallows_private = yes }
 set_variable = { APDC_eco_civ_velocity = 0 }
 
 }
-if = { limit = { check_variable = { APDC_eco_civ_velocity > 0 } NOT = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_civ size > 0 } } } }
+if = { limit = { check_variable = { APDC_eco_civ_velocity > 0 } }
+if = { limit = { NOT = { check_variable = { APDC_eco_civ_space_checked = 1 } } }
+APDC_eco_check_civ_factory_space = yes
+
+}
+if = { limit = { check_variable = { APDC_eco_civ_space = 0 } }
 set_variable = { APDC_eco_civ_velocity = 0 }
+
+}
 
 }
 set_variable = { APDC_eco_mil_velocity = APDC_eco_mil_capacity }
@@ -16,8 +23,15 @@ if = { limit = { APDC_eco_disallows_private = yes }
 set_variable = { APDC_eco_mil_velocity = 0 }
 
 }
-if = { limit = { check_variable = { APDC_eco_mil_velocity > 0 } NOT = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_mil size > 0 } } } }
+if = { limit = { check_variable = { APDC_eco_mil_velocity > 0 } }
+if = { limit = { NOT = { check_variable = { APDC_eco_mil_space_checked = 1 } } }
+APDC_eco_check_mil_factory_space = yes
+
+}
+if = { limit = { check_variable = { APDC_eco_mil_space = 0 } }
 set_variable = { APDC_eco_mil_velocity = 0 }
+
+}
 
 }
 set_variable = { APDC_eco_last_civ_capacity = APDC_eco_civ_capacity }
@@ -1230,6 +1244,7 @@ APDC_eco_refresh_policies = {
 # APDC ZZZ country guard
 if = { limit = { APDC_country_is_active = yes  }
 
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_policy_ready } NOT = { check_variable = { APDC_eco_policy_input_0 = modifier@APDC_eco_population_base } } NOT = { check_variable = { APDC_eco_policy_input_1 = modifier@APDC_eco_consumer_trade_freedom } } NOT = { check_variable = { APDC_eco_policy_input_2 = modifier@APDC_eco_consumer_tariff } } NOT = { check_variable = { APDC_eco_policy_input_3 = modifier@APDC_eco_research_slots } } NOT = { check_variable = { APDC_eco_policy_input_4 = APDC_eco_research_slot_applied } } } }
 set_variable = { APDC_eco_population_base = modifier@APDC_eco_population_base }
 if = { limit = { NOT = { check_variable = { APDC_eco_population_base > 0 } } }
 set_variable = { APDC_eco_population_base = 1 }
@@ -1240,12 +1255,20 @@ clamp_variable = { var = APDC_eco_trade_freedom min = 0 max = 1 }
 set_variable = { APDC_eco_tariff = modifier@APDC_eco_consumer_tariff }
 clamp_variable = { var = APDC_eco_tariff min = 0 }
 set_variable = { APDC_eco_research_slot_target = modifier@APDC_eco_research_slots }
-set_temp_variable = { APDC_eco_math_1 = APDC_eco_research_slot_target }
-subtract_from_temp_variable = { APDC_eco_math_1 = APDC_eco_research_slot_applied }
-set_variable = { APDC_eco_research_slot_change = APDC_eco_math_1 }
+set_temp_variable = { APDC_eco_math_35 = APDC_eco_research_slot_target }
+subtract_from_temp_variable = { APDC_eco_math_35 = APDC_eco_research_slot_applied }
+set_variable = { APDC_eco_research_slot_change = APDC_eco_math_35 }
 if = { limit = { NOT = { check_variable = { APDC_eco_research_slot_change = 0 } } }
 add_research_slot = APDC_eco_research_slot_change
 set_variable = { APDC_eco_research_slot_applied = APDC_eco_research_slot_target }
+
+}
+set_variable = { APDC_eco_policy_input_0 = modifier@APDC_eco_population_base }
+set_variable = { APDC_eco_policy_input_1 = modifier@APDC_eco_consumer_trade_freedom }
+set_variable = { APDC_eco_policy_input_2 = modifier@APDC_eco_consumer_tariff }
+set_variable = { APDC_eco_policy_input_3 = modifier@APDC_eco_research_slots }
+set_variable = { APDC_eco_policy_input_4 = APDC_eco_research_slot_applied }
+set_country_flag = APDC_eco_policy_ready
 
 }
 
@@ -3425,43 +3448,20 @@ add_to_variable = { global.APDC_eco_statistics_serial = 1 }
 set_variable = { APDC_eco_statistics_stamp = global.APDC_eco_statistics_serial }
 set_variable = { APDC_eco_statistics_controlled_count = num_of_controlled_states }
 set_variable = { APDC_eco_population_m = 0 }
-set_variable = { APDC_eco_private_civ = 0 }
-set_variable = { APDC_eco_private_mil = 0 }
 set_variable = { APDC_eco_private_civ_raw = 0 }
 set_variable = { APDC_eco_private_mil_raw = 0 }
+set_variable = { APDC_eco_private_civ = 0 }
+set_variable = { APDC_eco_private_mil = 0 }
 every_controlled_state = {
     set_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp }
-    set_variable = { APDC_eco_stats_state_population_k = state_population_k }
-    set_temp_variable = { APDC_eco_state_pop = APDC_eco_stats_state_population_k }
-    divide_temp_variable = { APDC_eco_state_pop = 1000 }
-    add_to_variable = { PREV.APDC_eco_population_m = APDC_eco_state_pop }
-    set_variable = { APDC_eco_stats_state_civ = building_level@APDC_eco_private_civ }
-    set_variable = { APDC_eco_stats_state_mil = building_level@APDC_eco_private_mil }
-    if = { limit = { OR = {
-        check_variable = { APDC_eco_stats_state_civ > 0 }
-        check_variable = { APDC_eco_stats_state_mil > 0 }
-    } }
-        set_variable = { APDC_eco_stats_state_factory_modifier = modifier@local_factories }
-        set_temp_variable = { APDC_eco_local_multiplier = APDC_eco_stats_state_factory_modifier }
-        add_to_temp_variable = { APDC_eco_local_multiplier = 1 }
-        clamp_temp_variable = { var = APDC_eco_local_multiplier min = 0 }
-        if = { limit = { check_variable = { APDC_eco_stats_state_civ > 0 } }
-            add_to_variable = { PREV.APDC_eco_private_civ_raw = APDC_eco_stats_state_civ }
-            set_variable = { APDC_eco_stats_state_civ_intact = non_damaged_building_level@APDC_eco_private_civ }
-            set_temp_variable = { APDC_eco_state_private = APDC_eco_stats_state_civ_intact }
-            multiply_temp_variable = { APDC_eco_state_private = APDC_eco_local_multiplier }
-            add_to_variable = { PREV.APDC_eco_private_civ = APDC_eco_state_private }
-        }
-        if = { limit = { check_variable = { APDC_eco_stats_state_mil > 0 } }
-            add_to_variable = { PREV.APDC_eco_private_mil_raw = APDC_eco_stats_state_mil }
-            set_variable = { APDC_eco_stats_state_mil_intact = non_damaged_building_level@APDC_eco_private_mil }
-            set_temp_variable = { APDC_eco_state_private = APDC_eco_stats_state_mil_intact }
-            multiply_temp_variable = { APDC_eco_state_private = APDC_eco_local_multiplier }
-            add_to_variable = { PREV.APDC_eco_private_mil = APDC_eco_state_private }
-        }
-    }
+    APDC_eco_snapshot_state_statistics = yes
+    add_to_variable = { PREV.APDC_eco_population_m = APDC_eco_stats_state_population_m }
+    add_to_variable = { PREV.APDC_eco_private_civ_raw = APDC_eco_stats_state_civ }
+    add_to_variable = { PREV.APDC_eco_private_mil_raw = APDC_eco_stats_state_mil }
+    add_to_variable = { PREV.APDC_eco_private_civ = APDC_eco_stats_state_civ_effective }
+    add_to_variable = { PREV.APDC_eco_private_mil = APDC_eco_stats_state_mil_effective }
 }
-set_country_flag = APDC_eco_statistics_cache_v1
+set_country_flag = APDC_eco_statistics_cache_v2
 clr_country_flag = APDC_eco_statistics_rebuild
 
 }
@@ -3471,7 +3471,7 @@ APDC_eco_collect_country_statistics = {
 if = { limit = { APDC_country_is_active = yes }
 
 if = { limit = { OR = {
-    NOT = { has_country_flag = APDC_eco_statistics_cache_v1 }
+    NOT = { has_country_flag = APDC_eco_statistics_cache_v2 }
     NOT = { check_variable = { APDC_eco_statistics_controlled_count = num_of_controlled_states } }
 } }
     set_country_flag = APDC_eco_statistics_rebuild
@@ -3479,8 +3479,10 @@ if = { limit = { OR = {
 if = { limit = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } }
     every_controlled_state = {
         limit = { PREV = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } } }
-        if = { limit = { OR = {
-            NOT = { check_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp } }
+        if = { limit = { NOT = { check_variable = { APDC_eco_stats_state_stamp = PREV.APDC_eco_statistics_stamp } } }
+            PREV = { set_country_flag = APDC_eco_statistics_rebuild }
+        }
+        else_if = { limit = { OR = {
             NOT = { check_variable = { APDC_eco_stats_state_population_k = state_population_k } }
             NOT = { check_variable = { APDC_eco_stats_state_civ = building_level@APDC_eco_private_civ } }
             NOT = { check_variable = { APDC_eco_stats_state_mil = building_level@APDC_eco_private_mil } }
@@ -3497,7 +3499,7 @@ if = { limit = { NOT = { has_country_flag = APDC_eco_statistics_rebuild } }
                 NOT = { check_variable = { APDC_eco_stats_state_mil_intact = non_damaged_building_level@APDC_eco_private_mil } }
             }
         } }
-            PREV = { set_country_flag = APDC_eco_statistics_rebuild }
+            APDC_eco_update_state_statistics = yes
         }
     }
 }
@@ -3527,63 +3529,100 @@ if = { limit = { APDC_country_is_active = yes  }
 
 APDC_eco_ensure_country_statistics = yes
 APDC_eco_sync_public_allocation = yes
-set_temp_variable = { APDC_eco_math_53 = modifier@APDC_eco_population_factor }
-add_to_temp_variable = { APDC_eco_math_53 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_53 min = 0 }
-multiply_temp_variable = { APDC_eco_math_53 = APDC_eco_population_base }
-multiply_temp_variable = { APDC_eco_math_53 = APDC_eco_population_m }
-set_variable = { APDC_eco_demand_m = APDC_eco_math_53 }
-set_temp_variable = { APDC_eco_math_54 = modifier@APDC_eco_civ_goods }
-set_temp_variable = { APDC_eco_math_55 = modifier@industrial_capacity_factory }
-add_to_temp_variable = { APDC_eco_math_55 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_55 min = 0 }
-multiply_temp_variable = { APDC_eco_math_54 = APDC_eco_math_55 }
-set_temp_variable = { APDC_eco_math_56 = modifier@APDC_eco_goods_output_factor }
-add_to_temp_variable = { APDC_eco_math_56 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_56 min = 0 }
-multiply_temp_variable = { APDC_eco_math_54 = APDC_eco_math_56 }
-set_variable = { APDC_eco_goods_per_civ_m = APDC_eco_math_54 }
-set_temp_variable = { APDC_eco_math_57 = APDC_eco_public_civ }
-add_to_temp_variable = { APDC_eco_math_57 = APDC_eco_private_civ }
-multiply_temp_variable = { APDC_eco_math_57 = APDC_eco_goods_per_civ_m }
-set_variable = { APDC_eco_domestic_m = APDC_eco_math_57 }
-set_variable = { APDC_eco_distribution_capacity_input = APDC_eco_last_civ_capacity }
-set_temp_variable = { APDC_eco_math_58 = APDC_eco_last_civ_capacity }
-clamp_temp_variable = { var = APDC_eco_math_58 min = 0 }
-clamp_temp_variable = { var = APDC_eco_math_58 max = 50 }
-multiply_temp_variable = { APDC_eco_math_58 = -0.004 }
-add_to_temp_variable = { APDC_eco_math_58 = 0.8 }
-add_to_temp_variable = { APDC_eco_math_58 = modifier@APDC_eco_distribution_bonus }
-clamp_temp_variable = { var = APDC_eco_math_58 min = 0 max = 1 }
-set_variable = { APDC_eco_distribution = APDC_eco_math_58 }
-if = { limit = { APDC_eco_is_planned = yes }
-set_temp_variable = { APDC_eco_math_59 = political_power_daily }
-multiply_temp_variable = { APDC_eco_math_59 = 0.15 }
-add_to_temp_variable = { APDC_eco_math_59 = 0.6 }
-clamp_temp_variable = { var = APDC_eco_math_59 min = 0 max = 1 }
-set_variable = { APDC_eco_distribution = APDC_eco_math_59 }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_demand_ready } NOT = { check_variable = { APDC_eco_demand_input_0 = modifier@APDC_eco_population_factor } } NOT = { check_variable = { APDC_eco_demand_input_1 = APDC_eco_population_base } } NOT = { check_variable = { APDC_eco_demand_input_2 = APDC_eco_population_m } } } }
+set_temp_variable = { APDC_eco_math_50 = modifier@APDC_eco_population_factor }
+add_to_temp_variable = { APDC_eco_math_50 = 1 }
+clamp_temp_variable = { var = APDC_eco_math_50 min = 0 }
+multiply_temp_variable = { APDC_eco_math_50 = APDC_eco_population_base }
+multiply_temp_variable = { APDC_eco_math_50 = APDC_eco_population_m }
+set_variable = { APDC_eco_demand_m = APDC_eco_math_50 }
+set_variable = { APDC_eco_demand_input_0 = modifier@APDC_eco_population_factor }
+set_variable = { APDC_eco_demand_input_1 = APDC_eco_population_base }
+set_variable = { APDC_eco_demand_input_2 = APDC_eco_population_m }
+set_country_flag = APDC_eco_demand_ready
 
 }
-set_temp_variable = { APDC_eco_math_60 = APDC_eco_domestic_m }
-add_to_temp_variable = { APDC_eco_math_60 = APDC_eco_extra_input }
-subtract_from_temp_variable = { APDC_eco_math_60 = APDC_eco_extra_output }
-clamp_temp_variable = { var = APDC_eco_math_60 min = 0 }
-multiply_temp_variable = { APDC_eco_math_60 = APDC_eco_distribution }
-set_variable = { APDC_eco_supply_m = APDC_eco_math_60 }
-set_variable = { APDC_eco_import_target_m = 0 }
-set_variable = { APDC_eco_export_target_m = 0 }
-if = { limit = { check_variable = { APDC_eco_demand_m > APDC_eco_supply_m } }
-set_temp_variable = { APDC_eco_math_61 = APDC_eco_demand_m }
-subtract_from_temp_variable = { APDC_eco_math_61 = APDC_eco_supply_m }
-multiply_temp_variable = { APDC_eco_math_61 = APDC_eco_trade_freedom }
-set_variable = { APDC_eco_import_target_m = APDC_eco_math_61 }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_goods_output_ready } NOT = { check_variable = { APDC_eco_goods_output_input_0 = modifier@APDC_eco_civ_goods } } NOT = { check_variable = { APDC_eco_goods_output_input_1 = modifier@industrial_capacity_factory } } NOT = { check_variable = { APDC_eco_goods_output_input_2 = modifier@APDC_eco_goods_output_factor } } } }
+set_temp_variable = { APDC_eco_math_51 = modifier@APDC_eco_civ_goods }
+set_temp_variable = { APDC_eco_math_52 = modifier@industrial_capacity_factory }
+add_to_temp_variable = { APDC_eco_math_52 = 1 }
+clamp_temp_variable = { var = APDC_eco_math_52 min = 0 }
+multiply_temp_variable = { APDC_eco_math_51 = APDC_eco_math_52 }
+set_temp_variable = { APDC_eco_math_53 = modifier@APDC_eco_goods_output_factor }
+add_to_temp_variable = { APDC_eco_math_53 = 1 }
+clamp_temp_variable = { var = APDC_eco_math_53 min = 0 }
+multiply_temp_variable = { APDC_eco_math_51 = APDC_eco_math_53 }
+set_variable = { APDC_eco_goods_per_civ_m = APDC_eco_math_51 }
+set_variable = { APDC_eco_goods_output_input_0 = modifier@APDC_eco_civ_goods }
+set_variable = { APDC_eco_goods_output_input_1 = modifier@industrial_capacity_factory }
+set_variable = { APDC_eco_goods_output_input_2 = modifier@APDC_eco_goods_output_factor }
+set_country_flag = APDC_eco_goods_output_ready
+
+}
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_domestic_output_ready } NOT = { check_variable = { APDC_eco_domestic_output_input_0 = APDC_eco_public_civ } } NOT = { check_variable = { APDC_eco_domestic_output_input_1 = APDC_eco_private_civ } } NOT = { check_variable = { APDC_eco_domestic_output_input_2 = APDC_eco_goods_per_civ_m } } } }
+set_temp_variable = { APDC_eco_math_54 = APDC_eco_public_civ }
+add_to_temp_variable = { APDC_eco_math_54 = APDC_eco_private_civ }
+multiply_temp_variable = { APDC_eco_math_54 = APDC_eco_goods_per_civ_m }
+set_variable = { APDC_eco_domestic_m = APDC_eco_math_54 }
+set_variable = { APDC_eco_domestic_output_input_0 = APDC_eco_public_civ }
+set_variable = { APDC_eco_domestic_output_input_1 = APDC_eco_private_civ }
+set_variable = { APDC_eco_domestic_output_input_2 = APDC_eco_goods_per_civ_m }
+set_country_flag = APDC_eco_domestic_output_ready
+
+}
+set_variable = { APDC_eco_distribution_capacity_input = APDC_eco_last_civ_capacity }
+if = { limit = { APDC_eco_is_planned = yes }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_planned_distribution_ready } NOT = { check_variable = { APDC_eco_planned_distribution_input_0 = political_power_daily } } } }
+set_temp_variable = { APDC_eco_math_55 = political_power_daily }
+multiply_temp_variable = { APDC_eco_math_55 = 0.15 }
+add_to_temp_variable = { APDC_eco_math_55 = 0.6 }
+clamp_temp_variable = { var = APDC_eco_math_55 min = 0 max = 1 }
+set_variable = { APDC_eco_distribution = APDC_eco_math_55 }
+clr_country_flag = APDC_eco_market_distribution_ready
+set_variable = { APDC_eco_planned_distribution_input_0 = political_power_daily }
+set_country_flag = APDC_eco_planned_distribution_ready
+
+}
 
 }
 else = {
-set_temp_variable = { APDC_eco_math_62 = APDC_eco_supply_m }
-subtract_from_temp_variable = { APDC_eco_math_62 = APDC_eco_demand_m }
-multiply_temp_variable = { APDC_eco_math_62 = APDC_eco_trade_freedom }
-set_variable = { APDC_eco_export_target_m = APDC_eco_math_62 }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_market_distribution_ready } NOT = { check_variable = { APDC_eco_market_distribution_input_0 = APDC_eco_last_civ_capacity } } NOT = { check_variable = { APDC_eco_market_distribution_input_1 = modifier@APDC_eco_distribution_bonus } } } }
+set_temp_variable = { APDC_eco_math_56 = APDC_eco_last_civ_capacity }
+clamp_temp_variable = { var = APDC_eco_math_56 min = 0 }
+clamp_temp_variable = { var = APDC_eco_math_56 max = 50 }
+multiply_temp_variable = { APDC_eco_math_56 = -0.004 }
+add_to_temp_variable = { APDC_eco_math_56 = 0.8 }
+add_to_temp_variable = { APDC_eco_math_56 = modifier@APDC_eco_distribution_bonus }
+clamp_temp_variable = { var = APDC_eco_math_56 min = 0 max = 1 }
+set_variable = { APDC_eco_distribution = APDC_eco_math_56 }
+clr_country_flag = APDC_eco_planned_distribution_ready
+set_variable = { APDC_eco_market_distribution_input_0 = APDC_eco_last_civ_capacity }
+set_variable = { APDC_eco_market_distribution_input_1 = modifier@APDC_eco_distribution_bonus }
+set_country_flag = APDC_eco_market_distribution_ready
+
+}
+
+}
+set_temp_variable = { APDC_eco_math_57 = APDC_eco_domestic_m }
+add_to_temp_variable = { APDC_eco_math_57 = APDC_eco_extra_input }
+subtract_from_temp_variable = { APDC_eco_math_57 = APDC_eco_extra_output }
+clamp_temp_variable = { var = APDC_eco_math_57 min = 0 }
+multiply_temp_variable = { APDC_eco_math_57 = APDC_eco_distribution }
+set_variable = { APDC_eco_supply_m = APDC_eco_math_57 }
+set_variable = { APDC_eco_import_target_m = 0 }
+set_variable = { APDC_eco_export_target_m = 0 }
+if = { limit = { check_variable = { APDC_eco_demand_m > APDC_eco_supply_m } }
+set_temp_variable = { APDC_eco_math_58 = APDC_eco_demand_m }
+subtract_from_temp_variable = { APDC_eco_math_58 = APDC_eco_supply_m }
+multiply_temp_variable = { APDC_eco_math_58 = APDC_eco_trade_freedom }
+set_variable = { APDC_eco_import_target_m = APDC_eco_math_58 }
+
+}
+else = {
+set_temp_variable = { APDC_eco_math_59 = APDC_eco_supply_m }
+subtract_from_temp_variable = { APDC_eco_math_59 = APDC_eco_demand_m }
+multiply_temp_variable = { APDC_eco_math_59 = APDC_eco_trade_freedom }
+set_variable = { APDC_eco_export_target_m = APDC_eco_math_59 }
 
 }
 
@@ -3604,96 +3643,135 @@ APDC_eco_calculate_gap = {
 # APDC ZZZ country guard
 if = { limit = { APDC_country_is_active = yes  }
 
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_market_gap_ready } NOT = { check_variable = { APDC_eco_market_gap_input_0 = APDC_eco_demand_m } } NOT = { check_variable = { APDC_eco_market_gap_input_1 = APDC_eco_supply_m } } } }
 set_variable = { APDC_eco_shortage = 0 }
 set_variable = { APDC_eco_surplus = 0 }
-set_variable = { APDC_eco_food_penalty = 0 }
 if = { limit = { check_variable = { APDC_eco_demand_m > 0 } }
-set_temp_variable = { APDC_eco_math_58 = APDC_eco_demand_m }
-subtract_from_temp_variable = { APDC_eco_math_58 = APDC_eco_supply_m }
-divide_temp_variable = { APDC_eco_math_58 = APDC_eco_demand_m }
-clamp_temp_variable = { var = APDC_eco_math_58 min = 0 }
-set_variable = { APDC_eco_shortage = APDC_eco_math_58 }
-set_temp_variable = { APDC_eco_math_59 = APDC_eco_supply_m }
-subtract_from_temp_variable = { APDC_eco_math_59 = APDC_eco_demand_m }
-divide_temp_variable = { APDC_eco_math_59 = APDC_eco_demand_m }
-clamp_temp_variable = { var = APDC_eco_math_59 min = 0 }
-set_variable = { APDC_eco_surplus = APDC_eco_math_59 }
+set_temp_variable = { APDC_eco_math_60 = APDC_eco_demand_m }
+subtract_from_temp_variable = { APDC_eco_math_60 = APDC_eco_supply_m }
+divide_temp_variable = { APDC_eco_math_60 = APDC_eco_demand_m }
+clamp_temp_variable = { var = APDC_eco_math_60 min = 0 }
+set_variable = { APDC_eco_shortage = APDC_eco_math_60 }
+set_temp_variable = { APDC_eco_math_61 = APDC_eco_supply_m }
+subtract_from_temp_variable = { APDC_eco_math_61 = APDC_eco_demand_m }
+divide_temp_variable = { APDC_eco_math_61 = APDC_eco_demand_m }
+clamp_temp_variable = { var = APDC_eco_math_61 min = 0 }
+set_variable = { APDC_eco_surplus = APDC_eco_math_61 }
 
 }
-set_temp_variable = { APDC_eco_math_60 = APDC_eco_shortage }
-clamp_temp_variable = { var = APDC_eco_math_60 max = 1 }
-multiply_temp_variable = { APDC_eco_math_60 = -0.1 }
-set_variable = { APDC_eco_food_penalty = APDC_eco_math_60 }
-set_temp_variable = { APDC_eco_math_61 = modifier@APDC_eco_civ_expansion_base }
-set_temp_variable = { APDC_eco_math_62 = modifier@production_speed_buildings_factor }
-add_to_temp_variable = { APDC_eco_math_62 = modifier@production_speed_industrial_complex_factor }
-add_to_temp_variable = { APDC_eco_math_62 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_62 min = 0 }
-multiply_temp_variable = { APDC_eco_math_61 = APDC_eco_math_62 }
-set_temp_variable = { APDC_eco_math_63 = modifier@APDC_eco_private_civ_expansion_factor }
-add_to_temp_variable = { APDC_eco_math_63 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_63 min = 0 }
-multiply_temp_variable = { APDC_eco_math_61 = APDC_eco_math_63 }
-set_temp_variable = { APDC_eco_math_64 = APDC_eco_shortage }
+set_variable = { APDC_eco_market_gap_input_0 = APDC_eco_demand_m }
+set_variable = { APDC_eco_market_gap_input_1 = APDC_eco_supply_m }
+set_country_flag = APDC_eco_market_gap_ready
+
+}
+set_temp_variable = { APDC_eco_math_62 = APDC_eco_shortage }
+clamp_temp_variable = { var = APDC_eco_math_62 max = 1 }
+multiply_temp_variable = { APDC_eco_math_62 = -0.1 }
+set_variable = { APDC_eco_food_penalty = APDC_eco_math_62 }
+set_temp_variable = { APDC_eco_civ_space_checked = 0 }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_civ_capacity_from_market_ready } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_0 = modifier@APDC_eco_civ_expansion_base } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_1 = modifier@production_speed_buildings_factor } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_2 = modifier@production_speed_industrial_complex_factor } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_3 = modifier@APDC_eco_private_civ_expansion_factor } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_4 = APDC_eco_shortage } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_5 = APDC_eco_surplus } } NOT = { check_variable = { APDC_eco_civ_capacity_from_market_input_6 = APDC_eco_private_civ } } } }
+set_temp_variable = { APDC_eco_math_63 = modifier@APDC_eco_civ_expansion_base }
+set_temp_variable = { APDC_eco_math_64 = modifier@production_speed_buildings_factor }
+add_to_temp_variable = { APDC_eco_math_64 = modifier@production_speed_industrial_complex_factor }
 add_to_temp_variable = { APDC_eco_math_64 = 1 }
-multiply_temp_variable = { APDC_eco_math_61 = APDC_eco_math_64 }
-multiply_temp_variable = { APDC_eco_math_61 = APDC_eco_private_civ }
-add_to_temp_variable = { APDC_eco_math_61 = 5 }
-multiply_temp_variable = { APDC_eco_math_61 = 0.5 }
-set_variable = { APDC_eco_civ_capacity_target = APDC_eco_math_61 }
+clamp_temp_variable = { var = APDC_eco_math_64 min = 0 }
+multiply_temp_variable = { APDC_eco_math_63 = APDC_eco_math_64 }
+set_temp_variable = { APDC_eco_math_65 = modifier@APDC_eco_private_civ_expansion_factor }
+add_to_temp_variable = { APDC_eco_math_65 = 1 }
+clamp_temp_variable = { var = APDC_eco_math_65 min = 0 }
+multiply_temp_variable = { APDC_eco_math_63 = APDC_eco_math_65 }
+set_temp_variable = { APDC_eco_math_66 = APDC_eco_shortage }
+add_to_temp_variable = { APDC_eco_math_66 = 1 }
+multiply_temp_variable = { APDC_eco_math_63 = APDC_eco_math_66 }
+multiply_temp_variable = { APDC_eco_math_63 = APDC_eco_private_civ }
+add_to_temp_variable = { APDC_eco_math_63 = 5 }
+multiply_temp_variable = { APDC_eco_math_63 = 0.5 }
+set_variable = { APDC_eco_civ_capacity_from_market = APDC_eco_math_63 }
 if = { limit = { NOT = { check_variable = { APDC_eco_shortage > 0.1 } } NOT = { check_variable = { APDC_eco_surplus > 0.1 } } }
-set_variable = { APDC_eco_civ_capacity_target = 0 }
+set_variable = { APDC_eco_civ_capacity_from_market = 0 }
 
 }
 if = { limit = { check_variable = { APDC_eco_surplus > 0.1 } }
-set_temp_variable = { APDC_eco_math_65 = APDC_eco_surplus }
-multiply_temp_variable = { APDC_eco_math_65 = APDC_eco_private_civ }
-multiply_temp_variable = { APDC_eco_math_65 = -2.5 }
-set_variable = { APDC_eco_civ_capacity_target = APDC_eco_math_65 }
+set_temp_variable = { APDC_eco_math_67 = APDC_eco_surplus }
+multiply_temp_variable = { APDC_eco_math_67 = APDC_eco_private_civ }
+multiply_temp_variable = { APDC_eco_math_67 = -2.5 }
+set_variable = { APDC_eco_civ_capacity_from_market = APDC_eco_math_67 }
 
 }
+set_variable = { APDC_eco_civ_capacity_from_market_input_0 = modifier@APDC_eco_civ_expansion_base }
+set_variable = { APDC_eco_civ_capacity_from_market_input_1 = modifier@production_speed_buildings_factor }
+set_variable = { APDC_eco_civ_capacity_from_market_input_2 = modifier@production_speed_industrial_complex_factor }
+set_variable = { APDC_eco_civ_capacity_from_market_input_3 = modifier@APDC_eco_private_civ_expansion_factor }
+set_variable = { APDC_eco_civ_capacity_from_market_input_4 = APDC_eco_shortage }
+set_variable = { APDC_eco_civ_capacity_from_market_input_5 = APDC_eco_surplus }
+set_variable = { APDC_eco_civ_capacity_from_market_input_6 = APDC_eco_private_civ }
+set_country_flag = APDC_eco_civ_capacity_from_market_ready
+
+}
+set_variable = { APDC_eco_civ_capacity_target = APDC_eco_civ_capacity_from_market }
 if = { limit = { APDC_eco_disallows_private = yes }
 set_variable = { APDC_eco_civ_capacity_target = 0 }
 
 }
-if = { limit = { check_variable = { APDC_eco_civ_capacity_target > 0 } NOT = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_civ size > 0 } } } }
+if = { limit = { check_variable = { APDC_eco_civ_capacity_target > 0 } }
+APDC_eco_check_civ_factory_space = yes
+if = { limit = { check_variable = { APDC_eco_civ_space = 0 } }
 set_variable = { APDC_eco_civ_capacity_target = 0 }
 
 }
-set_temp_variable = { APDC_eco_math_66 = modifier@APDC_eco_mil_expansion_base }
-set_temp_variable = { APDC_eco_math_67 = modifier@production_speed_buildings_factor }
-add_to_temp_variable = { APDC_eco_math_67 = modifier@production_speed_arms_factory_factor }
-add_to_temp_variable = { APDC_eco_math_67 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_67 min = 0 }
-multiply_temp_variable = { APDC_eco_math_66 = APDC_eco_math_67 }
-set_temp_variable = { APDC_eco_math_68 = modifier@APDC_eco_private_mil_expansion_factor }
-add_to_temp_variable = { APDC_eco_math_68 = 1 }
-clamp_temp_variable = { var = APDC_eco_math_68 min = 0 }
-multiply_temp_variable = { APDC_eco_math_66 = APDC_eco_math_68 }
-set_temp_variable = { APDC_eco_math_69 = APDC_eco_shortage }
+
+}
+set_temp_variable = { APDC_eco_mil_space_checked = 0 }
+if = { limit = { OR = { NOT = { has_country_flag = APDC_eco_mil_capacity_from_market_ready } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_0 = modifier@APDC_eco_mil_expansion_base } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_1 = modifier@production_speed_buildings_factor } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_2 = modifier@production_speed_arms_factory_factor } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_3 = modifier@APDC_eco_private_mil_expansion_factor } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_4 = APDC_eco_shortage } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_5 = APDC_eco_surplus } } NOT = { check_variable = { APDC_eco_mil_capacity_from_market_input_6 = APDC_eco_private_civ } } } }
+set_temp_variable = { APDC_eco_math_68 = modifier@APDC_eco_mil_expansion_base }
+set_temp_variable = { APDC_eco_math_69 = modifier@production_speed_buildings_factor }
+add_to_temp_variable = { APDC_eco_math_69 = modifier@production_speed_arms_factory_factor }
 add_to_temp_variable = { APDC_eco_math_69 = 1 }
-multiply_temp_variable = { APDC_eco_math_66 = APDC_eco_math_69 }
-multiply_temp_variable = { APDC_eco_math_66 = APDC_eco_private_civ }
-add_to_temp_variable = { APDC_eco_math_66 = 5 }
-multiply_temp_variable = { APDC_eco_math_66 = 0.5 }
-set_variable = { APDC_eco_mil_capacity_target = APDC_eco_math_66 }
+clamp_temp_variable = { var = APDC_eco_math_69 min = 0 }
+multiply_temp_variable = { APDC_eco_math_68 = APDC_eco_math_69 }
+set_temp_variable = { APDC_eco_math_70 = modifier@APDC_eco_private_mil_expansion_factor }
+add_to_temp_variable = { APDC_eco_math_70 = 1 }
+clamp_temp_variable = { var = APDC_eco_math_70 min = 0 }
+multiply_temp_variable = { APDC_eco_math_68 = APDC_eco_math_70 }
+set_temp_variable = { APDC_eco_math_71 = APDC_eco_shortage }
+add_to_temp_variable = { APDC_eco_math_71 = 1 }
+multiply_temp_variable = { APDC_eco_math_68 = APDC_eco_math_71 }
+multiply_temp_variable = { APDC_eco_math_68 = APDC_eco_private_civ }
+add_to_temp_variable = { APDC_eco_math_68 = 5 }
+multiply_temp_variable = { APDC_eco_math_68 = 0.5 }
+set_variable = { APDC_eco_mil_capacity_from_market = APDC_eco_math_68 }
 if = { limit = { NOT = { check_variable = { APDC_eco_shortage > 0.1 } } NOT = { check_variable = { APDC_eco_surplus > 0.1 } } }
-set_variable = { APDC_eco_mil_capacity_target = 0 }
+set_variable = { APDC_eco_mil_capacity_from_market = 0 }
 
 }
 if = { limit = { check_variable = { APDC_eco_surplus > 0.1 } }
-set_temp_variable = { APDC_eco_math_70 = APDC_eco_surplus }
-multiply_temp_variable = { APDC_eco_math_70 = APDC_eco_private_civ }
-multiply_temp_variable = { APDC_eco_math_70 = -2.5 }
-set_variable = { APDC_eco_mil_capacity_target = APDC_eco_math_70 }
+set_temp_variable = { APDC_eco_math_72 = APDC_eco_surplus }
+multiply_temp_variable = { APDC_eco_math_72 = APDC_eco_private_civ }
+multiply_temp_variable = { APDC_eco_math_72 = -2.5 }
+set_variable = { APDC_eco_mil_capacity_from_market = APDC_eco_math_72 }
 
 }
+set_variable = { APDC_eco_mil_capacity_from_market_input_0 = modifier@APDC_eco_mil_expansion_base }
+set_variable = { APDC_eco_mil_capacity_from_market_input_1 = modifier@production_speed_buildings_factor }
+set_variable = { APDC_eco_mil_capacity_from_market_input_2 = modifier@production_speed_arms_factory_factor }
+set_variable = { APDC_eco_mil_capacity_from_market_input_3 = modifier@APDC_eco_private_mil_expansion_factor }
+set_variable = { APDC_eco_mil_capacity_from_market_input_4 = APDC_eco_shortage }
+set_variable = { APDC_eco_mil_capacity_from_market_input_5 = APDC_eco_surplus }
+set_variable = { APDC_eco_mil_capacity_from_market_input_6 = APDC_eco_private_civ }
+set_country_flag = APDC_eco_mil_capacity_from_market_ready
+
+}
+set_variable = { APDC_eco_mil_capacity_target = APDC_eco_mil_capacity_from_market }
 if = { limit = { APDC_eco_disallows_private = yes }
 set_variable = { APDC_eco_mil_capacity_target = 0 }
 
 }
-if = { limit = { check_variable = { APDC_eco_mil_capacity_target > 0 } NOT = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_mil size > 0 } } } }
+if = { limit = { check_variable = { APDC_eco_mil_capacity_target > 0 } }
+APDC_eco_check_mil_factory_space = yes
+if = { limit = { check_variable = { APDC_eco_mil_space = 0 } }
 set_variable = { APDC_eco_mil_capacity_target = 0 }
+
+}
 
 }
 
@@ -4410,6 +4488,7 @@ APDC_eco_advance_civ = {
 if = { limit = { APDC_country_is_active = yes  }
 
 add_to_variable = { APDC_eco_civ_progress = APDC_eco_civ_velocity }
+if = { limit = { NOT = { check_variable = { APDC_eco_civ_progress < 10800 } } }
 set_variable = { APDC_eco_construction_continue = 1 }
 while_loop_effect = { limit = { check_variable = { APDC_eco_construction_continue = 1 } NOT = { check_variable = { APDC_eco_civ_progress < 10800 } } }
 APDC_eco_complete_civ = yes
@@ -4423,7 +4502,9 @@ set_variable = { APDC_eco_construction_continue = 0 }
 
 }
 }
-if = { limit = { check_variable = { APDC_eco_civ_velocity < 0 } }
+
+}
+if = { limit = { check_variable = { APDC_eco_civ_velocity < 0 } NOT = { check_variable = { APDC_eco_civ_progress > 0 } } }
 set_variable = { APDC_eco_construction_continue = 1 }
 while_loop_effect = { limit = { check_variable = { APDC_eco_construction_continue = 1 } NOT = { check_variable = { APDC_eco_civ_progress > 0 } } }
 APDC_eco_demolish_civ = yes
@@ -5073,6 +5154,7 @@ APDC_eco_advance_mil = {
 if = { limit = { APDC_country_is_active = yes  }
 
 add_to_variable = { APDC_eco_mil_progress = APDC_eco_mil_velocity }
+if = { limit = { NOT = { check_variable = { APDC_eco_mil_progress < 7200 } } }
 set_variable = { APDC_eco_construction_continue = 1 }
 while_loop_effect = { limit = { check_variable = { APDC_eco_construction_continue = 1 } NOT = { check_variable = { APDC_eco_mil_progress < 7200 } } }
 APDC_eco_complete_mil = yes
@@ -5086,7 +5168,9 @@ set_variable = { APDC_eco_construction_continue = 0 }
 
 }
 }
-if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } }
+
+}
+if = { limit = { check_variable = { APDC_eco_mil_velocity < 0 } NOT = { check_variable = { APDC_eco_mil_progress > 0 } } }
 set_variable = { APDC_eco_construction_continue = 1 }
 while_loop_effect = { limit = { check_variable = { APDC_eco_construction_continue = 1 } NOT = { check_variable = { APDC_eco_mil_progress > 0 } } }
 APDC_eco_demolish_mil = yes
@@ -7161,6 +7245,109 @@ add_to_variable = { APDC_eco_ui_revision = 1 }
 }
 
 }
+
+}
+
+
+}
+}
+
+APDC_eco_snapshot_state_statistics = {
+# APDC ZZZ country guard
+if = { limit = { controller = { APDC_country_is_active = yes }  }
+
+    set_variable = { APDC_eco_stats_state_population_k = state_population_k }
+    set_variable = { APDC_eco_stats_state_population_m = APDC_eco_stats_state_population_k }
+    divide_variable = { APDC_eco_stats_state_population_m = 1000 }
+    set_variable = { APDC_eco_stats_state_civ = building_level@APDC_eco_private_civ }
+    set_variable = { APDC_eco_stats_state_mil = building_level@APDC_eco_private_mil }
+    set_variable = { APDC_eco_stats_state_civ_effective = 0 }
+    set_variable = { APDC_eco_stats_state_mil_effective = 0 }
+    if = { limit = { OR = {
+        check_variable = { APDC_eco_stats_state_civ > 0 }
+        check_variable = { APDC_eco_stats_state_mil > 0 }
+    } }
+        set_variable = { APDC_eco_stats_state_factory_modifier = modifier@local_factories }
+        set_temp_variable = { APDC_eco_local_multiplier = APDC_eco_stats_state_factory_modifier }
+        add_to_temp_variable = { APDC_eco_local_multiplier = 1 }
+        clamp_temp_variable = { var = APDC_eco_local_multiplier min = 0 }
+        if = { limit = { check_variable = { APDC_eco_stats_state_civ > 0 } }
+            set_variable = { APDC_eco_stats_state_civ_intact = non_damaged_building_level@APDC_eco_private_civ }
+            set_variable = { APDC_eco_stats_state_civ_effective = APDC_eco_stats_state_civ_intact }
+            multiply_variable = { APDC_eco_stats_state_civ_effective = APDC_eco_local_multiplier }
+        }
+        if = { limit = { check_variable = { APDC_eco_stats_state_mil > 0 } }
+            set_variable = { APDC_eco_stats_state_mil_intact = non_damaged_building_level@APDC_eco_private_mil }
+            set_variable = { APDC_eco_stats_state_mil_effective = APDC_eco_stats_state_mil_intact }
+            multiply_variable = { APDC_eco_stats_state_mil_effective = APDC_eco_local_multiplier }
+        }
+    }
+
+}
+}
+
+APDC_eco_update_state_statistics = {
+# APDC ZZZ country guard
+if = { limit = { controller = { APDC_country_is_active = yes }  }
+
+    set_temp_variable = { APDC_eco_last_population_m = APDC_eco_stats_state_population_m }
+    set_temp_variable = { APDC_eco_last_civ = APDC_eco_stats_state_civ }
+    set_temp_variable = { APDC_eco_last_mil = APDC_eco_stats_state_mil }
+    set_temp_variable = { APDC_eco_last_civ_effective = APDC_eco_stats_state_civ_effective }
+    set_temp_variable = { APDC_eco_last_mil_effective = APDC_eco_stats_state_mil_effective }
+    APDC_eco_snapshot_state_statistics = yes
+    if = { limit = { NOT = { check_variable = { APDC_eco_last_population_m = APDC_eco_stats_state_population_m } } }
+        set_temp_variable = { APDC_eco_state_delta = APDC_eco_stats_state_population_m }
+        subtract_from_temp_variable = { APDC_eco_state_delta = APDC_eco_last_population_m }
+        add_to_variable = { PREV.APDC_eco_population_m = APDC_eco_state_delta }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_eco_last_civ = APDC_eco_stats_state_civ } } }
+        set_temp_variable = { APDC_eco_state_delta = APDC_eco_stats_state_civ }
+        subtract_from_temp_variable = { APDC_eco_state_delta = APDC_eco_last_civ }
+        add_to_variable = { PREV.APDC_eco_private_civ_raw = APDC_eco_state_delta }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_eco_last_mil = APDC_eco_stats_state_mil } } }
+        set_temp_variable = { APDC_eco_state_delta = APDC_eco_stats_state_mil }
+        subtract_from_temp_variable = { APDC_eco_state_delta = APDC_eco_last_mil }
+        add_to_variable = { PREV.APDC_eco_private_mil_raw = APDC_eco_state_delta }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_eco_last_civ_effective = APDC_eco_stats_state_civ_effective } } }
+        set_temp_variable = { APDC_eco_state_delta = APDC_eco_stats_state_civ_effective }
+        subtract_from_temp_variable = { APDC_eco_state_delta = APDC_eco_last_civ_effective }
+        add_to_variable = { PREV.APDC_eco_private_civ = APDC_eco_state_delta }
+    }
+    if = { limit = { NOT = { check_variable = { APDC_eco_last_mil_effective = APDC_eco_stats_state_mil_effective } } }
+        set_temp_variable = { APDC_eco_state_delta = APDC_eco_stats_state_mil_effective }
+        subtract_from_temp_variable = { APDC_eco_state_delta = APDC_eco_last_mil_effective }
+        add_to_variable = { PREV.APDC_eco_private_mil = APDC_eco_state_delta }
+    }
+
+}
+}
+
+APDC_eco_check_civ_factory_space = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { APDC_eco_civ_space_checked = 1 }
+set_temp_variable = { APDC_eco_civ_space = 0 }
+if = { limit = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_civ size > 0 } } }
+set_temp_variable = { APDC_eco_civ_space = 1 }
+
+}
+
+
+}
+}
+
+APDC_eco_check_mil_factory_space = {
+# APDC ZZZ country guard
+if = { limit = { APDC_country_is_active = yes  }
+
+set_temp_variable = { APDC_eco_mil_space_checked = 1 }
+set_temp_variable = { APDC_eco_mil_space = 0 }
+if = { limit = { any_controlled_state = { free_building_slots = { building = APDC_eco_private_mil size > 0 } } }
+set_temp_variable = { APDC_eco_mil_space = 1 }
 
 }
 

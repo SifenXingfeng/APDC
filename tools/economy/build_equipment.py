@@ -116,6 +116,7 @@ def build():
  size=max(registry.values())+1
  signature=hashlib.sha256(json.dumps([(e['index'],e['cost']) for e in items]).encode()).hexdigest()[:12]
  schema_flag='APDC_eco_equipment_constants_'+signature
+ rows_ready='APDC_eco_equipment_rows_'+signature
  constants='clear_array = global.APDC_eco_equipment_costs\nresize_array = { array = global.APDC_eco_equipment_costs size = '+str(size)+' value = 0 }\n'
  constants+=''.join('set_variable = { global.APDC_eco_equipment_costs^'+str(e['index'])+' = '+str(e['cost'])+' }\n' for e in items)
  constants+='set_global_flag = '+schema_flag+'\n'
@@ -130,7 +131,7 @@ def build():
  grow=''.join(cond('check_variable = { APDC_eco_'+array+'^num < '+str(size)+' }','resize_array = { array = APDC_eco_'+array+' size = '+str(size)+' value = 0 }\n') for array in ['stocks','production_progress'])
  s+=effect('initialize_stock_arrays',cond('NOT = { has_country_flag = APDC_eco_array_stocks_v1 }',migration)+grow)
  s+=effect('equipment_unlocked','set_country_flag = APDC_eco_equipment_dirty\nclr_country_flag = APDC_eco_research_counted_today\n')
- refresh='APDC_eco_initialize_equipment_constants = yes\nAPDC_eco_initialize_stock_arrays = yes\nclear_array = APDC_eco_equipment_rows\nclear_array = APDC_eco_equipment_active\n'
+ refresh='APDC_eco_initialize_equipment_constants = yes\nAPDC_eco_initialize_stock_arrays = yes\nclear_array = APDC_eco_equipment_active\n'
  for fam,entries in families.items():
   refresh+='set_temp_variable = { APDC_eco_family_selected = 0 }\n'
   for e in reversed(entries):
@@ -142,14 +143,17 @@ def build():
    create=''
    if e['modules']:
     create='create_equipment_variant = { name = "APDC '+eid+'" type = '+eid+' modules = { '+ ' '.join(k+' = '+v for k,v in e['modules'].items())+' } }\n'
-   first=create+'set_country_flag = APDC_eco_eq_'+str(i)+'\n'
+   first=create+'set_country_flag = APDC_eco_eq_'+str(i)+'\nset_country_flag = APDC_eco_equipment_rows_dirty\n'
    refresh+=cond(un,cond('NOT = { has_country_flag = APDC_eco_eq_'+str(i)+' }',first)+
     cond('check_variable = { APDC_eco_family_selected = 0 }','add_to_array = { array = APDC_eco_equipment_active value = '+str(i)+' }\nset_temp_variable = { APDC_eco_family_selected = 1 }\n'))
+ rows='clear_array = APDC_eco_equipment_rows\n'
  for e in items:
-  i=e['index'];refresh+=cond('has_country_flag = APDC_eco_eq_'+str(i),'add_to_array = { array = APDC_eco_equipment_rows value = '+str(i)+' }\n')
+  i=e['index'];rows+=cond('has_country_flag = APDC_eco_eq_'+str(i),'add_to_array = { array = APDC_eco_equipment_rows value = '+str(i)+' }\n')
+ rows+='set_country_flag = '+rows_ready+'\nclr_country_flag = APDC_eco_equipment_rows_dirty\n'
  refresh+='clr_country_flag = APDC_eco_equipment_dirty\n'
  s+=effect('refresh_equipment',refresh)
  s+=effect('ensure_equipment',cond('OR = { has_country_flag = APDC_eco_equipment_dirty NOT = { has_country_flag = APDC_eco_array_stocks_v1 } NOT = { has_global_flag = '+schema_flag+' } }','APDC_eco_refresh_equipment = yes\n'))
+ s+=effect('ensure_equipment_rows',cond('OR = { has_country_flag = APDC_eco_equipment_rows_dirty NOT = { has_country_flag = '+rows_ready+' } }',rows))
  production='APDC_eco_ensure_equipment = yes\n'+calc('private_efficiency','modifier@production_factory_max_efficiency_factor',('add',.5),('max',0))
  production+=calc('private_ic',var('private_mil'),('multiply',3.5),('multiply','{ value = modifier@industrial_capacity_factory add = 1 max = 0 }'),('multiply',var('private_efficiency')))
  production+=cond('check_variable = { APDC_eco_equipment_active^num > 0 }',calc('ic_per_type',var('private_ic'),('divide','APDC_eco_equipment_active^num')))
@@ -159,10 +163,11 @@ def build():
  produce+=cond(check('production_cost','>',0),
   'add_to_variable = { APDC_eco_production_progress^APDC_eco_production_id = APDC_eco_ic_per_type }\n'+
   calc('eq_complete','APDC_eco_production_progress^APDC_eco_production_id',('divide',var('production_cost')),('round','down'))+
-  'add_to_variable = { APDC_eco_stocks^APDC_eco_production_id = APDC_eco_eq_complete }\n'+
-  calc('production_remainder',var('eq_complete'),('multiply',var('production_cost')),('multiply',-1),('add','APDC_eco_production_progress^APDC_eco_production_id'))+
-  'set_variable = { APDC_eco_production_progress^APDC_eco_production_id = APDC_eco_production_remainder }\n'+
-  cond(check('eq_complete','>',0),'set_country_flag = APDC_eco_private_stock_dirty\n'))+'}\n'
+  cond(check('eq_complete','!=',0),
+       'add_to_variable = { APDC_eco_stocks^APDC_eco_production_id = APDC_eco_eq_complete }\n'+
+       calc('production_remainder',var('eq_complete'),('multiply',var('production_cost')),('multiply',-1),('add','APDC_eco_production_progress^APDC_eco_production_id'))+
+       'set_variable = { APDC_eco_production_progress^APDC_eco_production_id = APDC_eco_production_remainder }\n'+
+       cond(check('eq_complete','>',0),'set_country_flag = APDC_eco_private_stock_dirty\n'))) + '}\n'
  production+=cond(check('private_ic','>',0),produce)
  s+=effect('produce_equipment',production)
  # A purchase uses a two-part cash balance, retaining single-ruble precision.
